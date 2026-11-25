@@ -118,9 +118,16 @@
 }
 
 /* ── گام‌های فرم ── */
+/* ردیفِ عنوان: شماره، عنوان، «اختیاری» — با gap، پس هرگز به هم نمی‌چسبند */
+.cr-legend-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; }
+.cr-hint {
+  display: inline-flex; align-items: center; min-block-size: 22px; padding-inline: 10px;
+  border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap;
+  color: rgb(var(--c-ink-2)); background: rgb(0 0 0 / .05); border: 1px solid rgb(0 0 0 / .06);
+}
 .cr-step-n {
-  display: inline-grid; place-items: center; inline-size: 24px; block-size: 24px; margin-inline-end: 10px;
-  border-radius: 50%; font-size: 12px; font-weight: 800; vertical-align: middle;
+  display: inline-grid; place-items: center; flex-shrink: 0; inline-size: 24px; block-size: 24px;
+  border-radius: 50%; font-size: 12px; font-weight: 800;
   color: rgb(var(--c-gold-text)); background: rgb(var(--cr-gold) / .16); border: 1px solid rgb(var(--cr-gold) / .4);
 }
 

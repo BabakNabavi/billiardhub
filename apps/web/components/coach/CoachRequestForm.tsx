@@ -140,9 +140,10 @@ export function CoachRequestForm({ coachSlug, coachName, disciplines }: {
         options={REQUEST_TIMES} value={times} onChange={setTimes} disabled={busy} />
 
       <div className="mt-8">
-        <label htmlFor="cr-msg" className="block text-sm font-semibold text-ink">
+        <label htmlFor="cr-msg" className="cr-legend-row text-sm font-semibold text-ink">
           <span aria-hidden className="cr-step-n">{toFaDigits(needDiscipline ? 5 : 4)}</span>
-          پیام کوتاه<span className="ms-2 text-xs font-normal text-ink-3">اختیاری</span>
+          <span>پیام کوتاه</span>
+          <span className="cr-hint">اختیاری</span>
         </label>
         <textarea
           id="cr-msg" rows={3} value={message} disabled={busy} maxLength={REQUEST_MESSAGE_MAX}

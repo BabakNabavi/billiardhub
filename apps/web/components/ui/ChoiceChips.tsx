@@ -36,9 +36,14 @@ export function ChoiceChips({ legend, hint, name, options, value, onChange, mult
   return (
     <fieldset className="m-0 mt-8 min-w-0 border-0 p-0 first:mt-0" disabled={disabled}>
       <legend className="p-0 text-sm font-semibold text-ink">
-        {step !== undefined && <span aria-hidden className="cr-step-n">{toFaDigits(step)}</span>}
-        {legend}
-        {hint && <span className="ms-2 text-xs font-normal text-ink-3">{hint}</span>}
+        {/* ⚠️ یک ردیفِ flex داخلِ legend، نه flexِ خودِ legend (در سافاری ناپایدار است):
+            عنوان و «اختیاری» هر کدام جعبه‌ی خودشان را دارند و فاصله‌شان gap است، نه حاشیه‌ی
+            یک span که ممکن بود در RTL به هم بچسبد */}
+        <span className="cr-legend-row">
+          {step !== undefined && <span aria-hidden className="cr-step-n">{toFaDigits(step)}</span>}
+          <span>{legend}</span>
+          {hint && <span className="cr-hint">{hint}</span>}
+        </span>
       </legend>
       <div className="mt-3 flex flex-wrap gap-3">
         {options.map(o => (
