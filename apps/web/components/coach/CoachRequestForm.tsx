@@ -14,7 +14,7 @@
    ───────────────────────────────────────────────────────────── */
 
 import { useCallback, useEffect, useState } from 'react'
-import { Button } from '../ui/Button'
+import { Loader2, Send } from 'lucide-react'
 import { ChoiceChips } from '../ui/ChoiceChips'
 import { apiFetch } from '../../lib/http'
 import { toFaDigits } from '../../lib/jalali'
@@ -107,44 +107,78 @@ export function CoachRequestForm({ coachSlug, coachName, disciplines }: {
   const needDiscipline = disciplines.length > 1
   const ready = kind.length > 0 && level.length > 0 && (!needDiscipline || discipline.length > 0)
 
+  /* پیشرفتِ فرم: فقط گام‌های اجباری */
+  const required = needDiscipline ? 3 : 2
+  const done = (kind.length > 0 ? 1 : 0) + (level.length > 0 ? 1 : 0) + (needDiscipline && discipline.length > 0 ? 1 : 0)
+
+  /* خلاصه‌ی انتخاب‌های خودِ کاربر — داده‌ی ساختگی نیست */
+  const pick = (list: readonly { key: string; label: string }[], keys: readonly string[]) =>
+    keys.map(k => list.find(x => x.key === k)?.label).filter((x): x is string => !!x)
+  const summary = [
+    ...pick(REQUEST_KINDS, kind).map(l => ({ k: `kind-${l}`, l })),
+    ...pick(disciplines, discipline).map(l => ({ k: `disc-${l}`, l })),
+    ...pick(REQUEST_LEVELS, level).map(l => ({ k: `level-${l}`, l })),
+    ...pick(REQUEST_TIMES, times).map(l => ({ k: `time-${l}`, l })),
+  ]
+
   return (
-    <form className="mt-2" onSubmit={e => { e.preventDefault(); if (ready) void submit() }}>
-      <ChoiceChips legend="نوع درخواست" name="kind" options={REQUEST_KINDS} value={kind} onChange={setKind} disabled={busy} />
+    <form className="cr-glass p-6 sm:p-8" onSubmit={e => { e.preventDefault(); if (ready && !busy) void submit() }}>
+      <div className="cr-progress mb-8" role="progressbar" aria-label="پیشرفت تکمیل فرم"
+        aria-valuemin={0} aria-valuemax={required} aria-valuenow={done}>
+        <i style={{ ['--p' as string]: done / required }} />
+      </div>
+
+      <ChoiceChips step={1} legend="نوع درخواست" name="kind" options={REQUEST_KINDS} value={kind} onChange={setKind} disabled={busy} />
       {needDiscipline && (
-        <ChoiceChips legend="رشته" name="discipline" options={disciplines} value={discipline} onChange={setDiscipline} disabled={busy} />
+        <ChoiceChips step={2} legend="رشته" name="discipline" options={disciplines} value={discipline} onChange={setDiscipline} disabled={busy} />
       )}
       {disciplines.length === 1 && (
-        <p className="mt-6 text-sm text-ink-2">رشته: <b className="font-semibold text-ink">{disciplines[0]!.label}</b></p>
+        <p className="mt-8 text-sm text-ink-2">رشته: <b className="font-semibold text-ink">{disciplines[0]!.label}</b></p>
       )}
-      <ChoiceChips legend="سطح شما" name="level" options={REQUEST_LEVELS} value={level} onChange={setLevel} disabled={busy} />
-      <ChoiceChips legend="زمان‌های مناسب" hint="اختیاری" name="times" multiple
+      <ChoiceChips step={needDiscipline ? 3 : 2} legend="سطح شما" name="level" options={REQUEST_LEVELS} value={level} onChange={setLevel} disabled={busy} />
+      <ChoiceChips step={needDiscipline ? 4 : 3} legend="زمان‌های مناسب" hint="اختیاری" name="times" multiple
         options={REQUEST_TIMES} value={times} onChange={setTimes} disabled={busy} />
 
-      <label htmlFor="cr-msg" className="mt-6 block text-sm font-semibold text-ink">
-        پیام کوتاه<span className="ms-2 text-xs font-normal text-ink-3">اختیاری</span>
-      </label>
-      <textarea
-        id="cr-msg" rows={3} value={message} disabled={busy} maxLength={REQUEST_MESSAGE_MAX}
-        onChange={e => setMessage(e.target.value.slice(0, REQUEST_MESSAGE_MAX))}
-        aria-describedby="cr-msg-count"
-        placeholder="مثلا هدفتان از کلاس، سابقه بازی یا محدوده‌ای که برایتان راحت‌تر است"
-        className="mt-3 block min-h-24 w-full resize-y rounded-field border border-line/10 bg-surface p-3 text-sm text-ink placeholder:text-ink-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep disabled:opacity-55"
-      />
-      <p id="cr-msg-count" className="mt-1 text-end text-xs text-ink-3">
-        {toFaDigits(message.length)} از {toFaDigits(REQUEST_MESSAGE_MAX)}
-      </p>
+      <div className="mt-8">
+        <label htmlFor="cr-msg" className="block text-sm font-semibold text-ink">
+          <span aria-hidden className="cr-step-n">{toFaDigits(needDiscipline ? 5 : 4)}</span>
+          پیام کوتاه<span className="ms-2 text-xs font-normal text-ink-3">اختیاری</span>
+        </label>
+        <textarea
+          id="cr-msg" rows={3} value={message} disabled={busy} maxLength={REQUEST_MESSAGE_MAX}
+          onChange={e => setMessage(e.target.value.slice(0, REQUEST_MESSAGE_MAX))}
+          aria-describedby="cr-msg-count"
+          placeholder="مثلا هدفتان از کلاس، سابقه بازی یا محدوده‌ای که برایتان راحت‌تر است"
+          className="cr-field mt-3"
+        />
+        <p id="cr-msg-count" className="mt-1 text-end text-xs tabular-nums text-ink-3">
+          {toFaDigits(message.length)} از {toFaDigits(REQUEST_MESSAGE_MAX)}
+        </p>
+      </div>
 
-      <p className="mt-4 text-xs text-ink-3">
+      {summary.length > 0 && (
+        <div className="cr-sum mt-6">
+          <span className="text-xs text-ink-2">درخواست شما</span>
+          {summary.map(x => <span key={x.k} className="cr-pill">{x.l}</span>)}
+        </div>
+      )}
+
+      <p className="mt-6 text-xs leading-loose text-ink-2">
         {view.phone
           ? <>با ارسال درخواست، شماره موبایل شما <span dir="ltr">{toFaDigits(view.phone)}</span> برای هماهنگی به {coachName} داده می‌شود</>
           : 'برای ارسال درخواست باید شماره موبایل حسابتان ثبت شده باشد'}
       </p>
-      {err && <p role="alert" className="mt-3 text-sm font-semibold text-danger">{err}</p>}
+      {err && <p role="alert" className="mt-3 text-sm font-semibold text-danger-ink">{err}</p>}
 
-      <Button type="submit" size="lg" block className="mt-6" loading={busy} loadingText="در حال ارسال" disabled={!ready || !view.phone}>
-        ارسال درخواست
-      </Button>
-      {!ready && <p className="mt-2 text-center text-xs text-ink-3">نوع درخواست{needDiscipline ? '، رشته' : ''} و سطح را انتخاب کنید</p>}
+      <button type="submit" className="cr-cta mt-6"
+        data-ready={ready && view.phone ? '' : undefined}
+        aria-busy={busy || undefined} aria-disabled={busy || undefined}
+        onClick={e => { if (busy) e.preventDefault() }}
+        disabled={!ready || !view.phone}>
+        {busy ? <><Loader2 size={18} className="animate-spin motion-reduce:animate-none" aria-hidden />در حال ارسال</>
+          : <><Send size={18} aria-hidden className="-scale-x-100" />ارسال درخواست</>}
+      </button>
+      {!ready && <p className="mt-3 text-center text-xs text-ink-2">نوع درخواست{needDiscipline ? '، رشته' : ''} و سطح را انتخاب کنید</p>}
     </form>
   )
 }

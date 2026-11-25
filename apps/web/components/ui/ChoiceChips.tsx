@@ -1,24 +1,22 @@
+import { Check } from 'lucide-react'
+import { toFaDigits } from '../../lib/jalali'
+
 /* ─────────────────────────────────────────────────────────────
    گزینه‌های تراشه‌ای — یک‌انتخابی (رادیو) یا چندانتخابی (چک‌باکس).
 
    ورودیِ بومیِ پنهان زیرِ هر تراشه: صفحه‌کلید، صفحه‌خوان و گروه‌بندیِ
-   رادیو رایگان می‌آیند و حالت‌ها (انتخاب، فوکوس، خاموش) با `peer-*` از
-   همان ورودی خوانده می‌شوند. `disabled` روی fieldset همه را با هم خاموش
-   می‌کند (هنگامِ ارسال).
+   رادیو رایگان می‌آیند و حالت‌ها (انتخاب، فوکوس، خاموش) با سلکتورِ
+   `input:checked + .cr-chip` خوانده می‌شوند. `disabled` روی fieldset همه را
+   با هم خاموش می‌کند (هنگامِ ارسال).
+
+   ⚠️ ظاهرِ تراشه (شیشه‌ی طلایی، تیکِ ورود، پاپ) در
+   `components/coach/coach-request.css` است. تنها مصرف‌کننده‌اش فرمِ درخواست از
+   مربی‌ست؛ برای صفحه‌ی دیگری که این را بخواهد آن CSS هم باید بیاید.
    ───────────────────────────────────────────────────────────── */
 
 interface Option { key: string; label: string }
 
-const CHIP = [
-  'inline-flex min-h-11 cursor-pointer select-none items-center rounded-field border border-line/10 bg-surface px-4',
-  'text-sm text-ink-2 transition-colors duration-base motion-reduce:transition-none',
-  'hover:border-gold/[.34] hover:text-ink',
-  'peer-checked:border-gold/[.34] peer-checked:bg-gold/[.12] peer-checked:font-semibold peer-checked:text-gold-text',
-  'peer-focus-visible:ring-2 peer-focus-visible:ring-gold-deep peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-paper',
-  'peer-disabled:cursor-not-allowed peer-disabled:opacity-55',
-].join(' ')
-
-export function ChoiceChips({ legend, hint, name, options, value, onChange, multiple = false, disabled = false }: {
+export function ChoiceChips({ legend, hint, name, options, value, onChange, multiple = false, disabled = false, step }: {
   legend: string
   /** توضیحِ کوتاه کنارِ عنوان، مثلا «اختیاری» */
   hint?: string
@@ -28,26 +26,29 @@ export function ChoiceChips({ legend, hint, name, options, value, onChange, mult
   onChange: (next: string[]) => void
   multiple?: boolean
   disabled?: boolean
+  /** شماره‌ی گام در فرمِ چندگامی — دایره‌ی کوچکِ طلایی کنارِ عنوان */
+  step?: number
 }) {
   const toggle = (key: string) => {
     if (!multiple) return onChange([key])
     onChange(value.includes(key) ? value.filter(k => k !== key) : [...value, key])
   }
   return (
-    <fieldset className="mt-6" disabled={disabled}>
-      <legend className="text-sm font-semibold text-ink">
+    <fieldset className="m-0 mt-8 min-w-0 border-0 p-0 first:mt-0" disabled={disabled}>
+      <legend className="p-0 text-sm font-semibold text-ink">
+        {step !== undefined && <span aria-hidden className="cr-step-n">{toFaDigits(step)}</span>}
         {legend}
         {hint && <span className="ms-2 text-xs font-normal text-ink-3">{hint}</span>}
       </legend>
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="mt-3 flex flex-wrap gap-3">
         {options.map(o => (
           <label key={o.key}>
             <input
               type={multiple ? 'checkbox' : 'radio'} name={name} value={o.key}
               checked={value.includes(o.key)} onChange={() => toggle(o.key)}
-              className="peer sr-only"
+              className="cr-chip-input sr-only"
             />
-            <span className={CHIP}>{o.label}</span>
+            <span className="cr-chip"><Check aria-hidden strokeWidth={3} />{o.label}</span>
           </label>
         ))}
       </div>
