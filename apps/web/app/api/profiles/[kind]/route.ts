@@ -8,7 +8,7 @@ import { lockState, requeueAfterRegrant, LOCKED_MESSAGE } from '@/lib/roles/revo
 import { bustProfileCaches } from '@/lib/profiles/cache-bust';
 import { isValidSlug } from '@/lib/slug';
 import {
-  PROFILE_KINDS, getProfileByOwner, getProfileBySlug, listProfiles, saveProfile, managerNameOf,
+  PROFILE_KINDS, getProfileByOwner, getProfileBySlug, listProfiles, saveProfile, managerNameOf, initialStatus,
   type ProfileKind,
 } from '@/lib/profiles/server';
 
@@ -226,7 +226,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ kind: stri
         }).eq('id', actor.id);
         /* پروفایلی که حذفِ نقش پنهانش کرده بود، با برگشتنِ نقش به صفِ بررسی
            برمی‌گردد — ویرایش وضعیت را عوض نمی‌کند. ردِ محتوایی دست نمی‌خورد. */
-        if (saved.status === 'rejected' && await requeueAfterRegrant(actor.id, kind)) saved.status = 'pending';
+        if (saved.status === 'rejected' && await requeueAfterRegrant(actor.id, kind)) saved.status = initialStatus(kind);
       }
     } catch (roleErr) {
       /* نقش ندادن نباید ذخیره‌ی پروفایل را بشکند؛ لاگ می‌شود و
