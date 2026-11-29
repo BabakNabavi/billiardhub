@@ -2,7 +2,7 @@
    Referee profile store (client-side prototype — localStorage).
    Shared by: /referees/dashboard (form), /admin/referees (review),
    and /referees/[id] (public profile, by slug).
-   Mirrors coach-store, but the referee certificate is MANDATORY
+   Mirrors coach-store, but the referee certificate is OPTIONAL (blue-tick only)
    (a referee can't submit without it) — so there is no «free» state.
    ───────────────────────────────────────────────────────────── */
 import { provinceOfCity } from './iran-geo'
@@ -46,7 +46,7 @@ export interface RefereeProfile {
   phone: string; whatsapp: string; instagram: string; telegram: string
   photo: string                          // profile photo (data URL) — shown as the avatar
   coverImage: string                     // background / cover photo (data URL)
-  certificate: { name: string; url: string } | null   // MANDATORY at submit time
+  certificate: { name: string; url: string } | null   // optional; enables the blue-tick review
   status: 'pending' | 'approved' | 'rejected'
   verified: boolean                      // blue check (admin grants)
   submittedAt: string

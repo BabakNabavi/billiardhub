@@ -91,7 +91,7 @@ async function requeueProfile(userId: string, role: string): Promise<boolean> {
   if (!PROFILE_ROLES.includes(role)) return false
   const { data, error } = await sb().from('profiles')
     /* ⚠️ «pending» برای همه نبود: فروشنده/مربی/خدمات فنی/تولیدکننده طبق سیاست همان لحظه منتشر می‌شوند و
-       فقط داور و بازیکن صفِ ادمین دارند. پیش‌تر پروفایلِ خدمات فنیِ برگشته هم به صف می‌رفت و در فهرست نمی‌آمد. */
+       فقط بازیکن صفِ ادمین دارد. پیش‌تر پروفایلِ خدمات فنیِ برگشته هم به صف می‌رفت و در فهرست نمی‌آمد. */
     .update({ status: initialStatus(role as ProfileKind), updated_at: now() })
     .eq('owner_id', userId).eq('kind', role).eq('is_demo', false).eq('status', 'rejected')
     .select('id')

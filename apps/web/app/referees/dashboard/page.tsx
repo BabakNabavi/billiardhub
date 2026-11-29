@@ -157,6 +157,8 @@ function RefereeDashboardInner() {
      باز می‌ماند؛ نامک خودکار فرم نباید قفلش کند. */
   const [savedSlug, setSavedSlug] = useState<string | null>(null)
   const [submitted, setSubmitted] = useState(false)
+  /* وضعیتِ واقعیِ ثبت از سرور؛ متنِ صفحه‌ی موفقیت از همین می‌آید */
+  const [published, setPublished] = useState(true)
 
 
   /* prefill from the logged-in user; load existing submission if any.
@@ -317,7 +319,7 @@ function safeRemote(raw: unknown): Partial<FormState> {
   }
 
 
-  /* ── validation — certificate is MANDATORY for referees ── */
+  /* ── validation — مدرک داوری اختیاری است؛ با مدرک ⟵ صفِ تیک آبی ── */
   const validate = (): boolean => {
     const e: Record<string, string> = {}
     if (!form.firstNameFa.trim()) e.firstNameFa = 'الزامی'
@@ -333,7 +335,6 @@ function safeRemote(raw: unknown): Partial<FormState> {
     }
     if (form.disciplines.length === 0) e.disciplines = 'حداقل یک رشته را انتخاب کنید'
     if (!form.fullBio.trim())     e.fullBio     = 'الزامی'
-    if (!form.certificate)        e.certificate = 'آپلود مدرک داوری الزامی است — بدون مدرک امکان ثبت پروفایل وجود ندارد'
     setErrors(e)
     const keys = Object.keys(e)
     if (keys.length) {
@@ -392,7 +393,7 @@ function safeRemote(raw: unknown): Partial<FormState> {
       ...form, photo, coverImage, gallery, videos, certificate,
       albums: src.albums,
       slug: form.slug.trim().toLowerCase() || autoSlug('r'),
-      status: 'pending',
+      status: 'approved',
       verified: false,
       submittedAt: new Date().toISOString(),
       ownerId: user?.id || '',
@@ -420,6 +421,7 @@ function safeRemote(raw: unknown): Partial<FormState> {
     } catch {
       /* کش مرورگر پر است — داده روی سرور ذخیره شده */
     }
+    setPublished(res.profile?.status === 'approved')
     setSubmitted(true)
     if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -439,10 +441,12 @@ function safeRemote(raw: unknown): Partial<FormState> {
           </div>
           <h1 style={{ fontSize: 20, fontWeight: 800, marginBottom: 10 }}>اطلاعات شما ثبت شد</h1>
           <p style={{ fontSize: 13.5, color: TEXT_S, lineHeight: 1.9, marginBottom: 8 }}>
-            پروفایل شما همراه با مدرک داوری برای بررسی و تایید به ادمین سیستم ارسال شد
+            {published ? 'پروفایل شما ثبت و در صفحه‌ی داوران منتشر شد' : 'پروفایل شما ثبت شد و پس از بررسی ادمین در صفحه‌ی داوران منتشر می‌شود'}
           </p>
           <p style={{ fontSize: 12.5, color: TEXT_M, lineHeight: 1.9, marginBottom: 22 }}>
-            پس از تایید مدرک توسط ادمین، پروفایل شما با تیک آبی تایید در صفحه‌ی داوران منتشر می‌شود
+            {form.certificate
+              ? 'پس از بررسی مدرک توسط ادمین، پروفایل شما تیک آبی تایید دریافت می‌کند'
+              : 'چون مدرکی آپلود نکرده‌اید، پروفایل شما بدون تیک آبی نمایش داده می‌شود؛ هر زمان مدرک آپلود کنید برای تیک آبی بررسی می‌شود'}
           </p>
           <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link href={`/referees/${form.slug}`} style={lqBtn}>مشاهده پیش‌نمایش پروفایل</Link>
@@ -467,7 +471,7 @@ function safeRemote(raw: unknown): Partial<FormState> {
             REFEREE DASHBOARD
           </div>
           <h1 style={{ fontSize: 'clamp(22px,3vw,28px)', fontWeight: 900, letterSpacing: '-0.02em' }}>داشبورد داور</h1>
-          <p style={{ fontSize: 13.5, color: TEXT_S, marginTop: 6 }}>اطلاعات زیر را تکمیل کنید تا صفحه‌ی پروفایل داوری شما ساخته شود، آپلود مدرک داوری الزامی است</p>
+          <p style={{ fontSize: 13.5, color: TEXT_S, marginTop: 6 }}>اطلاعات زیر را تکمیل کنید تا صفحه‌ی پروفایل داوری شما ساخته شود، آپلود مدرک داوری اختیاری است</p>
         </div>
 
 
@@ -659,10 +663,10 @@ function safeRemote(raw: unknown): Partial<FormState> {
             </div>
           </div>
 
-          {/* 5 — Certificate (MANDATORY) */}
+          {/* 5 — Certificate (اختیاری: فقط برای تیک آبی) */}
           <div data-field="certificate" style={{ ...card, border: errors.certificate ? '1px solid rgba(239,68,68,0.45)' : CBOR }}>
-            {sectionTitle('آپلود مدرک داوری (الزامی)', 5)}
-            <p style={{ fontSize: 12.5, color: TEXT_M, marginBottom: 14, lineHeight: 1.8 }}>آپلود مدرک داوری برای ثبت پروفایل <b style={{ color: '#b91c1c' }}>الزامی</b> است، این مدرک توسط ادمین سیستم بررسی می‌شود؛ در صورت تایید، پروفایل شما با تیک آبی تایید منتشر می‌شود</p>
+            {sectionTitle('آپلود مدرک داوری (اختیاری)', 5)}
+            <p style={{ fontSize: 12.5, color: TEXT_M, marginBottom: 14, lineHeight: 1.8 }}>آپلود مدرک داوری برای ثبت پروفایل لازم نیست و پروفایل شما بدون آن هم منتشر می‌شود؛ اگر مدرک بگذارید، ادمین بررسی می‌کند و در صورت تایید تیک آبی می‌گیرید</p>
             {form.certificate && (
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, border: '1px solid rgba(5,118,66,0.25)', background: 'rgba(5,118,66,0.06)', borderRadius: 10, padding: '11px 14px', marginBottom: 10 }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#057642" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /></svg>

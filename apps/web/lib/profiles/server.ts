@@ -17,8 +17,9 @@ export type ProfileKind = 'seller' | 'manufacturer' | 'coach' | 'referee' | 'tec
 export const PROFILE_KINDS: ProfileKind[] = ['seller', 'manufacturer', 'coach', 'referee', 'technician', 'player']
 
 /* ── کدام نقش برای انتشار منتظر ادمین می‌ماند ──
-   سیاست: داور و بازیکن تا تأیید ادمین منتشر نمی‌شوند؛ بقیه همان
-   لحظه‌ی ثبت روی سایت می‌نشینند.
+   سیاست: بازیکن تا تأیید ادمین منتشر نمی‌شود؛ بقیه (از جمله داور) همان
+   لحظه‌ی ثبت روی سایت می‌نشینند. مدرکِ داور اختیاری است و اگر باشد،
+   مثلِ مربی در صفِ تیک آبی می‌رود، نه صفِ انتشار.
 
    ⚠️ تا امروز پیش‌فرض *ستون دیتابیس* روی 'approved' بود و هیچ‌کس
    این را صریح نمی‌نوشت، یعنی داور و بازیکن هم بی‌هیچ بررسی‌ای
@@ -26,7 +27,7 @@ export const PROFILE_KINDS: ProfileKind[] = ['seller', 'manufacturer', 'coach', 
 
    تیک آبی از این جدا است و برای *همه‌ی* نقش‌ها تصمیم ادمین می‌ماند
    (ستون `verified`، صفحه‌ی /admin/verified). */
-export const NEEDS_REVIEW_TO_PUBLISH: ProfileKind[] = ['referee', 'player']
+export const NEEDS_REVIEW_TO_PUBLISH: ProfileKind[] = ['player']
 
 export const initialStatus = (kind: ProfileKind): 'pending' | 'approved' =>
   NEEDS_REVIEW_TO_PUBLISH.includes(kind) ? 'pending' : 'approved'
