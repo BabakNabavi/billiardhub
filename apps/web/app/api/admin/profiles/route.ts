@@ -34,7 +34,12 @@ export async function GET(req: NextRequest) {
 
   const out: Record<string, unknown[]> = {};
   for (const k of kinds) {
-    try { out[k] = await listProfiles(k, {}); } catch { out[k] = []; }
+    try { out[k] = await listProfiles(k, {}); } catch (e) {
+      /* یک نوعِ خواسته‌شده شکست بخورد ⟵ ۵۰۰ (نه فهرستِ خالیِ دروغین)؛ در درخواستِ «همه‌ی نوع‌ها» فقط همان نوع خالی می‌شود */
+      console.error('[admin/profiles] list', k, e instanceof Error ? e.message : e);
+      if (kinds.length === 1) return NextResponse.json({ message: 'خواندن فهرست از دیتابیس انجام نشد' }, { status: 500 });
+      out[k] = [];
+    }
   }
   return NextResponse.json({ profiles: out }, { headers: { 'Cache-Control': 'no-store' } });
 }

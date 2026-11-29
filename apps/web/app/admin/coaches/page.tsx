@@ -9,6 +9,7 @@ import {
 import { fetchAdminProfiles, patchAdminProfile } from '../../../lib/admin/profile-rows'
 import ScrollList from '../../../components/ui/ScrollList'
 import { AdminHeader } from '../../../components/admin/AdminHeader'
+import { LoadErrorBanner } from '../../../components/admin/LoadErrorBanner'
 import VerifiedBadge from '../../../components/VerifiedBadge'
 
 const ADMIN_PHONE = '09121327283'
@@ -36,6 +37,7 @@ export default function AdminCoachesPage() {
   const { user, _hydrated } = useAuthStore()
   const [list, setList]         = useState<Array<CoachProfile & { id: string; licenseUrl: string; licenseVerified: boolean }>>([])
   const [expanded, setExpanded] = useState<string | null>(null)
+  const [loadErr, setLoadErr] = useState('')
   const [tick, setTick]         = useState(0)
   const [err,  setErr]          = useState('')
 
@@ -44,7 +46,9 @@ export default function AdminCoachesPage() {
      دستگاه خودش ساخته بود اصلا این‌جا دیده نمی‌شد. */
   useEffect(() => {
     void (async () => {
-      const rows = await fetchAdminProfiles<CoachProfile>('coach')
+      let rows: Awaited<ReturnType<typeof fetchAdminProfiles<CoachProfile>>>
+      try { rows = await fetchAdminProfiles<CoachProfile>('coach'); setLoadErr('') }
+      catch (e) { setLoadErr(e instanceof Error && e.message ? e.message : 'خواندن فهرست انجام نشد'); return }
       /* اگر سرور در دسترس نبود، کش محلی بهتر از فهرست خالی است */
       /* ⚠️ اینجا فالبک localStorage بود: اگر سرور فهرست خالی
          برمی‌گرداند — یا درخواست ۴۰۳/قطع می‌شد — ادمین کش مرورگر
@@ -102,6 +106,7 @@ export default function AdminCoachesPage() {
           درخواست‌های ثبت‌شده‌ی مربیان را بررسی کنید، تایید به معنی اجازه‌ی داشتن پروفایل در سایت است؛ در صورت آپلود مدرک می‌توانید تیک آبی بدهید، در غیر این صورت مربی «آزاد» معرفی می‌شود
           <span className="mt-2 block text-xs text-ink-2">در انتظار: {pending.length} · کل: {list.length}</span>
         </>} />
+      {loadErr && <LoadErrorBanner message={loadErr} onRetry={() => setTick(t => t + 1)} />}
 
         {/* شکست سرور باید دیده شود، وگرنه ادمین دکمه را می‌زند و
             فکر می‌کند انجام شد. */}

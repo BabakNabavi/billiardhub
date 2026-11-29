@@ -25,7 +25,7 @@ export interface AdminRow {
   slug: string;
   title: string;
   subtitle: string;
-  status: 'approved' | 'rejected';
+  status: 'approved' | 'pending' | 'rejected';
   href: string;
   /* شناسه‌ی ردیف `profiles` — برای نشان‌دادن جزئیات پیش از تصمیم.
      اختیاری است تا صفحه‌هایی که هنوز آن را نمی‌دهند نشکنند؛ بدونش
@@ -71,12 +71,17 @@ export default function ProfileAdmin({
   const router = useRouter();
   const { user, _hydrated, authChecked } = useAuthStore();
   const [rows, setRows] = useState<AdminRow[]>([]);
+  const [loadErr, setLoadErr] = useState('');
+  const [tab, setTab] = useState<'all' | AdminRow['status']>('all');
   const [ready, setReady] = useState(false);
   const [toast, setToast] = useState('');
+  const [toastBad, setToastBad] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
 
   const refresh = async () => {
-    try { setRows(await load()); } catch { setRows([]); }
+    /* خطا ≠ خالی: ردیف‌های قبلی می‌مانند و پیام + «تلاش دوباره» دیده می‌شود */
+    try { setRows(await load()); setLoadErr(''); }
+    catch (e) { setLoadErr(e instanceof Error && e.message ? e.message : 'خواندن فهرست انجام نشد'); }
   };
 
   useEffect(() => { void refresh().finally(() => setReady(true)); }, []);
@@ -88,7 +93,7 @@ export default function ProfileAdmin({
   if (!_hydrated || !ready) return null;
   if (!user || user.primaryRole !== 'admin') return null;
 
-  const flash = (m: string) => { setToast(m); setTimeout(() => setToast(''), 2200); };
+  const flash = (m: string, bad = false) => { setToast(m); setToastBad(bad); setTimeout(() => setToast(''), bad ? 4500 : 2200); };
 
   /* ── چرا نتیجه سنجیده می‌شود ──
      ⚠️ پیش‌تر هر کنش بی‌قیدوشرط «انجام شد» می‌گفت. اگر سرور ۴۰۳
@@ -97,20 +102,47 @@ export default function ProfileAdmin({
   const run = async (action: () => ActionResult | Promise<ActionResult>, okMsg: string) => {
     const res = await action();
     await refresh();
-    if (res && res.ok === false) flash(res.message ?? 'انجام نشد'); else flash(okMsg);
+    if (res && res.ok === false) flash(res.message ?? 'انجام نشد', true); else flash(okMsg);
   };
 
   return (
     <main className="adm-page">
       <AdminHeader title={title} description={desc} />
         {toast && (
-          <div style={{ marginBottom: 12, background: 'rgba(14,122,56,0.08)', border: '1px solid rgba(14,122,56,0.25)', color: '#0E7A38', borderRadius: 12, padding: '10px 14px', fontSize: 12.5, fontWeight: 700 }}>
+          <div role="status" style={{ marginBottom: 12, background: toastBad ? 'rgba(178,59,46,0.08)' : 'rgba(14,122,56,0.08)', border: `1px solid ${toastBad ? 'rgba(178,59,46,0.25)' : 'rgba(14,122,56,0.25)'}`, color: toastBad ? '#B23B2E' : '#0E7A38', borderRadius: 12, padding: '10px 14px', fontSize: 12.5, fontWeight: 700 }}>
             {toast}
           </div>
         )}
 
+        {loadErr && (
+          <div role="alert" style={{ marginBottom: 12, background: 'rgba(178,59,46,0.08)', border: '1px solid rgba(178,59,46,0.25)', color: '#B23B2E', borderRadius: 12, padding: '10px 14px', fontSize: 12.5, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+            <span>فهرست خوانده نشد: {loadErr}</span>
+            <button type="button" onClick={() => void refresh()} style={actBtn({ color: '#B23B2E' })}>تلاش دوباره</button>
+          </div>
+        )}
+
+        {/* تب‌ها: در انتظار اول و با شمارش، تا پروفایلِ تازه گم نشود */}
+        {rows.length > 0 && (
+          <div role="group" aria-label="فیلتر وضعیت" style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
+            {([['all', 'همه'], ['pending', 'در انتظار بررسی'], ['approved', 'منتشرشده'], ['rejected', 'ردشده یا معلق']] as const).map(([k, label]) => {
+              const n = k === 'all' ? rows.length : rows.filter(r => r.status === k).length;
+              const on = tab === k;
+              return (
+                <button key={k} type="button" aria-pressed={on} onClick={() => setTab(k)}
+                  style={actBtn({ border: `1px solid ${on ? 'rgba(199,166,106,0.5)' : LINE}`, background: on ? 'rgba(199,166,106,0.14)' : '#FAFAF7', color: on ? GOLD_D : SEC })}>
+                  {label} ({n.toLocaleString('fa-IR')})
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {rows.length > 0 && tab !== 'all' && !rows.some(r => r.status === tab) && (
+          <p style={{ textAlign: 'center', fontSize: 12.5, color: MUT, padding: '24px 0' }}>موردی در این وضعیت نیست</p>
+        )}
+
         {/* لیست */}
-        {rows.length === 0 ? (
+        {rows.length === 0 && loadErr ? null : rows.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '56px 20px', background: '#fff', border: `1px solid ${LINE}`, borderRadius: 18 }}>
             <Inbox size={34} style={{ color: MUT, opacity: 0.5, marginBottom: 10 }} />
             <p style={{ fontSize: 14.5, fontWeight: 800, margin: '0 0 6px' }}>هنوز پروفایلی ثبت نشده</p>
@@ -118,7 +150,10 @@ export default function ProfileAdmin({
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            {rows.map(r => (
+            {[...rows]
+              .filter(r => tab === 'all' || r.status === tab)
+              .sort((a, b) => Number(b.status === 'pending') - Number(a.status === 'pending'))
+              .map(r => (
               <div key={r.slug} style={{ background: '#fff', border: `1px solid ${LINE}`, borderRadius: 14 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', padding: '12px 16px' }}>
                 <span style={{ width: 40, height: 40, borderRadius: '50%', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, fontWeight: 900, color: '#fff', background: 'linear-gradient(135deg,#C7A66A,#8A6020)' }}>
@@ -131,10 +166,10 @@ export default function ProfileAdmin({
                   <div style={{ fontSize: 11.5, color: MUT, marginTop: 3, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.subtitle}</div>
                 </div>
                 <span style={{ fontSize: 11, fontWeight: 800, borderRadius: 999, padding: '4px 12px', flexShrink: 0,
-                  color: r.status === 'approved' ? '#0E7A38' : '#B23B2E',
-                  background: r.status === 'approved' ? 'rgba(14,122,56,0.08)' : 'rgba(178,59,46,0.08)',
-                  border: `1px solid ${r.status === 'approved' ? 'rgba(14,122,56,0.25)' : 'rgba(178,59,46,0.25)'}` }}>
-                  {r.status === 'approved' ? 'منتشر شده' : 'معلق'}
+                  color: r.status === 'approved' ? '#0E7A38' : r.status === 'pending' ? '#8F6531' : '#B23B2E',
+                  background: r.status === 'approved' ? 'rgba(14,122,56,0.08)' : r.status === 'pending' ? 'rgba(199,166,106,0.16)' : 'rgba(178,59,46,0.08)',
+                  border: `1px solid ${r.status === 'approved' ? 'rgba(14,122,56,0.25)' : r.status === 'pending' ? 'rgba(199,166,106,0.45)' : 'rgba(178,59,46,0.25)'}` }}>
+                  {r.status === 'approved' ? 'منتشر شده' : r.status === 'pending' ? 'در انتظار بررسی' : 'معلق'}
                 </span>
                 {/* دکمه‌ها می‌شکنند: پیش‌تر flexShrink:0 بی wrap بود و روی ۳۶۰ پیکسل «تعلیق» و
                     «مشاهده صفحه» تا ۲۰۰ پیکسل بیرون از صفحه می‌رفتند (ممیزیِ ui-audit) */}
@@ -188,10 +223,12 @@ export default function ProfileAdmin({
                   <Link href={r.href} style={actBtn({ color: SEC })}>
                     <Eye size={14} />مشاهده صفحه
                   </Link>
-                  <button onClick={() => void run(() => remove(r.slug), 'پروفایل معلق شد')}
-                    style={actBtn({ color: '#B23B2E' })}>
-                    <Trash2 size={14} />تعلیق
-                  </button>
+                  {r.status !== 'rejected' && (
+                    <button onClick={() => void run(() => remove(r.slug), r.status === 'pending' ? 'پروفایل رد شد' : 'پروفایل معلق شد')}
+                      style={actBtn({ color: '#B23B2E' })}>
+                      <Trash2 size={14} />{r.status === 'pending' ? 'رد' : 'تعلیق'}
+                    </button>
+                  )}
                 </div>
               </div>
 

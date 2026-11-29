@@ -10,6 +10,7 @@ import {
 import { fetchAdminProfiles, patchAdminProfile } from '../../../lib/admin/profile-rows'
 import ScrollList from '../../../components/ui/ScrollList'
 import { AdminHeader } from '../../../components/admin/AdminHeader'
+import { LoadErrorBanner } from '../../../components/admin/LoadErrorBanner'
 import VerifiedBadge from '../../../components/VerifiedBadge'
 
 const ADMIN_PHONE = '09121327283'
@@ -42,6 +43,7 @@ export default function AdminRefereesPage() {
   const { user, _hydrated } = useAuthStore()
   const [list, setList]         = useState<Array<RefereeProfile & { id: string; licenseUrl: string; licenseVerified: boolean }>>([])
   const [expanded, setExpanded] = useState<string | null>(null)
+  const [loadErr, setLoadErr] = useState('')
   const [tick, setTick]         = useState(0)
   const [err,  setErr]          = useState('')
 
@@ -50,7 +52,9 @@ export default function AdminRefereesPage() {
      دستگاه خودش ساخته بود اصلا این‌جا دیده نمی‌شد. */
   useEffect(() => {
     void (async () => {
-      const rows = await fetchAdminProfiles<RefereeProfile>('referee')
+      let rows: Awaited<ReturnType<typeof fetchAdminProfiles<RefereeProfile>>>
+      try { rows = await fetchAdminProfiles<RefereeProfile>('referee'); setLoadErr('') }
+      catch (e) { setLoadErr(e instanceof Error && e.message ? e.message : 'خواندن فهرست انجام نشد'); return }
       /* ⚠️ اینجا فالبک localStorage بود: اگر سرور فهرست خالی
          برمی‌گرداند — یا درخواست ۴۰۳/قطع می‌شد — ادمین کش مرورگر
          *خودش* را می‌دید. آن کش وضعیت لحظه‌ی ثبت را دارد
@@ -107,6 +111,7 @@ export default function AdminRefereesPage() {
           درخواست‌های ثبت‌شده‌ی داوران را بررسی کنید، آپلود مدرک داوری برای داوران الزامی است؛ پس از تایید مدرک، می‌توانید پروفایل را با تیک آبی منتشر کنید
           <span className="mt-2 block text-xs text-ink-2">در انتظار: {pending.length} · کل: {list.length}</span>
         </>} />
+      {loadErr && <LoadErrorBanner message={loadErr} onRetry={() => setTick(t => t + 1)} />}
 
         {/* شکست سرور باید دیده شود، وگرنه ادمین دکمه را می‌زند و
             فکر می‌کند انجام شد. */}

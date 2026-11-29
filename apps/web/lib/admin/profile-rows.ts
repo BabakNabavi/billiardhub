@@ -65,7 +65,13 @@ function titleOf(p: ApiProfile): string {
 /** خواندن فهرست یک نقش برای ProfileAdmin */
 export async function loadProfileRows(kind: ProfileKind): Promise<AdminRow[]> {
   const r = await apiFetch(`/api/admin/profiles?kind=${kind}`, { cache: 'no-store' })
-  if (!r.ok) return []
+  /* ⚠️ خطا ≠ «فهرست خالی»: پیش‌تر ۴۰۳/۵۰۰ هم [] می‌شد و صفحه می‌گفت «هنوز پروفایلی ثبت نشده» —
+     ادمین پروفایلِ ساخته‌شده را نمی‌دید و نمی‌دانست مشکل از دسترسی/سرور است. حالا پرتاب می‌شود
+     و ProfileAdmin خطا + «تلاش دوباره» نشان می‌دهد. */
+  if (!r.ok) {
+    const e = await r.json().catch(() => null) as { message?: string } | null
+    throw new Error(e?.message ?? `خطای سرور (${r.status})`)
+  }
   const j = await r.json().catch(() => null) as { profiles?: Record<string, ApiProfile[]> } | null
   const list = j?.profiles?.[kind] ?? []
 
@@ -73,8 +79,7 @@ export async function loadProfileRows(kind: ProfileKind): Promise<AdminRow[]> {
     slug: p.id,                       // شناسه‌ی پایدار؛ برای PATCH لازم است
     title: titleOf(p),
     subtitle: subtitleOf(p),
-    /* ProfileAdmin فقط دو حالت می‌شناسد؛ «در انتظار» هم معلق است */
-    status: p.status === 'approved' ? 'approved' : 'rejected',
+    status: p.status,
     href: HREF[kind](p.slug),
     /* برای پنجره‌ی جزئیات — تا ادمین پیش از تصمیم ببیند طرف کیست و
        چه ثبت کرده. `slug` این‌جا خودش شناسه است، ولی صریح بودنش
@@ -114,7 +119,7 @@ export async function setProfileVerified(id: string, next: boolean): Promise<Adm
 }
 
 /** انتشار ↔ تعلیق */
-export async function toggleProfile(id: string, current: 'approved' | 'rejected'): Promise<AdminActionResult> {
+export async function toggleProfile(id: string, current: 'approved' | 'pending' | 'rejected'): Promise<AdminActionResult> {
   return patchProfile({ id, status: current === 'approved' ? 'rejected' : 'approved' })
 }
 
@@ -127,9 +132,13 @@ export async function toggleProfile(id: string, current: 'approved' | 'rejected'
 export async function fetchAdminProfiles<T extends object>(
   kind: ProfileKind,
 ): Promise<Array<T & { id: string; licenseUrl: string; licenseVerified: boolean }>> {
-  try {
+  /* ⚠️ خطا پرتاب می‌شود، نه []: صفحه‌ی مربی/داور/فروشنده باید «خوانده نشد» نشان بدهد، نه «خالی» */
+  {
     const r = await apiFetch(`/api/admin/profiles?kind=${kind}`, { cache: 'no-store' })
-    if (!r.ok) return []
+    if (!r.ok) {
+      const e = await r.json().catch(() => null) as { message?: string } | null
+      throw new Error(e?.message ?? `خطای سرور (${r.status})`)
+    }
     const j = await r.json().catch(() => null) as { profiles?: Record<string, ApiProfile[]> } | null
     const list = j?.profiles?.[kind] ?? []
     /* `slug` و `status` از ستون‌های خود ردیف می‌آیند، نه از data */
@@ -146,7 +155,7 @@ export async function fetchAdminProfiles<T extends object>(
          می‌خواند. تک‌مرحله‌ای کامپایل نمی‌شود. مرز واقعی اعتماد
          سمت سرور است، نه این‌جا. */
     })) as unknown as Array<T & { id: string; licenseUrl: string; licenseVerified: boolean }>
-  } catch { return [] }
+  }
 }
 
 /* ── تغییر وضعیت/تأیید یک پروفایل ──
@@ -196,15 +205,18 @@ export function profileAdminSource(kind: ProfileKind) {
   let cache: AdminRow[] = []
   return {
     load: async () => { cache = await loadProfileRows(kind); return cache },
-    toggle: async (id: string) => {
+    /* ⚠️ نتیجه برگردانده می‌شود: پیش‌تر `await` بی‌return بود و شکستِ سرور (۴۰۳/۴۰۹) «انجام شد» دیده می‌شد */
+    toggle: async (id: string): Promise<AdminActionResult> => {
       const row = cache.find(r => r.slug === id)
-      await toggleProfile(id, row?.status ?? 'rejected')
+      return toggleProfile(id, row?.status ?? 'rejected')
     },
     /* حذف پروفایل از پنل عمدا پیاده نشده: پاک‌کردن کار کاربر
        برگشت‌ناپذیر است و «تعلیق» همان اثر نمایشی را دارد. */
-    remove: async (id: string) => {
+    /* «رد/تعلیق»: منتشرشده و در‌انتظار هر دو به ردشده می‌روند (پیش‌تر ردیفِ در‌انتظار هیچ راهِ ردی نداشت) */
+    remove: async (id: string): Promise<AdminActionResult> => {
       const row = cache.find(r => r.slug === id)
-      if (row?.status === 'approved') await toggleProfile(id, 'approved')
+      if (row?.status === 'rejected') return { ok: true }
+      return patchProfile({ id, status: 'rejected' })
     },
     setVerified: setProfileVerified,
   }

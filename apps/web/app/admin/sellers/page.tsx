@@ -11,6 +11,7 @@ import {  updateSellerProfile, type SellerProfile } from '../../../lib/seller-st
 import { fetchAdminProfiles, patchAdminProfile } from '../../../lib/admin/profile-rows'
 import ScrollList from '../../../components/ui/ScrollList'
 import { AdminHeader } from '../../../components/admin/AdminHeader'
+import { LoadErrorBanner } from '../../../components/admin/LoadErrorBanner'
 import VerifiedBadge from '../../../components/VerifiedBadge'
 
 const ADMIN_PHONE = '09121327283'
@@ -38,6 +39,7 @@ export default function AdminSellersPage() {
   const { user, _hydrated } = useAuthStore()
   const [list, setList]         = useState<Array<SellerProfile & { id: string; licenseUrl: string; licenseVerified: boolean }>>([])
   const [expanded, setExpanded] = useState<string | null>(null)
+  const [loadErr, setLoadErr] = useState('')
   const [tick, setTick]         = useState(0)
   const [err,  setErr]          = useState('')
 
@@ -45,7 +47,9 @@ export default function AdminSellersPage() {
      از قبل روی سرور می‌نوشت ولی این صفحه هنوز از مرورگر می‌خواند. */
   useEffect(() => {
     void (async () => {
-      const rows = await fetchAdminProfiles<SellerProfile>('seller')
+      let rows: Awaited<ReturnType<typeof fetchAdminProfiles<SellerProfile>>>
+      try { rows = await fetchAdminProfiles<SellerProfile>('seller'); setLoadErr('') }
+      catch (e) { setLoadErr(e instanceof Error && e.message ? e.message : 'خواندن فهرست انجام نشد'); return }
       /* ⚠️ اینجا فالبک localStorage بود: اگر سرور فهرست خالی
          برمی‌گرداند — یا درخواست ۴۰۳/قطع می‌شد — ادمین کش مرورگر
          *خودش* را می‌دید. آن کش وضعیت لحظه‌ی ثبت را دارد
@@ -103,6 +107,7 @@ export default function AdminSellersPage() {
           فروشگاه‌های ثبت‌شده را بررسی کنید، فقط فروشگاه‌های تاییدشده در صفحه‌ی فروشگاه‌ها دیده می‌شوند، با آپلود جواز کسب می‌توانید تیک آبی هم بدهید
           <span className="mt-2 block text-xs text-ink-2">در انتظار: {pending.length} · کل: {list.length}</span>
         </>} />
+      {loadErr && <LoadErrorBanner message={loadErr} onRetry={() => setTick(t => t + 1)} />}
 
         {/* شکست سرور باید دیده شود، وگرنه ادمین دکمه را می‌زند و
             فکر می‌کند انجام شد. */}
