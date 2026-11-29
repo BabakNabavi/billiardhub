@@ -5,6 +5,8 @@ import { isPlatformOwner } from '@/lib/enforcement/server';
 import { z } from 'zod';
 import { lockedRolesOf, revokeRole } from '@/lib/roles/revoke';
 import { REVOCABLE_ROLES } from '@/lib/roles/revoke-logic';
+import { reconcileRoles } from '@/lib/roles/reconcile';
+import { buildRoleStates } from '@/lib/roles/state';
 
 /* درخواست‌های نقش خود کاربر.
 
@@ -28,6 +30,8 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ requests: [] });
   }
 
+  const requests = (data ?? []) as { role: string; status: string; rejection_note?: string | null }[];
+
   /* نقش‌های فعلی کاربر هم برمی‌گردد تا صفحه بتواند «همین حالا داری» را
      از «درخواست داده‌ای» جدا کند. */
   const { data: u } = await sb().from('users')
@@ -38,10 +42,26 @@ export async function GET(req: NextRequest) {
   /* خطای خواندنِ قفل نباید کلِ صفحه را بی‌تاریخچه کند؛ گاردِ واقعی سمتِ سرور است */
   const locked = await lockedRolesOf(actor.id).catch(e => { console.error('[roles/my] locked', e); return []; });
 
+  /* ── وضعیتِ یکپارچه ──
+     پیش از ساختنِ پاسخ، ناسازگاریِ ستونِ نقش با ردپای عمومی ترمیم می‌شود
+     (پروفایلِ داورِ منتشرشده یا باشگاهِ تأییدشده‌ای که نقشش از ستون افتاده).
+     `states` تنها چیزی است که صفحه برای نمایشِ نقش‌ها می‌خواند؛ `requests`
+     فقط تاریخچه است و وضعیتِ نقشِ دارنده را تعیین نمی‌کند. شکستِ ترمیم یا
+     خواندن، پاسخِ قدیمی را نمی‌شکند. */
+  const snap = await reconcileRoles(actor.id, requests);
+  const columns = snap?.columns ?? { primaryRole: row.primaryRole ?? 'user', secondaryRoles: row.secondaryRoles ?? [] };
+  /* خواندنِ ردپا شکست خورد ⟵ باز هم از ستون‌ها و تاریخچه ساخته می‌شود: نقشِ دارنده نباید از بورد
+     ناپدید شود و دوباره قابلِ درخواست دیده شود */
+  const states = buildRoleStates({ columns, requests, locked, profiles: snap?.profiles ?? [], clubs: snap?.clubs ?? [] });
+  /* مالکِ پلتفرم نقشِ اصلیِ ادمین را نگه می‌دارد — PUT همین را رد می‌کند */
+  const canChangePrimary = !(columns.primaryRole === 'admin' && await isPlatformOwner(actor.id).catch(() => false));
+
   return NextResponse.json({
-    requests: data ?? [],
-    current: { primaryRole: row.primaryRole ?? 'user', secondaryRoles: row.secondaryRoles ?? [] },
+    requests,
+    current: columns,
     locked,
+    states,
+    canChangePrimary,
   }, { headers: { 'Cache-Control': 'no-store' } });
 }
 

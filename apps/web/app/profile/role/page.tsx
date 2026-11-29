@@ -3,60 +3,18 @@
 import { useState, useEffect } from 'react'
 import { notify } from '../../../lib/ui/dialogs'
 import { useRouter } from 'next/navigation'
-import { User, BarChart3, GraduationCap, Scale, Wrench, ShoppingBag, Factory, Store, type LucideIcon } from 'lucide-react'
 import { useAuthStore } from '../../../store/auth.store'
 import { csrfToken, apiFetch } from '../../../lib/http'
 import PlayerDisciplines, { type PlayerDisciplinesValue } from '../../../components/player/PlayerDisciplines'
 import { emptyPlayerProfile, findPlayerByOwner, newPlayerSlug, savePlayerProfile } from '../../../lib/player-store'
 import Ti from '../../../components/ui/Ti'
-import { MyRolesManager, type LockedRole } from '../../../components/profile/MyRolesManager'
-import { LOCKED_MESSAGE, requestStatusLabel } from '../../../lib/roles/revoke-logic'
+import { RolesBoard, type LockedRole } from '../../../components/profile/RolesBoard'
+import { ROLE_MAP, toFarsiDigits, hexToRgba, type RoleValue } from '../../../components/profile/role-meta'
+import type { RoleStateView } from '../../../lib/roles/state'
+import { LOCKED_MESSAGE } from '../../../lib/roles/revoke-logic'
 
-// ─── Types (inline — نیاز به import از lib نیست) ──────────────
-type RoleValue =
-  | 'user' | 'player' | 'coach' | 'referee'
-  | 'technician' | 'seller' | 'manufacturer' | 'club_owner'
-
-type RoleStatus = 'pending' | 'approved' | 'rejected'
-
-interface RoleRequest {
-  id: string
-  role: RoleValue
-  status: RoleStatus
-  docUrl?: string
-  rejectionNote?: string
-  /* سرور snake_case می‌فرستد — همین یادداشت می‌گوید ردیف «حذف» بوده یا «رد» */
-  rejection_note?: string | null
-  requestedAt: string
-}
-
-interface RoleMeta {
-  value: RoleValue
-  label: string
-  icon: string          // tabler webfont class (used by doc-upload step + chips)
-  /* ⚠️ `LucideIcon` نه `ElementType`: بعد از افزودن
-     react-three-fiber، فضای‌نام سراسری JSX با عناصر three گسترش
-     می‌یابد و `ElementType` عام آن‌قدر پهن می‌شود که پراپ‌هایش به
-     `never` می‌رسند. تایپ دقیق هم مشکل را حل می‌کند هم درست‌تر است. */
-  Icon: LucideIcon      // lucide component (used by the role cards)
-  color: string
-  description: string
-  requiresDoc: boolean
-  docHint: string
-}
-
+// ─── Types ──────────────────────────────────────────────────────
 // ─── Helpers ──────────────────────────────────────────────────
-function toFarsiDigits(n: number | string): string {
-  return String(n).replace(/\d/g, d => ('۰۱۲۳۴۵۶۷۸۹'[+d] ?? d))
-}
-
-function hexToRgba(hex: string, alpha: number): string {
-  const r = parseInt(hex.slice(1, 3), 16)
-  const g = parseInt(hex.slice(3, 5), 16)
-  const b = parseInt(hex.slice(5, 7), 16)
-  return `rgba(${r},${g},${b},${alpha})`
-}
-
 function authHeader(): Record<string, string> {
   /* نشست روی کوکی httpOnly است؛ فقط توکن CSRF لازم است */
   const t = csrfToken()
@@ -64,143 +22,6 @@ function authHeader(): Record<string, string> {
 }
 
 // ─── Constants ────────────────────────────────────────────────
-const STATUS_COLOR: Record<RoleStatus, string> = {
-  pending:  '#f59e0b',
-  approved: '#C7A66A',
-  rejected: '#ef4444',
-}
-
-const ROLES: RoleMeta[] = [
-  { value: 'user',         label: 'کاربر عادی',     icon: 'ti-user',             Icon: User,          color: '#64748b', description: 'مشاهده و رزرو میز',        requiresDoc: false, docHint: '' },
-  { value: 'player',       label: 'بازیکن رنکینگی', icon: 'ti-chart-bar',        Icon: BarChart3,     color: '#C7A66A', description: 'رنکینگ ملی بیلیارد',        requiresDoc: true,  docHint: 'کارت عضویت فدراسیون یا گواهی رتبه‌بندی ملی' },
-  { value: 'coach',        label: 'مربی',            icon: 'ti-school',           Icon: GraduationCap, color: '#a78bfa', description: 'تدریس و آموزش بیلیارد',     requiresDoc: true,  docHint: 'مدرک مربیگری فدراسیون' },
-  { value: 'referee',      label: 'داور',            icon: 'ti-scale',            Icon: Scale,         color: '#f59e0b', description: 'داوری مسابقات رسمی',        requiresDoc: true,  docHint: 'کارت داوری فدراسیون' },
-  { value: 'technician',   label: 'خدمات فنی',       icon: 'ti-tool',             Icon: Wrench,        color: '#06b6d4', description: 'تعمیر و نگهداری تجهیزات',  requiresDoc: false, docHint: '' },
-  { value: 'seller',       label: 'فروشنده',         icon: 'ti-shopping-bag',     Icon: ShoppingBag,   color: '#f97316', description: 'فروش تجهیزات بیلیارد',      requiresDoc: true,  docHint: 'جواز کسب یا صفحه فروشگاه رسمی' },
-  { value: 'manufacturer', label: 'تولیدکننده',      icon: 'ti-building-factory', Icon: Factory,       color: '#ef4444', description: 'تولید تجهیزات بیلیارد',     requiresDoc: true,  docHint: 'جواز تولید یا گواهی ثبت برند' },
-  { value: 'club_owner',   label: 'باشگاه‌دار',      icon: 'ti-building-store',   Icon: Store,         color: '#3b82f6', description: 'مدیریت باشگاه بیلیارد',    requiresDoc: true,  docHint: 'جواز کسب باشگاه یا مجوز اماکن ورزشی' },
-]
-
-const ROLE_MAP = Object.fromEntries(ROLES.map(r => [r.value, r])) as Record<RoleValue, RoleMeta>
-
-// آدرس API بک‌اند NestJS
-/* پیش‌تر این‌جا `http://localhost:3001` بود — بک‌اند NestJS که حذف
-   شده. یعنی روی Production همه‌ی این فراخوانی‌ها به یک میزبان ناموجود
-   می‌رفتند و بی‌صدا شکست می‌خوردند: کاربر نقشش را انتخاب می‌کرد،
-   صفحه «ثبت شد» می‌گفت و هیچ درخواستی ساخته نمی‌شد. مسیرها حالا
-   نسبی‌اند و به route handlerهای خود Next می‌روند. */
-const API = ''
-
-// ─── RoleCard ─────────────────────────────────────────────────
-function RoleCard({
-  role,
-  request,
-  isQueued,
-  blocked,
-  locked = false,
-  onToggle,
-}: {
-  role: RoleMeta
-  request?: RoleRequest
-  isQueued: boolean
-  blocked: boolean
-  /** نقشی که مدیریت برداشته — انتخاب‌شدنی نیست */
-  locked?: boolean
-  onToggle: () => void
-}) {
-  const status = request?.status
-  const isActive = isQueued || status === 'approved' || status === 'pending'
-  const disabled = status === 'approved' || blocked || locked
-  /* «حذف‌شده» (به دستِ خودش) و «برداشته‌شده توسط مدیریت» با «رد شده» یکی نیستند */
-  const statusText = locked ? 'برداشته‌شده توسط مدیریت'
-    : status ? requestStatusLabel(status, request?.rejection_note) : ''
-  const statusColor = locked ? STATUS_COLOR.rejected
-    : status === 'rejected' && statusText === 'حذف‌شده' ? 'rgba(0,0,0,0.45)'
-    : status ? STATUS_COLOR[status] : undefined
-  const Icon = role.Icon
-  const rgba = (a: number) => hexToRgba(role.color, a)
-
-  return (
-    <button
-      onClick={onToggle}
-      disabled={disabled}
-      title={blocked ? 'با انتخاب یک نقش تخصصی، «کاربر عادی» غیرفعال می‌شود' : statusText || undefined}
-      style={{
-        position: 'relative', overflow: 'hidden',
-        display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 9,
-        padding: '16px 8px 13px',
-        borderRadius: 20,
-        background: isActive ? rgba(0.14) : 'rgba(255,255,255,0.55)',
-        backdropFilter: 'blur(30px) saturate(200%)',
-        WebkitBackdropFilter: 'blur(30px) saturate(200%)',
-        border: `1px solid ${isActive ? rgba(0.5) : 'rgba(255,255,255,0.82)'}`,
-        boxShadow: isActive
-          ? `inset 0 1.5px 0 rgba(255,255,255,0.9), 0 8px 26px ${rgba(0.20)}`
-          : 'inset 0 1.5px 0 rgba(255,255,255,0.95), 0 6px 22px rgba(0,0,0,0.06)',
-        cursor: disabled ? (blocked ? 'not-allowed' : 'default') : 'pointer',
-        opacity: blocked ? 0.4 : status === 'rejected' ? 0.6 : 1,
-        transition: 'transform 0.26s cubic-bezier(0.22,1,0.36,1), background 0.26s, border-color 0.26s, box-shadow 0.26s',
-        WebkitTapHighlightColor: 'transparent', outline: 'none',
-        fontFamily: 'inherit', transform: 'translateY(0)',
-      }}
-      onMouseEnter={e => { if (!disabled) e.currentTarget.style.transform = 'translateY(-4px)' }}
-      onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)' }}
-    >
-      {/* top sheen */}
-      <span style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '46%', background: 'linear-gradient(180deg,rgba(255,255,255,0.5) 0%,rgba(255,255,255,0) 100%)', pointerEvents: 'none', borderRadius: '20px 20px 0 0' }} />
-
-      {/* check / status ring */}
-      <span style={{
-        position: 'absolute', top: 7, left: 7,
-        width: 16, height: 16, borderRadius: '50%',
-        border: `1.5px solid ${isActive ? role.color : 'rgba(0,0,0,0.12)'}`,
-        background: (status === 'approved' || isQueued) ? role.color : 'transparent',
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        transition: 'all 0.2s', zIndex: 2,
-      }}>
-        {(status === 'approved' || isQueued) && (
-          <svg width="8" height="6" viewBox="0 0 8 6" fill="none">
-            <path d="M1 3L3 5L7 1" stroke="#FFFFFF" strokeWidth="1.5" strokeLinecap="round" />
-          </svg>
-        )}
-        {status === 'pending' && !isQueued && (
-          <span style={{ width: 5, height: 5, borderRadius: '50%', background: '#f59e0b' }} />
-        )}
-        {status === 'rejected' && !isQueued && (
-          <span style={{ fontSize: 10, color: '#ef4444', fontWeight: 700 }}>✕</span>
-        )}
-      </span>
-
-      {/* icon square — بیلیارد هاب «بیشتر» card style */}
-      <span style={{
-        width: 46, height: 46, borderRadius: 14, position: 'relative', zIndex: 1, flexShrink: 0,
-        background: `linear-gradient(135deg,${rgba(0.20)},${rgba(0.08)})`,
-        border: `1px solid ${rgba(0.32)}`,
-        boxShadow: `0 4px 14px ${rgba(0.26)}`,
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-      }}>
-        <Icon size={21} color={role.color} style={{ filter: `drop-shadow(0 0 5px ${rgba(0.55)})` }} />
-      </span>
-
-      {/* label — fades out when the card is selected */}
-      <span style={{
-        fontSize: 12, fontWeight: 700, textAlign: 'center', lineHeight: 1.3, whiteSpace: 'nowrap',
-        color: '#334155', position: 'relative', zIndex: 1,
-        opacity: isActive ? 0.26 : 1,
-        transition: 'opacity 0.26s ease',
-      }}>
-        {role.label}
-      </span>
-
-      {/* status badge */}
-      {statusText && (
-        <span style={{ fontSize: 10, color: statusColor, position: 'relative', zIndex: 1 }}>
-          {statusText}
-        </span>
-      )}
-    </button>
-  )
-}
 
 // ─── DocUploadStep ─────────────────────────────────────────────
 function DocUploadStep({
@@ -399,16 +220,11 @@ function DocUploadStep({
 export default function RolePage() {
   const router = useRouter()
   const { user, updateUser } = useAuthStore()
-  /* همه‌ی نقش‌های کاربر — اصلی و فرعی با هم. `user` عمدا حذف می‌شود:
-     «کاربر عادی» نقش نیست، حالت نداشتن نقش است. */
-  const activeRoles = Array.from(new Set(
-    [user?.primaryRole, ...(user?.secondaryRoles ?? [])]
-      .filter((r): r is string => !!r && r !== 'user'),
-  ))
-  const [requests, setRequests] = useState<RoleRequest[]>([])
+  /* وضعیتِ یکپارچه‌ی نقش‌ها از سرور (lib/roles/state) — تنها منبعِ نمایشِ کارت‌ها.
+     `requests` فقط تاریخچه است. */
+  const [states, setStates] = useState<RoleStateView[]>([])
+  const [canChangePrimary, setCanChangePrimary] = useState(false)
   const [queued, setQueued]     = useState<Set<RoleValue>>(new Set())
-  /* در حال تغییر نقش اصلی — تا دو کلیک پشت هم دو درخواست نفرستد */
-  const [primaryBusy, setPrimaryBusy] = useState(false)
   const [step, setStep]         = useState<'select' | 'upload'>('select')
   const [toast, setToast]       = useState<string | null>(null)
   const [loading, setLoading]   = useState(true)
@@ -434,8 +250,9 @@ export default function RolePage() {
       const r = await apiFetch('/api/roles/my', { headers: authHeader(), cache: 'no-store' })
       if (!r.ok) { showToast('خواندن نقش‌ها انجام نشد'); return }
       const data = await r.json()
-      setRequests(Array.isArray(data?.requests) ? data.requests : [])
       setLocked(Array.isArray(data?.locked) ? data.locked : [])
+      setStates(Array.isArray(data?.states) ? data.states : [])
+      setCanChangePrimary(data?.canChangePrimary === true)
       /* نقش‌های واقعیِ سرور جای استورِ مرورگر — اگر مدیریت نقشی را برداشته باشد،
          فهرست بالا دیگر دکمه‌ی حذفی نشان نمی‌دهد که ۴۰۹ بگیرد */
       if (data?.current?.primaryRole) updateUser(data.current)
@@ -448,17 +265,13 @@ export default function RolePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  /* نگاشت role → تازه‌ترین درخواست. پاسخ نزولی است و fromEntries آخری را
-     نگه می‌دارد، پس برعکس می‌شود تا تازه‌ترین بماند نه قدیمی‌ترین */
-  const requestMap = Object.fromEntries(
-    [...requests].reverse().map(r => [r.role, r])
-  ) as Record<string, RoleRequest>
+  const stateMap = new Map(states.map(st => [st.role, st]))
 
-  // آیا کاربر نقش تخصصی (غیر از «کاربر عادی») تأییدشده/در انتظار دارد؟
-  const hasNonUserRequest = requests.some(r => r.role !== 'user' && r.status !== 'rejected')
+  /* کاربرِ نقش‌دار (دارنده یا در انتظار) «کاربر عادی» نمی‌شود */
+  const hasNonUserRole = states.some(st => st.held || st.status === 'pending')
 
   const toggle = (val: RoleValue) => {
-    if (requestMap[val]?.status === 'approved') return
+    if (stateMap.get(val)?.held) return   // نقشِ دارنده از بوردِ نقش‌ها مدیریت می‌شود
     if (locked.some(l => l.role === val)) { notify(LOCKED_MESSAGE); return }
     setQueued(prev => {
       const next = new Set(prev)
@@ -466,7 +279,7 @@ export default function RolePage() {
       if (val === 'user') {
         // «کاربر عادی» را نمی‌توان همراه یک نقش تخصصی انتخاب کرد
         const proQueued = Array.from(next).some(r => r !== 'user')
-        if (proQueued || hasNonUserRequest) return next
+        if (proQueued || hasNonUserRole) return next
         next.add('user')
       } else {
         next.add(val)
@@ -557,8 +370,6 @@ export default function RolePage() {
     setTimeout(() => setToast(null), 3000)
   }
 
-  const approvedCount = requests.filter(r => r.status === 'approved').length
-  const pendingCount  = requests.filter(r => r.status === 'pending').length
   const queuedArr     = Array.from(queued) as RoleValue[]
 
   return (
@@ -587,109 +398,28 @@ export default function RolePage() {
                   هویت حرفه‌ای شما
                 </div>
                 <h1 style={{ fontSize: 24, fontWeight: 700, color: '#111111', marginBottom: 8, lineHeight: 1.5 }}>
-                  {requests.length === 0 ? 'نقش‌های خود را انتخاب کنید' : 'مدیریت نقش‌ها'}
+                  {loading || states.some(st => st.held || st.status === 'pending') ? 'مدیریت نقش‌ها' : 'نقش‌های خود را انتخاب کنید'}
                 </h1>
                 <p style={{ fontSize: 15, color: 'rgba(0,0,0,0.45)', lineHeight: 1.7 }}>
                   می‌توانید همزمان چند نقش داشته باشید
                 </p>
               </div>
 
-              {/* ── نقش اصلی ──
-                  کسی که چند نقش دارد باید بگوید کدام «خودش» است:
-                  همان نشانی که روی آگهی و استوری‌اش می‌نشیند. تا امروز
-                  نقش اصلی فقط با گرفتن نقش تازه عوض می‌شد و کاربر
-                  هیچ کنترلی رویش نداشت. */}
-              {(() => {
-                const mine = [user?.primaryRole, ...(user?.secondaryRoles ?? [])]
-                  .filter((r): r is string => !!r && r !== 'admin')
-                const uniq = Array.from(new Set(mine))
-                if (uniq.length < 2) return null
-                return (
-                  <div style={{ background: '#fff', border: '1px solid rgba(199,166,106,0.34)', borderRadius: 16, padding: '14px 16px', marginBottom: 16, boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
-                    <div style={{ fontSize: 12.5, fontWeight: 800, color: '#8F6531', marginBottom: 4 }}>نقش اصلی شما</div>
-                    <p style={{ fontSize: 12, color: 'rgba(0,0,0,0.45)', margin: '0 0 10px', lineHeight: 1.9 }}>
-                      آگهی و استوری شما با نشان همین نقش منتشر می‌شود
-                    </p>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                      {uniq.map(r => {
-                        const on = user?.primaryRole === r
-                        return (
-                          <button key={r} type="button" disabled={on || primaryBusy}
-                            onClick={async () => {
-                              setPrimaryBusy(true)
-                              try {
-                                const res = await apiFetch('/api/roles/my', {
-                                  method: 'PUT', headers: { 'Content-Type': 'application/json' },
-                                  body: JSON.stringify({ primaryRole: r }),
-                                })
-                                const j = await res.json().catch(() => ({}))
-                                if (!res.ok) { notify(j?.message ?? 'تغییر نقش اصلی انجام نشد'); return }
-                                updateUser({ primaryRole: j.primaryRole, secondaryRoles: j.secondaryRoles })
-                              } finally { setPrimaryBusy(false) }
-                            }}
-                            style={{
-                              display: 'inline-flex', alignItems: 'center', gap: 6,
-                              fontSize: 12.5, fontWeight: 800, borderRadius: 999, padding: '7px 14px',
-                              fontFamily: 'inherit', cursor: on ? 'default' : 'pointer',
-                              border: `1px solid ${on ? 'rgba(199,166,106,0.5)' : 'rgba(0,0,0,0.12)'}`,
-                              background: on ? 'rgba(199,166,106,0.14)' : '#fff',
-                              color: on ? '#8F6531' : 'rgba(0,0,0,0.5)',
-                              opacity: primaryBusy ? 0.6 : 1,
-                            }}>
-                            {on && '✓ '}{ROLE_MAP[r as RoleValue]?.label ?? r}
-                          </button>
-                        )
-                      })}
-                    </div>
-                  </div>
-                )
-              })()}
-
-              {/* ── نقش‌های فعال و حذفِ نقش ──
-                  همه‌ی نقش‌ها (اصلی و فرعی) با دکمه‌ی حذف و پنجره‌ی تأیید؛
-                  حذف سمتِ سرور است و پروفایلِ عمومیِ همان نقش را هم برمی‌دارد. */}
-              <MyRolesManager
-                roles={activeRoles}
-                primaryRole={user?.primaryRole}
-                requests={requests}
+              {/* ── بوردِ یکپارچه‌ی نقش‌ها ──
+                  نقش اصلی، نقش‌های فعال، آمار، کارت‌های رنگی و «تکمیل پروفایل» که
+                  پیش‌تر چهار بخشِ تکراری بودند، حالا یک بورد با یک پنلِ مدیریت‌اند
+                  (components/profile/RolesBoard). */}
+              <RolesBoard
+                states={states}
                 locked={locked}
+                queued={queued}
+                blockedUser={queuedArr.some(r => r !== 'user') || hasNonUserRole}
+                canChangePrimary={canChangePrimary}
+                loading={loading}
+                onToggleQueue={toggle}
                 notify={showToast}
                 onChanged={r => { updateUser(r); void loadRequests() }}
               />
-
-              {/* Stats */}
-              {requests.length > 0 && (
-                <div style={{ display: 'flex', gap: 8, marginBottom: 20 }}>
-                  {[
-                    { label: 'تأیید‌شده', val: toFarsiDigits(approvedCount), color: '#C7A66A' },
-                    { label: 'در انتظار',  val: toFarsiDigits(pendingCount),  color: '#f59e0b' },
-                    { label: 'کل نقش‌ها', val: toFarsiDigits(requests.length), color: 'rgba(0,0,0,0.50)' },
-                  ].map(s => (
-                    <div key={s.label} style={{
-                      flex: 1, background: '#F7F7F5', border: '1px solid rgba(0,0,0,0.07)',
-                      borderRadius: 12, padding: '10px 12px', textAlign: 'center',
-                    }}>
-                      <div style={{ fontSize: 22, fontWeight: 700, color: s.color }}>{s.val}</div>
-                      <div style={{ fontSize: 12, color: 'rgba(0,0,0,0.45)', marginTop: 2 }}>{s.label}</div>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {/* Grid ۴ ستونه */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8, marginBottom: 20 }}>
-                {ROLES.map(role => (
-                  <RoleCard
-                    key={role.value}
-                    role={role}
-                    request={requestMap[role.value]}
-                    isQueued={queued.has(role.value)}
-                    blocked={role.value === 'user' && (queuedArr.some(r => r !== 'user') || hasNonUserRequest)}
-                    locked={locked.some(l => l.role === role.value)}
-                    onToggle={() => toggle(role.value)}
-                  />
-                ))}
-              </div>
 
               {/* Chips انتخاب‌شده */}
               {queued.size > 0 && (
@@ -741,36 +471,6 @@ export default function RolePage() {
                     onChange={v => { setPlayerInfo(v); setPlayerErr('') }}
                     error={playerErr}
                   />
-                </div>
-              )}
-
-              {/* نقش‌های تأیید‌شده — لینک به پروفایل */}
-              {approvedCount > 0 && (
-                <div style={{
-                  background: 'rgba(199,166,106,0.06)', border: '1px solid rgba(199,166,106,0.2)',
-                  borderRadius: 14, padding: '14px 16px', marginBottom: 16,
-                }}>
-                  <div style={{ fontSize: 13, color: '#C7A66A', marginBottom: 10, fontWeight: 600 }}>
-                    نقش‌های تأیید‌شده — تکمیل پروفایل
-                  </div>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                    {requests.filter(r => r.status === 'approved').map(req => {
-                      const m = ROLE_MAP[req.role]
-                      return (
-                        <button key={req.role} onClick={() => router.push(`/profile/setup?role=${req.role}`)} style={{
-                          display: 'inline-flex', alignItems: 'center', gap: 6,
-                          padding: '6px 12px', borderRadius: 20,
-                          border: `1px solid ${hexToRgba(m.color, 0.4)}`,
-                          background: hexToRgba(m.color, 0.1), color: m.color,
-                          fontSize: 13, cursor: 'pointer', fontFamily: 'inherit',
-                        }}>
-                          <Ti name={m.icon} size={15} />
-                          {m.label}
-                          <Ti name="arrow-left" size={13} />
-                        </button>
-                      )
-                    })}
-                  </div>
                 </div>
               )}
 
