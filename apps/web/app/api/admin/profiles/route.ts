@@ -4,6 +4,7 @@ import { sb, actorFromRequest, audit } from '@/lib/finance/db';
 import { PROFILE_KINDS, listProfiles, reviewProfile, type ProfileKind } from '@/lib/profiles/server';
 import { can, canAny, PROFILE_KIND_KEY } from '@/lib/admin/permissions';
 import { lockState } from '@/lib/roles/revoke';
+import { bustProfileCaches } from '@/lib/profiles/cache-bust';
 
 /* بررسی پروفایل‌ها توسط ادمین — تأیید/رد، تیک آبی و تأیید جواز کسب
 
@@ -89,6 +90,7 @@ export async function PATCH(req: NextRequest) {
   const saved = await reviewProfile(id, patch);
   if (!saved) return NextResponse.json({ message: 'به‌روزرسانی انجام نشد' }, { status: 500 });
 
+  bustProfileCaches(saved.kind);
   void audit({
     actorId: actor.id, actorRole: actor.role, action: 'PROFILE_REVIEWED',
     entityType: 'profile', entityId: id, newValue: patch,

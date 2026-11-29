@@ -1,5 +1,6 @@
 export const dynamic = 'force-dynamic';
 import { NextRequest, NextResponse } from 'next/server';
+import { bustStoryCaches } from '@/lib/story-feed';
 import { actorOf, ownsSeller, UNAUTHENTICATED, FORBIDDEN } from '@/lib/auth/ownership';
 import { normalizeStory } from '@/lib/story-input';
 import { storyIndex, StoryIndexError, type StoredStory } from '@/lib/story-index';
@@ -76,6 +77,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
        نشان می‌داد در حالی که هیچ‌چیز ذخیره نشده بود. */
     return failed(e, 'ذخیره‌ی استوری انجام نشد');
   }
+  bustStoryCaches();
   return NextResponse.json(story, { status: 201, headers: CORS });
 }
 
@@ -102,5 +104,6 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
   } catch (e) {
     return failed(e, 'حذف استوری انجام نشد');
   }
+  bustStoryCaches();
   return NextResponse.json({ ok: true }, { headers: CORS });
 }

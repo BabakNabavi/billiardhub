@@ -18,7 +18,7 @@ import {
   GRADES, DISCIPLINES, getRefereeProfiles, saveRefereeProfile, findRefereeByOwner, findUnclaimedReferee,
   type RefereeProfile, type RefereeGrade, type RefereeMedia, type RefereeVideo,
 } from '../../../lib/referee-store'
-import { isValidSlug } from '../../../lib/slug'
+import { isValidSlug, autoSlug } from '../../../lib/slug'
 import { fetchMyProfileResult, saveProfileRemote } from '../../../lib/profiles/client'
 
 /* ─── Tokens ─── */
@@ -120,7 +120,7 @@ const FIELD_LABELS: Record<string, string> = {
   lastNameEn: 'نام خانوادگی (انگلیسی)',
   province: 'استان',
   city: 'شهر',
-  slug: 'آدرس اختصاصی سایت',
+  slug: 'نام کوتاه صفحه‌ی شما',
   disciplines: 'رشته‌های تخصصی',
   fullBio: 'معرفی کامل',
   certificate: 'مدرک داوری',
@@ -326,9 +326,11 @@ function safeRemote(raw: unknown): Partial<FormState> {
     if (!form.lastNameEn.trim())  e.lastNameEn  = 'الزامی'
     if (!form.province.trim())    e.province    = 'الزامی'
     if (!form.city.trim())        e.city        = 'الزامی'
-    if (!form.slug.trim())        e.slug        = 'الزامی'
-    else if (!isValidSlug(form.slug)) e.slug     = 'فقط حروف انگلیسی، عدد و خط تیره (۲ تا ۶۰ کاراکتر)'
-    else if (slugTaken())         e.slug        = 'این نشانی قبلا استفاده شده است'
+    /* نشانی اختیاری است؛ خالی ⟵ هنگام ذخیره خودکار ساخته می‌شود */
+    if (form.slug.trim()) {
+      if (!isValidSlug(form.slug)) e.slug = 'فقط حروف انگلیسی، عدد و خط تیره (۲ تا ۶۰ کاراکتر)'
+      else if (slugTaken())         e.slug = 'این نشانی قبلا استفاده شده است'
+    }
     if (form.disciplines.length === 0) e.disciplines = 'حداقل یک رشته را انتخاب کنید'
     if (!form.fullBio.trim())     e.fullBio     = 'الزامی'
     if (!form.certificate)        e.certificate = 'آپلود مدرک داوری الزامی است — بدون مدرک امکان ثبت پروفایل وجود ندارد'
@@ -389,7 +391,7 @@ function safeRemote(raw: unknown): Partial<FormState> {
     const profile: RefereeProfile = {
       ...form, photo, coverImage, gallery, videos, certificate,
       albums: src.albums,
-      slug: form.slug.trim().toLowerCase(),
+      slug: form.slug.trim().toLowerCase() || autoSlug('r'),
       status: 'pending',
       verified: false,
       submittedAt: new Date().toISOString(),

@@ -28,3 +28,14 @@ export function isValidSlug(slug: string): boolean {
 export function isUUID(str: string): boolean {
   return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(str);
 }
+
+/** حرفِ آغازِ نامکِ خودکار برای هر نقش — ProfileSlugField همین‌ها را «خودکار» می‌شناسد */
+export const AUTO_SLUG_PREFIX = {
+  coach: 'c', referee: 'r', player: 'p', technician: 't', manufacturer: 'm', seller: 's',
+} as const
+
+/** نامکِ خودکارِ یکتا (حرف + «-» + base36 زمان، هشت نویسه) وقتی کاربر نامک نداده */
+export function autoSlug(prefix: string): string {
+  const t = Date.now().toString(36).padStart(8, '0').slice(-8)
+  return `${prefix}-${t}`
+}

@@ -5,6 +5,8 @@ import { can, PROFILE_KIND_KEY } from '@/lib/admin/permissions';
 import { checkProfileData } from '@/lib/profiles/validate';
 import { withoutPrivateFields } from '@/lib/profiles/private-fields';
 import { lockState, requeueAfterRegrant, LOCKED_MESSAGE } from '@/lib/roles/revoke';
+import { bustProfileCaches } from '@/lib/profiles/cache-bust';
+import { isValidSlug } from '@/lib/slug';
 import {
   PROFILE_KINDS, getProfileByOwner, getProfileBySlug, listProfiles, saveProfile, managerNameOf,
   type ProfileKind,
@@ -163,8 +165,9 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ kind: stri
   const bad = checkProfileData(data);
   if (bad) return NextResponse.json({ message: bad }, { status: 400 });
 
-  const slug = str(b?.slug, 80);
-  if (!slug) return NextResponse.json({ message: 'نامک پروفایل لازم است' }, { status: 400 });
+  const slug = str(b?.slug, 80).toLowerCase();
+  if (slug && !isValidSlug(slug)) return NextResponse.json({ message: 'نامک فقط حروف انگلیسی، عدد و خط تیره (۲ تا ۶۰ کاراکتر)' }, { status: 400 });
+  /* نامک اختیاری است: خالی ⟵ saveProfile نامکِ فعلی را نگه می‌دارد یا خودکارِ یکتا می‌سازد */
 
   /* جواز کسب — عوض‌شدنش تأیید قبلی را باطل می‌کند (در PATCH ادمین دوباره بررسی می‌شود) */
   const licenseNumber = b?.licenseNumber !== undefined ? str(b.licenseNumber, 60) : undefined;
@@ -185,6 +188,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ kind: stri
       ...(licenseNumber !== undefined ? { licenseNumber } : {}),
       ...(licenseUrl !== undefined ? { licenseUrl } : {}),
     });
+    bustProfileCaches(kind);
     /* ── ساختن پروفایل یعنی داشتن آن نقش ──
        تا امروز این مسیر فقط پروفایل را ذخیره می‌کرد و به نقش کاربر
        دست نمی‌زد. نتیجه‌اش باگی بود که کاربر این‌طور دیدش: فروشگاه

@@ -2,6 +2,7 @@
 
 import SiteAddressField, { type SlugStatus } from './SiteAddressField'
 import type { ProfileKind } from '../lib/profiles/client'
+import { AUTO_SLUG_PREFIX } from '../lib/slug'
 
 /* ─────────────────────────────────────────────────────────────
    نشانی اختصاصی سایت برای پروفایل‌های نقش.
@@ -102,14 +103,10 @@ export default function ProfileSlugField({
        • فروشگاه: یک عدد صحیح (`newSellerSlug`)
      مربی و داور اصلا مولد ندارند؛ نامکشان همیشه دستی است، پس
      هرگز باز نمی‌شود. */
-  const AUTO_PREFIX: Partial<Record<ProfileKind, string>> = {
-    player: 'p', technician: 't', manufacturer: 'm',
-  }
   const isAutoSlug = (raw: string) => {
     const v = raw.trim()
-    if (kind === 'seller') return /^[0-9]+$/.test(v)   // newSellerSlug ⇒ «7»، «8»…
-    const px = AUTO_PREFIX[kind]
-    if (!px) return false
+    if (kind === 'seller' && /^[0-9]+$/.test(v)) return true   // newSellerSlug ⇒ «7»، «8»…
+    const px: string = AUTO_SLUG_PREFIX[kind]
     if (v.length !== 10 || v[0] !== px || v[1] !== '-') return false
     const tail = v.slice(2)
     if (!/^[0-9a-z]{8}$/.test(tail)) return false

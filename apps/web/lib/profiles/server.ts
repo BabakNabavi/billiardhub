@@ -11,6 +11,7 @@
 import { cleanAlbums, ALBUM_NAME_MAX, NAMED_ALBUM_KINDS } from './albums'
 import { getSupabaseServer } from '../supabase-server'
 import { cache } from 'react'
+import { autoSlug, AUTO_SLUG_PREFIX } from '../slug'
 
 export type ProfileKind = 'seller' | 'manufacturer' | 'coach' | 'referee' | 'technician' | 'player'
 export const PROFILE_KINDS: ProfileKind[] = ['seller', 'manufacturer', 'coach', 'referee', 'technician', 'player']
@@ -277,7 +278,9 @@ export async function saveProfile(input: SaveInput): Promise<ProfileRow> {
      یکتایی را ایندکس دیتابیس تضمین می‌کند؛ تصادم به‌صورت خطای
      «تکراری» بالا می‌آید و مسیر POST آن را ۴۰۹ می‌کند. */
   const wanted = String(input.slug ?? '').trim().toLowerCase()
-  const slug = wanted && wanted !== existing?.slug ? wanted : (existing?.slug ?? input.slug)
+  /* نامک اختیاری: نه فرم داد و نه ردیفی هست ⟵ خودکارِ یکتا (حرفِ نقش + زمان) */
+  const slug = wanted && wanted !== existing?.slug ? wanted
+    : (existing?.slug || input.slug || autoSlug(AUTO_SLUG_PREFIX[input.kind as keyof typeof AUTO_SLUG_PREFIX] ?? 's'))
 
   const offloaded = await offloadImages(input.data, `profiles/${input.kind}/${input.ownerId}`) as Record<string, unknown>
 

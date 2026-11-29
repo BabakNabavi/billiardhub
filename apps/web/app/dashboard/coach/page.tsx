@@ -14,7 +14,7 @@ import ClubInvites from '../../../components/coach/ClubInvites'
 import SessionInbox from '../../../components/coach/SessionInbox'
 import { CoachRequestInbox } from '../../../components/coach/CoachRequestInbox'
 import { useAuthStore } from '../../../store/auth.store'
-import { isValidSlug } from '../../../lib/slug'
+import { isValidSlug, autoSlug } from '../../../lib/slug'
 import { ProfileLoadSpinner, ProfileLoadError } from '../../../components/profile/ProfileLoadGate'
 import { fetchMyProfileResult, saveProfileRemote } from '../../../lib/profiles/client'
 import ProvinceCitySelect from '../../../components/ProvinceCitySelect'
@@ -127,7 +127,7 @@ const FIELD_LABELS: Record<string, string> = {
   lastNameEn: 'نام خانوادگی (انگلیسی)',
   province: 'استان',
   city: 'شهر',
-  slug: 'آدرس اختصاصی سایت',
+  slug: 'نام کوتاه صفحه‌ی شما',
   disciplines: 'رشته‌های تخصصی',
   fullBio: 'معرفی کامل',
 }
@@ -345,9 +345,11 @@ function safeRemote(raw: unknown): Partial<FormState> {
     if (!form.lastNameEn.trim())  e.lastNameEn  = 'الزامی'
     if (!form.province.trim())    e.province    = 'الزامی'
     if (!form.city.trim())        e.city        = 'الزامی'
-    if (!form.slug.trim())        e.slug        = 'الزامی'
-    else if (!isValidSlug(form.slug)) e.slug     = 'فقط حروف انگلیسی، عدد و خط تیره (۲ تا ۶۰ کاراکتر)'
-    else if (slugTaken())         e.slug        = 'این نشانی قبلا استفاده شده است'
+    /* نشانی اختیاری است؛ خالی ⟵ هنگام ذخیره خودکار ساخته می‌شود */
+    if (form.slug.trim()) {
+      if (!isValidSlug(form.slug)) e.slug = 'فقط حروف انگلیسی، عدد و خط تیره (۲ تا ۶۰ کاراکتر)'
+      else if (slugTaken())         e.slug = 'این نشانی قبلا استفاده شده است'
+    }
     if (form.disciplines.length === 0) e.disciplines = 'حداقل یک رشته را انتخاب کنید'
     if (!form.fullBio.trim())     e.fullBio     = 'الزامی'
     setErrors(e)
@@ -410,7 +412,7 @@ function safeRemote(raw: unknown): Partial<FormState> {
     const profile: CoachProfile = {
       ...form, photo, coverImage, gallery, videos, certificate,
       albums: src.albums,
-      slug: form.slug.trim().toLowerCase(),
+      slug: form.slug.trim().toLowerCase() || autoSlug('c'),
       status: 'pending',
       verified: false,
       freeCoach: !form.certificate,

@@ -1,6 +1,8 @@
 import 'server-only'
 import { sb, audit } from '@/lib/finance/db'
 import { revalidateHomeFeatured } from '@/lib/home-featured'
+import { bustProfileCaches } from '@/lib/profiles/cache-bust'
+import type { ProfileKind } from '@/lib/profiles/server'
 import {
   ADMIN_REVOKE_PREFIX, SELF_REVOKE_PREFIX, ADMIN_RESTORED_NOTE, PROFILE_ROLES,
   adminRevokeNote, selfRevokeNote, noteHidProfile, markProfileRequeued,
@@ -246,7 +248,8 @@ export async function revokeRole(opts: {
     else if ((data ?? []).length) effects.push(`نشان فروشگاه رسمی از ${(data ?? []).length.toLocaleString('fa-IR')} آگهی برداشته شد`)
   }
 
-  if (role === 'club_owner' || role === 'seller') revalidateHomeFeatured()
+  if (role === 'club_owner') revalidateHomeFeatured()
+  else if (PROFILE_ROLES.includes(role)) bustProfileCaches(role as ProfileKind)
 
   void audit({
     actorId, actorRole: mode === 'admin' ? 'admin' : 'user',

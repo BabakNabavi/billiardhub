@@ -355,7 +355,7 @@ export default function SellerDashboard() {
               {/* نشانی اختصاصی — همان چیزی که باشگاه از اول داشت */}
               <div className="sm:col-span-2">
                 <ProfileSlugField
-                  kind="seller" value={form.slug} label="آدرس اختصاصی سایت فروشگاه شما" savedSlug={savedSlug}
+                  kind="seller" value={form.slug} label="نام کوتاه صفحه‌ی فروشگاه شما در سایت" savedSlug={savedSlug}
                   onChange={v => set('slug', v)}
                   suggestFrom={form.title}
                   onStatusChange={setSlugStatus}

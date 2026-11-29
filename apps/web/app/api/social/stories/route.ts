@@ -8,6 +8,7 @@ import { pickStoryRole } from '@/lib/story-store'
 import { publicDisplayName } from '@/lib/public-name'
 import { sb } from '@/lib/finance/db'
 import { listPublicSocialStories } from '@/lib/stories/public-social'
+import { bustStoryCaches } from '@/lib/story-feed'
 
 /* سقف استوری دیگر هاردکد نیست — از تنظیمات ادمین (به تفکیک نقش) و
    بسته‌ی خریداری‌شده می‌آید. اعداد قبلی به‌عنوان پیش‌فرض در مایگریشن
@@ -109,5 +110,6 @@ export async function POST(req: NextRequest) {
   }
   live.unshift(story)
   await writeJson(P.stories, live)
+  bustStoryCaches()
   return NextResponse.json(story, { status: 201, headers: CORS })
 }

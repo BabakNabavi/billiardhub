@@ -54,7 +54,7 @@ export interface SiteAddressFieldProps {
 
 export default function SiteAddressField({
   value, onChange, basePath, suggestFrom, checkUrl, onStatusChange,
-  locked = false, loading = false, required = false, label = 'آدرس اختصاصی سایت شما', error,
+  locked = false, loading = false, required = false, label = 'نام کوتاه صفحه‌ی شما در سایت', error,
 }: SiteAddressFieldProps) {
   const [status, setStatus] = useState<SlugStatus>('idle');
   const [copied, setCopied] = useState(false);
@@ -118,7 +118,7 @@ export default function SiteAddressField({
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0 }}>
       <label style={{ fontSize: 12, color: '#6B7280', fontWeight: 500 }}>
-        {label}{required && <span style={{ color: BAD }}> *</span>}
+        {label}{required ? <span style={{ color: BAD }}> *</span> : <span style={{ color: 'rgba(0,0,0,0.38)', fontWeight: 400 }}> (اختیاری)</span>}
       </label>
 
       {/* ── چرا پس از ثبت قفل می‌شود ──
@@ -241,7 +241,7 @@ export default function SiteAddressField({
         {!error && status === 'taken'    && <span style={{ color: BAD }}>✗ این نشانی قبلا رزرو شده — نام دیگری بگذارید</span>}
         {!error && status === 'invalid'  && <span style={{ color: BAD }}>فقط حروف انگلیسی کوچک، عدد و خط تیره — دست‌کم ۲ حرف</span>}
         {!error && status === 'idle' && !value && (
-          <span style={{ color: 'rgba(0,0,0,0.35)' }}>نشانی کوتاهی که به‌جای شناسه‌ی بلند در نوار مرورگر دیده می‌شود</span>
+          <span style={{ color: 'rgba(0,0,0,0.35)' }}>فقط بخشی از لینک صفحه‌ی شما در همین سایت است و نیازی به داشتن وب‌سایت جداگانه نیست؛ اگر خالی بگذارید خودکار ساخته می‌شود</span>
         )}
       </div>
     </div>

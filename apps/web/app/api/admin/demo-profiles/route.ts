@@ -2,6 +2,7 @@ export const dynamic = 'force-dynamic'
 import { NextRequest, NextResponse } from 'next/server'
 import { actorFromRequest, audit, clientIp } from '@/lib/finance/db'
 import { can } from '@/lib/admin/permissions'
+import { bustProfileCaches } from '@/lib/profiles/cache-bust'
 import {
   createDemoProfile, listDemoProfiles, deleteDemoProfile,
   PROFILE_KINDS, type ProfileKind,
@@ -242,6 +243,7 @@ export async function POST(req: NextRequest) {
       data: { ...withDefaults(b.kind, data), slug },
     })
 
+    bustProfileCaches(b.kind)
     void audit({
       actorId: g.actor!.id, actorRole: 'admin', action: 'DEMO_PROFILE_CREATED',
       entityType: 'profile', entityId: profile.id,
@@ -280,6 +282,7 @@ export async function DELETE(req: NextRequest) {
   const ok = await deleteDemoProfile(id)
   if (!ok) return NextResponse.json({ message: 'ردیف نمایشی با این شناسه پیدا نشد' }, { status: 404 })
 
+  PROFILE_KINDS.forEach(bustProfileCaches)
   void audit({
     actorId: g.actor!.id, actorRole: 'admin', action: 'DEMO_PROFILE_DELETED',
     entityType: 'profile', entityId: id,

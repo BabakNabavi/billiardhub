@@ -1,4 +1,5 @@
 import 'server-only'
+import { revalidatePath } from 'next/cache'
 import { getSupabaseServer } from '@/lib/supabase-server'
 import { listPublicStores } from '@/lib/sellers-source'
 import { storyIndex, type StoredStory } from '@/lib/story-index'
@@ -98,6 +99,20 @@ async function build(): Promise<FeedGroup[]> {
   ])
 
   return [...clubGroups, ...shopGroups].filter(g => g.stories.length > 0)
+}
+
+/**
+ * پس از انتشار/حذفِ استوری صدا زده شود: کشِ حافظه‌ی فید خالی و HTMLِ ISRِ صفحه‌ی اصلی
+ * باطل می‌شود. پیش‌تر استوریِ تازه تا ۲۰ ثانیه (حافظه) + ۶۰ ثانیه (ISR) + ۲۵ ثانیه
+ * (پرسشِ نوار) دیده نمی‌شد. شکستِ باطل‌سازی انتشار را نمی‌شکند.
+ */
+export function bustStoryCaches(): void {
+  cache = null
+  try {
+    revalidatePath('/')
+  } catch (e) {
+    console.error('[story-feed] revalidate failed:', e instanceof Error ? e.message : e)
+  }
 }
 
 /** فیدِ استوری با کشِ ۲۰ ثانیه‌ای در حافظه. شکست رد می‌شود و کش نمی‌شود. */
