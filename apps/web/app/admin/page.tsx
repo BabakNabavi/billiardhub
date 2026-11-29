@@ -326,7 +326,13 @@ export default function AdminPage() {
             { label: 'باشگاه در انتظار', n: Number(stats?.pendingClubs ?? 0), link: '/admin/clubs' },
             { label: 'آگهی در انتظار', n: Number(stats?.pendingProducts ?? 0), link: '/admin/products' },
             { label: 'درخواست نقش', n: Number(stats?.pendingRoles ?? 0), link: '/admin/roles' },
-            { label: 'پروفایل در انتظار', n: Number(stats?.pendingProfiles ?? 0), link: '/admin/coaches' },
+            /* ⚠️ هر نوع به صفِ خودش — یک ردیفِ واحد همیشه به /admin/coaches می‌برد و پروفایلِ داور/بازیکن/
+               خدمات فنیِ در انتظار را «بی‌پاسخِ بی‌نشانی» می‌کرد (عددِ pendingProfiles مجموعِ شش نوع است) */
+            ...PROFILE_QUEUES.map(q => ({
+              label: q.label,
+              n: pendingOf(q.kind),
+              link: q.link,
+            })),
             { label: 'درخواست تبلیغ', n: Number(stats?.pendingAdRequests ?? 0), link: '/admin/advertising' },
             { label: 'درخواست تسویه', n: Number(stats?.pendingSettlements ?? 0), link: '/admin/finance' },
             { label: 'درخواست بازپرداخت', n: Number(stats?.pendingRefunds ?? 0), link: '/admin/finance' },

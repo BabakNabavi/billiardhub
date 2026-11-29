@@ -107,7 +107,11 @@ export async function GET(req: NextRequest) {
             .eq('status', 'pending').eq('kind', k),
           sb().from('profiles').select('id', { count: 'exact', head: true })
             .eq('kind', k).eq('status', 'approved')
-            .eq('license_verified', false).not('license_url', 'is', null).neq('license_url', ''),
+            /* ⚠️ تیک آبی خودش تصمیمِ ادمین درباره‌ی مدرک است: پروفایلِ تیک‌دار دیگر «بی‌پاسخ» نیست.
+               پیش‌تر فقط تیکِ جواز (license_verified) کار را می‌بست و مربیِ تأییدشده‌ی تیک‌دار تا ابد
+               «۱ کار بی‌پاسخ» می‌ماند. NULL هم «نه» حساب می‌شود، پس or نه eq. */
+            .or('verified.is.null,verified.eq.false').or('license_verified.is.null,license_verified.eq.false')
+            .not('license_url', 'is', null).neq('license_url', ''),
         ]);
         return (pending.count ?? 0) + (unverifiedDoc.count ?? 0);
       } catch { return 0; }
@@ -168,7 +172,7 @@ export async function GET(req: NextRequest) {
          `awaitingBadge` عمدا این‌جا جمع نمی‌شود: با
          `pendingProfiles` و `pendingClubs` هم‌پوشانی دارد و دوباره
          شمردنش عدد کل را متورم می‌کند. */
-      pendingTotal: pendingClubs + pendingRoles + pendingProfiles + openReports
+      pendingTotal: pendingClubs + pendingRoles + Object.values(pendingByKind).reduce((a, b) => a + b, 0) + openReports
         + openTickets + pendingProducts + pendingAdRequests + pendingSettlements + pendingRefunds,
     },
     { headers: { 'Cache-Control': 'no-store' } },
