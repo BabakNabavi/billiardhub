@@ -25,7 +25,8 @@ export const MIN_ABOUT_WITH_EXTRA = 30
 const MIN_ADDRESS = 12
 const BUSINESS: ReadonlySet<IndexKind> = new Set(['seller', 'manufacturer', 'technician'])
 
-/** jsonb keys the signals are read from — also the sitemap's select list */
+/** jsonb keys the signals are read from — also the sitemap's select list
+ *  (selected with `data->key`, so arrays arrive as arrays, exactly as the page sees them) */
 export const SIGNAL_KEYS = [
   'firstNameFa', 'lastNameFa', 'title', 'brand', 'name',
   'intro', 'desc', 'description', 'about', 'bio', 'fullBio', 'shortBio',
@@ -33,6 +34,8 @@ export const SIGNAL_KEYS = [
 ] as const
 
 const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '')
+/* text fields may be arrays of paragraphs (player.bio is string[]) */
+const txt = (v: unknown) => (Array.isArray(v) ? v.map(str).filter(Boolean).join(' ') : str(v))
 const first = (...vs: unknown[]) => {
   for (const v of vs) { const s = str(v); if (s) return s }
   return ''
@@ -48,7 +51,7 @@ export function profileSignals(kind: IndexKind, d: Record<string, unknown>): Pro
     : str(d.name)
   /* the longest real text wins: a one-line intro next to a full bio must
      not hide the bio */
-  const texts = [d.fullBio, d.bio, d.about, d.description, d.desc, d.intro, d.shortBio].map(str).filter(Boolean)
+  const texts = [d.fullBio, d.bio, d.about, d.description, d.desc, d.intro, d.shortBio].map(txt).filter(Boolean)
   const about = texts.sort((a, b) => b.length - a.length)[0] ?? ''
   const image = first(d.photo, d.logo, d.scene)
   /* only a business's address is a public content signal (a person's is private) */

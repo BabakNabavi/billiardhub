@@ -80,7 +80,7 @@ export function profileMetadata(kind: ProfileKind) {
     const p = look.row
     const f = facts(kind, p)
     /* بی‌نام: دست‌کم canonicalِ خودش — وگرنه canonicalِ فهرستِ والد را ارث می‌برد */
-    if (!f.name) return { alternates: { canonical: f.url } }
+    if (!f.name) return { alternates: { canonical: f.url }, robots: { index: false, follow: true } }
     /* `absolute`: لایه‌ی فهرستِ والد عنوانِ رشته‌ای دارد و قالبِ ریشه را مصرف
        کرده؛ بی‌این پسوندِ سایت نمی‌آمد (همان تله‌ی صفحه‌ی خدمات فنی) */
     const title = `${f.name} | ${f.role} | بیلیارد هاب`

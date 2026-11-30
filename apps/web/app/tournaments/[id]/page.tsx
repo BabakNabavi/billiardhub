@@ -1,5 +1,5 @@
 import { TournamentPublicClient } from './TournamentPublicClient'
-import { getTournament, seatsLeft, PUBLIC_STATUSES } from '@/lib/tournaments/server'
+import { getTournament, seatsLeft, VIEWABLE_STATUSES } from '@/lib/tournaments/server'
 import { toTournament } from '@/lib/tournaments/shape'
 import type { Tournament } from '@/lib/mock-tournaments'
 import { TIMED_OUT, withTimeout } from '@/lib/seo/timeout'
@@ -16,7 +16,8 @@ async function loadInitial(id: string): Promise<Tournament | null> {
     const r = await withTimeout(Promise.all([getTournament(id), seatsLeft(id)]), 1500)
     if (r === TIMED_OUT) return null
     const [row, left] = r
-    if (!row || !(PUBLIC_STATUSES as readonly string[]).includes(row.status)) return null
+    /* the same set the public API serves to anyone (incl. cancelled) */
+    if (!row || !VIEWABLE_STATUSES.has(row.status)) return null
     return toTournament({ ...row, seatsLeft: left })
   } catch (e) {
     console.error('[tournaments/[id]] initial load', e instanceof Error ? e.message : e)

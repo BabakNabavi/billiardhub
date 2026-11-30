@@ -17,9 +17,12 @@ import { TIMED_OUT, withTimeout } from './timeout'
 export const rowExists = cache(async (table: 'products' | 'tournaments', id: string): Promise<boolean | null> => {
   try {
     const res = await withTimeout(sb().from(table).select('id').eq('id', id).maybeSingle(), 1500)
-    if (res === TIMED_OUT || res.error) return null
+    if (res === TIMED_OUT) return null
+    /* logged: "unknown" never 404s, so a lasting failure would silently bring soft 404s back */
+    if (res.error) { console.error('[seo] rowExists', table, res.error.message); return null }
     return !!res.data
-  } catch {
+  } catch (e) {
+    console.error('[seo] rowExists', table, e instanceof Error ? e.message : e)
     return null
   }
 })

@@ -5,7 +5,6 @@ import { TIMED_OUT, withTimeout } from '@/lib/seo/timeout'
 import { SITE_URL } from '@/lib/site-url'
 import { sb } from '@/lib/finance/db'
 import { notFound, permanentRedirect } from 'next/navigation'
-import { rowExists } from '@/lib/seo/row-exists'
 
 /* متادیتای یک مسابقه. صفحه Client Component است، پس متادیتا این‌جاست. */
 
@@ -22,13 +21,21 @@ type TRow = {
   title?: string; city?: string; province?: string; status?: string
   entry_fee?: number; starts_at?: string; venue?: string; cover_url?: string | null
 }
-/* یک خواندن برای متادیتا و JSON-LD */
-const loadT = cache(async (id: string): Promise<TRow | null> => {
-  const res = await withTimeout(sb().from('tournaments')
-    .select('title,city,province,status,entry_fee,starts_at,venue,cover_url')
-    .eq('id', id).maybeSingle())
-  if (res === TIMED_OUT) return null
-  return res.data as TRow | null
+/* یک خواندن برای متادیتا، JSON-LD و تصمیمِ ۴۰۴ (همان درخواست).
+   Three states: row / null = definitely no such row / TIMED_OUT = unknown.
+   A DB error is also "unknown" (logged): it must never become a 404. */
+const loadT = cache(async (id: string): Promise<TRow | null | typeof TIMED_OUT> => {
+  try {
+    const res = await withTimeout(sb().from('tournaments')
+      .select('title,city,province,status,entry_fee,starts_at,venue,cover_url')
+      .eq('id', id).maybeSingle())
+    if (res === TIMED_OUT) return TIMED_OUT
+    if (res.error) { console.error('[tournaments/[id]] meta', res.error.message); return TIMED_OUT }
+    return res.data as TRow | null
+  } catch (e) {
+    console.error('[tournaments/[id]] meta', e instanceof Error ? e.message : e)
+    return TIMED_OUT
+  }
 })
 
 export async function generateMetadata(
@@ -39,7 +46,7 @@ export async function generateMetadata(
 
   try {
     const x = await loadT(id)
-    if (!x?.title) return {}
+    if (x === TIMED_OUT || !x?.title) return {}
 
     const when = x.starts_at
       ? new Intl.DateTimeFormat('fa-IR', { day: 'numeric', month: 'long', year: 'numeric' })
@@ -74,7 +81,7 @@ async function tournamentJsonLd(id: string) {
   if (!UUID.test(id)) return null
   try {
     const x = await loadT(id)
-    if (!x?.title || !PUBLIC.has(String(x.status)) || !x.starts_at) return null
+    if (x === TIMED_OUT || !x?.title || !PUBLIC.has(String(x.status)) || !x.starts_at) return null
     const place = [x.venue, x.city].filter(Boolean).join('، ')
     const url = `${SITE_URL}/tournaments/${id}`
     const fee = Number(x.entry_fee) || 0
@@ -108,7 +115,7 @@ export default async function TournamentLayout(
      would carry it over. */
   if (/\.php$/i.test(id)) permanentRedirect('/tournaments')
   /* Real 404 instead of a 200 that canonicalises to /tournaments (soft 404).
-     Unknown (slow DB) never 404s, see lib/seo/row-exists. */
-  if (!UUID.test(id) || await rowExists('tournaments', id) === false) notFound()
+     Same cached read as the metadata; unknown (slow DB / error) never 404s. */
+  if (!UUID.test(id) || await loadT(id) === null) notFound()
   return <><AsyncJsonLd data={tournamentJsonLd(id)} />{children}</>
 }

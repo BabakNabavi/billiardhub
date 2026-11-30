@@ -33,12 +33,15 @@ export function TournamentPublicClient({ initial }: { initial: Tournament | null
   const [podium, setPodium] = useState<Bracket | null>(null);
 
   useEffect(() => {
+    /* the server copy is fresh (force-dynamic); refetching at once would repeat the
+       server's write RPCs (auto-close, stale-seat expiry) on every view */
+    if (initial) return;
     let alive = true;
     void fetchTournament(id)
-      /* a failed refresh must not wipe the server copy */
-      .then(row => { if (alive) { if (row || !initial) setT(row); setLoading(false); } })
+      .then(row => { if (alive) { setT(row); setLoading(false); } })
       .catch(() => alive && setLoading(false));
     return () => { alive = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `initial` is the first-render prop; key={id} remounts per tournament
   }, [id]);
 
   useEffect(() => {

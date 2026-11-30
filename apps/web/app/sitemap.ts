@@ -204,7 +204,7 @@ const profileEntries = (root: string) => guarded('profiles', async () => {
   const { data, error } = await sb().from('profiles')
     /* only the jsonb fields the indexability rule reads; the full row carries
        galleries that can be megabytes */
-    .select(['kind', 'slug', 'updated_at', 'is_demo', ...SIGNAL_KEYS.map(k => `${k}:data->>${k}`)].join(','))
+    .select(['kind', 'slug', 'updated_at', 'is_demo', ...SIGNAL_KEYS.map(k => `${k}:data->${k}`)].join(','))
     .eq('status', 'approved')
     .not('is_demo', 'is', true)
     .in('kind', Object.keys(PROFILE_PATHS))
