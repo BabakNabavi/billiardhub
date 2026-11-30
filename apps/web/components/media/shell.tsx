@@ -70,7 +70,7 @@ export function TopBar({ onToggleRail, onUpload, railMini = false }: TopBarProps
           <Menu size={20} />
         </button>
 
-        <Link className="mx-brand" href="/media">
+        <Link className="mx-brand" href="/media" aria-label="بیلیارد مدیا">
           <i aria-hidden><Clapperboard size={15} /></i>
           <span>بیلیارد مدیا</span>
         </Link>

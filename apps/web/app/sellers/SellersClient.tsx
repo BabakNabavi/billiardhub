@@ -14,7 +14,8 @@ const GOLD     = '#C7A66A'
 const GOLD_D   = '#8F6531'
 /* رنگ پایه‌ی صفحه حالا داخل کلاس مشترک lq-stage است */
 const TEXT     = '#1C1C1A'
-const TEXT_SEC = 'rgba(28,28,26,0.52)'
+/* 0.52 measured 3.5:1 on white (Lighthouse contrast, Nov 2026); 0.66 passes 4.5:1 */
+const TEXT_SEC = 'rgba(28,28,26,0.66)'
 const TEXT_MUT = 'rgba(28,28,26,0.32)'
 
 
@@ -226,10 +227,10 @@ function SellerCard({ seller, view, eager = false }: { seller: typeof SELLERS[0]
         {/* info */}
         <div className="sel-list-body lc-list-body" style={{ flex: 1, minWidth: 0, padding: '16px 18px', display: 'flex', flexDirection: 'column', gap: 8 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-            <h3 style={{ fontSize: 16, fontWeight: 800, color: TEXT, margin: 0 }}>
+            <h2 style={{ fontSize: 16, fontWeight: 800, color: TEXT, margin: 0 }}>
               <Link href={`/sellers/${seller.id}`} className="sel-card-link">{seller.name}</Link>
               {seller.verified && <VerifiedBadge title="فروشگاه تأیید شده" />}
-            </h3>
+            </h2>
           </div>
           {/* ارتفاع ثابت برای توضیح و برندها ⇒ همه‌ی ردیف‌ها هم‌اندازه */}
           <p className="sel-list-desc" style={{ fontSize: 12.5, color: TEXT_SEC, margin: 0, lineHeight: 1.6, height: 40, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{seller.description}</p>
@@ -277,10 +278,10 @@ function SellerCard({ seller, view, eager = false }: { seller: typeof SELLERS[0]
 
         {/* name */}
         <div style={{ margin: '0 0 5px' }}>
-          <h3 className="lc-title" style={{ fontSize: 16, fontWeight: 800, color: TEXT, margin: 0, lineHeight: 1.35 }}>
+          <h2 className="lc-title" style={{ fontSize: 16, fontWeight: 800, color: TEXT, margin: 0, lineHeight: 1.35 }}>
             <Link href={`/sellers/${seller.id}`} className="sel-card-link">{seller.name}</Link>
             {seller.verified && <VerifiedBadge title="فروشگاه تأیید شده" />}
-          </h3>
+          </h2>
         </div>
 
         {/* توضیحات — همیشه فضای ۲ خط را می‌گیرد تا ارتفاع کارت‌ها یکسان بماند */}
@@ -339,7 +340,7 @@ function Dropdown({ label, options, value, onChange, minWidth = 150 }: {
         <span style={{ fontWeight: 700 }}>{current.label}</span>
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={TEXT_MUT} strokeWidth="2.5" style={{ marginRight: 'auto', transition: 'transform .2s', transform: open ? 'rotate(180deg)' : 'none' }}><polyline points="6 9 12 15 18 9"/></svg>
       </button>
-      <div role="listbox" style={{
+      <div role="listbox" aria-label={(label || current.label).replace(/:$/, '')} style={{
         position: 'absolute', insetInlineStart: 0, top: '100%', marginTop: 8, minWidth: minWidth + 20, zIndex: 90,
         background: 'rgba(255,255,255,0.96)', backdropFilter: 'blur(24px) saturate(1.8)', WebkitBackdropFilter: 'blur(24px) saturate(1.8)',
         border: '1px solid rgba(28,28,26,0.08)', borderRadius: 14, overflow: 'hidden',

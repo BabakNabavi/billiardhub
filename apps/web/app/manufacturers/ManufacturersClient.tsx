@@ -16,7 +16,8 @@ const GOLD     = '#C7A66A'
 const GOLD_D   = '#8F6531'
 /* هم‌رنگ پایه‌ی صحنه — وگرنه نوار چسبان وصله می‌شود */
 const TEXT     = '#1C1C1A'
-const TEXT_SEC = 'rgba(28,28,26,0.52)'
+/* 0.52 measured 3.5:1 on white (Lighthouse contrast, Nov 2026); 0.66 passes 4.5:1 */
+const TEXT_SEC = 'rgba(28,28,26,0.66)'
 const TEXT_MUT = 'rgba(28,28,26,0.32)'
 
 
@@ -220,7 +221,7 @@ function MfrHeroSlider() {
                 می‌کند. با `left` روی نیمه‌ی روشنِ عکس می‌افتاد و
                 طلاییِ ۸٫۹ پیکسلی آن‌جا خوانده نمی‌شد. */}
             <div style={{ marginBottom: 11 }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 7, background: 'rgba(199,166,106,0.14)', border: '1px solid rgba(199,166,106,0.34)', color: '#D4A843', fontSize: 11, fontWeight: 800, borderRadius: 24, padding: '4px 11px', transform: 'translateY(-13px)', animation: 'softBlink 2.6s .7s ease-in-out infinite' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 7, background: 'rgba(199,166,106,0.14)', border: '1px solid rgba(199,166,106,0.34)', color: '#D4A843', fontSize: 12, fontWeight: 800, borderRadius: 24, padding: '4px 11px', transform: 'translateY(-13px)', animation: 'softBlink 2.6s .7s ease-in-out infinite' }}>
                 سازندگان تجهیزات · بیلیارد هاب
               </div>
             </div>
@@ -386,7 +387,7 @@ function MfrCard({ mfr, view }: { mfr: MockManufacturer; view: 'grid' | 'list' }
         </div>
         <div className="sel-list-body lc-list-body" style={{ flex: 1, minWidth: 0, padding: '16px 18px', display: 'flex', flexDirection: 'column', gap: 8 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-            <h3 className="lc-title" style={{ fontSize: 16, fontWeight: 800, color: TEXT, margin: 0 }}><Link href={`/manufacturers/${mfr.id}`} className="sel-card-link">{mfr.name}</Link>{mfr.verified && <VerifiedBadge title="تولیدکننده‌ی تأیید شده" />}</h3>
+            <h2 className="lc-title" style={{ fontSize: 16, fontWeight: 800, color: TEXT, margin: 0 }}><Link href={`/manufacturers/${mfr.id}`} className="sel-card-link">{mfr.name}</Link>{mfr.verified && <VerifiedBadge title="تولیدکننده‌ی تأیید شده" />}</h2>
           </div>
           <p className="sel-list-desc" style={{ fontSize: 12.5, color: TEXT_SEC, margin: 0, lineHeight: 1.6, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{mfr.description}</p>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>{metaRow}</div>
@@ -425,7 +426,7 @@ function MfrCard({ mfr, view }: { mfr: MockManufacturer; view: 'grid' | 'list' }
           کارتِ باشگاه هم چنین چیزی ندارد. */}
       <div className="lc-body" style={{ flex: 1, display: 'flex', flexDirection: 'column', padding: '16px 18px 18px' }}>
         <div style={{ margin: '0 0 5px' }}>
-          <h3 className="lc-title" style={{ fontSize: 16, fontWeight: 800, color: TEXT, margin: 0, lineHeight: 1.35 }}><Link href={`/manufacturers/${mfr.id}`} className="sel-card-link">{mfr.name}</Link>{mfr.verified && <VerifiedBadge title="تولیدکننده‌ی تأیید شده" />}</h3>
+          <h2 className="lc-title" style={{ fontSize: 16, fontWeight: 800, color: TEXT, margin: 0, lineHeight: 1.35 }}><Link href={`/manufacturers/${mfr.id}`} className="sel-card-link">{mfr.name}</Link>{mfr.verified && <VerifiedBadge title="تولیدکننده‌ی تأیید شده" />}</h2>
         </div>
 
         {mfr.description && (
@@ -486,7 +487,7 @@ function Dropdown({ label, options, value, onChange, minWidth = 150 }: {
         <span style={{ fontWeight: 700 }}>{current.label}</span>
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={TEXT_MUT} strokeWidth="2.5" style={{ marginRight: 'auto', transition: 'transform .2s', transform: open ? 'rotate(180deg)' : 'none' }}><polyline points="6 9 12 15 18 9"/></svg>
       </button>
-      <div role="listbox" style={{
+      <div role="listbox" aria-label={(label || current.label).replace(/:$/, '')} style={{
         position: 'absolute', insetInlineStart: 0, top: '100%', marginTop: 8, minWidth: minWidth + 20, zIndex: 90,
         background: 'rgba(255,255,255,0.96)', backdropFilter: 'blur(24px) saturate(1.8)', WebkitBackdropFilter: 'blur(24px) saturate(1.8)',
         border: '1px solid rgba(28,28,26,0.08)', borderRadius: 14, overflow: 'hidden',

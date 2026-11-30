@@ -14,7 +14,8 @@ const GOLD_D  = '#8F6531'
 /* page colors (light theme) */
 /* رنگ پایه‌ی صفحه از کلاس مشترک lq-stage می‌آید */
 const TEXT    = '#111110'
-const TEXT_S  = 'rgba(17,17,16,0.52)'
+/* 0.52 measured 3.8:1 on the card (Lighthouse contrast, Nov 2026); 0.64 passes 4.5:1 */
+const TEXT_S  = 'rgba(17,17,16,0.64)'
 const TEXT_M  = 'rgba(17,17,16,0.28)'
 
 /* ── چرا بدونِ واژه‌ی نقش و با خطِ عمودی ──
@@ -200,7 +201,7 @@ function RefereeHeroSlider() {
           <div style={{ maxWidth:1280, width:'100%', margin:'0 auto' }}>
             {/* `end` در RTL همان چپِ پیشین است */}
             <div style={{ textAlign:'end', marginBottom:11 }}>
-              <div style={{ display:'inline-flex', alignItems:'center', gap:7, background:'rgba(199,166,106,0.14)', border:'1px solid rgba(199,166,106,0.34)', color:'#D4A843', fontSize:11, fontWeight:800, borderRadius:24, padding:'4px 11px', transform:'translateY(-13px)', animation:'softBlink 2.6s .7s ease-in-out infinite' }}>
+              <div style={{ display:'inline-flex', alignItems:'center', gap:7, background:'rgba(199,166,106,0.14)', border:'1px solid rgba(199,166,106,0.34)', color:'#D4A843', fontSize:12, fontWeight:800, borderRadius:24, padding:'4px 11px', transform:'translateY(-13px)', animation:'softBlink 2.6s .7s ease-in-out infinite' }}>
                 داوران رسمی را بشناس · بیلیارد هاب
               </div>
             </div>
@@ -258,7 +259,7 @@ function RefereeCard({ referee, view, idx }: { referee: Referee; view: 'grid' | 
         </div>
         <div style={{ flex:1, minWidth:0 }}>
           <div style={{ display:'flex', alignItems:'center', gap:5, marginBottom:2, minWidth:0 }}>
-            <h3 style={{ fontSize:15, fontWeight:800, color:TEXT, lineHeight:1.2, letterSpacing:'-0.02em', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>{referee.name}</h3>
+            <h2 style={{ fontSize:15, fontWeight:800, color:TEXT, lineHeight:1.2, letterSpacing:'-0.02em', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>{referee.name}</h2>
             {referee.verified && <VerifiedBadge style={{ marginInlineStart: 0 }} />}
           </div>
           <p style={{ fontSize:12, color:TEXT_S, marginBottom:5 }}>{specText}</p>
@@ -303,7 +304,7 @@ function RefereeCard({ referee, view, idx }: { referee: Referee; view: 'grid' | 
             حالا هر دو آیتم یک ردیف flex با `alignItems:center`اند —
             همان الگویی که کارت مربی دارد و درست کار می‌کند. */}
         <div style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:5, marginBottom:4, maxWidth:'100%' }}>
-          <h3 style={{ fontSize:16, fontWeight:800, color:TEXT, lineHeight:1.2, letterSpacing:'-0.02em', minWidth:0, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{referee.name}</h3>
+          <h2 style={{ fontSize:16, fontWeight:800, color:TEXT, lineHeight:1.2, letterSpacing:'-0.02em', minWidth:0, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{referee.name}</h2>
           {referee.verified && <VerifiedBadge style={{ marginInlineStart: 0 }} />}
         </div>
         {/* `-webkit-box` ارث‌بری text-align را قابل اتکا نمی‌گذارد؛ صریح نوشته می‌شود */}
@@ -469,7 +470,7 @@ export function RefereesClient({ initialProfiles }: { initialProfiles: RemotePro
         {/* ── Divider ── */}
         <div style={{ maxWidth:1280, margin:'22px auto 20px', padding:'0 clamp(24px,6vw,80px)' }}>
           <div style={{ display:'flex', alignItems:'center', gap:18 }}>
-            <span style={{ fontSize:11, fontWeight:800, color:'rgba(154,110,56,0.72)', whiteSpace:'nowrap' }}>
+            <span style={{ fontSize:12, fontWeight:800, color:GOLD_D, whiteSpace:'nowrap' }}>
               داوران فعال
             </span>
           </div>

@@ -373,7 +373,10 @@ function Home({
       )}
 
       {head.length > 0 && (
-        <section className="mx-sec" aria-label="پیشنهاد برای شما">
+        /* sr-only h2: the card titles are h3, and without it the page went
+           h1 -> h3 (Lighthouse heading-order, Nov 2026). */
+        <section className="mx-sec" aria-labelledby="mx-for-you">
+          <h2 id="mx-for-you" className="mx-sr-only">پیشنهاد برای شما</h2>
           <div className="mx-grid">
             {head.map((v, i) => <VideoCard key={v.id} v={v} priority={i < 4} progress={ratio(v.id)} />)}
           </div>
@@ -392,7 +395,8 @@ function Home({
       <LiveShelf />
 
       {tail.length > 0 && (
-        <section className="mx-sec" aria-label="ویدیوهای بیشتر">
+        <section className="mx-sec" aria-labelledby="mx-more">
+          <h2 id="mx-more" className="mx-sr-only">ویدیوهای بیشتر</h2>
           <div className="mx-grid">
             {tail.map(v => <VideoCard key={v.id} v={v} progress={ratio(v.id)} />)}
           </div>
@@ -456,7 +460,8 @@ function Browse({
 
   if (tab === 'channels') {
     return (
-      <section className="mx-sec">
+      <section className="mx-sec" aria-labelledby="mx-results">
+        <h2 id="mx-results" className="mx-sr-only">کانال‌ها</h2>
         <div className="mx-grid">
           {channels.map(c => <ChannelCard key={c.handle} c={c} />)}
         </div>
@@ -466,7 +471,8 @@ function Browse({
 
   if (tab === 'shorts') {
     return (
-      <section className="mx-sec">
+      <section className="mx-sec" aria-labelledby="mx-results">
+        <h2 id="mx-results" className="mx-sr-only">Shorts</h2>
         {split.shorts.length === 0
           ? <p className="mx-by">در نتایج این جست‌وجو ویدیوی کوتاهی نیست</p>
           : (
@@ -480,7 +486,8 @@ function Browse({
 
   const list = tab === 'videos' ? split.videos : rows
   return (
-    <section className="mx-sec">
+    <section className="mx-sec" aria-labelledby="mx-results">
+      <h2 id="mx-results" className="mx-sr-only">نتایج</h2>
       <div className="mx-grid">
         {list.map((v, i) => (
           <VideoCard key={v.id} v={v} priority={i < 4} />

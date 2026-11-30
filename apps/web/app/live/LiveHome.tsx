@@ -104,7 +104,7 @@ export default function LivePage({ initialRows = null, initialChannels = null }:
                 <Radio size={28} />
               </span>
               <p style={{ fontSize: 16, fontWeight: 800, margin: '0 0 8px' }}>در حال حاضر پخش زنده‌ای نیست</p>
-              <p style={{ fontSize: 13.5, color: 'rgba(0,0,0,0.42)', margin: '0 0 20px', lineHeight: 2 }}>
+              <p style={{ fontSize: 13.5, color: 'rgba(0,0,0,0.62)', margin: '0 0 20px', lineHeight: 2 }}>
                 باشگاه‌ها می‌توانند مسابقات خود را مستقیم از طریق گوشی و یا دوربین فیلمبرداری پخش کنند<br />هر وقت پخشی شروع شود، همین‌جا نمایش داده می‌شود
               </p>
             </div>
