@@ -4,9 +4,10 @@ import type { Metadata } from 'next'
 import { readProfileBySlug, type ProfileKind } from '@/lib/profiles/server'
 import { SITE_URL } from '@/lib/site-url'
 import { TIMED_OUT, withTimeout } from '@/lib/seo/timeout'
+import { isIndexableProfile, profileSignals } from '@/lib/seo/indexable'
 
 /* فقط ستون‌های لازم؛ ردیفِ کاملِ پروفایل (گالری، آلبوم…) برای SEO لازم نیست */
-interface ProfileRow { slug: string; status: string; data: Record<string, unknown> }
+interface ProfileRow { slug: string; status: string; isDemo: boolean; data: Record<string, unknown> }
 
 /* ─────────────────────────────────────────────────────────────
    SEOِ صفحه‌ی هر پروفایل (بازیکن، مربی، داور، فروشگاه، تولیدکننده،
@@ -53,25 +54,20 @@ export const loadProfile = cache(async (kind: ProfileKind, slug: string): Promis
     /* همان خواندنی که page می‌کند (lib/profiles/server.readProfileBySlug) — یک پرس‌وجو در هر درخواست */
     const res = await withTimeout(readProfileBySlug(kind, slug))
     if (res === TIMED_OUT) return { state: 'unknown' }
-    return res ? { state: 'found', row: { slug: res.slug, status: res.status, data: res.data } } : { state: 'none' }
+    return res ? { state: 'found', row: { slug: res.slug, status: res.status, isDemo: res.isDemo, data: res.data } } : { state: 'none' }
   } catch { return { state: 'unknown' } }
 })
 
 function facts(kind: ProfileKind, p: ProfileRow) {
   const d = p.data
   const k = KIND[kind]
-  const name =
-    kind === 'coach' || kind === 'referee' ? [str(d.firstNameFa), str(d.lastNameFa)].filter(Boolean).join(' ')
-    : kind === 'seller' ? first(d.title, d.brand)
-    : kind === 'technician' ? first(d.brand, d.name)
-    : str(d.name)
+  /* same extraction as the indexability rule (lib/seo/indexable) */
+  const { name, about, image } = profileSignals(kind, d)
   const city = str(d.city)
-  const about = first(d.intro, d.desc, d.description, d.about, d.bio)
-  const image = first(d.photo, d.logo, d.scene)
   const url = `${k.base}/${p.slug}`
   const role = `${k.label}${city ? ` در ${city}` : ''}`
   const description = clip(about ? `${name} — ${role}. ${about.replace(/\s+/g, ' ')}` : `${name} — ${role}. پروفایل، سوابق و راه ارتباطی در بیلیارد هاب`, 158)
-  return { name, city, province: str(d.province), image, url, role, description, nameEn: first(d.nameEn) }
+  return { name, about, city, province: str(d.province), image, url, role, description, nameEn: first(d.nameEn) }
 }
 
 /** `generateMetadata` برای layoutِ صفحه‌ی پروفایل */
@@ -92,8 +88,11 @@ export function profileMetadata(kind: ProfileKind) {
       title: { absolute: title },
       description: f.description,
       alternates: { canonical: f.url },
-      /* تأییدنشده هنوز عمومی نیست */
-      ...(p.status === 'approved' ? {} : { robots: { index: false, follow: false } }),
+      /* تأییدنشده هنوز عمومی نیست. Approved but thin (or demo): visible,
+         followed, not indexed — see lib/seo/indexable */
+      ...(p.status !== 'approved' ? { robots: { index: false, follow: false } }
+        : isIndexableProfile({ status: p.status, isDemo: p.isDemo, signals: { name: f.name, about: f.about, image: f.image } }) ? {}
+        : { robots: { index: false, follow: true } }),
       openGraph: {
         title, description: f.description, url: f.url,
         siteName: 'بیلیارد هاب', locale: 'fa_IR', type: KIND[kind].person ? 'profile' : 'website',
