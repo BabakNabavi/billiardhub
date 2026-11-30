@@ -114,10 +114,11 @@ export function TournamentPublicClient({ initial }: { initial: Tournament | null
             <ChevronRight size={16} /> مسابقات
           </button>
           <span style={{ color: 'rgba(0,0,0,0.15)' }}>›</span>
-          <span style={{ fontSize: 15, fontWeight: 700, color: '#111',
+          {/* SEO: the page's single H1 (was a span); same look, margin reset explicitly */}
+          <h1 style={{ fontSize: 15, fontWeight: 700, color: '#111', margin: 0,
             overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
             {t.name}
-          </span>
+          </h1>
         </div>
       </div>
 
