@@ -13,19 +13,23 @@
    Threshold (documented in docs/seo/REPORT.md):
      - approved, not a demo profile, and has a display name; and
      - an about/bio text of at least MIN_ABOUT chars, or
-       at least MIN_ABOUT_WITH_IMAGE chars plus a photo/logo.
+       at least MIN_ABOUT_WITH_EXTRA chars plus a photo/logo, or (businesses
+       only: seller, manufacturer, technician) plus a street address.
    ───────────────────────────────────────────────────────────── */
 
 export type IndexKind = 'player' | 'coach' | 'referee' | 'seller' | 'manufacturer' | 'technician'
 
 export const MIN_ABOUT = 80
-export const MIN_ABOUT_WITH_IMAGE = 30
+export const MIN_ABOUT_WITH_EXTRA = 30
+/* a street address, not just a city name */
+const MIN_ADDRESS = 12
+const BUSINESS: ReadonlySet<IndexKind> = new Set(['seller', 'manufacturer', 'technician'])
 
 /** jsonb keys the signals are read from — also the sitemap's select list */
 export const SIGNAL_KEYS = [
   'firstNameFa', 'lastNameFa', 'title', 'brand', 'name',
   'intro', 'desc', 'description', 'about', 'bio', 'fullBio', 'shortBio',
-  'photo', 'logo', 'scene',
+  'photo', 'logo', 'scene', 'address',
 ] as const
 
 const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '')
@@ -34,7 +38,7 @@ const first = (...vs: unknown[]) => {
   return ''
 }
 
-export interface ProfileSignals { name: string; about: string; image: string }
+export interface ProfileSignals { name: string; about: string; image: string; address: string }
 
 export function profileSignals(kind: IndexKind, d: Record<string, unknown>): ProfileSignals {
   const name =
@@ -47,11 +51,14 @@ export function profileSignals(kind: IndexKind, d: Record<string, unknown>): Pro
   const texts = [d.fullBio, d.bio, d.about, d.description, d.desc, d.intro, d.shortBio].map(str).filter(Boolean)
   const about = texts.sort((a, b) => b.length - a.length)[0] ?? ''
   const image = first(d.photo, d.logo, d.scene)
-  return { name, about, image }
+  /* only a business's address is a public content signal (a person's is private) */
+  const address = BUSINESS.has(kind) ? str(d.address) : ''
+  return { name, about, image, address }
 }
 
 export function isIndexableProfile(p: { status: string; isDemo: boolean; signals: ProfileSignals }): boolean {
   if (p.status !== 'approved' || p.isDemo || !p.signals.name) return false
   const len = p.signals.about.replace(/\s+/g, ' ').length
-  return len >= MIN_ABOUT || (len >= MIN_ABOUT_WITH_IMAGE && !!p.signals.image)
+  const extra = !!p.signals.image || p.signals.address.length >= MIN_ADDRESS
+  return len >= MIN_ABOUT || (len >= MIN_ABOUT_WITH_EXTRA && extra)
 }

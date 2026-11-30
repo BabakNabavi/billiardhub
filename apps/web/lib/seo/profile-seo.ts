@@ -62,12 +62,12 @@ function facts(kind: ProfileKind, p: ProfileRow) {
   const d = p.data
   const k = KIND[kind]
   /* same extraction as the indexability rule (lib/seo/indexable) */
-  const { name, about, image } = profileSignals(kind, d)
+  const { name, about, image, address } = profileSignals(kind, d)
   const city = str(d.city)
   const url = `${k.base}/${p.slug}`
   const role = `${k.label}${city ? ` در ${city}` : ''}`
   const description = clip(about ? `${name} — ${role}. ${about.replace(/\s+/g, ' ')}` : `${name} — ${role}. پروفایل، سوابق و راه ارتباطی در بیلیارد هاب`, 158)
-  return { name, about, city, province: str(d.province), image, url, role, description, nameEn: first(d.nameEn) }
+  return { name, about, address, city, province: str(d.province), image, url, role, description, nameEn: first(d.nameEn) }
 }
 
 /** `generateMetadata` برای layoutِ صفحه‌ی پروفایل */
@@ -91,7 +91,7 @@ export function profileMetadata(kind: ProfileKind) {
       /* تأییدنشده هنوز عمومی نیست. Approved but thin (or demo): visible,
          followed, not indexed — see lib/seo/indexable */
       ...(p.status !== 'approved' ? { robots: { index: false, follow: false } }
-        : isIndexableProfile({ status: p.status, isDemo: p.isDemo, signals: { name: f.name, about: f.about, image: f.image } }) ? {}
+        : isIndexableProfile({ status: p.status, isDemo: p.isDemo, signals: { name: f.name, about: f.about, image: f.image, address: f.address } }) ? {}
         : { robots: { index: false, follow: true } }),
       openGraph: {
         title, description: f.description, url: f.url,
