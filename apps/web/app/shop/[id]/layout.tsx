@@ -1,10 +1,8 @@
-import { cache } from 'react'
 import type { Metadata } from 'next'
 import { AsyncJsonLd } from '@/components/seo/AsyncJsonLd'
-import { TIMED_OUT, withTimeout } from '@/lib/seo/timeout'
 import { normalizeCondition } from '@/lib/market/categories'
 import { SITE_URL } from '@/lib/site-url'
-import { sb } from '@/lib/finance/db'
+import { loadAdSeoRow, type AdSeoRow } from '@/lib/market/ad-seo-row'
 import { productTitle } from '@/lib/market/title'
 import { conditionLabel } from '@/lib/market/categories'
 import { faNum, parseDbTimestamp } from '@/lib/jalali'
@@ -20,12 +18,7 @@ import { adIdFromParam, adPath } from '@/lib/market/ad-url'
    داشتند؛ گوگل و هر پیش‌نمایشِ لینک در واتساپ و تلگرام همه‌ی آن‌ها را
    یک صفحه می‌دید — بی‌نام، بی‌قیمت، بی‌عکس. */
 
-type AdRow = {
-  title?: string; brand?: string; model?: string
-  price?: number | string | null; discountPrice?: number | string | null; negotiable?: boolean | null
-  condition?: string | null; city?: string | null
-  status?: string | null; createdAt?: string | null; expiresAt?: string | null; images?: unknown; description?: string | null
-}
+type AdRow = AdSeoRow
 
 /* `price` فهرست است و `discountPrice` پرداختی — قراردادِ بازار */
 function finalPrice(p: AdRow): number {
@@ -48,15 +41,8 @@ function adSummary(p: AdRow, name: string): string {
   ].filter(Boolean).join(' ')
 }
 
-/* یک خواندن برای متادیتا و JSON-LD (همان درخواست) */
-const loadAd = cache(async (id: string): Promise<AdRow | null> => {
-  const res = await withTimeout(sb().from('products')
-    .select('title,brand,model,price,"discountPrice",negotiable,condition,city,status,"createdAt","expiresAt",images,description')
-    .eq('id', id).maybeSingle())
-  if (res === TIMED_OUT) return null
-  if (res.error) throw new Error(res.error.message)
-  return res.data as AdRow | null
-})
+/* یک خواندن برای متادیتا، JSON-LD و خودِ صفحه (lib/market/ad-seo-row) */
+const loadAd = loadAdSeoRow
 
 export async function generateMetadata(
   { params }: { params: Promise<{ id: string }> },

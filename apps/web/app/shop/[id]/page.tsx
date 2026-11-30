@@ -1,6 +1,7 @@
 import { notFound, permanentRedirect } from 'next/navigation'
 import { ProductDetailClient } from './ProductDetailClient'
 import { loadPublicAd } from '@/lib/market/public-ad'
+import { loadAdSeoRow } from '@/lib/market/ad-seo-row'
 import { adIdFromParam, adPath, isCanonicalAdParam } from '@/lib/market/ad-url'
 import { TIMED_OUT, withTimeout } from '@/lib/seo/timeout'
 import { rowExists } from '@/lib/seo/row-exists'
@@ -26,7 +27,13 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
   let ad: Record<string, unknown> | null = null
   let timedOut = false
   try {
-    const r = await withTimeout(loadPublicAd(id), 1500)
+    /* The metadata read runs alongside, so <meta description> is resolved
+       before the shell flushes and stays in <head> (lib/market/ad-seo-row).
+       Its own failure or timeout is handled in generateMetadata. */
+    const [r] = await Promise.all([
+      withTimeout(loadPublicAd(id), 1500),
+      withTimeout(loadAdSeoRow(id).catch(() => null), 1500),
+    ])
     timedOut = r === TIMED_OUT
     ad = r === TIMED_OUT ? null : r
   } catch (e) {
