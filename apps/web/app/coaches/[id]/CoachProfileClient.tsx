@@ -33,7 +33,7 @@ import { getCoachProfile, badgeFromGrades, disciplineLabel, GRADES, type CoachPr
 
 /* همان سقفی که پنل اعمال می‌کند */
 /* ترتیبِ نوارِ تب. بیرونِ کامپوننت چون مرجعش باید بین رندرها یکی بماند. */
-const SECTION_IDS = ['media', 'about', 'career', 'reviews'] as const
+const SECTION_IDS = ['about', 'career', 'media', 'reviews'] as const
 
 const MAX_VIDEO_MB = 25
 
@@ -414,7 +414,7 @@ export function CoachProfileClient({ initial }: { initial: PublicProfile<CoachPr
                 نمی‌کند، درخواست می‌فرستد و مربی با پیامک خبردار می‌شود */}
             {!edit.isOwner && !isDemo && (
               <Link className="ch-hero-cta" href={`/coaches/${encodeURIComponent(coach.id)}/request`}>
-                <MessageSquarePlus size={17} aria-hidden />درخواست کلاس
+                <MessageSquarePlus size={17} aria-hidden />درخواست کلاس یا مشاوره
               </Link>
             )}
           </>
@@ -426,9 +426,9 @@ export function CoachProfileClient({ initial }: { initial: PublicProfile<CoachPr
           روی شبکه‌ی کند یعنی رفت‌وبرگشتِ اضافه. */}
       <nav className="ch-tabsbar" aria-label="بخش‌های صفحه">
         <div className="ch-wrap ch-tabsbar-in">
-          <a href="#media">رسانه</a>
           <a href="#about">درباره</a>
           <a href="#career">مسیر مربیگری</a>
+          <a href="#media">رسانه</a>
           <a href="#reviews">نظرها</a>
         </div>
       </nav>
