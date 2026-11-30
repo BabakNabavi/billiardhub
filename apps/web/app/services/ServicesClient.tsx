@@ -28,7 +28,7 @@ import { TECHNICIANS, faDigits, type Technician } from '@/lib/technicians-data'
 import {
   listApprovedTechnicians, profileToTechnician, type TechnicianProfile,
 } from '@/lib/technician-store'
-import { fetchProfilesResult } from '@/lib/profiles/client'
+import { fetchProfilesResult, type RemoteProfile } from '@/lib/profiles/client'
 import { TechnicianCard, TechnicianCardSkeleton } from '@/components/tech/market/TechnicianCard'
 import { ServiceCategoryList } from '@/components/tech/market/ServiceCategoryList'
 import {
@@ -44,10 +44,29 @@ import { makeMatcher } from '@/lib/search/filter'
 /** امتیاز تجمیعی هر متخصص — از ستون ردیف، نه jsonb */
 type Rating = { avg: number; count: number }
 
-export function ServicesClient() {
-  const [rows, setRows] = useState<Technician[]>([])
-  const [ratings, setRatings] = useState<Map<string, Rating>>(new Map())
-  const [loading, setLoading] = useState(true)
+/* one mapping for the server list and the browser refresh */
+function fromRemote(remote: RemoteProfile<TechnicianProfile>[]): { rows: Technician[]; ratings: Map<string, Rating> } {
+  const approved = remote.filter(r => r.status === 'approved')
+  const rows = approved.map(r => profileToTechnician(
+    { ...r.data, slug: r.slug, verified: r.verified } as TechnicianProfile,
+  ))
+  /* ⚠️ امتیاز از خود ردیف می‌آید (`ratingAvg`/`ratingCount`)،
+     نه از jsonb و نه از محاسبه‌ی مرورگر. */
+  const ratings = new Map<string, Rating>()
+  for (const r of approved) {
+    if ((r.ratingCount ?? 0) > 0) ratings.set(r.slug, { avg: r.ratingAvg ?? 0, count: r.ratingCount ?? 0 })
+  }
+  return { rows, ratings }
+}
+
+/** `initialProfiles`: approved list rendered on the server (lib/profiles/public-list), so the
+ *  cards and their <a href> links are in the initial HTML for crawlers. null = the browser loads it. */
+export function ServicesClient({ initialProfiles = null }: { initialProfiles?: RemoteProfile<TechnicianProfile>[] | null }) {
+  const [initial] = useState(() => (initialProfiles ? fromRemote(initialProfiles) : null))
+  const hadServer = useRef(!!initialProfiles)
+  const [rows, setRows] = useState<Technician[]>(() => initial?.rows ?? [])
+  const [ratings, setRatings] = useState<Map<string, Rating>>(() => initial?.ratings ?? new Map())
+  const [loading, setLoading] = useState(!initialProfiles)
   const [failed, setFailed] = useState(false)
 
   const [query, setQuery] = useState('')
@@ -63,7 +82,8 @@ export function ServicesClient() {
   useEffect(() => {
     /* کش محلی تا صفحه در قطعی شبکه خالی نماند */
     try {
-      const local = listApprovedTechnicians().map(profileToTechnician)
+      /* the server list is fresher than this browser's cache */
+      const local = hadServer.current ? [] : listApprovedTechnicians().map(profileToTechnician)
       if (local.length) setRows(local)
     } catch { /* حافظه‌ی محلی در دسترس نبود */ }
 
@@ -76,20 +96,9 @@ export function ServicesClient() {
       .then(res => {
         clearTimeout(bail)
         if (res.state === 'error') { setFailed(true); return }
-        const remote = res.profiles
-        const approved = remote.filter(r => r.status === 'approved')
-        setRows(approved.map(r => profileToTechnician(
-          { ...r.data, slug: r.slug, verified: r.verified } as TechnicianProfile,
-        )))
-        /* ⚠️ امتیاز از خود ردیف می‌آید (`ratingAvg`/`ratingCount`)،
-           نه از jsonb و نه از محاسبه‌ی مرورگر. */
-        const m = new Map<string, Rating>()
-        for (const r of approved) {
-          if ((r.ratingCount ?? 0) > 0) {
-            m.set(r.slug, { avg: r.ratingAvg ?? 0, count: r.ratingCount ?? 0 })
-          }
-        }
-        setRatings(m)
+        const next = fromRemote(res.profiles)
+        setRows(next.rows)
+        setRatings(next.ratings)
         setFailed(false)
       })
       .finally(() => { clearTimeout(bail); setLoading(false) })
