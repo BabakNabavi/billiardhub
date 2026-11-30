@@ -39,6 +39,7 @@ import { CardMeta, CardPrice } from '../../components/market/CardFacts'
 /* همان موتور کاروسل‌های صفحه‌ی اصلی: درگ روان + حرکت خودکار */
 import { useHorizontalScroll } from '../../lib/useHorizontalScroll'
 import { normalizeFa } from '../../lib/text-fa'
+import { adPath } from '../../lib/market/ad-url'
 
 const GOLD   = WORDMARK_GREEN   /* نشانِ متنیِ سربرگ */
 /* عمر نشان «جدید» — دو روز بود و بیش‌ازحد سخاوتمند: در بازار کم‌حجم
@@ -232,10 +233,11 @@ const fullTitle = (l: Listing) => [l.name, l.sub].filter(Boolean).join(' ')
 function MarketCard({ l, i, saved, onSave, now }: { l: Listing; i: number; saved: boolean; onSave: () => void; now: number }) {
   /* گزارش تخلف و alt تصویر عنوان کامل را می‌خواهند، نه فقط تکه‌ی اول */
   const full = fullTitle(l)
+  const href = adPath(l.id, { name: l.name, brand: l.brand, model: l.model })
   return (
-    <Link href={`/shop/${l.id}`} className="mk-card lq-pcard" style={{ animationDelay: `${Math.min(i, 12) * 40}ms` }}>
+    <Link href={href} className="mk-card lq-pcard" style={{ animationDelay: `${Math.min(i, 12) * 40}ms` }}>
       <ProductMedia
-        src={l.img} alt={full} href={`/shop/${l.id}`} priority={i < 2}
+        src={l.img} alt={full} href={href} priority={i < 2}
         imgCount={l.imgCount}
         saved={saved} onToggleSave={onSave}
         imgClassName="mk-zoom">
@@ -263,8 +265,9 @@ function MarketCard({ l, i, saved, onSave, now }: { l: Listing; i: number; saved
 /* ── ردیف افقی موبایل — به سبک دیوار با هویت بازار ── */
 function MarketRow({ l, i, saved, onSave }: { l: Listing; i: number; saved: boolean; onSave: () => void }) {
   const full = fullTitle(l)
+  const href = adPath(l.id, { name: l.name, brand: l.brand, model: l.model })
   return (
-    <Link href={`/shop/${l.id}`} className="mk-row lq-pcard" style={{ animationDelay: `${Math.min(i, 10) * 35}ms` }}>
+    <Link href={href} className="mk-row lq-pcard" style={{ animationDelay: `${Math.min(i, 10) * 35}ms` }}>
       <div className="info">
         <ProductTitle p={{ name: l.name, brand: l.sub }} className="ttl" headClassName="mk-h" tailClassName="mk-t" />
         <span className="cnd">{conditionLabel(l.condition)}</span>
@@ -277,7 +280,7 @@ function MarketRow({ l, i, saved, onSave }: { l: Listing; i: number; saved: bool
           `ProductMedia` این‌جا با کلاسِ bh-pm--sq نسبت را وامی‌گذارد ولی
           همان نشان‌ها و همان اندازه‌ها را می‌آورد. */}
       <ProductMedia
-        src={l.img} alt={full} href={`/shop/${l.id}`} priority={i < 2}
+        src={l.img} alt={full} href={href} priority={i < 2}
         imgCount={l.imgCount}
         saved={saved} onToggleSave={onSave}
         className="bh-pm--sq" />

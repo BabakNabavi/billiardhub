@@ -32,6 +32,7 @@ import ProductMedia from './ProductMedia'
 import './product-media.css'
 import { toFa, faNum, MONO, Icon, toggleSet, LQ, LQ_NEUTRAL, LQ_FELT_ON } from '../../app/sellers/[id]/shared'
 import type { ShopProduct } from '../../app/shop/products'
+import { adPath } from '@/lib/market/ad-url'
 
 const PER_PAGE = 12
 
@@ -284,11 +285,11 @@ export default function OwnerAdsSection({
             {paged.map(p => (
               <Link
                 key={p.id}
-                href={`/shop/${p.id}`}
+                href={adPath(p.id, p)}
                 className="oa-card lq-pcard group flex flex-col overflow-hidden"
               >
                 <ProductMedia
-                  src={p.img} alt={p.name} href={`/shop/${p.id}`}
+                  src={p.img} alt={p.name} href={adPath(p.id, p)}
                   imgCount={p.imgCount}
                   saved={wish.has(String(p.id))}
                   saveLabel={{ on: 'حذف از علاقه‌مندی', off: 'افزودن به علاقه‌مندی' }}

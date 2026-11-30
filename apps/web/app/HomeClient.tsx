@@ -274,6 +274,7 @@ export type { RealClub, RealProduct, RealStore } from '../lib/home-types';
 import type { RealClub, RealProduct, RealStore } from '../lib/home-types';
 import { tableSummary } from '../lib/clubs/tables';
 import { useClubOpenStatus } from '@/hooks/use-club-open-status';
+import { adPath } from '@/lib/market/ad-url'
 
 /* پاسخ خام APIها */
 interface ApiClub {
@@ -548,10 +549,11 @@ const BAZAAR_CSS = `
 `;
 
 function BazaarCard({ p, className, style }: { p: RealProduct; className?: string; style?: React.CSSProperties }) {
+  const href = adPath(p.id, { name: p.name, brand: p.sub, model: p.model })
   return (
-    <Link prefetch={false} href={`/shop/${p.id}`} className={`bz-card lq-pcard${className ? ` ${className}` : ''}`} style={style}>
+    <Link prefetch={false} href={href} className={`bz-card lq-pcard${className ? ` ${className}` : ''}`} style={style}>
       <ProductMedia
-        src={p.img} alt={p.name} href={`/shop/${p.id}`}
+        src={p.img} alt={p.name} href={href}
         imgCount={p.imgCount ?? 0} />
       <div className="bz-body">
         {/* همان کامپوننتی که کارت فروشگاه و فهرست بازار هم از آن

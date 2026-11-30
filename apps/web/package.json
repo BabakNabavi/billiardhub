@@ -13,6 +13,7 @@
     "test:a2hs:ui": "node scripts/test-a2hs-ui.mjs",
     "test:phone": "node scripts/test-phone.mjs",
     "test:tel": "npx --yes tsx scripts/test-iran-tel.mjs",
+    "test:ad-url": "npx --yes tsx scripts/test-ad-url.mjs",
     "test:booking-view": "npx --yes tsx scripts/test-booking-view.mjs",
     "test:hold": "node scripts/test-hold-release.mjs",
     "test:live": "node scripts/test-live-player.mjs",

@@ -5,6 +5,7 @@ import { parseDbTimestamp } from '@/lib/jalali'
 import { notExpiredOr } from '@/lib/market/live'
 import { isIndexableProfile, profileSignals, SIGNAL_KEYS, type IndexKind } from '@/lib/seo/indexable'
 import { isClosedSection } from '@/lib/nav-gates'
+import { adPath } from '@/lib/market/ad-url'
 
 /* ⚠️ نقشه در زمان build ساخته می‌شد، یعنی خبر تازه تا دیپلوی بعدی
    در نقشه نبود. ساعتی یک‌بار بازسازی می‌شود. */
@@ -180,13 +181,14 @@ const tournamentEntries = (root: string) => guarded('tournaments', async () => {
 const marketAdEntries = (root: string) => guarded('market', async () => {
   const { sb } = await import('@/lib/finance/db')
   const { data, error } = await sb().from('products')
-    .select('id,"updatedAt"')
+    .select('id,title,brand,model,"updatedAt"')
     .eq('status', 'active').or(notExpiredOr())
     .order('updatedAt', { ascending: false })
     .limit(SITEMAP_LIMIT)
   if (error) throw new Error(error.message)
-  return ((data ?? []) as { id: string; updatedAt?: string | null }[]).map(p => ({
-    url: `${root}/shop/${p.id}`,
+  return ((data ?? []) as { id: string; title?: string | null; brand?: string | null; model?: string | null; updatedAt?: string | null }[]).map(p => ({
+    /* same canonical slug URL the page declares (lib/market/ad-url) */
+    url: `${root}${adPath(p.id, p)}`,
     lastModified: lastMod(p.updatedAt),
     changeFrequency: 'weekly' as const,
     priority: 0.6,

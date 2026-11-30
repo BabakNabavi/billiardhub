@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { useCartStore } from '../../store/cart.store'
 import Ti from '../../components/ui/Ti'
+import { adPath } from '@/lib/market/ad-url'
 
 function toFa(v: string | number) {
   return String(v).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[+d] ?? d)
@@ -116,7 +117,7 @@ export default function CartPage() {
                       style={{ animationDelay: `${idx * 0.05}s`, background: 'rgba(255,255,255,0.78)', border: '1px solid rgba(0,0,0,0.07)', borderRadius: 20, overflow: 'hidden', display: 'flex', gap: 0 }}
                     >
                       {/* Image */}
-                      <Link href={`/shop/${item.id}`} style={{ flexShrink: 0, width: 130, position: 'relative', display: 'block', overflow: 'hidden' }}>
+                      <Link href={adPath(item.id, item)} style={{ flexShrink: 0, width: 130, position: 'relative', display: 'block', overflow: 'hidden' }}>
                         <img
                           src={item.image || '/images/billiadr-club-3.jpg'}
                           alt={item.title}
@@ -131,7 +132,7 @@ export default function CartPage() {
                       {/* Info */}
                       <div style={{ flex: 1, padding: '18px 20px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 12 }}>
                         <div>
-                          <Link href={`/shop/${item.id}`} style={{ textDecoration: 'none' }}>
+                          <Link href={adPath(item.id, item)} style={{ textDecoration: 'none' }}>
                             <h3 style={{ fontSize: 17, fontWeight: 700, color: '#111111', margin: '0 0 6px', lineHeight: 1.4 }}>{item.title}</h3>
                           </Link>
                           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>

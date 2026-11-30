@@ -113,7 +113,16 @@ export function modernizeType(s: string): string {
 }
 
 export function productTitleParts(p: ProductTitleFields): ProductTitleParts {
-  const head = modernizeType(plain(p.name) || plain(p.title) || 'محصول')
+  /* Applied to a fixed point: some callers pass an already-modernized title
+     as `name`, and one pass is not idempotent («اکسسوری اکسسوری x», «سایر: سایر: x»).
+     The ad URL slug (lib/market/ad-url) is built from this, so the page and
+     every card must reach the same string. Bounded: each pass only shortens. */
+  let head = modernizeType(plain(p.name) || plain(p.title) || 'محصول')
+  for (let i = 0; i < 4; i++) {
+    const next = modernizeType(plain(head))
+    if (next === head || !next) break
+    head = next
+  }
 
   /* ترتیب همان ترتیب فرم است: برند، بعد مدل. */
   const raw = [plain(p.brand), plain(p.model)]

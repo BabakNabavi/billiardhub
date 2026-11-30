@@ -13,6 +13,7 @@ import type { EntityType } from './core'
 import type { EntitySnapshot } from './resolve'
 import { notExpiredOr } from '@/lib/market/live'
 import { tableSummary } from '@/lib/clubs/tables'
+import { adPath } from '@/lib/market/ad-url'
 
 const s = (v: unknown, d = '') => (typeof v === 'string' ? v : d)
 const n = (v: unknown, d = 0) => { const x = Number(v); return Number.isFinite(x) ? x : d }
@@ -50,7 +51,7 @@ async function freeProducts(limit: number): Promise<EntitySnapshot[]> {
          می‌کند، پس هر دو خام می‌روند. */
       subtitle: s(r.brand),
       model: s(r.model),
-      href: `/shop/${s(r.id)}`,
+      href: adPath(s(r.id), { title: r.title, brand: r.brand, model: r.model }),
       price,
       oldPrice: listed,
       negotiable: r.negotiable === true,

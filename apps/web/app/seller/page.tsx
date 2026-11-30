@@ -9,6 +9,7 @@ import {
   Package, ShoppingBag, Eye, Edit, Plus, AlertCircle,
   BarChart2, Loader2, RefreshCw, Store, ExternalLink,
 } from 'lucide-react';
+import { adPath } from '@/lib/market/ad-url'
 
 /* ─────────────────────────────────────────────────────────────
    داشبورد فروشنده.
@@ -263,7 +264,7 @@ function SellerContent() {
                     <Link href={`/shop/edit/${p.id}`} className="action-btn" aria-label="ویرایش" title="ویرایش">
                       <Edit size={15} />
                     </Link>
-                    <Link href={`/shop/${p.id}`} className="action-btn" aria-label="مشاهده در سایت" title="مشاهده در سایت">
+                    <Link href={adPath(p.id, p)} className="action-btn" aria-label="مشاهده در سایت" title="مشاهده در سایت">
                       <ExternalLink size={15} />
                     </Link>
                   </div>

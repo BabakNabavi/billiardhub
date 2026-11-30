@@ -35,6 +35,7 @@ import '../../../components/market/product-media.css'
 /* بدون این، نوار روی دسکتاپ فقط با شیفت+چرخ حرکت می‌کرد و با موس
    «قفل» حس می‌شد. همان قلابی که کاروسل‌های صفحه‌ی اصلی دارند. */
 import { useHorizontalScroll } from '../../../lib/useHorizontalScroll'
+import { adPath } from '@/lib/market/ad-url'
 
 /*
   نسخه‌ی فلت — UX فروشگاه واقعی
@@ -721,14 +722,14 @@ export default function FlatShop({ initial = null, initialProducts = null }: {
                    نسبت ۱:۱.۹۴۴ (موبایل ۱:۱.۸۴۷)، عکس ۶۰٪، radius ۱۰، بوردر ۱.۵px، فونت‌ها و ردیف قیمت. */
                 <article
                   key={p.id}
-                  onClick={() => router.push(`/shop/${p.id}`)}
+                  onClick={() => router.push(adPath(p.id, p))}
                   className="prod-card-sec1 lq-pcard group flex cursor-pointer flex-col overflow-hidden"
                 >
                   {/* ⚠️ عکس دیگر «۶۰٪ ارتفاعِ کارت» نیست؛ نسبتش همان
                       نسبتِ بازار و صفحه‌ی اصلی است. تا امروز یک محصول
                       در سه صفحه سه شکل داشت. */}
                   <ProductMedia
-                    src={p.img} alt={p.name} href={`/shop/${p.id}`}
+                    src={p.img} alt={p.name} href={adPath(p.id, p)}
                     imgCount={p.imgCount}
                     saved={isWished}
                     saveLabel={{ on: 'حذف از علاقه‌مندی', off: 'افزودن به علاقه‌مندی' }}

@@ -11,6 +11,7 @@
 
 import { sb } from '../finance/db'
 import type { EntityType } from './core'
+import { adPath } from '@/lib/market/ad-url'
 
 export interface EntitySnapshot {
   entityType: EntityType
@@ -84,7 +85,7 @@ async function resolveProducts(rawRefs: string[]): Promise<Map<string, EntitySna
          می‌کند، پس هر دو خام می‌روند. */
       subtitle: s(r.brand),
       model: s(r.model),
-      href: `/shop/${s(r.id)}`,
+      href: adPath(s(r.id), { title: r.title, brand: r.brand, model: r.model }),
       price,
       oldPrice: listed,
       negotiable: r.negotiable === true,

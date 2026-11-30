@@ -11,6 +11,7 @@ import { HeroSpotCard } from './HeroSpotCard'
 import { HeroRankingCard } from './HeroRankingCard'
 import { CARD, LABEL } from './hero-classes'
 import type { HeroAdItem, HeroSpotItem } from './hero-types'
+import { adPath } from '@/lib/market/ad-url'
 
 /* ─────────────────────────────────────────────────────────────
    سه کارتِ شیشه‌ای کنارِ تیتر — داده‌ی واقعیِ همین لحظه.
@@ -80,7 +81,7 @@ function adItems(products: RealProduct[]): HeroAdItem[] {
     const v = p.sale > 0 ? p.sale : p.price
     const price = p.negotiable ? 'توافقی' : v > 0 ? `${faNum(v)} تومان` : ''
     return {
-      id: p.id, name: p.name,
+      id: p.id, name: p.name, href: adPath(p.id, { name: p.name, brand: p.sub, model: p.model }),
       /* عکسِ جانشینِ «چوب» برای آگهیِ بی‌عکس ⟵ null: کارت آیکونِ خنثی می‌گذارد */
       img: p.img === PRODUCT_IMG ? null : thumbUrl(p.img, 96),
       meta: [price, p.city].filter(Boolean).join('، '),

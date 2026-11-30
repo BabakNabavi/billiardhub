@@ -17,6 +17,8 @@ export interface HeroSpotItem {
 export interface HeroAdItem {
   id: string
   name: string
+  /** canonical ad URL (lib/market/ad-url) */
+  href: string
   /** «توافقی، تهران» یا «۱٬۴۵۰٬۰۰۰ تومان، تهران» */
   meta: string
   /** null ⟵ آگهیِ بی‌عکس: آیکونِ خنثی */

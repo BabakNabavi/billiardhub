@@ -37,6 +37,7 @@ import { profileHit, type ProfileSearchRow } from './profile-hit'
 import { categoryPlayersOf, mergeIntoEmpty, type RankingsStructure } from '../rankings-store'
 import { faNum } from '../jalali'
 import type { GroupKey, SearchGroup, SearchHit, SuggestHit } from './types'
+import { adPath } from '@/lib/market/ad-url'
 
 const PER_GROUP = 12
 const sb = () => getSupabaseServer()
@@ -138,7 +139,7 @@ async function market(t: string[]): Promise<Found> {
   if (error) throw new Error(error.message)
   const rows = (data ?? [])
     .filter(p => matchesAll(haystackOf(p.title, p.brand, p.model, p.category, p.city), t))
-    .map(p => ({ href: `/shop/${p.id}`, title: p.title, sub: [p.brand, p.city].filter(Boolean).join('، '), image: Array.isArray(p.images) ? p.images[0] : null, s: scoreOf(p.title, t) }))
+    .map(p => ({ href: adPath(String(p.id), p), title: p.title, sub: [p.brand, p.city].filter(Boolean).join('، '), image: Array.isArray(p.images) ? p.images[0] : null, s: scoreOf(p.title, t) }))
   return { rows, limit: MARKET_LIMIT, fetched: (data ?? []).length }
 }
 

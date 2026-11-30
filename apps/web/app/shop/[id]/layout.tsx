@@ -10,6 +10,7 @@ import { conditionLabel } from '@/lib/market/categories'
 import { faNum, parseDbTimestamp } from '@/lib/jalali'
 import { thumbUrl } from '@/lib/media/thumb'
 import { isLiveAd, PUBLIC_AD_STATUSES } from '@/lib/market/live'
+import { adIdFromParam, adPath } from '@/lib/market/ad-url'
 
 /* متادیتای صفحه‌ی یک آگهیِ بیلیارد بازار — همان الگوی clubs/[id] و
    tournaments/[id]: این لایه فقط برای SEO است و چیزی جز children رندر نمی‌کند.
@@ -18,8 +19,6 @@ import { isLiveAd, PUBLIC_AD_STATUSES } from '@/lib/market/live'
    تا امروز همه‌ی آگهی‌ها عنوانِ کلیِ «فروشگاه تجهیزات بیلیارد» را
    داشتند؛ گوگل و هر پیش‌نمایشِ لینک در واتساپ و تلگرام همه‌ی آن‌ها را
    یک صفحه می‌دید — بی‌نام، بی‌قیمت، بی‌عکس. */
-
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 type AdRow = {
   title?: string; brand?: string; model?: string
@@ -62,8 +61,8 @@ const loadAd = cache(async (id: string): Promise<AdRow | null> => {
 export async function generateMetadata(
   { params }: { params: Promise<{ id: string }> },
 ): Promise<Metadata> {
-  const { id } = await params
-  if (!UUID.test(id)) return {}
+  const id = adIdFromParam((await params).id)
+  if (!id) return {}
 
   try {
     const p = await loadAd(id)
@@ -92,10 +91,10 @@ export async function generateMetadata(
     return {
       title,
       description,
-      alternates: { canonical: `/shop/${id}` },
+      alternates: { canonical: adPath(id, p) },
       robots: live ? undefined : { index: false, follow: false },
       openGraph: {
-        title, description, url: `/shop/${id}`,
+        title, description, url: adPath(id, p),
         siteName: 'بیلیارد هاب', locale: 'fa_IR', type: 'website',
         ...(image ? { images: [{ url: image, alt: name }] } : {}),
       },
@@ -116,8 +115,8 @@ export async function generateMetadata(
    کمبودشان را غیربحرانی گزارش می‌کند: بیلیارد هاب طرفِ معامله نیست و فروشنده هم شرطی
    برای ارسال یا مرجوعی وارد نمی‌کند. هر مقداری اینجا تعهدی ساختگی از زبانِ فروشنده است،
    همان سه «تضمینی» که به همین دلیل از صفحه‌ی آگهی برداشته شدند. */
-async function adJsonLd(id: string) {
-  if (!UUID.test(id)) return null
+async function adJsonLd(id: string | null) {
+  if (!id) return null
   try {
     const p = await loadAd(id)
     if (!p?.title || !PUBLIC_AD_STATUSES.includes(String(p.status)) || !isLiveAd(p)) return null
@@ -135,7 +134,7 @@ async function adJsonLd(id: string) {
     const images = (Array.isArray(p.images) ? p.images : [])
       .filter((x): x is string => typeof x === 'string' && !!x && !x.startsWith('data:'))
       .slice(0, 4).map(u => thumbUrl(u, 1200, 80))
-    const url = `${SITE_URL}/shop/${id}`
+    const url = `${SITE_URL}${adPath(id, p)}`
     return {
       '@context': 'https://schema.org', '@type': 'Product',
       name, url,
@@ -160,6 +159,6 @@ async function adJsonLd(id: string) {
 export default async function MarketAdLayout(
   { children, params }: { children: React.ReactNode; params: Promise<{ id: string }> },
 ) {
-  const { id } = await params
+  const id = adIdFromParam((await params).id)
   return <><AsyncJsonLd data={adJsonLd(id)} />{children}</>
 }

@@ -14,6 +14,7 @@ import BoostDialog from '../../../components/market/BoostDialog';
 import { productTitleParts } from '../../../lib/market/title';
 import { AD_LIFETIME_DAYS } from '../../../lib/market/live';
 import { toFaDigits } from '../../../lib/jalali';
+import { adPath } from '@/lib/market/ad-url'
 
 /* طرح LQ (تینت طلایی) — همه‌ی دکمه‌های این صفحه از این استفاده می‌کنند */
 const LQ = 'bg-[rgba(199,166,106,0.12)] border border-[rgba(199,166,106,0.34)] text-[#8F6531] rounded-[10px] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[rgba(199,166,106,0.18)]';
@@ -417,7 +418,7 @@ export default function MyShopPage() {
                       نشان داده نمی‌شود؛ کاربر جز سطل آشغال هیچ‌کدام را
                       نمی‌شناخت. جا هم هست. */}
                   <div className="mt-2.5 grid grid-cols-4 gap-1.5">
-                    <Link href={`/shop/${product.id}`}
+                    <Link href={adPath(product.id, product)}
                       className={`${LQ_NEUTRAL} flex flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-bold`}>
                       <Eye size={15} />
                       نمایش

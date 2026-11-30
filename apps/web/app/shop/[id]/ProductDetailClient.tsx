@@ -19,6 +19,7 @@ import { typeIdOf, isAccessoryCategory, isProductCatalog, ACCESSORY_TYPE_OF, typ
 import { useSpecFields } from '../../../components/market/SpecFields'
 import { CONDITIONS, normalizeCondition } from '../../../lib/market/categories'
 import { fetchProfile } from '../../../lib/profiles/client'
+import { adIdFromParam, adPath } from '../../../lib/market/ad-url'
 
 /* ─── tokens (تم بازار: طلایی/برنزی روی کاغذ روشن) ─── */
 /* رنگ پایه‌ی صفحه حالا داخل کلاس مشترک lq-stage است */
@@ -152,7 +153,10 @@ function normalizeUserProduct(up: Record<string, unknown>): Detail {
  *  محتوا همراهِ HTML بیایند؛ null یعنی سرور پیدا نکرد/پنهان بود و مسیرِ قبلی
  *  (API، بعد localStorage) تصمیم می‌گیرد. */
 export function ProductDetailClient({ initialAd }: { initialAd: Record<string, unknown> | null }) {
-  const { id } = useParams<{ id: string }>()
+  /* the route param is /shop/<slug>-<uuid> (or a bare uuid); APIs and the
+     local fallback key on the uuid alone */
+  const { id: param } = useParams<{ id: string }>()
+  const id = adIdFromParam(String(param ?? '')) ?? String(param ?? '')
   /* کاتالوگ ثابت ساختگی برداشته شد؛ هر محصول از سرور می‌آید. */
   const staticProduct: ShopProduct | undefined = undefined
 
@@ -763,7 +767,7 @@ export function ProductDetailClient({ initialAd }: { initialAd: Record<string, u
               {related.map(p => {
                 const rp = productTitleParts({ name: p.title, brand: p.brand, model: p.model })
                 return (
-                <Link key={p.id} href={`/shop/${p.id}`} className="pd-card lq-pcard" style={{ textDecoration: 'none', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                <Link key={p.id} href={adPath(String(p.id), { name: p.title, brand: p.brand, model: p.model })} className="pd-card lq-pcard" style={{ textDecoration: 'none', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
                   <div style={{ width: '100%', paddingTop: '100%', position: 'relative', background: 'rgba(244,243,241,0.85)', borderBottom: '1px solid rgba(28,28,26,0.08)' }}>
                     {p.image && (
                       <img loading="lazy" decoding="async" src={p.image} alt={p.title} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />

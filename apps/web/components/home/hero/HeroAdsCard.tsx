@@ -35,7 +35,7 @@ export function HeroAdsCard({ ads, pos }: { ads: HeroAdItem[]; pos: string }) {
       <ul key={page} className={`hh-swap hh-ads mt-1${leaving ? ' hh-leaving' : ''}`}>
         {shown.map(p => (
           <li key={p.id}>
-            <Link prefetch={false} href={`/shop/${p.id}`} className={`${ROW_LINK} -mx-1 flex items-center gap-2 px-1 py-1`}>
+            <Link prefetch={false} href={p.href} className={`${ROW_LINK} -mx-1 flex items-center gap-2 px-1 py-1`}>
               {/* آگهیِ بی‌عکس ⟵ آیکونِ خنثی، نه عکسِ جانشینِ «چوب» */}
               {p.img === null
                 ? <span aria-hidden className="flex h-12 w-12 shrink-0 items-center justify-center rounded-card bg-white/10 text-white/50 max-[900px]:h-10 max-[900px]:w-10"><ShoppingBag size={18} /></span>
