@@ -59,6 +59,18 @@ PY
   echo "هدایت: اضافه شد"
 fi
 
+# ── http:// in one hop (SEO recovery, Nov 2026) ──
+# The port-80 block Certbot wrote sends each host to https://$host, so
+# http://www took two hops (http://www -> https://www -> https://billiardhub.net).
+# Point all three straight at the canonical host. Certbot may rewrite these
+# lines on a future `certbot --nginx` run: re-run this script afterwards.
+if grep -q 'return 301 https://\$host\$request_uri;' "$F"; then
+  sed -i 's#return 301 https://\$host\$request_uri;#return 301 https://billiardhub.net$request_uri;#' "$F"
+  echo "http: یک پرش شد"
+else
+  echo "http: از قبل یک پرش بود"
+fi
+
 echo "── تستِ پیکربندی ──"
 if ! nginx -t; then
   echo "✗ نامعتبر — برگرداندنِ پشتیبان"
@@ -70,4 +82,5 @@ sleep 2
 echo "── بررسی ──"
 echo -n "www  → "; curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" https://www.billiardhub.net/
 echo -n "apex → "; curl -s -o /dev/null -w "%{http_code}\n" https://billiardhub.net/
+echo -n "http://www → "; curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" http://www.billiardhub.net/
 echo "✅ انجام شد. برگرداندن:  cp $BAK $F && nginx -t && systemctl reload nginx"
