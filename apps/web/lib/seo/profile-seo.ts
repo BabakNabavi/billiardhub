@@ -5,6 +5,7 @@ import { readProfileBySlug, type ProfileKind } from '@/lib/profiles/server'
 import { SITE_URL } from '@/lib/site-url'
 import { TIMED_OUT, withTimeout } from '@/lib/seo/timeout'
 import { isIndexableProfile, profileSignals } from '@/lib/seo/indexable'
+import { isClosedSection } from '@/lib/nav-gates'
 
 /* فقط ستون‌های لازم؛ ردیفِ کاملِ پروفایل (گالری، آلبوم…) برای SEO لازم نیست */
 interface ProfileRow { slug: string; status: string; isDemo: boolean; data: Record<string, unknown> }
@@ -91,7 +92,8 @@ export function profileMetadata(kind: ProfileKind) {
       /* تأییدنشده هنوز عمومی نیست. Approved but thin (or demo): visible,
          followed, not indexed — see lib/seo/indexable */
       ...(p.status !== 'approved' ? { robots: { index: false, follow: false } }
-        : isIndexableProfile({ status: p.status, isDemo: p.isDemo, signals: { name: f.name, about: f.about, image: f.image, address: f.address } }) ? {}
+        /* a section closed by the owner (lib/nav-gates) is not indexed until it reopens */
+        : !isClosedSection(KIND[kind].base) && isIndexableProfile({ status: p.status, isDemo: p.isDemo, signals: { name: f.name, about: f.about, image: f.image, address: f.address } }) ? {}
         : { robots: { index: false, follow: true } }),
       openGraph: {
         title, description: f.description, url: f.url,

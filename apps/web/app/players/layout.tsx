@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { isClosedSection } from '@/lib/nav-gates'
 
 /* متادیتای این بخش. خود صفحه Client Component است و نمی‌تواند
    metadata صادر کند، پس این لایه فقط برای SEO اضافه شده و
@@ -10,6 +11,9 @@ export const metadata: Metadata = {
   title: { default: 'بازیکنان بیلیارد', template: '%s | بیلیارد هاب' },
   description: 'ستارگان بیلیارد ایران — رنکینگ، افتخارات و پروفایل بازیکنان',
   alternates: { canonical: '/players' },
+  /* section closed by the owner (lib/nav-gates): visible, followed, not indexed.
+     Reopening = removing '/players' from CLOSED; this follows automatically. */
+  ...(isClosedSection('/players') ? { robots: { index: false, follow: true } } : {}),
   openGraph: {
     title: 'بازیکنان بیلیارد | بیلیارد هاب',
     description: 'ستارگان بیلیارد ایران — رنکینگ، افتخارات و پروفایل بازیکنان',

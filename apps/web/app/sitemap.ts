@@ -4,6 +4,7 @@ import { NEWS_SECTIONS } from '@/lib/news/sections'
 import { parseDbTimestamp } from '@/lib/jalali'
 import { notExpiredOr } from '@/lib/market/live'
 import { isIndexableProfile, profileSignals, SIGNAL_KEYS, type IndexKind } from '@/lib/seo/indexable'
+import { isClosedSection } from '@/lib/nav-gates'
 
 /* ⚠️ نقشه در زمان build ساخته می‌شد، یعنی خبر تازه تا دیپلوی بعدی
    در نقشه نبود. ساعتی یک‌بار بازسازی می‌شود. */
@@ -214,6 +215,8 @@ const profileEntries = (root: string) => guarded('profiles', async () => {
   type Row = { kind: keyof typeof PROFILE_PATHS; slug: string; updated_at?: string | null; is_demo?: boolean | null } & Record<string, unknown>
   return ((data ?? []) as unknown as Row[])
     .filter(p => p.slug && PROFILE_PATHS[p.kind])
+    /* a section closed by the owner (lib/nav-gates) stays out until it reopens */
+    .filter(p => !isClosedSection(PROFILE_PATHS[p.kind]))
     /* same rule as the page's robots meta: thin profiles stay out */
     .filter(p => isIndexableProfile({
       status: 'approved', isDemo: p.is_demo === true,
@@ -243,7 +246,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     /* بخش‌های تحریریه و خود خبرها — فقط بخش دارای خبر */
     ...news,
-    ...ROUTES.map(r => ({
+    /* closed sections (lib/nav-gates): out of the sitemap until reopened */
+    ...ROUTES.filter(r => !isClosedSection(r.path)).map(r => ({
       url: `${root}${r.path}`,
       /* a hub changes when one of its items changes; static pages: omitted */
       lastModified: hubLastMod(r.path, [...news, ...clubs, ...tournaments, ...ads, ...profiles], root),
