@@ -4,6 +4,8 @@ import { AsyncJsonLd } from '@/components/seo/AsyncJsonLd'
 import { TIMED_OUT, withTimeout } from '@/lib/seo/timeout'
 import { SITE_URL } from '@/lib/site-url'
 import { sb } from '@/lib/finance/db'
+import { notFound, permanentRedirect } from 'next/navigation'
+import { rowExists } from '@/lib/seo/row-exists'
 
 /* متادیتای یک مسابقه. صفحه Client Component است، پس متادیتا این‌جاست. */
 
@@ -100,5 +102,13 @@ export default async function TournamentLayout(
   { children, params }: { children: React.ReactNode; params: Promise<{ id: string }> },
 ) {
   const { id } = await params
+  /* Legacy URLs from the old PHP site (e.g. /tournaments/lobby.php?id=32)
+     have no id mapping to the new UUIDs, so they go to the hub. Building the
+     target path here drops the old query string; next.config redirects
+     would carry it over. */
+  if (/\.php$/i.test(id)) permanentRedirect('/tournaments')
+  /* Real 404 instead of a 200 that canonicalises to /tournaments (soft 404).
+     Unknown (slow DB) never 404s, see lib/seo/row-exists. */
+  if (!UUID.test(id) || await rowExists('tournaments', id) === false) notFound()
   return <><AsyncJsonLd data={tournamentJsonLd(id)} />{children}</>
 }
