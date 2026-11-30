@@ -21,6 +21,8 @@
    ⚠️ برداشتن این نشان یا خرابکردن لینکش، نشان را باطل می‌کند —
    اینماد دوره‌ای دوباره بررسی می‌کند. */
 
+import { EnamadLinkLabel } from './EnamadLinkLabel'
+
 const ENAMAD_HTML =
   "<a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=768727&Code=5crG9JSDOYOIGVvPWos74lWOCDWf5ggC'><img referrerpolicy='origin' src='https://trustseal.enamad.ir/logo.aspx?id=768727&Code=5crG9JSDOYOIGVvPWos74lWOCDWf5ggC' alt='' style='cursor:pointer' code='5crG9JSDOYOIGVvPWos74lWOCDWf5ggC'></a>"
 
@@ -39,6 +41,7 @@ export default function EnamadSeal() {
                          transform: scale(0.76); transform-origin: bottom left; }
       `}</style>
       <div dangerouslySetInnerHTML={{ __html: ENAMAD_HTML }} />
+      <EnamadLinkLabel />
     </div>
   )
 }
