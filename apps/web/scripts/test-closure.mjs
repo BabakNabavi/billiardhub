@@ -264,8 +264,12 @@ head('۱۰) رفتارِ صفحه‌ها')
 
   /* «همیشه بسته» باید همان‌جا در صفحه‌ی باشگاه گفته شود، نه یک
      صفحه جلوتر */
-  const clubPage = read('app/clubs/[id]/page.tsx')
-  t('صفحه‌ی باشگاه وضعیت را می‌خواند', /booking-status/.test(clubPage))
+  /* Since 413a482e (server-rendered club page) page.tsx is a thin server
+     wrapper; the booking UI and its closed state live in the client file. */
+  const clubPage = read('app/clubs/[id]/ClubProfileClient.tsx')
+  t('صفحه‌ی باشگاه وضعیت را می‌خواند', /fetch\(`\/api\/clubs\/\$\{id\}\/booking-status`/.test(clubPage))
+  t('بسته‌بودن از «همیشه بسته»ی همان پاسخ می‌آید',
+    /const bookingClosed = bookingStatus\?\.always === true/.test(clubPage))
   t('دکمه‌ی رزرو خاموش می‌شود', /disabled=\{bookingClosed\}/.test(clubPage))
   t('پیامِ «تا اطلاع بعدی» نشان داده می‌شود',
     /رزروهای این باشگاه تا اطلاع بعدی بسته است/.test(clubPage))

@@ -15,7 +15,9 @@ import { dirname, join } from 'node:path'
 const ts = createRequire(import.meta.url)('typescript')
 const here = dirname(fileURLToPath(import.meta.url))
 const ROOT = join(here, '..')
-const read = rel => readFileSync(join(ROOT, rel), 'utf8')
+/* CRLF → LF: on Windows (core.autocrlf=true) the working tree is CRLF while
+   CI checks out LF, and the multi-line indexOf probes below contain '\n'. */
+const read = rel => readFileSync(join(ROOT, rel), 'utf8').replace(/\r\n/g, '\n')
 const js = ts.transpileModule(read('lib/roles/revoke-logic.ts'), {
   compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.ESNext },
 }).outputText
