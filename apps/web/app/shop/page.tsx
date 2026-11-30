@@ -1,5 +1,6 @@
 import { NextRequest } from 'next/server'
 import { ShopClient } from './ShopClient'
+import { HubIntro } from '@/components/seo/HubIntro'
 import { GET as listMarketAds } from '@/app/api/market/ads/route'
 import { TIMED_OUT, withTimeout } from '@/lib/seo/timeout'
 
@@ -29,5 +30,7 @@ export default async function ShopPage() {
     if (!atBuild) throw e
   }
   /* لحظه و دانه‌ی ترتیب یک‌جا روی سرور — مرورگر همان را می‌گیرد و HTML را دوباره نمی‌سازد */
-  return <ShopClient initialAds={ads} renderedAt={Date.now()} orderSeed={Math.floor(Math.random() * 1e9)} />
+  /* the intro sits inside the list column (after the market rules bar), so the
+     list's bottom padding for the fixed mobile bar keeps it clear */
+  return <ShopClient initialAds={ads} renderedAt={Date.now()} orderSeed={Math.floor(Math.random() * 1e9)} intro={<HubIntro hub="shop" className="pt-8" />} />
 }

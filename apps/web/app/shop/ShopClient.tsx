@@ -376,8 +376,10 @@ type TimeId = typeof TIME_OPTS[number]['id']
 /** `initialAds`: صفحه‌ی اولِ آگهی‌ها از رندرِ سرور (همان GET /api/market/ads) تا کارت‌ها و
  *  عکسِ اول همراهِ HTML بیایند؛ null یعنی سرور نتوانست و مسیرِ قبلی کار می‌کند.
  *  پس از سوارشدن، فهرست مثلِ قبل تازه و صفحه‌های بعدی اضافه می‌شوند. */
-export function ShopClient({ initialAds, renderedAt, orderSeed }: {
+export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
   initialAds: Record<string, unknown>[] | null
+  /** server-rendered hub intro (components/seo/HubIntro), shown after the rules bar */
+  intro?: React.ReactNode
   /** لحظه‌ی ساختِ HTML روی سرور — تا پیش از سوارشدن، سرور و مرورگر یک «حالا» دارند */
   renderedAt: number
   /** دانه‌ی تصادفیِ ترتیبِ نوارِ فوری، انتخاب‌شده روی سرور */
@@ -1177,6 +1179,7 @@ export function ShopClient({ initialAds, renderedAt, orderSeed }: {
               </span>
               <ArrowLeft size={16} className="ar" />
             </Link>
+            {intro}
           </section>
         </div>
       </div>
