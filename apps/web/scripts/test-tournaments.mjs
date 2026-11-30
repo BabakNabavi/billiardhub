@@ -77,7 +77,7 @@ t('نگاشتِ کلاینت قوانین را از ردیف می‌خواند',
   /rules:\s*r\.rules/.test(client),
   'پیش‌تر `rules: \'\'` ثابت بود');
 t('صفحه‌ی عمومی کارتِ قوانینِ خالی نمی‌سازد',
-  /rules\.length > 0 &&/.test(read('app/tournaments/[id]/page.tsx')));
+  /rules\.length > 0 &&/.test(read('app/tournaments/[id]/TournamentPublicClient.tsx')));
 
 /* ── ۳ · نوعِ بازی و فرمت ── */
 console.log('\n― نوع بازی و فرمت ―');
@@ -147,7 +147,7 @@ t('سرور فرمت را با نوعِ بازی می‌سنجد',
   /optionsFor\(discipline\)\.some/.test(read('app/api/tournaments/route.ts')),
   'وگرنه «۹۰ دقیقه» روی اسنوکر ذخیره می‌شود');
 t('صفحه‌ی عمومی فرمت را از سرور می‌خواند نه localStorage',
-  !/localStorage\.getItem\(`matchFormat/.test(read('app/tournaments/[id]/page.tsx')));
+  !/localStorage\.getItem\(`matchFormat/.test(read('app/tournaments/[id]/TournamentPublicClient.tsx')));
 
 /* ── ۴ · ساعت‌ها ── */
 console.log('\n― ساعت کنارِ تاریخ ―');
@@ -639,7 +639,7 @@ t('برچسبِ «در انتظار دور قبل» برداشته شد',
 
 /* ── صفحه‌ی مسابقات و صفحه‌ی خودِ مسابقه ── */
 console.log('\n― صفحه‌ی مسابقات ―');
-const detail   = read('app/tournaments/[id]/page.tsx');
+const detail   = read('app/tournaments/[id]/TournamentPublicClient.tsx');
 const adminPg  = read('app/tournaments/[id]/admin/page.tsx');
 
 t('ترتیب تب‌ها: همه، ثبت‌نام، برگزاری، بزودی، بسته، پایان‌یافته',
@@ -4978,7 +4978,7 @@ console.log('\n― بستنِ خودکارِ ثبت‌نام ―');
       regPage.includes("const closed = !!t && t.status !== 'registration_open'")
       && regPage.includes('{closed ? ('),
       'فرم کامل نشان داده می‌شد و خطا فقط لحظه‌ی پرداخت می‌آمد');
-    const detail = strip(read('app/tournaments/[id]/page.tsx'));
+    const detail = strip(read('app/tournaments/[id]/TournamentPublicClient.tsx'));
     t('دکمه‌ی صفحه‌ی مسابقه علتِ بسته‌بودن را می‌گوید',
       detail.includes("'مهلت ثبت‌نام تمام شد'"),
       'دکمه‌ی خاکستریِ «ثبت نام» علتش را نمی‌گفت');
@@ -5029,7 +5029,7 @@ console.log('\n― صحنه روی همه‌ی صفحه‌های اصلی ―');
     'app/booking/page.tsx', 'app/booking/[clubId]/page.tsx',
     'app/coaches/CoachesClient.tsx', 'app/referees/RefereesClient.tsx', 'app/players/page.tsx',
     'app/news/page.tsx', 'app/tournaments/page.tsx', 'app/services/ServicesClient.tsx',
-    'app/manufacturers/page.tsx', 'app/advertise/page.tsx', 'app/cart/page.tsx',
+    'app/manufacturers/ManufacturersClient.tsx', 'app/advertise/page.tsx', 'app/cart/page.tsx',
     'app/checkout/page.tsx', 'app/live/page.tsx', 'app/plans/page.tsx',
     'app/ranking/page.tsx', 'app/story-plans/page.tsx',
   ];
@@ -5092,7 +5092,7 @@ console.log('\n― دکمه و فیلد روی سیستمِ موجود ―');
      باگِ واقعی این‌جا بود، نه در استایل‌شیت: آیکون با
      `insetInlineEnd` نوشته شده بود که در راست‌به‌چپ یعنی چپ، و متن
      از زیرش رد می‌شد. گاردِ CSS-only آن را نمی‌دید. */
-  const heroPages = ['app/sellers/SellersClient.tsx', 'app/manufacturers/page.tsx'];
+  const heroPages = ['app/sellers/SellersClient.tsx', 'app/manufacturers/ManufacturersClient.tsx'];
   for (const p of heroPages) {
     t(`فیلدِ هیرو در ${p.split('/')[1]}`,
       /className="input input-glass input-icon-start-lg/.test(read(p)));
