@@ -1,4 +1,5 @@
 import { CoachesClient } from './CoachesClient'
+import { HubIntro } from '@/components/seo/HubIntro'
 import { loadPublicProfiles } from '@/lib/profiles/public-list'
 import type { CoachProfile } from '@/lib/coach-store'
 
@@ -9,5 +10,5 @@ export const revalidate = 60
 
 export default async function CoachesPage() {
   const profiles = await loadPublicProfiles<CoachProfile>('coach')
-  return <CoachesClient initialProfiles={profiles} />
+  return <><CoachesClient initialProfiles={profiles} /><HubIntro hub="coaches" /></>
 }

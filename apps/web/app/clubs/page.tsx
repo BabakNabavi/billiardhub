@@ -1,4 +1,5 @@
 import { ClubsClient } from './ClubsClient'
+import { HubIntro } from '@/components/seo/HubIntro'
 import { queryClubs } from '@/lib/clubs/public-list'
 import { type Club } from '@/lib/clubs-data'
 import { TIMED_OUT, withTimeout } from '@/lib/seo/timeout'
@@ -27,5 +28,5 @@ export default async function ClubsPage() {
     console.error('[clubs] initial list', e instanceof Error ? e.message : e)
     if (!atBuild) throw e
   }
-  return <ClubsClient initialClubs={clubs} />
+  return <><ClubsClient initialClubs={clubs} /><HubIntro hub="clubs" /></>
 }

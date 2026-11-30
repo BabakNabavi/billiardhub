@@ -1,4 +1,5 @@
 import { TournamentsClient } from './TournamentsClient'
+import { HubIntro } from '@/components/seo/HubIntro'
 import { loadPublicTournaments } from '@/lib/tournaments/public-list'
 import { preload } from 'react-dom'
 
@@ -27,5 +28,5 @@ export default async function TournamentsListPage() {
     if (!atBuild) throw e
     return null
   })
-  return <TournamentsClient initialRows={initialRows} />
+  return <><TournamentsClient initialRows={initialRows} /><HubIntro hub="tournaments" className="mx-auto max-w-7xl px-4 pb-12 sm:px-8" /></>
 }

@@ -27,6 +27,7 @@ import {
 } from '@/components/news/blocks'
 import { Cover, Meta, Kicker } from '@/components/news/bits'
 import './newsroom.css'
+import { HubIntro } from '@/components/seo/HubIntro'
 
 /* ⚠️ `revalidate` روی این صفحه بی‌اثر است، چون `searchParams`
    خوانده می‌شود و صفحه داینامیک می‌ماند. یعنی هر بازدید یک
@@ -121,6 +122,8 @@ export default async function NewsPage({ searchParams }: { searchParams: SP }) {
         : filtering
           ? <Results rows={rows} q={q} sectionKey={sectionKey} />
           : <Front front={front!} />}
+      {/* hub intro only on the front page; section/search pages have their own blurb */}
+      {!filtering && res.ok && <HubIntro hub="news" />}
     </div>
   )
 }
