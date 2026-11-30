@@ -104,7 +104,7 @@ export default function ServicesSection() {
                 {s.title}
               </span>
               <span style={{
-                fontSize: 'clamp(10px,0.85vw,12px)', color: 'rgba(255,255,255,0.46)', lineHeight: 1.65,
+                fontSize: 12, color: 'rgba(255,255,255,0.46)', lineHeight: 1.65,
                 display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' as const, overflow: 'hidden',
               }}>
                 {s.desc}

@@ -86,12 +86,12 @@ const CARD_CSS = `
     color: rgb(var(--rgb));
   }
   .xp-ic svg { filter: drop-shadow(0 0 5px rgba(var(--rgb),0.60)); }
-  .xp-t { font-size: clamp(10px,0.95vw,13px); font-weight: 700; color: ${TEXT}; line-height: 1.3; }
+  .xp-t { font-size: clamp(12px,0.95vw,13px); font-weight: 700; color: ${TEXT}; line-height: 1.3; }
   .xp-d {
-    font-size: clamp(9px,0.78vw,11px); color: ${TEXT_M}; line-height: 1.4;
+    font-size: 12px; color: ${TEXT_M}; line-height: 1.4;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
-  .xp-go { display: flex; align-items: center; gap: 3px; color: rgb(var(--rgb)); font-size: 11px; font-weight: 700; margin-top: auto; }
+  .xp-go { display: flex; align-items: center; gap: 3px; color: rgb(var(--rgb)); font-size: 12px; font-weight: 700; margin-top: auto; }
 `
 
 export function ExploreCards({ items = EXPLORE_ITEMS, className, style }: {

@@ -279,8 +279,9 @@ export default function Footer() {
                        gap: 6px 12px !important; text-align: center; margin-top: 0 !important; line-height: 1.5; }
           .ft-bottom > div { padding: 0; }
           .ft-bottom-links { justify-content: center !important; gap: 12px !important; flex-wrap: nowrap !important; }
-          .ft-bottom, .ft-bottom .ft-legal { font-size: 11.5px !important; }
-          .ft-bottom > div:first-child { font-size: 11.5px !important; }
+          /* 12px: Lighthouse legible-font-size counts 12px as the floor (Nov 2026) */
+          .ft-bottom, .ft-bottom .ft-legal { font-size: 12px !important; }
+          .ft-bottom > div:first-child { font-size: 12px !important; }
           /* متنِ کاملِ کپی‌رایت در موبایل هم (خواستِ مالک)؛ در خطِ خودش، زیرِ لینک‌های حقوقی */
           .ft-bottom > div:first-child { order: 2; flex-basis: 100%; white-space: normal !important; }
           .ft-bottom-links { order: 1; }
