@@ -43,7 +43,8 @@ type SP = Promise<{ s?: string; q?: string; d?: string }>
 export async function generateMetadata({ searchParams }: { searchParams: SP }): Promise<Metadata> {
   const { s, q } = await searchParams
   const sec = sectionOf(s ?? null)
-  const title = q ? `جست‌وجو: ${q}` : sec ? `${sec.label} — اخبار` : 'اخبار بیلیارد هاب'
+  /* SEO: keyword first (اخبار بیلیارد/اسنوکر), brand once at the end; the visible H1 is unchanged */
+  const title = q ? `جست‌وجو: ${q}` : sec ? `${sec.label} — اخبار` : 'اخبار بیلیارد و اسنوکر'
   const description = q
     ? `نتایج جست‌وجوی «${q}» در اخبار بیلیارد هاب`
     : sec?.blurb ?? 'اتاق خبر بیلیارد هاب: اسنوکر، پول، کاروم، مسابقات، بازیکنان و صنعت بیلیارد'
