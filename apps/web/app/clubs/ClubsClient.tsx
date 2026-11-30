@@ -22,15 +22,19 @@ import { faDistance } from '../../lib/clubs/distance';
 import { makeMatcher } from '@/lib/search/filter'
 import { ListSearch } from '@/components/ui/ListSearch'
 
+/* `ink` is the text shade of the same hue: the bright `color` on its own 6%
+   tint measured 2.3:1 (green) and 3.7:1 (blue) in Lighthouse, Nov 2026.
+   `color` still drives the tint and border, so the chips look the same. */
 const TABLE_TYPES = [
-  { key:'snookerTables',    label:'اسنوکر',     color:'#30C55A' },
-  { key:'pocketTables',     label:'پاکت',        color:'#3b82f6' },
-  { key:'highballTables',   label:'هی‌بال',      color:'#8b5cf6' },
-  { key:'vipSnookerTables', label:'VIP',         color:'#f59e0b' },
+  { key:'snookerTables',    label:'اسنوکر',     color:'#30C55A', ink:'#15803d' },
+  { key:'pocketTables',     label:'پاکت',        color:'#3b82f6', ink:'#1d4ed8' },
+  { key:'highballTables',   label:'هی‌بال',      color:'#8b5cf6', ink:'#6d28d9' },
+  { key:'vipSnookerTables', label:'VIP',         color:'#f59e0b', ink:'#b45309' },
 ];
 /* رنگِ چیپِ هر نوع — از خودِ TABLE_TYPES، تا دو فهرستِ رنگ از هم جدا نشوند */
-const kindColor = (kind: string): string =>
-  TABLE_TYPES.find(t => t.key === `${kind}Tables`)?.color ?? '#999';
+const kindType = (kind: string) => TABLE_TYPES.find(t => t.key === `${kind}Tables`);
+const kindColor = (kind: string): string => kindType(kind)?.color ?? '#999';
+const kindInk = (kind: string): string => kindType(kind)?.ink ?? '#555';
 /* خواندنِ ستونِ عددی/بولیِ باشگاه با نامِ رشته‌ای — جای `(club as any)[key]` */
 const num = (c: Club, key: string): number =>
   Number((c as unknown as Record<string, unknown>)[key]) || 0;
@@ -90,7 +94,7 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
      همان باشگاه را «۳ اسنوکر» می‌گفت. */
   const sum = tableSummary(club);
   const activeTables = TABLE_KINDS
-    .map(k => ({ key: k.key, label: k.label, n: sum[k.key], color: kindColor(k.key) }))
+    .map(k => ({ key: k.key, label: k.label, n: sum[k.key], color: kindColor(k.key), ink: kindInk(k.key) }))
     .filter(t => t.n > 0);
 
   /* نشان مسابقه از مسابقات واقعی همین باشگاه می‌آید — نه از آرایه‌ی
@@ -120,7 +124,7 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
       >
         {/* thumbnail */}
         <div className="lc-list-img" style={{ flexShrink: 0, position: 'relative', overflow: 'hidden' }}>
-          <img loading={idx < 2 ? 'eager' : 'lazy'} fetchPriority={idx === 0 ? 'high' : undefined} decoding="async" src={img} alt={club.name} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(0.75)' }}
+          <img loading={idx < 4 ? 'eager' : 'lazy'} fetchPriority={idx < 2 ? 'high' : undefined} decoding="async" src={img} alt={club.name} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(0.75)' }}
             onError={onImgError} />
           {/* تیک تأیید این‌جا نیست — کنار نام است. روی گوشه‌ی عکس،
               معلوم نبود به چه چیزی تعلق دارد. */}
@@ -146,10 +150,10 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
         {/* content */}
         <div className="lc-list-body" style={{ flex: 1, padding: '16px 18px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', maxWidth: '100%' }}>
-            {/* تیک بیرون h3 است: نام بلند با ellipsis بریده می‌شود و
-                تیک داخل h3 هم با آن حذف می‌شد. */}
+            {/* تیک بیرون h2 است: نام بلند با ellipsis بریده می‌شود و
+                تیک داخل h2 هم با آن حذف می‌شد. */}
             <div style={{ display: 'flex', alignItems: 'center', gap: 4, minWidth: 0 }}>
-              <h3 className="lc-title" style={{ fontSize: 16, fontWeight: 800, color: '#111111', margin: 0, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{club.name}</h3>
+              <h2 className="lc-title" style={{ fontSize: 16, fontWeight: 800, color: '#111111', margin: 0, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{club.name}</h2>
               {club.isVerified && <VerifiedBadge title="باشگاه تأیید شده" style={{ marginInlineStart: 0 }} />}
             </div>
             {club.rating && (
@@ -169,7 +173,7 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
           )}
           <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', alignItems: 'center' }}>
             {activeTables.slice(0, 3).map(t => (
-              <span key={t.key} style={{ fontSize: 12, color: t.color, background: `${t.color}12`, border: `1px solid ${t.color}22`, borderRadius: 20, padding: '2px 8px', fontWeight: 700 }}>
+              <span key={t.key} style={{ fontSize: 12, color: t.ink, background: `${t.color}12`, border: `1px solid ${t.color}22`, borderRadius: 20, padding: '2px 8px', fontWeight: 700 }}>
                 {toFa(t.n)} {t.label}
               </span>
             ))}
@@ -211,9 +215,9 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
       >
         {/* image */}
         <div className="lc-media" style={{ position: 'relative', overflow: 'hidden', flexShrink: 0 }}>
-          {/* دو کارتِ اول بالای خطِ اول‌اند و عکسِ اولی بزرگ‌ترین تصویرِ صفحه (LCP) —
-              تنبل نباشند (Lighthouse: ۲٫۷ ثانیه تأخیرِ شروعِ بارگذاری) */}
-          <img loading={idx < 2 ? 'eager' : 'lazy'} fetchPriority={idx === 0 ? 'high' : undefined} decoding="async" src={img} alt={club.name}
+          {/* The first four cards sit above the fold. Two were not enough: on the live
+              list the LCP was the third card, still lazy (Lighthouse, Nov 2026). */}
+          <img loading={idx < 4 ? 'eager' : 'lazy'} fetchPriority={idx < 2 ? 'high' : undefined} decoding="async" src={img} alt={club.name}
             style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(0.80)', transition: 'transform 400ms cubic-bezier(0.25,0.46,0.45,0.94)', transform: hov ? 'scale(1.06)' : 'scale(1.00)', willChange: 'transform' }}
             onError={onImgError} />
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, transparent 40%, rgba(6,13,10,0.88) 100%)' }} />
@@ -272,11 +276,11 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
         {/* body */}
         <div className="lc-body" style={{ padding: '16px 18px 0', flex: 1, display: 'flex', flexDirection: 'column', gap: 8 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-            {/* این عنوان می‌پیچد، پس تیک داخل h3 می‌آید تا دنبال
+            {/* این عنوان می‌پیچد، پس تیک داخل h2 می‌آید تا دنبال
                 آخرین کلمه بماند و تنها به خط بعد نیفتد. */}
-            <h3 className="lc-title" style={{ fontSize: 16, fontWeight: 800, color: '#111111', margin: 0, lineHeight: 1.35 }}>
+            <h2 className="lc-title" style={{ fontSize: 16, fontWeight: 800, color: '#111111', margin: 0, lineHeight: 1.35 }}>
               {club.name}{club.isVerified && <VerifiedBadge title="باشگاه تأیید شده" />}
-            </h3>
+            </h2>
             {club.rating && (
               <div style={{ display: 'flex', alignItems: 'center', gap: 2, flexShrink: 0 }}>
                 <Star size={10} style={{ color: '#f59e0b', fill: '#f59e0b' }} />
@@ -292,7 +296,7 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
           {/* table type pills */}
           <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
             {activeTables.slice(0, 3).map(t => (
-              <span key={t.key} style={{ fontSize: 12, color: t.color, background: `${t.color}10`, border: `1px solid ${t.color}22`, borderRadius: 20, padding: '2px 8px', fontWeight: 700 }}>
+              <span key={t.key} style={{ fontSize: 12, color: t.ink, background: `${t.color}10`, border: `1px solid ${t.color}22`, borderRadius: 20, padding: '2px 8px', fontWeight: 700 }}>
                 {toFa(t.n)} {t.label}
               </span>
             ))}
@@ -321,11 +325,11 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
         <div style={{ padding: '10px 18px 16px', marginTop: 'auto' }}>
           <div style={{ height: 1, background: 'rgba(0,0,0,0.06)', marginBottom: 10 }} />
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-            <span style={{ fontSize: 13, color: 'rgba(0,0,0,0.38)', display: 'flex', alignItems: 'center', gap: 3 }}>
+            <span style={{ fontSize: 13, color: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', gap: 3 }}>
               <Users size={10} />{toFa(club.memberCount ?? 0)} عضو
             </span>
             {club.distance !== undefined && (
-              <span style={{ fontSize: 13, color: '#A07840', display: 'flex', alignItems: 'center', gap: 3 }}><MapPin size={10} />{faDistance(club.distance)}</span>
+              <span style={{ fontSize: 13, color: '#8F6531', display: 'flex', alignItems: 'center', gap: 3 }}><MapPin size={10} />{faDistance(club.distance)}</span>
             )}
           </div>
         </div>
@@ -627,7 +631,7 @@ export function ClubsClient({ initialClubs }: { initialClubs: Club[] | null }) {
                 <button type="button" onClick={getLocation}
                   style={{ width: '100%', fontFamily: 'inherit', fontWeight: 400, textAlign: 'start', marginTop: 8, display: 'flex', alignItems: 'center', gap: 8, padding: '7px 12px', background: 'rgba(199,166,106,0.06)', border: '1px solid rgba(199,166,106,0.18)', borderRadius: 10, cursor: 'pointer' }}>
                   <Navigation size={12} color="#C7A66A" />
-                  <span style={{ fontSize: 13, color: '#A07840' }}>برای نمایش نزدیک‌ترین باشگاه‌ها، مکان‌یابی را فعال کنید</span>
+                  <span style={{ fontSize: 13, color: '#8F6531' }}>برای نمایش نزدیک‌ترین باشگاه‌ها، مکان‌یابی را فعال کنید</span>
                 </button>
               )
             )}

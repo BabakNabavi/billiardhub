@@ -26,7 +26,9 @@ const ENAMAD_HTML =
 
 export default function EnamadSeal() {
   return (
-    <div className="bh-enamad" aria-label="نماد اعتماد الکترونیکی">
+    /* role="group": aria-label on a plain div is not allowed (Lighthouse
+       aria-prohibited-attr). The wrapper is ours; ENAMAD_HTML stays untouched. */
+    <div className="bh-enamad" role="group" aria-label="نماد اعتماد الکترونیکی">
       {/* اندازه فقط روی *ظرف* مهار می‌شود، نه روی خود تصویر — تا کد
           اینماد دست‌نخورده بماند. `max-width` تنها چیزی است که لازم
           است تا روی صفحه‌ی ۳۲۰ پیکسلی سرریز نکند. */}

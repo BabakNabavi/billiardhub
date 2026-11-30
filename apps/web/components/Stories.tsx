@@ -855,7 +855,7 @@ export default function Stories() {
                 <div className="st-inner" style={{ background: `linear-gradient(135deg,${g.roleColor}28,${g.roleColor}0E)`, padding: 0 }}>
                   <Avatar
                     src={avatarOf(g)}
-                    alt={g.userName}
+                    alt=""
                     size={63}
                     background="transparent"
                     iconColor={isSeen ? 'rgba(255,255,255,0.45)' : 'rgba(255,255,255,0.88)'}

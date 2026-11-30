@@ -13,7 +13,8 @@ const GOLD_D  = '#8F6531'
 /* page colors (light theme) */
 /* رنگ پایه‌ی صفحه از کلاس مشترک lq-stage می‌آید */
 const TEXT    = '#111110'
-const TEXT_S  = 'rgba(17,17,16,0.52)'
+/* 0.52 measured 3.9:1 on the card (Lighthouse contrast, Nov 2026); 0.64 passes 4.5:1 */
+const TEXT_S  = 'rgba(17,17,16,0.64)'
 const TEXT_M  = 'rgba(17,17,16,0.28)'
 
 /* ── چرا بدونِ واژه‌ی نقش و با خطِ عمودی ──
@@ -56,8 +57,8 @@ const COACHES: Coach[] = []
    پیش‌تر این‌جا حلقه‌ی رنگی استوری بود که رسانه‌اش عکس پروفایل خود
    مربی می‌شد: «استوری»ای که کسی منتشرش نکرده بود و هرگز هم منقضی
    نمی‌شد. برای مربی اصلا سیستم استوری وجود ندارد. */
-function CoachAvatar({ coach, size }: { coach: Coach; size: string }) {
-  return <RoleAvatar kind="coach" photo={coach.photo} name={coach.name} size={size} />
+function CoachAvatar({ coach, size, priority }: { coach: Coach; size: string; priority?: boolean }) {
+  return <RoleAvatar kind="coach" photo={coach.photo} name={coach.name} size={size} priority={priority} />
 }
 
 /* ── Coach card — grid + list ── */
@@ -76,11 +77,11 @@ function CoachCard({ coach, view, idx }: { coach: Coach; view: 'grid' | 'list'; 
         animation:`fadeUp .34s ${(idx * 0.04).toFixed(2)}s ease both`,
       }}>
         <div style={{ position:'relative', zIndex:2 }}>
-          <CoachAvatar coach={coach} size="58px"/>
+          <CoachAvatar coach={coach} size="58px" priority={idx < 4}/>
         </div>
         <div style={{ flex:1, minWidth:0 }}>
           <div style={{ display:'flex', alignItems:'center', gap:5, marginBottom:2, minWidth:0 }}>
-            <h3 style={{ fontSize:15, fontWeight:800, color:TEXT, lineHeight:1.2, letterSpacing:'-0.02em', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>{coach.name}</h3>
+            <h2 style={{ fontSize:15, fontWeight:800, color:TEXT, lineHeight:1.2, letterSpacing:'-0.02em', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>{coach.name}</h2>
             {coach.verified && <VerifiedBadge title="مربی تأیید شده" style={{ marginInlineStart: 0 }} />}
           </div>
           <p style={{ fontSize:12, color:TEXT_S, marginBottom:5 }}>{specText}</p>
@@ -116,12 +117,12 @@ function CoachCard({ coach, view, idx }: { coach: Coach; view: 'grid' | 'list'; 
       </div>
       {/* avatar */}
       <div style={{ display:'flex', justifyContent:'center', marginTop:'-31%', position:'relative', zIndex:2 }}>
-        <CoachAvatar coach={coach} size="58%"/>
+        <CoachAvatar coach={coach} size="58%" priority={idx < 4}/>
       </div>
       {/* body */}
       <div style={{ padding:'12px 14px 18px', flex:1, display:'flex', flexDirection:'column', alignItems:'center', textAlign:'center' }}>
         <div style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:5, marginBottom:4 }}>
-          <h3 style={{ fontSize:16, fontWeight:800, color:TEXT, lineHeight:1.2, letterSpacing:'-0.02em' }}>{coach.name}</h3>
+          <h2 style={{ fontSize:16, fontWeight:800, color:TEXT, lineHeight:1.2, letterSpacing:'-0.02em' }}>{coach.name}</h2>
           {coach.verified && <VerifiedBadge title="مربی تأیید شده" style={{ marginInlineStart: 0 }} />}
         </div>
         <p style={{ fontSize:12.5, color:TEXT_S, lineHeight:1.35, marginBottom:9, minHeight:'2.7em', display:'-webkit-box', WebkitLineClamp:2, WebkitBoxOrient:'vertical', overflow:'hidden' }}>{specText}</p>
@@ -395,7 +396,7 @@ export function CoachesClient({ initialProfiles }: { initialProfiles: RemoteProf
               </div>
             )
           ) : (
-            <div style={{ textAlign:'center', padding:'60px 0', color:TEXT_M, fontSize:14 }}>
+            <div style={{ textAlign:'center', padding:'60px 0', color:TEXT_S, fontSize:14 }}>
               {loadFailed ? 'فهرست بارگذاری نشد — اتصال اینترنت را بررسی کنید و صفحه را دوباره باز کنید' : 'هیچ مربی با این فیلتر پیدا نشد'}
             </div>
           )}

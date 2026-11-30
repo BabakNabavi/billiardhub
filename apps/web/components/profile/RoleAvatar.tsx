@@ -13,15 +13,22 @@
    ───────────────────────────────────────────────────────────── */
 
 import RoleGlyph, { type RoleGlyphKind } from './RoleGlyph'
+import { thumbUrl } from '../../lib/media/thumb'
 
 const GOLD_D = '#8F6531'
 
-export default function RoleAvatar({ kind, photo, name, size }: {
+/* The grid avatar is 58% of a card (about 175px at most); 360 covers 2x
+   screens. Lighthouse (Nov 2026): the raw upload took 5.4s on /coaches. */
+const AVATAR_W = 360
+
+export default function RoleAvatar({ kind, photo, name, size, priority = false }: {
   kind: RoleGlyphKind
   /** نبودنش یعنی نشان نقش نشان داده شود */
   photo?: string
   name: string
   size: string
+  /** First cards of a list hold the largest image on the page (LCP): not lazy */
+  priority?: boolean
 }) {
   return (
     <div
@@ -33,7 +40,8 @@ export default function RoleAvatar({ kind, photo, name, size }: {
         border: '2.5px solid #FFFFFF', background: '#E7ECF1',
         display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         {photo ? (
-          <img loading="lazy" decoding="async" src={photo} alt={name}
+          <img loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined}
+            decoding="async" src={thumbUrl(photo, AVATAR_W)} alt={name}
             style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         ) : (
           <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center',

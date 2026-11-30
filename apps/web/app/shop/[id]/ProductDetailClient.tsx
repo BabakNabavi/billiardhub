@@ -26,8 +26,10 @@ import { adIdFromParam, adPath } from '../../../lib/market/ad-url'
 const GOLD  = '#C7A66A'
 const GOLDD = '#8F6531'
 const TEXT  = '#1C1C1A'
-const TSEC  = 'rgba(28,28,26,0.56)'
-const TMUT  = 'rgba(28,28,26,0.34)'
+/* 0.56 / 0.34 measured 3.8:1 and 2.1:1 on the page background (Lighthouse,
+   Nov 2026). Both are text-only tokens here; these pass 4.5:1 on #F5F5F3. */
+const TSEC  = 'rgba(28,28,26,0.70)'
+const TMUT  = 'rgba(28,28,26,0.62)'
 const HAIR  = 'rgba(28,28,26,0.10)'
 
 const toFa  = (v: string | number) => String(v).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[+d] ?? d)
@@ -396,7 +398,7 @@ export function ProductDetailClient({ initialAd }: { initialAd: Record<string, u
         <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 clamp(14px,3vw,28px)', height: 58, display: 'flex', alignItems: 'center', gap: 14 }}>
           <Link href="/shop" style={{ display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none', flexShrink: 0 }}>
             <div style={{ width: 32, height: 32, borderRadius: 8, overflow: 'hidden' }}>
-              <img loading="lazy" decoding="async" src="/images/Logo/bh-tile-256-v13.webp" alt="بیلیارد بازار" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <img loading="lazy" decoding="async" src="/images/Logo/bh-tile-256-v13.webp" alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             </div>
             <span style={{ fontSize: 14, fontWeight: 800, color: TEXT }}>بیلیارد بازار</span>
           </Link>
@@ -656,7 +658,8 @@ export function ProductDetailClient({ initialAd }: { initialAd: Record<string, u
                           fontSize: 12.5, fontWeight: on ? 800 : 600, padding: '7px 14px', borderRadius: 999,
                           background: on ? t.bg : 'rgba(28,28,26,0.03)',
                           border: `1px solid ${on ? t.bd : 'rgba(28,28,26,0.08)'}`,
-                          color: on ? t.fg : 'rgba(28,28,26,0.32)',
+                          /* off chips stay readable (0.32 was 2:1); weight, tint and border mark the active one */
+                          color: on ? t.fg : TMUT,
                         }}>
                           {c.label}
                         </span>
