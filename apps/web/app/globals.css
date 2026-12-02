@@ -1933,6 +1933,19 @@ select:disabled { opacity: 0.55; cursor: not-allowed; }
 }
 .open-badge-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: #ef4444; box-shadow: 0 0 5px rgba(239,68,68,0.8); }
 .open-badge[data-open] .open-badge-dot { background: #30C55A; box-shadow: 0 0 5px rgba(48,197,90,0.8); }
+/* چشمک — همان که کارتِ صفحه‌ی اصلی داشت؛ حالا هر دو کارت (خواستِ مالک، آذرِ ۱۴۰۵) */
+@keyframes open-badge-blink { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .25; transform: scale(.55); } }
+.open-badge-dot { animation: open-badge-blink 3.5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .open-badge-dot { animation: none; } }
+
+/* ── نام و برچسبِ میزِ کارتِ باشگاه — عیناً اندازه و وزنِ کارتِ صفحه‌ی اصلی (HomeClient) ──
+   دسکتاپ: نام ۱۴px/۶۰۰، برچسب ۱۱px/۶۰۰. موبایل: نام ۱۶٫۵px/۶۰۰، برچسب ۱۰px/۷۰۰ با پدینگِ کمتر. */
+.club-name { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; color: #1a1a1a; }
+.club-pill { font-size: 11px; font-weight: 600; border-radius: 20px; padding: 2px 8px; white-space: nowrap; }
+@media (max-width: 600px) {
+  .club-name { font-size: 16.5px; }
+  .club-pill { font-size: 10px; font-weight: 700; padding: 1px 6px; }
+}
 .lc-list-img { width: 176px !important; }
 .lc-list-body { text-align: start; align-items: stretch !important; justify-content: center; }
 @media (max-width: 600px) {

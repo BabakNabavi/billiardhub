@@ -179,7 +179,7 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
           )}
           <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', alignItems: 'center' }}>
             {activeTables.slice(0, 3).map(t => (
-              <span key={t.key} style={{ fontSize: 11, color: t.ink, background: `${t.color}12`, border: `1px solid ${t.color}22`, borderRadius: 20, padding: '2px 8px', fontWeight: 600 }}>
+              <span key={t.key} className="club-pill" style={{ color: t.ink, background: `${t.color}12`, border: `1px solid ${t.color}22` }}>
                 {toFa(t.n)} {t.label}
               </span>
             ))}
@@ -274,7 +274,7 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, flexWrap: 'wrap' }}>
             {/* این عنوان می‌پیچد، پس تیک داخل h2 می‌آید تا دنبال
                 آخرین کلمه بماند و تنها به خط بعد نیفتد. */}
-            <h2 className="lc-title" style={{ fontSize: 16, fontWeight: 800, color: '#111111', margin: 0, lineHeight: 1.35 }}>
+            <h2 className="club-name">
               {club.name}{club.isVerified && <VerifiedBadge title="باشگاه تأیید شده" />}
             </h2>
             {club.rating && (
@@ -289,10 +289,10 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
             {club.description}
           </div>
 
-          {/* table type pills — اندازه‌ی برچسبِ کارتِ باشگاهِ صفحه‌ی اصلی: ۱۱px و وزنِ ۶۰۰ (خواستِ مالک، آذرِ ۱۴۰۵) */}
+          {/* table type pills — اندازه‌ی برچسبِ کارتِ باشگاهِ صفحه‌ی اصلی (.club-pill): دسکتاپ ۱۱px/۶۰۰، موبایل ۱۰px/۷۰۰ (خواستِ مالک، آذرِ ۱۴۰۵) */}
           <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', justifyContent: 'center' }}>
             {activeTables.slice(0, 3).map(t => (
-              <span key={t.key} style={{ fontSize: 11, color: t.ink, background: `${t.color}10`, border: `1px solid ${t.color}22`, borderRadius: 20, padding: '2px 8px', fontWeight: 600 }}>
+              <span key={t.key} className="club-pill" style={{ color: t.ink, background: `${t.color}10`, border: `1px solid ${t.color}22` }}>
                 {toFa(t.n)} {t.label}
               </span>
             ))}

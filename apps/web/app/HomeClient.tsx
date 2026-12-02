@@ -381,7 +381,7 @@ function ClubCard({ club, h = '360px', featured = false }: { club: RealClub; h?:
             {/* باز/بسته — کلاسِ مشترکِ open-badge (globals.css)، همان کارتِ صفحه‌ی باشگاه‌ها */}
             {isOpen !== null && (
               <span className="club-open-btn open-badge" data-open={isOpen ? '1' : undefined}>
-                <span className="open-dot open-badge-dot" aria-hidden />
+                <span className="open-badge-dot" aria-hidden />
                 <span>{isOpen ? 'باز' : 'بسته'}</span>
               </span>
             )}
@@ -1374,8 +1374,7 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
           white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
         }
         @media(max-width:600px){ .club-city-pill { font-size:11px; padding:4px 8px; } }
-        @keyframes open-dot-blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.25;transform:scale(0.55)} }
-        .open-dot { animation:open-dot-blink 3.5s ease-in-out infinite; }
+        /* چشمکِ چراغِ باز/بسته به globals.css رفت (.open-badge-dot) تا صفحه‌ی باشگاه‌ها هم بگیرد */
         @media(max-width:600px){
           .club-desk-panel { display:none !important; }
           .club-mob-panel  { display:flex !important; }
