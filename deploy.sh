@@ -133,6 +133,9 @@ set -e
 set -o pipefail
 cd /opt/billiardhub
 cp apps/web/.env.local /tmp/.env.keep          # env سرور نباید گم شود
+# اثرِ انگشتِ کدی که رله *همین حالا اجرا می‌کند* (نه کدِ روی دیسک) — دیپلویی که به‌خاطرِ پخشِ
+# زنده ری‌استارت را رد کرد، کدِ تازه را روی دیسک گذاشته؛ مقایسه با دیسک آن را برای همیشه گم می‌کرد
+RELAY_OLD=$(cat /opt/billiardhub/.relay-running-sha 2>/dev/null) || true
 tar -xzf /tmp/bh-deploy.tgz && rm /tmp/bh-deploy.tgz
 mv /tmp/.env.keep apps/web/.env.local && chmod 600 apps/web/.env.local
 
@@ -180,7 +183,11 @@ else
 fi
 rm -f /tmp/bh-manifest.txt /tmp/bh-manifest.clean /tmp/bh-have.txt /tmp/bh-stale.txt
 
-npm install --no-audit --no-fund --silent
+# ── اولویتِ پایین برای نصب و بیلد (آذرِ ۱۴۰۵، با تأییدِ مالک) ──
+# سرور ۲ هسته دارد و بیلد هر دو را پر می‌کند؛ با اولویتِ عادی، ffmpegِ پخشِ زنده‌ی
+# در جریان (رله) عقب می‌افتاد و رله پخش را با «backlog» قطع می‌کرد — تستِ واقعیِ
+# مالک ۱۲ آذر. سایتِ در حالِ اجرا و رله جلوتر از بیلد نوبت می‌گیرند.
+nice -n 15 npm install --no-audit --no-fund --silent
 cd apps/web
 
 # ── چرا build در پوشه‌ی جدا ──
@@ -198,7 +205,7 @@ cd apps/web
 date +%Y%m%d-%H%M%S > .build-sha
 
 rm -rf .next-build .next-old
-NEXT_DIST_DIR=.next-build npm run build 2>&1 | tail -3
+NEXT_DIST_DIR=.next-build nice -n 15 npm run build 2>&1 | tail -3
 
 # ── هیچ‌چیز پیش از داشتنِ خروجیِ سالم جابه‌جا نمی‌شود ──
 # با pipefail بالا، بیلدِ شکسته همین‌جا اجرا را تمام می‌کند و `.next`
@@ -214,9 +221,23 @@ fi
 if [ -d .next ]; then mv .next .next-old; fi
 mv .next-build .next
 systemctl restart billiardhub
-# رله‌ی پخش زنده (apps/live-relay) هم کدِ تازه را بگیرد — فقط اگر نصب شده
-# (live-relay-setup.sh). پخشِ از مرورگرِ در جریان چند ثانیه قطع و خودکار تمام می‌شود.
-if systemctl is-enabled billiardhub-relay >/dev/null 2>&1; then systemctl restart billiardhub-relay; fi
+# ── رله‌ی پخش زنده (آذرِ ۱۴۰۵، با تأییدِ مالک) ──
+# تا امروز هر دیپلوی رله را ری‌استارت می‌کرد و پخشِ از مرورگرِ در جریان قطع می‌شد
+# (تستِ مالک ۱۲ آذر: reason=shutdown). حالا فقط وقتی کدِ رله عوض شده، و فقط وقتی
+# هیچ پخشی در جریان نیست. پخش در جریان ⟵ رله ری‌استارت نمی‌شود و پیامش چاپ می‌شود.
+if systemctl is-enabled billiardhub-relay >/dev/null 2>&1; then
+  RELAY_NEW=$(cat ../live-relay/server.mjs ../live-relay/token.mjs ../live-relay/package.json 2>/dev/null | sha256sum | cut -c1-16) || true
+  RELAY_LIVE=$(curl -s --max-time 3 http://127.0.0.1:4100/live-relay/health | grep -o '"live":[0-9]*' | grep -o '[0-9]*$') || true
+  if [ "$RELAY_OLD" = "$RELAY_NEW" ]; then
+    echo "رله‌ی پخش: کدش عوض نشده، ری‌استارت لازم نبود"
+  # فقط با «صفر پخش»ِ قطعی، یا رله‌ای که اصلاً بالا نیست. پاسخ نداد ⟵ ری‌استارت نه (پخش ممکن است در جریان باشد)
+  elif [ "$RELAY_LIVE" = "0" ] || ! systemctl is-active --quiet billiardhub-relay; then
+    systemctl restart billiardhub-relay
+    echo "$RELAY_NEW" > /opt/billiardhub/.relay-running-sha
+  else
+    echo "⚠ رله‌ی پخش: کدِ تازه دارد ولی پخشِ زنده در جریان است (یا وضعیتش معلوم نشد) — ری‌استارت نشد؛ پس از پایانِ پخش دوباره دیپلوی کنید"
+  fi
+fi
 rm -rf .next-old
 sleep 12
 echo "سرویس: $(systemctl is-active billiardhub)"

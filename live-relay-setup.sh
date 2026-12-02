@@ -96,8 +96,8 @@ PrivateTmp=yes
 MemoryMax=1500M
 CPUQuota=${QUOTA}%
 LimitNOFILE=4096
-# سایت اولویت دارد؛ ffmpeg پس از آن
-Nice=5
+# ffmpegِ پخشِ زنده جلوتر از بیلدِ دیپلوی (آذرِ ۱۴۰۵، با تأییدِ مالک؛ روی سرور با drop-in priority.conf)
+Nice=-5
 
 [Install]
 WantedBy=multi-user.target
