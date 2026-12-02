@@ -1,34 +1,31 @@
-import { AboutHero } from '@/components/about/AboutHero'
-import { StoryChapters } from '@/components/about/StoryChapters'
-import { RolesIndex } from '@/components/about/RolesIndex'
-import { PrinciplesPosters } from '@/components/about/PrinciplesPosters'
-import { OwnershipTable } from '@/components/about/OwnershipTable'
-import { ClosingBand } from '@/components/about/ClosingBand'
-import './about.css'
+import { CompanyHero } from '@/components/about/CompanyHero'
+import { CompanyFacts } from '@/components/about/CompanyFacts'
+import { CompanyEcosystem } from '@/components/about/CompanyEcosystem'
+import { CompanyPartner } from '@/components/about/CompanyPartner'
+import { CompanyTrust } from '@/components/about/CompanyTrust'
+import '@/styles/company.css'
+import '@/styles/reveal.css'
 
 /* ─────────────────────────────────────────────────────────────
-   درباره ما — بازطراحیِ چهارم (آبانِ ۱۴۰۵): سینمایی و تعاملی.
+   درباره ما — بازطراحیِ پنجم (آذرِ ۱۴۰۵): صفحه‌ی شرکتی در سطحِ پلتفرم‌های جهانی،
+   برای اسپانسر و شریکِ تجاری (خواستِ مالک).
 
-   جهت: «ورزشیِ ادیتوریال × صحنه‌ی سه‌بعدیِ سینمایی × روایتِ تعاملی».
-   ۱) هیرو: صحنه‌ی زنده‌ی WebGL از میزِ زیرِ چراغ (شیدرِ raymarching، بی کتابخانه)
-      روی عکسِ SSR؛ دوربین با نشانگر و اسکرول حرکت می‌کند
-   ۲) روایت: سه فصل در صحنه‌ی ثابت — قاب‌های پراکنده که با اسکرول یکپارچه می‌شوند (GSAP)
-   ۳) اکوسیستم: فهرستِ هشت دنیا با یک صحنه‌ی تصویرِ ثابت که با هر نام عوض می‌شود
-   ۴) اصول: سه پوستر، واژه‌ی بزرگِ پرشده با عکس، روی صحنه‌ی زغالی
-   ۵) مالکیت: پلاکِ سبزِ دو نشان + جدولِ حقیقت‌ها   ۶) دعوت
-   رنگ: زمینه‌ی روشنِ عاج غالب است؛ دو صحنه‌ی تیره (هیرو، اصول) عمدی‌اند.
-   تصویرها همه تولیدشده‌اند؛ منشأ در components/about/imagery.ts
+   ترتیب، از الگوی About پلتفرم‌های بزرگ (Microsoft، Stripe، Airbnb، Amazon):
+   ۱) هیرو: جمله‌ی مأموریت + کنشِ همکاری   ۲) در یک نگاه: حقیقت‌های تاریخ‌دار
+   ۳) داستان   ۴) هشت بخشِ پلتفرم   ۵) ارزش‌ها   ۶) همکاری با ما (اسپانسر، تبلیغ،
+   تجاری، رسانه)   ۷) اعتماد و شفافیت (مالکیت، اینماد، پرداخت)   ۸) دعوت.
+   نسخه‌ی قبل (صحنه‌ی WebGL و روایتِ GSAP) برداشته شد؛ متن‌های تأییدشده‌اش ماندند.
+   Server Component — بی جاوااسکریپتِ اختصاصی؛ حرکت فقط CSS (styles/reveal.css).
    ───────────────────────────────────────────────────────────── */
 
 export default function AboutPage() {
   return (
-    <div className="ab-page">
-      <AboutHero />
-      <StoryChapters />
-      <RolesIndex />
-      <PrinciplesPosters />
-      <OwnershipTable />
-      <ClosingBand />
+    <div className="co-page">
+      <CompanyHero />
+      <CompanyFacts />
+      <CompanyEcosystem />
+      <CompanyPartner />
+      <CompanyTrust />
     </div>
   )
 }

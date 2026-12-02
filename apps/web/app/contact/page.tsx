@@ -1,18 +1,19 @@
 import Link from 'next/link'
-import type { ReactNode } from 'react'
-import { Mail, Phone, MapPin, ChevronDown, Megaphone, ArrowLeft } from 'lucide-react'
+import { Mail, Phone, MapPin, ChevronDown, ArrowLeft } from 'lucide-react'
 import { ContactForm } from '@/components/contact/ContactForm'
 import { CopyEmailButton } from '@/components/contact/CopyEmailButton'
+import { ContactIntents } from '@/components/contact/ContactIntents'
+import '@/styles/company.css'
 import '@/styles/reveal.css'
 
 /* ─────────────────────────────────────────────────────────────
-   تماس با ما — بازطراحیِ آبانِ ۱۴۰۵.
+   تماس با ما — بازطراحیِ آذرِ ۱۴۰۵ (هم‌خانواده‌ی «درباره ما»، styles/company.css).
 
-   به‌جای هیروی تیره و برچسب‌های انگلیسیِ نسخه‌ی قبل: سربرگِ روشن و
-   جمع‌وجور، سه راهِ مستقیمِ ارتباط در اولین نما، بعد فرم کنارِ پاسخِ
-   پرسش‌های پرتکرار (تا خیلی‌ها اصلاً لازم نباشد بنویسند).
-   صفحه Server Component است؛ فقط فرم و دکمه‌ی کپی کلاینتی‌اند.
-   حرکتِ ورود و ظاهرشدن با اسکرول از styles/reveal.css می‌آید (کلاس‌های ab-).
+   الگوی صفحه‌های Contactِ پلتفرم‌های جهانی (Stripe، Microsoft): اول «چه نیازی
+   دارید؟» با کارت به تفکیکِ مخاطب — همکاری و اسپانسری، پشتیبانی، تبلیغات،
+   رسانه، کسب‌وکارها — بعد راه‌های مستقیم، بعد فرم کنارِ پرسش‌های پرتکرار، و در
+   پایان هویتِ حقوقی. کارتِ موضوع‌دار همان فرمِ این صفحه را با موضوعش پر می‌کند.
+   Server Component؛ فقط فرم، کارت‌ها و دکمه‌ی کپی کلاینتی‌اند.
    ───────────────────────────────────────────────────────────── */
 
 const EMAIL = 'info@billiardhub.net'
@@ -21,10 +22,11 @@ const PHONE_DIAL = '02122859551'
 const ADDRESS = 'تهران، پاسداران، خیابان شهید محمود گل نبی، پلاک ۳۶'
 const MAP_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`
 
+const LINK = 'font-bold text-gold-text underline-offset-4 hover:underline'
 const FAQ = [
   {
     q: 'پاسخ پیام من کجا می‌آید؟',
-    a: <>هر پیام یک تیکت می‌سازد؛ اگر هنگام ارسال وارد حساب باشید پاسخ در بخش <Link href="/support" className="font-bold text-gold-text underline-offset-4 hover:underline">تیکت‌های من</Link> ثبت می‌شود و در غیر این صورت از راه ایمیل یا شماره‌ای که نوشته‌اید پیگیری می‌شود</>,
+    a: <>هر پیام یک تیکت می‌سازد؛ اگر هنگام ارسال وارد حساب باشید پاسخ در بخش <Link href="/support" className={LINK}>تیکت‌های من</Link> ثبت می‌شود و در غیر این صورت از راه ایمیل یا شماره‌ای که نوشته‌اید پیگیری می‌شود</>,
   },
   {
     q: 'کد پستی یا اطلاعات بانکی‌ام قفل شده، چطور تغییرش بدهم؟',
@@ -32,77 +34,76 @@ const FAQ = [
   },
   {
     q: 'برای تبلیغات در سایت با چه کسی صحبت کنم؟',
-    a: <>جایگاه‌های تبلیغاتی و تعرفه‌ها در صفحه <Link href="/advertise" className="font-bold text-gold-text underline-offset-4 hover:underline">تبلیغات</Link> است و درخواست از همان‌جا ثبت می‌شود</>,
+    a: <>جایگاه‌های تبلیغاتی و تعرفه‌ها در صفحه <Link href="/advertise" className={LINK}>تبلیغات</Link> است و درخواست از همان‌جا ثبت می‌شود</>,
   },
   {
     q: 'چطور باشگاه یا پروفایل حرفه‌ای‌ام را ثبت کنم؟',
-    a: <><Link href="/register" className="font-bold text-gold-text underline-offset-4 hover:underline">حساب بسازید</Link> و از داشبورد، پروفایل باشگاه، مربی، داور یا فروشگاه خود را بسازید تا بعد از بررسی منتشر شود</>,
+    a: <><Link href="/register" className={LINK}>حساب بسازید</Link> و از داشبورد، پروفایل باشگاه، مربی، داور یا فروشگاه خود را بسازید تا بعد از بررسی منتشر شود</>,
   },
 ]
 
-const WRAP = 'mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8'
-const CARD = 'flex flex-col gap-4 rounded-panel bg-surface p-6 shadow-e1'
-const LINK = 'inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-body font-bold text-gold-text transition-colors duration-base hover:bg-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep'
-
-function ChannelIcon({ children }: { children: ReactNode }) {
-  return <span aria-hidden className="flex h-12 w-12 items-center justify-center rounded-card bg-gold/[.12] text-gold-text">{children}</span>
-}
-
 export default function ContactPage() {
   return (
-    <div className="overflow-x-clip bg-paper text-ink">
-      {/* ═══ سربرگ + سه راهِ ارتباط ═══ */}
-      <section className={`${WRAP} pb-12 pt-8 lg:pb-16 lg:pt-16`}>
-        <div className="ab-in flex max-w-3xl flex-col gap-4">
-          <p className="text-body font-bold text-gold-text">تماس با ما</p>
-          <h1 className="text-display">
-            با ما در ارتباط باشید
-            <span className="block text-ink-2">هر پیام به دست تیم ما می‌رسد</span>
-          </h1>
+    <div className="co-page">
+      {/* ═══ سربرگ + تماس به تفکیکِ نیاز ═══ */}
+      <section className="co-hero" aria-labelledby="co-contact-h">
+        <div className="co-wrap">
+          <div className="co-head ab-in">
+            <p className="co-eyebrow">تماس با ما</p>
+            <h1 id="co-contact-h" className="co-h1">چطور می‌توانیم کمک کنیم؟</h1>
+            <p className="co-lead">موضوع خود را انتخاب کنید تا درخواستتان با موضوع درست ثبت و سریع‌تر پیگیری شود</p>
+          </div>
+          <ContactIntents />
         </div>
+      </section>
 
-        <ul className="mt-8 grid gap-4 md:grid-cols-3 lg:mt-12">
-          <li className={`ab-reveal ${CARD}`}>
-            <ChannelIcon><Mail size={24} /></ChannelIcon>
-            <div className="flex flex-col gap-1">
-              <h2 className="text-section">ایمیل</h2>
-              <a href={`mailto:${EMAIL}`} dir="ltr" className="self-start rounded-field text-body text-ink-2 underline-offset-4 hover:text-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep">{EMAIL}</a>
+      {/* ═══ راه‌های مستقیم ═══ */}
+      <section className="co-wrap" aria-labelledby="co-channels-h">
+        <h2 id="co-channels-h" className="co-h3 mb-4">راه‌های مستقیم ارتباط</h2>
+        <ul className="co-channels" role="list">
+          <li className="co-channel ab-reveal">
+            <span className="co-value-ic" aria-hidden><Mail size={22} /></span>
+            <div className="co-channel-body">
+              <span className="co-text">ایمیل</span>
+              <a href={`mailto:${EMAIL}`} dir="ltr" className="co-channel-v self-start">{EMAIL}</a>
+              <div className="-ms-3"><CopyEmailButton email={EMAIL} /></div>
             </div>
-            <div className="-ms-3 mt-auto"><CopyEmailButton email={EMAIL} /></div>
           </li>
-          <li className={`ab-reveal ${CARD}`}>
-            <ChannelIcon><Phone size={24} /></ChannelIcon>
-            <div className="flex flex-col gap-1">
-              <h2 className="text-section">تلفن</h2>
-              <span dir="ltr" className="self-start text-body text-ink-2">{PHONE}</span>
+          <li className="co-channel ab-reveal">
+            <span className="co-value-ic" aria-hidden><Phone size={22} /></span>
+            <div className="co-channel-body">
+              <span className="co-text">تلفن</span>
+              <a href={`tel:${PHONE_DIAL}`} dir="ltr" className="co-channel-v self-start">{PHONE}</a>
+              <a href={`tel:${PHONE_DIAL}`} className="co-link self-start">تماس مستقیم</a>
             </div>
-            <a href={`tel:${PHONE_DIAL}`} className={`${LINK} -ms-3 mt-auto self-start`}>تماس مستقیم</a>
           </li>
-          <li className={`ab-reveal ${CARD}`}>
-            <ChannelIcon><MapPin size={24} /></ChannelIcon>
-            <div className="flex flex-col gap-1">
-              <h2 className="text-section">دفتر</h2>
-              <address className="text-body not-italic text-ink-2">{ADDRESS}</address>
+          <li className="co-channel ab-reveal">
+            <span className="co-value-ic" aria-hidden><MapPin size={22} /></span>
+            <div className="co-channel-body">
+              <span className="co-text">دفتر مرکزی</span>
+              <address className="co-channel-v not-italic">{ADDRESS}</address>
+              <a href={MAP_URL} target="_blank" rel="noopener noreferrer" className="co-link self-start">
+                مسیریابی در نقشه<span className="sr-only"> (در پنجره جدید)</span>
+              </a>
             </div>
-            <a href={MAP_URL} target="_blank" rel="noopener noreferrer" className={`${LINK} -ms-3 mt-auto self-start`}>مسیریابی در نقشه<span className="sr-only"> (در پنجره جدید)</span></a>
           </li>
         </ul>
       </section>
 
       {/* ═══ فرم + پرسش‌های پرتکرار ═══ */}
-      <section className="bg-mist py-12 lg:py-24">
-        <div className={`${WRAP} grid gap-8 lg:grid-cols-12 lg:gap-12`}>
+      <section id="form" className="co-section scroll-mt-24" aria-labelledby="co-form-h">
+        <div className="co-wrap grid gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="ab-reveal rounded-hero bg-surface p-6 shadow-e2 sm:p-8 lg:col-span-7 lg:p-12">
-            <h2 className="text-display">پیام بگذارید</h2>
-            <p className="mb-8 mt-2 text-body text-ink-2">برای دیدن پاسخ در تیکت‌های من، پیش از ارسال وارد حساب شوید</p>
+            <h2 id="co-form-h" className="co-h2">پیام بگذارید</h2>
+            <p className="co-text mb-8 mt-2">برای دیدن پاسخ در تیکت‌های من، پیش از ارسال وارد حساب شوید</p>
             <ContactForm />
           </div>
 
           <aside className="flex flex-col gap-6 lg:col-span-5" aria-labelledby="ct-faq">
-            <h2 id="ct-faq" className="ab-reveal text-section">پیش از نوشتن، شاید جوابتان اینجا باشد</h2>
+            <h2 id="ct-faq" className="co-h3 ab-reveal">پیش از نوشتن، شاید جوابتان اینجا باشد</h2>
             <div className="flex flex-col gap-3">
               {FAQ.map(item => (
-                <details key={item.q} className="ab-reveal group rounded-panel bg-surface shadow-e0 open:shadow-e1">
+                <details key={item.q} className="ab-reveal group rounded-panel border border-line/10 bg-surface open:shadow-e1">
                   <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-panel px-6 py-4 text-body font-bold text-ink transition-colors duration-base hover:bg-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep [&::-webkit-details-marker]:hidden">
                     {item.q}
                     <ChevronDown size={18} aria-hidden className="shrink-0 text-ink-2 transition-transform duration-base group-open:rotate-180" />
@@ -111,24 +112,18 @@ export default function ContactPage() {
                 </details>
               ))}
             </div>
-
-            <div className="ab-reveal mt-2">
-            <Link href="/advertise" prefetch={false}
-              className="ab-card group flex items-center gap-4 rounded-panel bg-ink p-6 text-surface shadow-e2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep focus-visible:ring-offset-2 focus-visible:ring-offset-mist">
-              <span aria-hidden className="flex h-12 w-12 shrink-0 items-center justify-center rounded-card bg-gold/20 text-gold-light"><Megaphone size={24} /></span>
-              <span className="flex flex-1 flex-col gap-1">
-                <span className="text-section">تبلیغات در بیلیارد هاب</span>
-                <span className="text-body text-surface/70">جایگاه‌ها، تعرفه و ثبت درخواست</span>
-              </span>
-              <ArrowLeft size={20} aria-hidden className="shrink-0 text-gold-light transition-transform duration-base group-hover:-translate-x-1" />
-            </Link>
-            </div>
-
-            <Link href="/about" prefetch={false} className={`${LINK} ab-reveal -ms-3 self-start`}>
+            <Link href="/about" prefetch={false} className="co-link ab-reveal self-start">
               بیشتر درباره بیلیارد هاب بدانید <ArrowLeft size={16} aria-hidden />
             </Link>
           </aside>
         </div>
+      </section>
+
+      {/* ═══ هویتِ حقوقی ═══ */}
+      <section className="co-wrap pb-16" aria-label="مالک پلتفرم">
+        <p className="co-text border-t border-line/10 pt-6">
+          بیلیارد هاب برند ثبت‌شده شرکت بازرگانی آرتا تجارت بین‌الملل آپادانا است و نماد اعتماد الکترونیکی دارد
+        </p>
       </section>
     </div>
   )

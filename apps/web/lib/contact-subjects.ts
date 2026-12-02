@@ -15,10 +15,21 @@ export const LOCK_SUBJECTS = {
   bank: 'درخواست ویرایش اطلاعات بانکی',
 } as const
 
+/** اسپانسری و رسانه — کارت‌های «همکاری با ما» در درباره ما و تماس با ما (آذرِ ۱۴۰۵) */
+export const PARTNER_SUBJECT = 'اسپانسری و حمایت'
+export const PRESS_SUBJECT = 'رسانه و مطبوعات'
+export const COOP_SUBJECT = 'همکاری'
+
+/** رویدادی که کارت‌های «تماس به تفکیکِ نیاز» با آن موضوعِ فرم را عوض می‌کنند */
+export const CONTACT_SUBJECT_EVENT = 'bh:contact-subject'
+
+/** نشانیِ فرمِ تماس با موضوعِ از پیش انتخاب‌شده — شیءِ href تا فاصله و حروفِ فارسی رمز شوند */
+export const contactHref = (subject: string) => ({ pathname: '/contact', query: { subject }, hash: 'form' })
+
 /* «تبلیغات» این‌جا نیست — فرمِ خودش را در /advertise دارد.
    دو موضوعِ قفل پیش از «سایر» می‌آیند تا کاربرِ قفل‌شده زود پیدایشان کند. */
 export const CONTACT_SUBJECTS = [
-  'پشتیبانی', 'همکاری', 'پیشنهاد و انتقاد',
+  'پشتیبانی', COOP_SUBJECT, PARTNER_SUBJECT, PRESS_SUBJECT, 'پیشنهاد و انتقاد',
   LOCK_SUBJECTS.postal, LOCK_SUBJECTS.bank,
   'سایر',
 ] as const

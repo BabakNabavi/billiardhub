@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import { Send, Check } from 'lucide-react'
 import { apiFetch } from '@/lib/http'
-import { isContactSubject } from '@/lib/contact-subjects'
+import { isContactSubject, CONTACT_SUBJECT_EVENT } from '@/lib/contact-subjects'
 import { buttonClasses } from '@/components/ui/button-classes'
 import { Field, SubjectChips } from './fields'
 
@@ -41,6 +41,24 @@ export function ContactForm() {
       window.setTimeout(() => ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 350)
     }
     setClubId(q.get('clubId') ?? '')
+  }, [])
+
+  /* کارت‌های «تماس به تفکیکِ نیاز» (ContactIntents) موضوع را بی بارگذاریِ دوباره می‌فرستند */
+  useEffect(() => {
+    const onPick = (e: Event) => {
+      const s = (e as CustomEvent<string>).detail
+      if (!isContactSubject(s)) return
+      setForm(f => ({ ...f, subject: s }))
+      setErrors(er => ({ ...er, subject: undefined }))
+      /* شناسه‌ی باشگاه فقط مالِ پیامِ قفلِ کد پستی/بانکی است — تیکتِ اسپانسری نباید به باشگاهی بچسبد */
+      setClubId('')
+      const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+      ref.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+      /* فوکوس به موضوعِ انتخاب‌شده، تا کاربرِ کیبورد و صفحه‌خوان بفهمد کجا رفته */
+      requestAnimationFrame(() => formRef.current?.querySelector<HTMLInputElement>('input[type=radio]:checked')?.focus({ preventScroll: true }))
+    }
+    window.addEventListener(CONTACT_SUBJECT_EVENT, onPick)
+    return () => window.removeEventListener(CONTACT_SUBJECT_EVENT, onPick)
   }, [])
 
   useEffect(() => { if (sent) doneRef.current?.focus() }, [sent])
