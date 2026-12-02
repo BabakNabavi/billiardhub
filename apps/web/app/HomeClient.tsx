@@ -419,13 +419,13 @@ function ClubCard({ club, h = '360px', featured = false }: { club: RealClub; h?:
                 </span>
               )}
             </div>
-            {club.tables > 0 && (
+            {snookerTables + pocketTables + hiballTables > 0 && (
             <div style={{ display: 'flex', justifyContent: 'center', gap: '5px', flexWrap: 'wrap', marginTop: '4px' }}>
               {[
                 { label: 'اسنوکر', n: snookerTables, clr: '#1B7A38' },
                 { label: 'پاکت',   n: pocketTables,  clr: '#1D4ED8' },
                 { label: 'هی‌بال', n: hiballTables,  clr: '#6D28D9' },
-              ].map(t => (
+              ].filter(t => t.n > 0).map(t => (
                 <span key={t.label} style={{ fontSize: '11px', fontWeight: 600, color: t.clr,
                   background: `${t.clr}14`, border: `1px solid ${t.clr}28`,
                   borderRadius: '20px', padding: '2px 8px' }}>{t.n} {t.label}</span>
@@ -470,13 +470,13 @@ function ClubCard({ club, h = '360px', featured = false }: { club: RealClub; h?:
               {club.verified && <VerifiedBadge title="باشگاه تأیید شده" />}
             </div>
             {/* تعداد میزها به‌جای امتیاز — فقط وقتی باشگاه اعلامش کرده */}
-            {club.tables > 0 && (
+            {snookerTables + pocketTables + hiballTables > 0 && (
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '3px', flexWrap: 'wrap', marginTop: '5px' }}>
               {[
                 { label: 'اسنوکر', n: snookerTables, clr: '#1B7A38' },
                 { label: 'پاکت',   n: pocketTables,  clr: '#1D4ED8' },
                 { label: 'هی‌بال', n: hiballTables,  clr: '#6D28D9' },
-              ].map(t => (
+              ].filter(t => t.n > 0).map(t => (
                 <span key={t.label} style={{ fontSize: '10px', fontWeight: 700, color: t.clr,
                   background: `${t.clr}12`, border: `1px solid ${t.clr}26`,
                   borderRadius: '20px', padding: '1px 6px', whiteSpace: 'nowrap' }}>
