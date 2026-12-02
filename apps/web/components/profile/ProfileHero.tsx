@@ -38,13 +38,17 @@ import { keepLatinProps } from '@/lib/text-fa'
    ⚠️ هیچ پله‌ای بالاتر از رزولوشنِ بومیِ فایل نباشد: پله‌ی ناموجود
    یعنی ۴۰۴ و هدرِ سیاهِ خالی، و پله‌ی بزرگ‌تر از منبع یعنی تحویلِ
    پیکسلِ ساختگی با هزینه‌ی بایت. هر پوسترِ تازه باید این‌جا ثبت شود. */
-export type PosterBase = 'coach' | 'referee'
+export type PosterBase = 'coach' | 'referee' | 'seller'
 
 const POSTER_SIZES: Record<PosterBase, { wide: readonly number[]; tall: readonly number[] }> = {
   coach:   { wide: [768, 1024, 1264, 1920], tall: [480, 640, 848, 1170] },
   /* منبعِ پوسترِ داور خودش ۱۲۶۴×۸۴۸ است؛ پله‌ی بالاتر پیکسلِ
      ساختگی می‌شد، پس نردبان این‌جا تمام می‌شود. */
   referee: { wide: [768, 1024, 1264],       tall: [480, 640, 848] },
+  /* فروشگاه (آذرِ ۱۴۰۵): از عکسِ تولیدشده‌ی «دیوارِ چوب‌ها» در درباره ما
+     (۹۶۰×۱۲۰۰). قابِ افقی ۱۶۰۰×۱۰۷۴ است: عکس با پیکسلِ بومی در سمتِ چپ و
+     ادامه‌اش همان عکسِ تار و تیره زیرِ متن — پس بزرگ‌نمایی ندارد. */
+  seller:  { wide: [768, 1024, 1264, 1600], tall: [480, 640, 804] },
 }
 
 export interface ProfileHeroProps {
@@ -221,7 +225,7 @@ export default function ProfileHero({
   const head  = parts.join(' ')
 
   return (
-    <header className={'ch-hero' + (!coverUrl && posterBase ? ' ch-hero--photo' : '')}>
+    <header className={'ch-hero' + (!coverUrl && posterBase ? ` ch-hero--photo ch-hero--${posterBase}` : '')}>
       {/* کاور واقعی اگر هست، وگرنه پوستر ساخته‌شده — نه عکس قرضی
           یک میز اسنوکر اتفاقی که روی پروفایل همه می‌نشست. */}
       {slides

@@ -948,6 +948,8 @@ main.ch-col > section { max-width: 760px; }
 /* ⚠️ فقط حالتِ عکسی. بدونِ این قید، صفحه‌ی داور هم نامِ درشت‌تر را
    می‌گرفت روی پوستری که برایش طراحی نشده. */
 .ch-hero--photo .ch-hero-id > .ch-name { font-size: clamp(32px, 6.4vw, 68px); letter-spacing: -0.03em; }
+/* نامِ فروشگاه معمولا چندواژه‌ای و بلندتر از نامِ مربی است؛ کفِ ۳۲px آن را در ۳۷۵px سه‌خطی می‌کرد */
+.ch-hero--seller .ch-hero-id > .ch-name { font-size: clamp(26px, 5.4vw, 60px); }
 
 
 /* ── نوارِ آمار داخلِ هدر ── */
@@ -985,6 +987,13 @@ main.ch-col > section { max-width: 760px; }
   font-size: 11.5px; font-weight: 600; letter-spacing: .02em;
   color: rgb(255 255 255 / .74);
 }
+/* ── آمارِ رنگی (فروشگاه، آذرِ ۱۴۰۵) ──
+   روی پرده‌ی تیره‌ی هیرو؛ هر دو رنگ بالای ۷:۱ روی #111. برچسب همان
+   رنگ با شفافیتِ کمتر، تا عدد چشم را بگیرد نه واژه. */
+.ch-hero-stats .ch-stats .ch-stat--amber b    { color: #FCD34D; }
+.ch-hero-stats .ch-stats .ch-stat--amber span { color: rgb(252 211 77 / .82); }
+.ch-hero-stats .ch-stats .ch-stat--sky b      { color: #7DD3FC; }
+.ch-hero-stats .ch-stats .ch-stat--sky span   { color: rgb(125 211 252 / .82); }
 
 /* ── موبایل: همان یک سطر، با همان خط‌های جداکننده ──
    ⚠️ `flex-wrap` برداشته شد، وگرنه جداکننده‌ی اولین آیتمِ سطرِ دوم

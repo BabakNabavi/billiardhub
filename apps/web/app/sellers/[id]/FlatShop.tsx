@@ -324,7 +324,8 @@ export default function FlatShop({ initial = null, initialProducts = null }: {
       brand:        pick(profile.brand, STORE.brand),
       province:     pick(profile.province, STORE.province),
       city:         pick(profile.city, STORE.city),
-      desc:         pick(profile.desc, STORE.desc),
+      /* trim: کادرِ معرفی خط‌شکنی را نگه می‌دارد (pre-line) و خطِ خالیِ آخرِ متن را هم نشان می‌داد */
+      desc:         pick(profile.desc, STORE.desc).trim(),
       contactPhone: pick(profile.contactPhone, STORE.contactPhone),
       address:      pick(profile.address, STORE.address),
       hours:        pick(profile.hours, STORE.hours),
@@ -613,6 +614,46 @@ export default function FlatShop({ initial = null, initialProducts = null }: {
         .scat.on .scat-ct { color: #8F6531; }
         @media (prefers-reduced-motion: reduce) { .scat { transition: none } .scat:hover { transform: none } }
 
+        /* ── کادرِ معرفیِ فروشگاه ──
+           لبه‌ی گرادیانیِ طلایی ⟵ سبز با ترفندِ دو پس‌زمینه (padding-box و
+           border-box)، میله‌ی تأکید در لبه‌ی آغاز، و گیومه‌ی کم‌رنگ در گوشه */
+        .shop-intro {
+          position: relative; overflow: hidden;
+          display: flex; align-items: flex-start; gap: 12px;
+          padding-block: 16px; padding-inline: 24px 16px; border-radius: 18px;
+          border: 1px solid transparent;
+          background:
+            linear-gradient(150deg, rgba(255,255,255,0.94), rgba(252,249,242,0.82)) padding-box,
+            linear-gradient(135deg, rgba(199,166,106,0.70), rgba(199,166,106,0.14) 48%, rgba(20,83,45,0.30)) border-box;
+          box-shadow: 0 14px 36px rgba(28,27,23,0.08), inset 0 1px 0 #fff;
+        }
+        .shop-intro::before {
+          content: ''; position: absolute; inset-inline-start: 0; top: 16px; bottom: 16px; width: 3px;
+          border-radius: 3px; background: linear-gradient(180deg, #D9BC85, #8A6020);
+        }
+        .shop-intro::after {
+          /* کلِ گیومه داخلِ کادر — با top منفی نیمه‌اش بریده می‌شد */
+          content: '\\201D'; position: absolute; inset-inline-end: 18px; top: 12px;
+          font: 700 76px/0.8 Georgia, 'Times New Roman', serif; color: rgba(199,166,106,0.20);
+          pointer-events: none;
+        }
+        .shop-intro-ic {
+          flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px;
+          display: flex; align-items: center; justify-content: center;
+          color: #8F6531; background: linear-gradient(160deg, rgba(199,166,106,0.22), rgba(199,166,106,0.08));
+          border: 1px solid rgba(199,166,106,0.36);
+        }
+        .shop-intro-k { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 700; color: #8F6531; }
+        .shop-intro-t {
+          position: relative; z-index: 1; margin: 0;
+          font-size: 14px; line-height: 2; font-weight: 500; color: #2E2A22; white-space: pre-line;
+        }
+        @media (max-width: 640px) {
+          .shop-intro { padding-block: 12px; padding-inline: 16px 12px; gap: 12px; border-radius: 16px; }
+          .shop-intro-ic { width: 36px; height: 36px; border-radius: 11px; }
+          .shop-intro-t { font-size: 13.5px; line-height: 1.95; }
+        }
+
       `}</style>
 
       {/* ═══ هدر — همان کامپوننتِ مشترکِ مربی، داور و تولیدکننده ═══
@@ -639,13 +680,16 @@ export default function FlatShop({ initial = null, initialProducts = null }: {
         role="seller"
         backHref="/sellers" backLabel="فروشگاه‌ها"
         publicUrl={`billiardhub.net/sellers/${sellerId}`}
-        posterBase={undefined}
+        /* پوسترِ عکسیِ فروشگاه به‌جای صحنه‌ی برداریِ سه توپ (خواستِ مالک، آذرِ ۱۴۰۵).
+           بنرِ خودِ فروشگاه، اگر باشد، همچنان مقدم است (coverSlides). */
+        posterBase="seller"
         stats={
           PRODUCTS.length > 0 ? (
+            /* عددها رنگی — زرد و آبی (خواستِ مالک، آذرِ ۱۴۰۵) */
             <ul className="ch-stats">
-              <li><b>{faNum(PRODUCTS.length)}</b><span>آگهی</span></li>
+              <li className="ch-stat--amber"><b>{faNum(PRODUCTS.length)}</b><span>آگهی</span></li>
               {/* در چند دسته (چوب، گچ، تیپ…) محصول دارد — خواستِ مالک، ۱۲ آبانِ ۱۴۰۵ */}
-              <li><b>{faNum(new Set(PRODUCTS.map(p => p.cat).filter(Boolean)).size)}</b><span>دسته‌بندی</span></li>
+              <li className="ch-stat--sky"><b>{faNum(new Set(PRODUCTS.map(p => p.cat).filter(Boolean)).size)}</b><span>دسته‌بندی</span></li>
             </ul>
           ) : undefined
         }
@@ -658,8 +702,17 @@ export default function FlatShop({ initial = null, initialProducts = null }: {
         }
       />
       <div className="mx-auto mt-4 max-w-[1240px] px-4 sm:px-6">
+        {/* معرفیِ فروشگاه در کادرِ خودش — پیش‌تر یک پاراگرافِ خاکستریِ ساده بود و
+            «مثلِ متنِ خبر» دیده می‌شد (خواستِ مالک، آذرِ ۱۴۰۵). خط‌شکنیِ خودِ
+            فروشنده حفظ می‌شود (pre-line). */}
         {store.desc && (
-          <p className="max-w-[720px] text-[13px] leading-relaxed text-[#5B564B]">{store.desc}</p>
+          <section className="shop-intro" aria-label="معرفی فروشگاه">
+            <span className="shop-intro-ic" aria-hidden>{Icon.storefront}</span>
+            <div className="min-w-0">
+              <span className="shop-intro-k">معرفی فروشگاه</span>
+              <p className="shop-intro-t">{store.desc}</p>
+            </div>
+          </section>
         )}
 
 

@@ -9,6 +9,8 @@ import VerifiedBadge from '../../components/VerifiedBadge'
 import type { MockSeller } from '../../lib/sellers-data'
 import { makeMatcher } from '@/lib/search/filter'
 import { ListSearch } from '@/components/ui/ListSearch'
+import { PIN_GREEN } from '@/lib/profile-cards'
+import { thumbUrl } from '@/lib/media/thumb'
 
 const GOLD     = '#C7A66A'
 const GOLD_D   = '#8F6531'
@@ -34,11 +36,22 @@ const TEXT_MUT = 'rgba(28,28,26,0.32)'
    کاربر در Home هیچ فروشگاهی نمی‌دید و در /sellers پنج‌تا. همان کاری
    که قبلا با `SAMPLE_CLUBS` شد این‌جا هم انجام می‌شود: پایه خالی است و
    فهرست فقط از فروشگاه‌های تأییدشده‌ی واقعی پر می‌شود. */
-const SELLERS: MockSeller[] = []
+/* `logo` و `defaultCover` مخصوصِ کارتِ همین صفحه‌اند، نه مدلِ مشترکِ MockSeller */
+type SellerCardData = MockSeller & { logo?: string; defaultCover?: boolean }
+const SELLERS: SellerCardData[] = []
+
+/* ── پوسترِ پیش‌فرضِ کارت (آذرِ ۱۴۰۵) ──
+   پیش‌تر عکسِ یک میزِ پاکت بود (`/images/shop/Pro_table.webp`) که به فروشگاه
+   ربطی نداشت. حالا برشی از دیوارِ چوب‌های عکسِ «درباره ما» با نشانِ بیلیارد هاب
+   روی آن (CoverArt) — همان زبانِ کاورِ پیش‌فرضِ کارتِ مربی. */
+const DEFAULT_COVER = '/images/stores/seller-cover-640.webp'
 
 /* یک فروشگاه ذخیره‌شده (از /dashboard/seller، تاییدشده) را به شکل کارت همین لیست در می‌آورد.
    فیلدهایی که فروشنده وارد نکرده با پیش‌فرض خنثی پر می‌شوند تا کارت نشکند. */
-function profileToSeller(p: SellerProfile): typeof SELLERS[0] {
+function profileToSeller(p: SellerProfile): SellerCardData {
+  /* بنرِ خودِ فروشگاه مقدم است — همان که هدرِ صفحه‌اش نشان می‌دهد */
+  const own = p.banners?.[0] || p.gallery[0]?.url || p.storyImage || ''
+  const ownCover = own ? thumbUrl(own, 640) : ''
   const phones = p.phones.filter(x => x.trim())
   return {
     id: p.slug,
@@ -60,8 +73,12 @@ function profileToSeller(p: SellerProfile): typeof SELLERS[0] {
     specialties: [] as string[],
     responseTime: '—',
     phone: p.contactPhone || phones[0] || '',
-    bannerImage: p.gallery[0]?.url || p.storyImage || '/images/shop/Pro_table.webp',
-    description: p.desc || '',
+    bannerImage: ownCover || DEFAULT_COVER,
+    defaultCover: !ownCover,
+    /* لوگو تا امروز به کارت نمی‌رسید و همه آیکونِ پیش‌فرض می‌گرفتند */
+    /* فقط نشانیِ فایل؛ لوگوی قدیمیِ data: درونِ HTMLِ فهرست دو بار فرستاده می‌شد */
+    logo: p.logo && /^(https?:)?\//.test(p.logo) ? p.logo : undefined,
+    description: (p.desc || '').trim(),
   }
 }
 
@@ -110,10 +127,11 @@ const calcDistance = (lat1: number, lon1: number, lat2: number, lon2: number) =>
 
 
 // ── Logo — لوگوی آپلودشده، وگرنه آیکون مدرن فروشگاه (نه حرف اول اسم) ──
-function SellerLogo({ name, logo, size = 62 }: { name: string; logo?: string; size?: number }) {
+/* `size` رشته هم می‌گیرد (مثلا «۵۲٪» در کارتِ شبکه‌ای، مثلِ آواتارِ کارتِ مربی) */
+function SellerLogo({ name, logo, size = 62 }: { name: string; logo?: string; size?: number | string }) {
   return (
-    <div style={{
-      width: size, height: size, borderRadius: '50%', flexShrink: 0,
+    <div className="slogo" style={{
+      width: size, height: typeof size === 'number' ? size : 'auto', aspectRatio: '1', borderRadius: '50%', flexShrink: 0,
       padding: 2.5, background: `linear-gradient(135deg,${GOLD},${GOLD_D})`,
       boxShadow: `0 6px 18px rgba(199,166,106,0.45)`,
     }}>
@@ -124,9 +142,9 @@ function SellerLogo({ name, logo, size = 62 }: { name: string; logo?: string; si
         display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff',
       }}>
         {logo
-          ? <img loading="lazy" decoding="async" src={logo} alt={name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          ? <img loading="lazy" decoding="async" src={thumbUrl(logo, 320)} alt={name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           : (
-            <svg width={size * 0.5} height={size * 0.5} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="50%" height="50%" viewBox="0 0 24 24" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
               <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/>
               <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
               <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/>
@@ -156,7 +174,8 @@ function SellerCard({ seller, view, eager = false }: { seller: typeof SELLERS[0]
   const metaRow = (
     <div style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: 13, color: TEXT_SEC, flexWrap: 'wrap' }}>
       <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        {/* سبزِ مشترکِ نشانِ مکان — همان کارتِ مربی و باشگاه (خواستِ مالک، آذرِ ۱۴۰۵) */}
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={PIN_GREEN} strokeWidth="2" aria-hidden><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
         {seller.city}
       </span>
       {seller.since && (
@@ -215,8 +234,7 @@ function SellerCard({ seller, view, eager = false }: { seller: typeof SELLERS[0]
         className="sel-list-card sel-card lq-pcard lc-list" style={{ ...shell, display: 'flex', alignItems: 'stretch' }}>
         {/* image */}
         <div className="sel-list-img lc-list-img" style={{ position: 'relative', flexShrink: 0, overflow: 'hidden' }}>
-          <img loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async" src={seller.bannerImage} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s', transform: hov ? 'scale(1.05)' : 'scale(1)' }} />
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to left, rgba(0,0,0,0.05), rgba(0,0,0,0.35))' }} />
+          <CoverArt seller={seller} eager={eager} />
           {seller.elite && (
             <div style={{ position: 'absolute', top: 10, right: 10, background: 'rgba(199,166,106,0.94)', color: '#3a2800', fontSize: 10.5, fontWeight: 800, borderRadius: 20, padding: '3px 9px', display: 'flex', alignItems: 'center', gap: 4 }}>
               <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -245,66 +263,71 @@ function SellerCard({ seller, view, eager = false }: { seller: typeof SELLERS[0]
     )
   }
 
-  /* ── GRID VIEW ── */
+  /* ── GRID VIEW — هم‌شکلِ کارتِ مربی (خواستِ مالک، آذرِ ۱۴۰۵) ──
+     کاورِ باریک، لوگوی بزرگِ گرد وسط که روی کاور می‌نشیند، نام و یک خطِ
+     معرفی وسط‌چین، نشانِ سبزِ شهر، و دکمه‌ی طلاییِ ته کارت. پیش‌تر کارتِ
+     استانداردِ lc-* (هم‌شکلِ باشگاه) بود با لوگوی کوچکِ گوشه. */
+  /* یک خطِ زیرِ نام: معرفیِ خودِ فروشگاه، وگرنه برندهای نمایندگی */
+  const tagline = seller.description || (seller.brands.length ? `نمایندگی ${seller.brands.join(' | ')}` : '')
   return (
     /* روکش لینک — دلیلش کنار نمای فهرستی */
-    <div onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
-      className="sel-card lq-pcard" style={{ ...shell, display: 'flex', flexDirection: 'column', height: '100%' }}>
-      {/* banner (ارتفاع +۱۰٪ ⇒ کل کارت بلندتر) */}
-      <div className="lc-media" style={{ position: 'relative', overflow: 'hidden', flexShrink: 0 }}>
-        <img loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async" src={seller.bannerImage} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s', transform: hov ? 'scale(1.05)' : 'scale(1)' }} />
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(0,0,0,0.10) 0%, rgba(0,0,0,0.45) 100%)' }} />
+    <article className="sel-card scard">
+      <div className="scard-cover">
+        <CoverArt seller={seller} eager={eager} />
         {seller.elite && (
-          <div style={{ position: 'absolute', top: 10, right: 12, background: 'rgba(199,166,106,0.94)', backdropFilter: 'blur(8px)', color: '#3a2800', fontSize: 11, fontWeight: 800, borderRadius: 20, padding: '3px 10px', display: 'flex', alignItems: 'center', gap: 4 }}>
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <div className="scard-elite">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
             نماینده رسمی
           </div>
         )}
-        <div style={{ position: 'absolute', top: 10, left: 12, background: 'rgba(0,0,0,0.42)', backdropFilter: 'blur(8px)', color: 'rgba(255,255,255,0.92)', fontSize: 11, fontWeight: 600, borderRadius: 20, padding: '3px 10px', display: 'flex', alignItems: 'center', gap: 4 }}>
-          <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          {seller.responseTime}
+      </div>
+      {/* بدون z-index بالاتر از روکش: لوگو تعاملی نیست و کلیک باید به روکش برسد */}
+      <div className="scard-avatar">
+        <SellerLogo name={seller.name} logo={seller.logo} size="52%" />
+      </div>
+      <div className="scard-body">
+        <h2 className="scard-name">
+          <Link href={`/sellers/${seller.id}`} className="sel-card-link">{seller.name}</Link>
+          {seller.verified && <VerifiedBadge title="فروشگاه تأیید شده" style={{ marginInlineStart: 0 }} />}
+        </h2>
+        <p className="scard-tag">{tagline}</p>
+        <div className="scard-meta">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={PIN_GREEN} strokeWidth="2" aria-hidden><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>{seller.city}</span>
+          {seller.productCount > 0 && <><span className="scard-dot" aria-hidden>·</span><span>{seller.productCount.toLocaleString('fa-IR')} آگهی</span></>}
+        </div>
+        <div className="scard-fill" />
+        <div className="scard-actions">
+          <Link href={`/sellers/${seller.id}`} className="scard-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M2 7h20"/></svg>
+            مشاهده فروشگاه
+          </Link>
+          {seller.phone && (
+            <a href={`tel:${seller.phone}`} className="scard-call" aria-label={`تماس با ${seller.name}`}>{PhoneIcon}</a>
+          )}
         </div>
       </div>
+    </article>
+  )
+}
 
-      {/* body — flex تا کارت پر شود و دکمه‌ها ته کارت بچسبند ⇒ همه‌ی کارت‌ها یک‌اندازه */}
-      <div className="lc-body" style={{ flex: 1, display: 'flex', flexDirection: 'column', padding: '0 18px 18px' }}>
-        {/* logo fully visible (no badge overlap on image) */}
-        {/* بدون z-index: لوگو تعاملی نیست و اگر بالای روکش بنشیند،
-            کلیک روی همان ناحیه هیچ‌کاری نمی‌کند. ترتیب DOM برای
-            دیده‌شدنش روی بنر کافی است. */}
-        <div className="lc-logo" style={{ marginTop: -32, marginBottom: 12, position: 'relative' }}>
-          <SellerLogo name={seller.name} size={62} />
-        </div>
-
-        {/* name */}
-        <div style={{ margin: '0 0 5px' }}>
-          <h2 className="lc-title" style={{ fontSize: 16, fontWeight: 800, color: TEXT, margin: 0, lineHeight: 1.35 }}>
-            <Link href={`/sellers/${seller.id}`} className="sel-card-link">{seller.name}</Link>
-            {seller.verified && <VerifiedBadge title="فروشگاه تأیید شده" />}
-          </h2>
-        </div>
-
-        {/* توضیحات — همیشه فضای ۲ خط را می‌گیرد تا ارتفاع کارت‌ها یکسان بماند */}
-        <p className="lc-hide-sm" style={{ fontSize: 12.5, color: TEXT_SEC, margin: '0 0 12px', lineHeight: 1.6, minHeight: 40, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{seller.description}</p>
-
-        <div style={{ marginBottom: 12 }}>{metaRow}</div>
-        <div className="lc-hide-sm" style={{ marginBottom: 16, minHeight: 26 }}>{brandsRow}</div>
-
-        {/* action buttons — به ته کارت چسبیده */}
-        <div className="lc-hide-sm" style={{ marginTop: 'auto', display: 'flex', gap: 8, borderTop: '1px solid rgba(28,28,26,0.06)', paddingTop: 14 }}>
-          <div style={{ flex: 1 }}>
-            <Link href={`/sellers/${seller.id}`} style={{
-              display: 'block', padding: '10px 0', borderRadius: 10, textAlign: 'center', textDecoration: 'none',
-              background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)', color: GOLD_D,
-              fontSize: 13, fontWeight: 700,
-            }}>
-              مشاهده فروشگاه
-            </Link>
-          </div>
-          {callBtn}
-        </div>
-      </div>
-    </div>
+/* ── کاورِ کارت ──
+   عکسِ خودِ فروشگاه اگر هست؛ وگرنه پوسترِ پیش‌فرض با نشانِ بیلیارد هاب و
+   خطِ طلایی — همان ترکیبِ کاورِ پیش‌فرضِ کارتِ مربی. نشان فقط روی پوسترِ
+   پیش‌فرض است: روی عکسِ فروشنده، برندِ پلتفرم جای برندِ او را نمی‌گیرد. */
+function CoverArt({ seller, eager }: { seller: SellerCardData; eager: boolean }) {
+  return (
+    <>
+      <img className="scard-img" loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined}
+        decoding="async" src={seller.bannerImage} alt="" />
+      <div className={seller.defaultCover ? 'scard-shade scard-shade--poster' : 'scard-shade'} />
+      {seller.defaultCover && (
+        <>
+          <img className="scard-mark" src="/images/Logo/bh-mark-white-v13.png" alt="" loading="lazy" decoding="async" />
+          <div className="scard-line" />
+        </>
+      )}
+    </>
   )
 }
 
@@ -484,7 +507,7 @@ export function SellersClient({ initialProfiles }: { initialProfiles: RemoteProf
            — و این خرابی بی‌صداست، چون فقط با کیبورد دیده می‌شود. */
         .sel-card-link:focus-visible { outline: none; }
         .sel-card-link:focus-visible::after {
-          outline: 2px solid #8F6531; outline-offset: -3px; border-radius: 14px;
+          outline: 2px solid #8F6531; outline-offset: -3px; border-radius: 12px;
         }
         /* هرچه خودش تعاملی است باید بالای روکش بماند */
         .sel-card a:not(.sel-card-link),
@@ -502,6 +525,88 @@ export function SellersClient({ initialProfiles }: { initialProfiles: RemoteProf
         @keyframes lineReveal{from{clip-path:inset(0 0 105% 0);transform:translateY(14px);opacity:0;}to{clip-path:inset(0 0 -25% 0);transform:none;opacity:1;}}
         @keyframes scaleInX{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
         * { box-sizing: border-box; }
+
+        /* ══ کارتِ شبکه‌ای — هم‌شکلِ کارتِ مربی (app/coaches) ══
+           همان شبکه‌ی ۵/۳/۲ ستونی، همان گردی و سطح و حرکتِ hover */
+        .sel-g5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+        @media (max-width: 1100px) { .sel-g5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        @media (max-width: 700px)  { .sel-g5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+        .scard {
+          height: 100%; display: flex; flex-direction: column; overflow: hidden;
+          border-radius: 12px; background: rgba(255,255,255,0.78);
+          border: 1px solid rgba(0,0,0,0.08);
+          box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 8px 22px rgba(0,0,0,0.04);
+          transition: transform .28s cubic-bezier(.4,0,.2,1), box-shadow .28s, border-color .28s;
+        }
+        .scard:hover {
+          transform: translateY(-5px); border-color: rgba(199,166,106,0.38);
+          box-shadow: 0 0 0 3px rgba(199,166,106,0.08), 0 16px 40px rgba(28,28,26,0.12), 0 6px 16px rgba(0,0,0,0.06);
+        }
+        .scard-cover { position: relative; flex-shrink: 0; padding-top: 46%; overflow: hidden; background: #14110c; }
+        .scard-img, .sel-list-img .scard-img {
+          position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+          transition: transform .5s cubic-bezier(.4,0,.2,1);
+        }
+        .scard:hover .scard-img, .sel-list-card:hover .scard-img { transform: scale(1.05); }
+        .scard-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.06) 0%, rgba(0,0,0,0.40) 100%); }
+        /* روی پوسترِ پیش‌فرض: پرده‌ی گرم‌تر و تیره‌تر تا نشانِ سفید خوانا بماند */
+        .scard-shade--poster {
+          background:
+            radial-gradient(ellipse 60% 90% at 0% 0%, rgba(199,166,106,0.22), transparent 62%),
+            linear-gradient(180deg, rgba(12,10,7,0.30) 0%, rgba(12,10,7,0.62) 100%);
+        }
+        .scard-mark { position: absolute; top: 8px; inset-inline-end: 12px; height: 22%; width: auto; opacity: .92; }
+        /* قابِ نمای فهرستی بلند و باریک است؛ ۲۲٪ِ ارتفاعش نشان را درشت می‌کرد */
+        .sel-list-img .scard-mark { top: 8px; inset-inline-end: 8px; height: auto; width: 34%; max-width: 64px; }
+        .scard-line { position: absolute; bottom: 0; inset-inline: 0; height: 2px; background: linear-gradient(90deg, transparent, #C7A66A, transparent); opacity: .7; }
+        .scard-elite {
+          position: absolute; top: 8px; inset-inline-start: 8px; z-index: 1;
+          display: flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 20px;
+          background: rgba(199,166,106,0.94); color: #3a2800; font-size: 11px; font-weight: 800;
+        }
+        .scard-avatar { position: relative; display: flex; justify-content: center; margin-top: -26%; }
+        .scard-avatar .slogo { transition: transform .35s cubic-bezier(.4,0,.2,1); }
+        .scard:hover .scard-avatar .slogo { transform: scale(1.04); }
+        .scard-body { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 12px 12px 16px; }
+        .scard-name {
+          display: flex; align-items: center; justify-content: center; gap: 4px; margin: 0 0 4px; max-width: 100%; overflow-wrap: anywhere;
+          font-size: 16px; font-weight: 800; line-height: 1.25; color: ${TEXT};
+        }
+        .scard-tag {
+          margin: 0 0 8px; min-height: 2.7em; font-size: 12.5px; line-height: 1.35; color: ${TEXT_SEC};
+          display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        }
+        .scard-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; max-width: 100%; margin-bottom: 12px; font-size: 12px; color: ${TEXT_SEC}; }
+        .scard-dot { color: rgba(28,28,26,0.32); }
+        .scard-fill { flex: 1; }
+        .scard-actions { align-self: stretch; display: flex; gap: 6px; }
+        .scard-btn {
+          flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
+          padding: 8px 12px; border-radius: 10px; text-decoration: none;
+          font-size: 13px; font-weight: 700; color: ${GOLD_D};
+          background: rgba(199,166,106,0.12); border: 1px solid rgba(199,166,106,0.34);
+          transition: transform .3s cubic-bezier(.22,1,.36,1), background .3s, box-shadow .3s;
+        }
+        .scard-btn:hover { transform: translateY(-2px); background: rgba(199,166,106,0.20); box-shadow: 0 6px 16px rgba(199,166,106,0.24); }
+        .scard-call {
+          flex: 0 0 auto; width: 40px; display: flex; align-items: center; justify-content: center;
+          border-radius: 10px; color: ${TEXT}; background: rgba(28,28,26,0.04); border: 1px solid rgba(28,28,26,0.12);
+          transition: background .2s, border-color .2s;
+        }
+        .scard-call:hover { background: rgba(14,122,56,0.08); border-color: rgba(14,122,56,0.35); color: ${PIN_GREEN}; }
+        .scard-btn:focus-visible, .scard-call:focus-visible { outline: 2px solid ${GOLD_D}; outline-offset: 2px; }
+        @media (max-width: 700px) {
+          .scard-body { padding: 8px 8px 12px; }
+          .scard-name { font-size: 14px; }
+          .scard-tag { font-size: 12px; }
+          .scard-btn { font-size: 12px; gap: 4px; padding: 8px 4px; }
+          .scard-btn svg { display: none; }
+          .scard-call { width: 36px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .scard, .scard-img, .scard-btn, .scard-avatar .slogo { transition: none; }
+          .scard:hover, .scard:hover .scard-img, .scard:hover .scard-avatar .slogo { transform: none; }
+        }
         /* شبکه و ابعادِ کارت: استانداردِ مشترکِ lc-* در globals.css (با باشگاه‌ها یکی) */
         .sel-list { display: flex; flex-direction: column; gap: 14px; }
         .s-chip { transition: all 0.18s; }
@@ -598,7 +703,7 @@ export function SellersClient({ initialProfiles }: { initialProfiles: RemoteProf
               <p style={{ fontSize: 14 }}>{loadFailed ? 'اتصال اینترنت را بررسی کنید و صفحه را دوباره باز کنید' : 'فیلترها را تغییر دهید یا جستجو را پاک کنید'}</p>
             </div>
           ) : view === 'grid' ? (
-            <div className="lc-grid" style={{ marginBottom: 56 }}>
+            <div className="sel-g5" style={{ marginBottom: 56 }}>
               {filtered.map((s, i) => (
                 <div key={s.id} style={{ animation: `fadeUp ${0.3 + i * 0.05}s ease both` }}>
                   <SellerCard seller={s} view="grid" eager={i < 2} />
