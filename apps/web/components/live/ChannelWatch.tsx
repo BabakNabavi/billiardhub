@@ -16,8 +16,12 @@ import { faNum } from '@/lib/jalali'
 import { HlsPlayer } from './HlsPlayer'
 
 const BEAT_MS = 30_000
-/* کانالِ خاموش: آرام‌تر می‌پرسد تا اگر پخش شروع شد، صفحه‌ی باز خودش زنده شود */
-const IDLE_MS = 60_000
+/* کانالِ خاموش: آرام‌تر می‌پرسد تا اگر پخش شروع شد، صفحه‌ی باز خودش زنده شود.
+   ۶۰ ثانیه بود: بیننده‌ای که صفحه را پیش از شروع باز کرده بود تا یک دقیقه دیرتر
+   تصویر می‌دید (یکی از سهم‌های «تأخیرِ شروع»؛ تأخیرِ خودِ پخش از HLSِ آروان است) */
+const IDLE_MS = 15_000
+/* تپشِ اول شکست خورد (شبکه): تند دوباره بپرس، نه ۳۰ ثانیه بعد */
+const CONNECTING_MS = 5_000
 
 function viewerId(): string {
   const make = () => `v${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`.slice(0, 32)
@@ -63,11 +67,15 @@ export function ChannelWatch({ channelId, title, initialLive }: { channelId: str
   }, [channelId])
 
   const idle = phase === 'ended'
+  const connecting = phase === 'connecting'
+  /* تپشِ فوری فقط با عوض‌شدنِ «خاموش/روشن» — نه با هر تغییرِ فاصله، وگرنه رفت‌وبرگشتِ
+     وضعیت‌ها پشتِ سرِ هم درخواست می‌فرستاد */
+  useEffect(() => { if (!idle) void beat() }, [beat, idle])
   useEffect(() => {
-    if (!idle) void beat()
-    const iv = window.setInterval(() => { if (document.visibilityState === 'visible') void beat() }, idle ? IDLE_MS : BEAT_MS)
+    const every = idle ? IDLE_MS : connecting ? CONNECTING_MS : BEAT_MS
+    const iv = window.setInterval(() => { if (document.visibilityState === 'visible') void beat() }, every)
     return () => window.clearInterval(iv)
-  }, [beat, idle])
+  }, [beat, idle, connecting])
 
   if (phase === 'login') return (
     <Notice icon={<Lock className="h-7 w-7" aria-hidden />} text="تماشای این پخش فقط برای کاربران عضو بیلیارد هاب است">

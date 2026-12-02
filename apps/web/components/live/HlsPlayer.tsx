@@ -59,13 +59,20 @@ export function HlsPlayer({ src, live = true, title }: { src: string; live?: boo
   }, [src, live, attempt])
 
   /* پخشِ زنده: باشگاه «شروع» را زده ولی دوربین هنوز وصل نشده (یا لحظه‌ای قطع شد) —
-     به‌جای خطا، هر ۱۰ ثانیه خودش دوباره امتحان می‌کند */
+     به‌جای خطا، خودش دوباره امتحان می‌کند. دقیقه‌ی اول هر ۳ ثانیه (آروان چند ثانیه پس از
+     رسیدنِ تصویر مانیفست می‌سازد؛ ۱۰ ثانیه‌ی ثابت تا ۱۰ ثانیه به تأخیرِ شروع می‌افزود)، بعد ۱۰ */
+  const fastTries = useRef(0)
   useEffect(() => {
     if (!live || state !== 'error') return
-    /* تبِ پنهان دوباره نمی‌پرسد؛ با برگشتن، تلاشِ بعدی */
-    const t = window.setTimeout(() => { if (document.visibilityState === 'visible') setAttempt(a => a + 1) }, 10_000)
-    return () => window.clearTimeout(t)
-  }, [live, state])
+    const retry = () => setAttempt(a => a + 1)
+    /* تبِ پنهان نمی‌پرسد؛ با برگشتن به تب فوراً تلاشِ بعدی (قبلاً تا ابد روی خطا می‌ماند) */
+    const onVisible = () => { if (document.visibilityState === 'visible') retry() }
+    const t = window.setTimeout(() => {
+      if (document.visibilityState === 'visible') retry()
+    }, fastTries.current++ < 20 ? 3_000 : 10_000)
+    document.addEventListener('visibilitychange', onVisible)
+    return () => { window.clearTimeout(t); document.removeEventListener('visibilitychange', onVisible) }
+  }, [live, state, attempt])
 
   return (
     <div className="relative aspect-video w-full overflow-hidden rounded-panel bg-black">
@@ -77,7 +84,7 @@ export function HlsPlayer({ src, live = true, title }: { src: string; live?: boo
         autoPlay
         muted={live}
         aria-label={title}
-        onPlaying={() => setState('playing')}
+        onPlaying={() => { fastTries.current = 0; setState('playing') }}
         onWaiting={() => setState(s => (s === 'error' ? s : 'loading'))}
         onError={() => setState('error')}
       />
