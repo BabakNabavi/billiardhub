@@ -20,6 +20,7 @@ import { createPortal } from 'react-dom'
 import { z } from 'zod'
 import { Eye, Loader2, Mic, MicOff, RefreshCcw, RotateCw, X } from 'lucide-react'
 import { apiFetch } from '@/lib/http'
+import { refreshLiveCount } from '@/lib/live/live-count'
 import { faNum, toFaDigits } from '@/lib/jalali'
 import {
   getServerSnapshot, getSnapshot, isPublishing, openCamera, startPublish, stopPublish, subscribe,
@@ -86,14 +87,34 @@ export function LiveStudio({ clubId, channelId, onClose }: { clubId: string; cha
     st.stream?.getAudioTracks().forEach(t => { t.enabled = !muted })
   }, [st.stream, muted])
 
-  const start = () => startPublish(channelId,
+  /* هر «پخش» یک نسل — پایانِ خودکارِ دیرکردهٔ پخشِ قبلی نباید پخشِ تازه را ببندد */
+  const startGen = useRef(0)
+  const start = () => { startGen.current++; return startPublish(channelId,
     async () => {
       const parsed = Session.safeParse(await call('browser-session'))
       if (!parsed.success) throw new Error('پاسخ سرور برای اتصال پخش نامعتبر بود')
       return parsed.data
     },
-    async () => { startP.current = call('start'); await startP.current },
-    () => { void call('stop').catch(e => console.error('[studio] auto-stop', e)) })
+    async () => { startP.current = call('start'); await startP.current; refreshLiveCount() },
+    () => { void autoStop() }) }
+
+  /* ── پایانِ خودکار پس از قطعیِ ناخواسته (آذرِ ۱۴۰۵) ──
+     ⚠️ پیش‌تر «پایان» بی‌انتظار و یک‌بار فرستاده می‌شد: اگر «شروع» هنوز در راه بود
+     پس از آن می‌رسید، و اگر سایت همان لحظه ری‌استارت می‌شد (دیپلوی) درخواست گم
+     می‌شد — کانال «زنده» می‌ماند و «پخش» دوباره رد می‌شد. حالا اول «شروع» می‌رسد،
+     بعد «پایان» تا سه بار با فاصله. سرور هم خودش پخشِ مرده را می‌بندد (relay-state). */
+  const autoStop = async () => {
+    const my = startGen.current
+    await startP.current?.catch(() => undefined)
+    startP.current = null
+    for (const wait of [0, 2000, 5000]) {
+      if (wait) await new Promise(r => window.setTimeout(r, wait))
+      /* در این فاصله «پخش» دوباره زده شد ⟵ این «پایان» مالِ پخشِ قبلی است، نفرستیم */
+      if (my !== startGen.current || isPublishing()) return
+      try { await call('stop'); refreshLiveCount(); return }
+      catch (e) { console.error('[studio] auto-stop', e) }
+    }
+  }
 
   const stop = async () => {
     if (stopping) return
@@ -104,6 +125,7 @@ export function LiveStudio({ clubId, channelId, onClose }: { clubId: string; cha
     startP.current = null
     try {
       await call('stop')
+      refreshLiveCount()
       releaseScreen()
       onClose()
     } catch (e) {

@@ -23,10 +23,11 @@ function remember(url: string, ok: boolean) {
 }
 
 /** null = نشانیِ پخش نداریم (نمی‌دانیم) ⟵ همان «دارد» حساب می‌شود */
-export async function hasPicture(playbackUrl: string | null, now = Date.now()): Promise<boolean> {
+export async function hasPicture(playbackUrl: string | null, now = Date.now(), opts: { fresh?: boolean } = {}): Promise<boolean> {
   if (!playbackUrl) return true
   const hit = cache.get(playbackUrl)
-  if (hit && now - hit.at < TTL_MS) return hit.ok
+  /* `fresh`: تصمیمِ بستنِ پخش روی پاسخِ کش‌شده‌ی ۱۰ ثانیه پیش گرفته نشود */
+  if (hit && now - hit.at < TTL_MS && !opts.fresh) return hit.ok
   const running = inflight.get(playbackUrl)
   if (running) return running
   const p = (async () => {

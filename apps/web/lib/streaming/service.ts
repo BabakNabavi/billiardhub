@@ -12,6 +12,8 @@ import {
 import { seal } from './secret'
 import { finishTally, reset } from './viewers'
 import { hasPicture, NO_PICTURE_GRACE_MS } from './probe'
+import { relayChannels, isBrowserChannel, clearBrowserChannel } from './relay-state'
+import { liveChanged } from './live-changed'
 
 /* ─────────────────────────────────────────────────────────────
    عملیاتِ پخش زنده — هر تغییرِ وضعیت فقط از این‌جا.
@@ -144,11 +146,12 @@ export async function startBroadcast(ch: Channel, actorId: string, title?: strin
   if (r.error && /duplicate|unique/i.test(r.error.message)) {
     const open = must(await sb().from('live_broadcasts').select('id')
       .eq('channel_id', ch.id).is('ended_at', null).maybeSingle(), 'adopt broadcast') as { id: string } | null
-    if (open) await patchChannel(ch.id, { is_live: true, current_broadcast_id: open.id })
+    if (open) { await patchChannel(ch.id, { is_live: true, current_broadcast_id: open.id }); liveChanged() }
     return
   }
   const id = String((must(r, 'insert broadcast') as { id: string }).id)
   await patchChannel(ch.id, { is_live: true, current_broadcast_id: id })
+  liveChanged()
 }
 
 export type EndReason = 'owner' | 'admin' | 'timeout' | 'blocked'
@@ -176,6 +179,8 @@ export async function stopBroadcast(ch: Channel, reason: EndReason): Promise<voi
   }
   await patchChannel(ch.id, { is_live: false, current_broadcast_id: null })
   reset(ch.id)
+  clearBrowserChannel(ch.id)
+  liveChanged()
   /* بستنِ ورودیِ سرویس؛ شکستش پایانِ پخش روی سایت را برنمی‌گرداند */
   await providerForChannel(ch.provider)?.setEnabled(ch.providerChannelId, false)
     .catch(e => console.error('[streaming] disable after stop failed', e))
@@ -218,6 +223,25 @@ export async function setClubSettings(
   }
 }
 
+/* ── پخشِ مرده‌ای که روی سایت «زنده» مانده (آذرِ ۱۴۰۵) ──
+   رله هیچ نشستی برای کانال ندارد، و یا کانال از مرورگر زنده شده بود (علامتِ
+   relay-state) یا مانیفستِ HLS همین حالا تصویری ندارد ⟵ پخش واقعاً تمام شده و فقط
+   دیتابیس خبر ندارد. رله «نمی‌دانم» گفت (null) ⟵ دست نمی‌زنیم.
+   پخشِ OBS/دوربینِ سالن هرگز در رله نیست ولی تصویر دارد و علامتِ مرورگر ندارد،
+   پس بسته نمی‌شود. */
+export async function closeIfDead(ch: Channel): Promise<boolean> {
+  if (!ch.isLive) return false
+  const relay = await relayChannels()
+  if (!relay || relay.has(ch.id)) return false
+  const dead = isBrowserChannel(ch.id) || !(await hasPicture(ch.playbackUrl, Date.now(), { fresh: true }))
+  if (!dead) return false
+  await stopBroadcast(ch, 'timeout')
+  return true
+}
+
+/** پخشِ مرورگریِ تازه‌شروع‌شده تا این مدت (از لحظه‌ی شروع) از این پاک‌سازی معاف است */
+const RELAY_GONE_GRACE_MS = 30_000
+
 /* ── پخش‌های رهاشده ──
    باشگاه‌داری که «پایان» را نزند، کانالش تا ابد «زنده» می‌ماند. با هر
    خواندنِ فهرست (حداکثر هر دقیقه یک‌بار) پخش‌های بیش از ۱۲ ساعت بسته می‌شوند. */
@@ -227,6 +251,22 @@ export async function sweepStale(now = Date.now()): Promise<void> {
   lastSweep = now
   const r = await sb().from('live_broadcasts').select('channel_id,started_at').is('ended_at', null)
   if (r.error) { console.error('[streaming] sweep read', r.error.message); return }
+  /* پخشِ مرورگری که رله دیگر ندارد — بی‌انتظارِ ۳ دقیقه‌ی «بی‌تصویر» (آذرِ ۱۴۰۵) */
+  const rows = (r.data ?? []) as { channel_id: string; started_at: string }[]
+  /* همین دور بسته شد ⟵ پایینْ دوباره بسته نشود (پخشِ تازه‌ای که وسطِ کار شروع شده را نکُشد) */
+  const closed = new Set<string>()
+  const browserOpen = rows.filter(b => isBrowserChannel(b.channel_id) && now - Date.parse(b.started_at) >= RELAY_GONE_GRACE_MS)
+  if (browserOpen.length) {
+    const relay = await relayChannels()
+    const gone = relay ? browserOpen.filter(b => !relay.has(b.channel_id)) : []
+    for (const b of gone) {
+      const ch = await channelById(b.channel_id).catch(e => { console.error('[streaming] sweep relay-gone read', e); return null })
+      if (ch?.isLive) {
+        await stopBroadcast(ch, 'timeout').catch(e => console.error('[streaming] sweep relay-gone failed', e))
+        closed.add(b.channel_id)
+      }
+    }
+  }
   /* «شروع» زده شد ولی چند دقیقه است تصویری به سرویس نرسیده — دوربینی وصل
      نیست یا پخش بی‌خبر قطع شد. بیننده نباید کانالِ سیاه را «زنده» ببیند. */
   const due = ((r.data ?? []) as { channel_id: string; started_at: string }[])
@@ -236,6 +276,7 @@ export async function sweepStale(now = Date.now()): Promise<void> {
   if (cr.error) { console.error('[streaming] sweep channels', cr.error.message); return }
   const byId = new Map((cr.data as Record<string, unknown>[]).map(row => [String(row.id), toChannel(row)]))
   for (const b of due) {
+    if (closed.has(b.channel_id)) continue
     const stale = isStale(Date.parse(b.started_at), now)
     const ch = byId.get(b.channel_id)
     if (!ch) continue

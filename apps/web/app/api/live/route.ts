@@ -9,6 +9,7 @@ import {
   type LiveAngle,
 } from '@/lib/live/angles'
 import { liveChannelCount } from '@/lib/streaming/public'
+import { liveEpoch } from '@/lib/streaming/live-changed'
 
 /* جلسات پخش زنده — هر جلسه یک فایل مستقل (بدون کلوبر هنگام تپش همزمان).
    جلسه‌ای که ۴۵ ثانیه تپش نفرستد، پایان‌یافته حساب می‌شود.
@@ -83,11 +84,11 @@ async function readAngles(id: string): Promise<LiveAngle[]> {
    با این کش، هزینه‌ی واقعی مستقل از ترافیک است: حداکثر یک محاسبه در
    هر ۱۵ ثانیه. ۱۵ ثانیه از پنجره‌ی کهنگی (۴۵ ثانیه) خیلی کوتاه‌تر
    است، پس تأخیرِ نشان محسوس نیست. */
-let probeCache: { at: number; count: number } | null = null;
+let probeCache: { at: number; count: number; epoch: number } | null = null;
 /* ⚠️ خودِ وعده کش می‌شود، نه فقط نتیجه. کلاینت‌ها هر ۶۰ ثانیه
    می‌پرسند و درخواست‌ها دقیقا سرِ مرزِ انقضای کش جمع می‌شوند؛ بدونِ
    این، هر کدام یک اسکنِ کاملِ Storage را جدا شروع می‌کرد. */
-let probeInflight: Promise<number> | null = null;
+let probeInflight: { p: Promise<number>; epoch: number } | null = null;
 const PROBE_TTL = 15_000;
 
 /* یک تعریف از «زنده»، نه دو تا — وگرنه روزی که معنای کهنگی عوض شود
@@ -133,19 +134,26 @@ export async function GET(req: NextRequest) {
   const id = req.nextUrl.searchParams.get('id')
 
   if (req.nextUrl.searchParams.get('probe')) {
-    if (probeCache && Date.now() - probeCache.at < PROBE_TTL) {
+    /* epoch: هر شروع/پایانِ پخش کش را همان لحظه بی‌اعتبار می‌کند (lib/streaming/live-changed) */
+    if (probeCache && Date.now() - probeCache.at < PROBE_TTL && probeCache.epoch === liveEpoch()) {
       return NextResponse.json({ count: probeCache.count }, { headers: { ...CORS, 'Cache-Control': 'no-store' } })
     }
     try {
       /* پخشِ گوشی‌به‌گوشی + کانال‌های سرویسِ پخش؛ شکستِ دومی نشان را خاموش نکند */
-      probeInflight ??= (async () => {
-        const [list, n] = await Promise.all([liveSessions(), liveChannelCount().catch(() => 0)])
-        const c = list.length + n
-        probeCache = { at: Date.now(), count: c }
-        return c
-      })()
-        .finally(() => { probeInflight = null })
-      const count = await probeInflight
+      /* epoch پیش از شمارش گرفته می‌شود: شمارشی که پیش از تغییر شروع شده با epochِ کهنه
+         ذخیره شود، و درخواستِ تازه به شمارشِ کهنه‌ی در جریان نپیوندد */
+      const e = liveEpoch()
+      if (!probeInflight || probeInflight.epoch !== e) {
+        const p = (async () => {
+          const [list, n] = await Promise.all([liveSessions(), liveChannelCount().catch(() => 0)])
+          const c = list.length + n
+          probeCache = { at: Date.now(), count: c, epoch: e }
+          return c
+        })()
+          .finally(() => { if (probeInflight?.p === p) probeInflight = null })
+        probeInflight = { p, epoch: e }
+      }
+      const count = await probeInflight.p
       return NextResponse.json({ count }, { headers: { ...CORS, 'Cache-Control': 'no-store' } })
     } catch {
       /* خطا نباید نوارِ بالای سایت را بشکند — «کسی زنده نیست» امن‌ترین پاسخ است. */

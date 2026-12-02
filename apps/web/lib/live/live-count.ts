@@ -60,4 +60,6 @@ export function subscribeLiveCount(cb: () => void): () => void {
 }
 
 export function getLiveCount(): number { return count }
+/** همین حالا دوباره بپرس — پس از شروع/پایانِ پخشِ خودِ همین دستگاه، تا نشانِ نوار ۶۰ ثانیه عقب نماند */
+export function refreshLiveCount(): void { void tick() }
 export function getServerLiveCount(): number { return 0 }

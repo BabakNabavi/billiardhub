@@ -9,8 +9,9 @@ import { channelLimitOf, summarize } from '@/lib/streaming/policy'
 import { LiveError, broadcastsOf, channelById, clubChannels, clubSettings, tablesReady } from '@/lib/streaming/repo'
 import { open } from '@/lib/streaming/secret'
 import {
-  archiveChannel, createChannel, goLiveVerdict, rotateKey, startBroadcast, stopBroadcast, updateChannel,
+  archiveChannel, closeIfDead, createChannel, goLiveVerdict, rotateKey, startBroadcast, stopBroadcast, updateChannel,
 } from '@/lib/streaming/service'
+import { markBrowserSession, clearBrowserChannel, relayChannels } from '@/lib/streaming/relay-state'
 import { countOf } from '@/lib/streaming/viewers'
 import { browserModeOf, browserSession } from '@/lib/streaming/browser'
 
@@ -107,13 +108,17 @@ export async function POST(req: NextRequest) {
       const ch = await createChannel({ ...b, actorId: g.actor.id })
       entityId = ch.id
     } else {
-      const ch = await channelById(b.channelId)
+      let ch = await channelById(b.channelId)
       /* کانالِ باشگاهِ دیگر = «یافت نشد»، نه «ممنوع» — وجودش لو نرود */
       if (!ch || ch.clubId !== b.clubId || ch.archivedAt) return NextResponse.json({ message: 'کانال یافت نشد' }, { status: 404 })
       entityId = ch.id
       if (b.action === 'browser-session') {
         /* دوربینِ همین دستگاه: فقط مالکِ واقعی (توکن مقصدِ RTMP با کلید را دارد) */
         if (!g.owner) return NextResponse.json(FORBIDDEN, { status: 403 })
+        /* پخشِ قبلیِ همین کانال مرده ولی روی سایت «زنده» مانده (مرورگر بسته شد، سایت وسطِ
+           «پایان» ری‌استارت شد، گوشی قفل شد) ⟵ اول بسته شود، وگرنه «پخش» دوباره با پیامِ
+           «از دستگاه دیگری پخش می‌شود» رد می‌شد (تستِ مالک، ۱۲ آذرِ ۱۴۰۵) */
+        if (ch.isLive && await closeIfDead(ch)) ch = (await channelById(ch.id)) ?? ch
         /* همان قاعده‌ی «شروع»: کانالی که از OBS/دوربینِ سالن زنده است، توکنِ رقیب نمی‌گیرد */
         const v = await goLiveVerdict(ch)
         if (!v.ok) return NextResponse.json({ message: ch.isLive ? 'این کانال هم‌اکنون از دستگاه دیگری پخش می‌شود؛ اول «پایان پخش» را بزنید' : v.reason }, { status: 409 })
@@ -123,7 +128,14 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ ok: true, ...sess }, { headers: NO_STORE })
       }
       if (b.action === 'update') await updateChannel(ch, b)
-      else if (b.action === 'start') await startBroadcast(ch, g.actor.id, b.title)
+      else if (b.action === 'start') {
+        await startBroadcast(ch, g.actor.id, b.title)
+        /* علامتِ «پخش از مرورگر» از روی حقیقتِ رله، نه از صدورِ توکن: استودیو «شروع» را فقط پس از
+           «live»ِ رله می‌فرستد، پس نشستِ رله همین حالا هست. شروع از OBS ⟵ رله ندارد ⟵ علامت پاک
+           می‌شود و هیچ پاک‌سازی‌ای آن پخش را به‌خاطرِ «رله ندارد» نمی‌بندد */
+        const relay = await relayChannels()
+        if (relay?.has(ch.id)) markBrowserSession(ch.id); else clearBrowserChannel(ch.id)
+      }
       else if (b.action === 'stop') await stopBroadcast(ch, 'owner')
       else if (b.action === 'rotate-key') {
         /* کلید مالِ مالک است؛ ادمین برای قطعِ دسترسی «مسدود» دارد */

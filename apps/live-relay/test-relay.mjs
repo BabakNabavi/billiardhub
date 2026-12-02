@@ -68,6 +68,9 @@ await sleep(3200)
 t('پس از داده ⟵ live', a.msgs.includes('live'), a.msgs.join(','))
 const h1 = await (await fetch(`http://127.0.0.1:${PORT}/live-relay/health`)).json()
 t('health: یک پخش', h1.live === 1, JSON.stringify(h1))
+/* فهرستِ داخلیِ کانال‌های زنده (سایت با آن پخشِ مرده را می‌بندد — lib/streaming/relay-state) */
+const in1 = await (await fetch(`http://127.0.0.1:${PORT}/internal/sessions`)).json()
+t('internal/sessions همان کانال را دارد', Array.isArray(in1.channels) && in1.channels.length === 1, JSON.stringify(in1))
 
 let aClosed = false
 a.ws.on('close', () => { aClosed = true })
@@ -78,6 +81,8 @@ b.ws.close()
 await sleep(500)
 const h2 = await (await fetch(`http://127.0.0.1:${PORT}/live-relay/health`)).json()
 t('پس از بستن، صفر پخش', h2.live === 0, JSON.stringify(h2))
+const in2 = await (await fetch(`http://127.0.0.1:${PORT}/internal/sessions`)).json()
+t('internal/sessions پس از بستن خالی است', Array.isArray(in2.channels) && in2.channels.length === 0, JSON.stringify(in2))
 const c = await connect(seal({ rtmp: 'rtmp://push.example.ir:1935/app/key123', ch: 'ch-idle' }))
 let cClosed = false
 c.ws.on('close', () => { cClosed = true })

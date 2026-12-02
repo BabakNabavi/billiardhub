@@ -77,7 +77,9 @@ function endSession(s, why, hard = false) {
   /* ffmpeg فرصتِ بستنِ تمیزِ RTMP را دارد؛ بعد کشته می‌شود */
   else setTimeout(() => { try { s.ff.kill('SIGKILL') } catch { /* مرده */ } }, 4000).unref()
   try { s.ws.close(1000, why.slice(0, 100)) } catch { /* بسته */ }
-  console.info(`[relay] end ch=${s.ch.slice(0, 8)} reason=${why} bytes=${s.bytes} live=${sessions.size}`)
+  /* مدت و آخرین خطای ffmpeg (نشانیِ RTMP پیش‌تر پاک شده) — بی این‌ها قطعیِ واقعی قابلِ ردگیری نبود */
+  const secs = Math.round((Date.now() - s.started) / 1000)
+  console.info(`[relay] end ch=${s.ch.slice(0, 8)} reason=${why} secs=${secs} bytes=${s.bytes} live=${sessions.size}${s.lastErr ? ` err=${JSON.stringify(s.lastErr)}` : ''}`)
   return s.exited
 }
 
@@ -85,6 +87,15 @@ const http = createServer((req, res) => {
   if (req.url?.startsWith('/live-relay/health')) {
     res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' })
     res.end(JSON.stringify({ ok: true, live: sessions.size, max: MAX }))
+    return
+  }
+  /* ── کانال‌هایی که همین حالا واقعاً تصویر می‌فرستند (آذرِ ۱۴۰۵) ──
+     فقط برای خودِ سایت روی همین سرور: nginx فقط `/live-relay` را به این‌جا می‌فرستد،
+     پس این مسیر از بیرون در دسترس نیست (و رله فقط روی 127.0.0.1 گوش می‌دهد).
+     سایت با آن پخشی را که مرورگرش مرده ولی روی سایت «زنده» مانده می‌بندد. */
+  if (req.url === '/internal/sessions') {
+    res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' })
+    res.end(JSON.stringify({ channels: [...sessions.keys()] }))
     return
   }
   res.writeHead(404); res.end()
@@ -131,9 +142,14 @@ async function onSession(ws, t) {
   sessions.set(t.ch, s)
   console.info(`[relay] start ch=${t.ch.slice(0, 8)} live=${sessions.size}`)
 
+  /* خودِ کلید هم جدا پاک می‌شود: تکه‌ی stderr ممکن است وسطِ نشانی بریده شود و نیمه‌ی دومِ
+     کلید بی پیشوندِ rtmp:// برسد — و این خط حالا در لاگِ سرور هم می‌نشیند */
+  const key = t.rtmp.split('/').pop() || ''
   ff.stderr.on('data', d => {
     /* فقط آخرین خط برای پیامِ خطا — نشانیِ RTMP (کلید) را پاک می‌کنیم */
-    s.lastErr = String(d).replace(/rtmps?:\/\/\S+/g, 'rtmp://…').trim().split('\n').pop()?.slice(0, 200) ?? ''
+    let line = String(d).replace(/rtmps?:\/\/\S+/g, 'rtmp://…')
+    if (key.length >= 6) line = line.split(key).join('…')
+    s.lastErr = line.trim().split('\n').pop()?.slice(0, 200) ?? ''
   })
   ff.on('error', e => {
     send(ws, { type: 'error', message: 'رله آماده نیست (ffmpeg)' })
