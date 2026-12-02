@@ -133,6 +133,12 @@ const ROLE_LABEL: Record<RoleGlyphKind, string> = {
 
 const SLIDE_MS = 5200
 
+/* آواتارِ پیش‌فرضِ عکسی — فقط نقش‌هایی که دارند. ساخته‌شده از همان عکسِ پوسترِ
+   فروشگاه (دیوارِ چوب‌ها) با نشانِ طلاییِ فروشگاه؛ نسخه‌ی ۲۵۶ برای کارت‌ها. */
+const DEFAULT_AVATAR: Partial<Record<RoleGlyphKind, string>> = {
+  seller: '/images/stores/seller-avatar-512.webp',
+}
+
 /* ⚠️ نشانی از کاربر می‌آید (بنرِ آپلودشده). یک `)` یا `"` در نام
    فایل، اعلانِ CSS را می‌شکند و در بدترین حالت اجازه‌ی تزریق
    می‌دهد. نقل‌قول + کدگذاری، هر دو. */
@@ -205,10 +211,24 @@ export default function ProfileHero({
      دارد و حالتِ شکست را هم اعلام می‌کند. */
   const { state: copyState, copy } = useCopyUrl('ch-hero-url', `https://${publicUrl}`)
   const copied = copyState === 'ok'
-  /* نبود عکس دیگر یک حرف تنها نیست */
-  const avatar = photo
-    ? <img src={photo} alt={`عکس ${name}`} loading="eager" decoding="async" />
-    : <RoleGlyph kind={role} />
+  /* ── آواتار (آذرِ ۱۴۰۵) ──
+     ⚠️ عکس از سرویسِ عکس می‌آید (thumbUrl، ۴۸۰ = آواتارِ ۱۵۶px در DPR ۳)، نه فایلِ خام.
+     ⚠️ اگر بار نشود (نشانیِ مرده، قطعی)، به‌جای دایره‌ی سیاهِ خالی، آواتارِ پیش‌فرض
+     می‌آید. فروشگاه آواتارِ پیش‌فرضِ عکسی دارد (هم‌مضمونِ پوسترش)؛ بقیه همان نشانِ نقش. */
+  /* نشانیِ شکست‌خورده نگه داشته می‌شود نه یک بولی: عکسِ تازه خودبه‌خود دوباره امتحان می‌شود */
+  const [failedSrc, setFailedSrc] = useState<string | null>(null)
+  const photoFailed = !!photo && failedSrc === photo
+  const fallback = DEFAULT_AVATAR[role]
+  /* ⚠️ عکس با HTMLِ سرور می‌آید و ممکن است پیش از hydrate شکسته باشد؛ React آن
+     رویدادِ error را دوباره پخش نمی‌کند، پس حالتِ «تمام‌شده ولی بی‌پیکسل» دستی سنجیده می‌شود.
+     ⚠️ fetchPriority ندارد: با preloadِ کاور (بزرگ‌ترین عنصرِ صفحه) رقابت می‌کرد. */
+  const avatar = photo && !photoFailed
+    ? <img src={thumbUrl(photo, 480)} alt={`عکس ${name}`} loading="eager" decoding="async"
+        ref={el => { if (el && el.complete && el.naturalWidth === 0) setFailedSrc(photo) }}
+        onError={() => setFailedSrc(photo)} />
+    : fallback
+      ? <img src={fallback} alt="" loading="eager" decoding="async" />
+      : <RoleGlyph kind={role} />
 
   /* ── سرنخِ کاور (آذرِ ۱۴۰۵) ──
      کاور پس‌زمینه‌ی CSSِ یک div است، نه <img>؛ مرورگر تا ساختنِ استایلِ همان div
@@ -318,12 +338,12 @@ export default function ProfileHero({
               وعده‌اش را می‌دهد. */}
           <span className="ch-avatar-ring" data-story={story ? '1' : undefined}>
             {story
-              ? <button type="button" className="ch-avatar" data-glyph={photo ? undefined : '1'}
+              ? <button type="button" className="ch-avatar" data-glyph={photo && !photoFailed ? undefined : '1'}
                   onClick={story.onOpen} aria-label={story.label ?? 'مشاهده استوری'}>{avatar}</button>
-              : photo && onOpenPhoto
+              : photo && !photoFailed && onOpenPhoto
               ? <button type="button" className="ch-avatar" onClick={() => onOpenPhoto(photo)}
                   aria-label="بزرگ‌نمایی عکس پروفایل">{avatar}</button>
-              : <div className="ch-avatar" data-glyph={photo ? undefined : '1'}>{avatar}</div>}
+              : <div className="ch-avatar" data-glyph={photo && !photoFailed ? undefined : '1'}>{avatar}</div>}
             {onPickPhoto && (
               <HeroMediaButton
                 variant="avatar"

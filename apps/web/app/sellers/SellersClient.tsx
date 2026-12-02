@@ -45,6 +45,8 @@ const SELLERS: SellerCardData[] = []
    ربطی نداشت. حالا برشی از دیوارِ چوب‌های عکسِ «درباره ما» با نشانِ بیلیارد هاب
    روی آن (CoverArt) — همان زبانِ کاورِ پیش‌فرضِ کارتِ مربی. */
 const DEFAULT_COVER = '/images/stores/seller-cover-640.webp'
+/* آواتارِ پیش‌فرض — همان که هدرِ صفحه‌ی فروشگاه نشان می‌دهد (ProfileHero)، نسخه‌ی کوچک */
+const DEFAULT_AVATAR = '/images/stores/seller-avatar-256.webp'
 
 /* یک فروشگاه ذخیره‌شده (از /dashboard/seller، تاییدشده) را به شکل کارت همین لیست در می‌آورد.
    فیلدهایی که فروشنده وارد نکرده با پیش‌فرض خنثی پر می‌شوند تا کارت نشکند. */
@@ -129,6 +131,9 @@ const calcDistance = (lat1: number, lon1: number, lat2: number, lon2: number) =>
 // ── Logo — لوگوی آپلودشده، وگرنه آیکون مدرن فروشگاه (نه حرف اول اسم) ──
 /* `size` رشته هم می‌گیرد (مثلا «۵۲٪» در کارتِ شبکه‌ای، مثلِ آواتارِ کارتِ مربی) */
 function SellerLogo({ name, logo, size = 62 }: { name: string; logo?: string; size?: number | string }) {
+  /* لوگویی که بار نشود ⟵ آواتارِ پیش‌فرض، نه دایره‌ی خالی */
+  const [failedSrc, setFailedSrc] = useState<string | null>(null)
+  const failed = !!logo && failedSrc === logo
   return (
     <div className="slogo" style={{
       width: size, height: typeof size === 'number' ? size : 'auto', aspectRatio: '1', borderRadius: '50%', flexShrink: 0,
@@ -138,20 +143,17 @@ function SellerLogo({ name, logo, size = 62 }: { name: string; logo?: string; si
       <div style={{
         width: '100%', height: '100%', borderRadius: '50%', overflow: 'hidden',
         border: '2.5px solid #fff',
-        background: 'linear-gradient(135deg,#14532D,#1E6B3C)',
-        display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff',
+        /* زمینه‌ی تیره‌ی خنثی — همان هدر؛ سبزِ قبلی تا رسیدنِ عکس چشمک می‌زد */
+        background: '#12161A',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
       }}>
-        {logo
-          ? <img loading="lazy" decoding="async" src={thumbUrl(logo, 320)} alt={name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-          : (
-            <svg width="50%" height="50%" viewBox="0 0 24 24" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-              <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/>
-              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
-              <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/>
-              <path d="M2 7h20"/>
-              <path d="M22 7v3a2 2 0 0 1-2 2 2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/>
-            </svg>
-          )}
+        {/* آواتارِ پیش‌فرض (آذرِ ۱۴۰۵): دیوارِ چوب‌ها با نشانِ طلاییِ فروشگاه —
+            هم‌مضمونِ پوسترِ هدر؛ جای آیکونِ سفید روی دایره‌ی سبز */}
+        {logo && !failed
+          ? <img loading="lazy" decoding="async" src={thumbUrl(logo, 320)} alt={name} className="size-full object-cover"
+              ref={el => { if (el && el.complete && el.naturalWidth === 0) setFailedSrc(logo) }}
+              onError={() => setFailedSrc(logo)} />
+          : <img loading="lazy" decoding="async" src={DEFAULT_AVATAR} alt="" className="size-full object-cover" />}
       </div>
     </div>
   )
