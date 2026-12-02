@@ -32,6 +32,10 @@ export const NEEDS_REVIEW_TO_PUBLISH: ProfileKind[] = ['player']
 export const initialStatus = (kind: ProfileKind): 'pending' | 'approved' =>
   NEEDS_REVIEW_TO_PUBLISH.includes(kind) ? 'pending' : 'approved'
 
+/** نقشی که پروفایلش بی‌بررسیِ ادمین منتشر می‌شود (همه جز بازیکن) — درخواستِ نقشش هم صف ندارد */
+export const publishesWithoutReview = (role: string): boolean =>
+  (PROFILE_KINDS as string[]).includes(role) && !(NEEDS_REVIEW_TO_PUBLISH as string[]).includes(role)
+
 const BUCKET = 'club-media'
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024
 
@@ -337,6 +341,11 @@ export async function saveProfile(input: SaveInput): Promise<ProfileRow> {
   /* فقط روی ساخت اولیه. روی ویرایش دست نمی‌خورد: پروفایل تأییدشده
      نباید با هر ذخیره‌ی کاربر دوباره از سایت برداشته شود. */
   else if (!existing) row.status = initialStatus(input.kind)
+  /* ── پروفایلِ گیرکرده در صف (آذرِ ۱۴۰۵، خواستِ مالک) ──
+     «هیچ پروفایلی منتظرِ تأییدِ ادمین برای انتشار نماند؛ فقط تیک آبی». ردیفی که پیش از
+     تغییرِ سیاست یا از راهی دیگر `pending` مانده، با اولین ذخیره‌ی صاحبش منتشر می‌شود.
+     فقط `pending` — ردشده (`rejected`، از جمله پنهان‌شده با حذفِ نقش) دست نمی‌خورد. */
+  else if (existing.status === 'pending' && !NEEDS_REVIEW_TO_PUBLISH.includes(input.kind)) row.status = 'approved'
 
   if (existing) {
     const { data, error } = await sb().from('profiles').update(row).eq('id', existing.id).select().single()

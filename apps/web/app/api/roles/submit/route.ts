@@ -2,6 +2,7 @@ export const dynamic = 'force-dynamic';
 import { NextRequest, NextResponse } from 'next/server';
 import { sb, actorFromRequest, audit, clientIp } from '@/lib/finance/db';
 import { requeueAfterRegrant } from '@/lib/roles/revoke';
+import { publishesWithoutReview } from '@/lib/profiles/server';
 
 /* ═══════════════════════════════════════════════════════════════
    «ثبت نهایی» — پروفایل تکمیل شد، حالا برود روی میز ادمین.
@@ -12,6 +13,10 @@ import { requeueAfterRegrant } from '@/lib/roles/revoke';
    حالا انتخاب فقط ردیف `draft` می‌سازد و نقش را می‌دهد؛ این مسیر
    وقتی صدا زده می‌شود که کاربر پروفایلش را کامل کرده و «ثبت نهایی»
    را زده. آن‌وقت ردیف `pending` می‌شود و ادمین می‌بیندش.
+
+   ⚠️ آذرِ ۱۴۰۵ (خواستِ مالک): این «میزِ ادمین» فقط برای بازیکن مانده. نقش‌هایی که
+   پروفایلشان بی‌بررسی منتشر می‌شود (publishesWithoutReview) همین‌جا خودکار «تأییدشده»
+   ثبت می‌شوند؛ تنها انتظار برای آن‌ها تیک آبی است (/admin/verified).
 
    ── مدرک ──
    اجباری نیست. نبودنش یعنی «تأیید بدون تیک آبی»، نه «رد». معیار
@@ -53,12 +58,31 @@ export async function POST(req: NextRequest) {
     if (docUrl && docUrl !== r.doc_url) {
       await sb().from('role_requests').update({ doc_url: docUrl }).eq('id', r.id);
     }
+    /* درخواستی که پیش از این قاعده در صف مانده، با ذخیره‌ی بعدیِ صاحبش از صف بیرون می‌آید */
+    if (publishesWithoutReview(role)) {
+      const { error: aErr } = await sb().from('role_requests')
+        .update({ status: 'approved', reviewed_at: new Date().toISOString() })
+        .eq('id', r.id).eq('status', 'pending');
+      if (aErr) console.error('[roles/submit] auto-approve', aErr.message);
+      else void audit({
+        actorId: actor.id, actorRole: actor.role, action: 'ROLE_AUTO_APPROVED',
+        entityType: 'role_request', entityId: r.id, newValue: { role, from: 'pending' }, ip: clientIp(req) ?? undefined,
+      });
+    }
     return NextResponse.json({ ok: true, already: true });
   }
 
+  /* ── بی‌صف (آذرِ ۱۴۰۵، خواستِ مالک) ──
+     «هیچ پروفایلی منتظرِ تأییدِ ادمین نماند؛ فقط تیک آبی». نقشی که پروفایلش همان لحظه منتشر
+     می‌شود (همه جز بازیکن) روی میزِ «درخواست‌های نقش» نمی‌نشیند — با مدرک یا بی‌مدرک —
+     و درخواستش خودکار «تأییدشده» ثبت می‌شود. صفِ واقعیِ تیک آبی /admin/verified است که
+     مدرک را از خودِ پروفایل (license_url) می‌خواند، نه از این ردیف. بازیکن همچنان `pending`. */
+  const autoApprove = publishesWithoutReview(role);
+  const now = new Date().toISOString();
   const { data, error } = await sb().from('role_requests').update({
-    status: 'pending',
-    submitted_at: new Date().toISOString(),
+    status: autoApprove ? 'approved' : 'pending',
+    submitted_at: now,
+    ...(autoApprove ? { reviewed_at: now } : {}),
     ...(docUrl ? { doc_url: docUrl } : {}),
   }).eq('id', r.id).select().single();
 
@@ -72,9 +96,9 @@ export async function POST(req: NextRequest) {
   await requeueAfterRegrant(actor.id, role);
 
   void audit({
-    actorId: actor.id, actorRole: actor.role, action: 'ROLE_SUBMITTED',
+    actorId: actor.id, actorRole: actor.role, action: autoApprove ? 'ROLE_AUTO_APPROVED' : 'ROLE_SUBMITTED',
     entityType: 'role_request', entityId: r.id,
-    newValue: { role, hasDoc: !!(docUrl ?? r.doc_url) }, ip: clientIp(req) ?? undefined,
+    newValue: { role, hasDoc: !!(docUrl ?? r.doc_url), autoApproved: autoApprove }, ip: clientIp(req) ?? undefined,
   });
 
   return NextResponse.json({ ok: true, request: data });
