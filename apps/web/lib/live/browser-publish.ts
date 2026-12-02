@@ -15,6 +15,8 @@
    — وگرنه بیننده‌ها پخشِ مرده‌ای را «زنده» می‌بینند.
    ───────────────────────────────────────────────────────────── */
 
+import { audioConstraints } from './quality'
+
 export type PublishPhase = 'idle' | 'starting' | 'camera' | 'connecting' | 'live' | 'error'
 
 export interface PublishState {
@@ -56,7 +58,10 @@ export async function openCamera(facing: 'environment' | 'user' = state.facing):
   try {
     const stream = await navigator.mediaDevices.getUserMedia({
       video: { facingMode: { ideal: facing }, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } },
-      audio: { echoCancellation: false, noiseSuppression: false },
+      /* همان قیدهای صدای lib/live/quality (AGC روشن: گوشیِ دور از میز بی آن «میکروفون
+         ضعیف» می‌دهد). در مسیرِ رله، dynaudnorm بلندی را یکنواخت هم می‌کند؛ در مسیرِ
+         WHIP صدا مستقیم به آروان می‌رود و فقط همین AGC است */
+      audio: audioConstraints(),
     })
     set({ stream, facing, phase: state.phase === 'idle' || state.phase === 'error' ? 'camera' : state.phase, error: '' })
     return stream

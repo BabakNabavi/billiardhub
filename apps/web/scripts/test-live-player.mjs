@@ -323,6 +323,12 @@ ok('نامِ خامِ ورودیِ بیرونی حفظ می‌شود (کارتِ
 
 /* «میکروفون ضعیف هست» */
 ok('کنترلِ خودکارِ بهره روشن است', /autoGainControl: true/.test(strip(q)));
+{
+  const relay = readFileSync(new URL('../live-relay/server.mjs', root), 'utf8');
+  const pub = read('lib/live/browser-publish.ts');
+  ok('رله بلندیِ صدا را یکنواخت می‌کند (dynaudnorm پس از تبدیل به دوکاناله)', /aformat=channel_layouts=stereo,dynaudnorm=/.test(relay));
+  ok('پخش از مرورگر همان قیدهای صدای quality را می‌گیرد', /audio: audioConstraints()/.test(strip(pub)));
+}
 
 /* «دکمه‌ی مشاهده را زدم، از پخش اومدم بیرون» */
 ok('دکمه‌ی مشاهده برای پخش‌کننده حذف شده',
