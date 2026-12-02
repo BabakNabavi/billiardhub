@@ -670,7 +670,7 @@ export function ClubsClient({ initialClubs }: { initialClubs: Club[] | null }) {
               )}
             </div>
           ) : view === 'grid' ? (
-            <div className="lc-grid lc-grid--compact">
+            <div className="lc-grid lc-grid--compact club-grid">
               {filtered.map((club, i) => (
                 <div key={club.id} style={{ animation: `fadeUp 0.5s ease ${i * 0.05}s both` }}>
                   <ClubCard club={club} view="grid" idx={i} tournaments={tournByClub.get(club.id) ?? []} />

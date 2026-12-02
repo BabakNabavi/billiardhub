@@ -1947,6 +1947,14 @@ select:disabled { opacity: 0.55; cursor: not-allowed; }
   .club-name { font-size: 16.5px; }
   .club-pill { font-size: 10px; font-weight: 700; padding: 1px 6px; }
 }
+/* نامِ باشگاه کمی بالاتر (آذرِ ۱۴۰۵، خواستِ مالک) — فقط صفحه‌ی باشگاه‌ها؛ همان ۸px به پایینِ
+   کارت داده می‌شود تا بلندیِ ۱۰٪ِ افزوده‌شده سرِ جایش بماند */
+.club-grid .lc-body-center { padding-top: 16px; }
+.club-grid .lc-foot { padding-bottom: 32px; }
+@media (max-width: 600px) {
+  .club-grid .lc-body-center { padding-top: 16px; }
+  .club-grid .lc-foot { padding-bottom: 24px; }
+}
 .lc-list-img { width: 176px !important; }
 .lc-list-body { text-align: start; align-items: stretch !important; justify-content: center; }
 @media (max-width: 600px) {
