@@ -11,6 +11,7 @@ import { iranTel } from '../../lib/iran-geo'
 import { toFaDigits } from '../../lib/jalali'
 import { makeMatcher } from '@/lib/search/filter'
 import { ListSearch } from '@/components/ui/ListSearch'
+import { PIN_GREEN } from '@/lib/profile-cards'
 
 const GOLD     = '#C7A66A'
 const GOLD_D   = '#8F6531'
@@ -299,7 +300,7 @@ function MfrCard({ mfr, view }: { mfr: MockManufacturer; view: 'grid' | 'list' }
      *هر دو* بنشیند وگرنه نمای فهرستی شهر را از دست می‌دهد. */
   const cityChip = mfr.city ? (
     <div style={{ position: 'absolute', bottom: 10, insetInlineStart: 12, background: 'rgba(0,0,0,0.42)', backdropFilter: 'blur(8px)', color: 'rgba(255,255,255,0.92)', fontSize: 11.5, fontWeight: 600, borderRadius: 20, padding: '3px 10px', display: 'flex', alignItems: 'center', gap: 4 }}>
-      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke={PIN_GREEN} strokeWidth="2.2" aria-hidden><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
       {mfr.city}
     </div>
   ) : null
@@ -335,7 +336,7 @@ function MfrCard({ mfr, view }: { mfr: MockManufacturer; view: 'grid' | 'list' }
     </div>
   )
   const specRow = mfr.specialties.length > 0 && (
-    <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', alignItems: 'center' }}>
+    <div className="mfr-spec" style={{ display: 'flex', gap: 4, flexWrap: 'wrap', alignItems: 'center' }}>
       <span style={{ fontSize: 11.5, fontWeight: 700, color: TEXT_MUT }}>تخصص:</span>
       {mfr.specialties.slice(0, 3).map(s => (
         <span key={s} style={{ fontSize: 11.5, fontWeight: 600, color: GOLD_D, background: 'rgba(199,166,106,0.10)', border: '1px solid rgba(199,166,106,0.26)', borderRadius: 20, padding: '2px 9px' }}>{s}</span>
@@ -404,8 +405,10 @@ function MfrCard({ mfr, view }: { mfr: MockManufacturer; view: 'grid' | 'list' }
   return (
     <div onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
       className="sel-card lq-pcard" style={{ ...shell, display: 'flex', flexDirection: 'column', height: '100%' }}>
-      {/* banner (ارتفاع +۱۰٪ ⇒ کل کارت بلندتر) */}
-      <div className="lc-media" style={{ position: 'relative', overflow: 'hidden', flexShrink: 0 }}>
+      {/* ── هم‌شکلِ کارتِ باشگاه (خواستِ مالک، آذرِ ۱۴۰۵) ──
+          عکسِ بلندتر بی کفِ ارتفاعِ کارت، و بدنه‌ی وسط‌چین: lc-media-tall و
+          lc-body-center در globals.css، همان که صفحه‌ی باشگاه‌ها دارد. */}
+      <div className="lc-media-tall" style={{ position: 'relative', overflow: 'hidden', flexShrink: 0 }}>
         {mfr.bannerImage
             ? <img loading="lazy" decoding="async" src={mfr.bannerImage} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s', transform: hov ? 'scale(1.05)' : 'scale(1)' }} />
             : <MfrPoster variant={mfr.sinceYear} />}
@@ -424,21 +427,22 @@ function MfrCard({ mfr, view }: { mfr: MockManufacturer; view: 'grid' | 'list' }
           (از نام ساخته می‌شد، نه لوگوی واقعی) که نصفش روی عکس
           می‌افتاد و همان چیزی بود که کارت را «بهم‌ریخته» نشان می‌داد.
           کارتِ باشگاه هم چنین چیزی ندارد. */}
-      <div className="lc-body" style={{ flex: 1, display: 'flex', flexDirection: 'column', padding: '16px 18px 18px' }}>
-        <div style={{ margin: '0 0 5px' }}>
+      <div className="lc-body-center">
+        <div>
           <h2 className="lc-title" style={{ fontSize: 16, fontWeight: 800, color: TEXT, margin: 0, lineHeight: 1.35 }}><Link href={`/manufacturers/${mfr.id}`} className="sel-card-link">{mfr.name}</Link>{mfr.verified && <VerifiedBadge title="تولیدکننده‌ی تأیید شده" />}</h2>
         </div>
 
         {mfr.description && (
-          <p className="lc-hide-sm" style={{ fontSize: 12.5, color: TEXT_SEC, margin: '0 0 12px', lineHeight: 1.6, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{mfr.description}</p>
+          <p className="lc-hide-sm" style={{ fontSize: 12.5, color: TEXT_SEC, margin: 0, lineHeight: 1.6, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{mfr.description}</p>
         )}
 
-        <div style={{ marginBottom: 12 }}>{metaRow}</div>
+        <div>{metaRow}</div>
         {/* ⚠️ `minHeight` ثابت برداشته شد: تولیدکننده‌ای که تخصصی ثبت
             نکرده، یک نوارِ خالیِ ۲۶ پیکسلی وسطِ کارتش می‌ماند. */}
-        {specRow && <div className="lc-hide-sm" style={{ marginBottom: 16 }}>{specRow}</div>}
+        {specRow && <div className="lc-hide-sm">{specRow}</div>}
 
-        <div className="lc-hide-sm" style={{ marginTop: 'auto', display: 'flex', gap: 8, borderTop: '1px solid rgba(28,28,26,0.06)', paddingTop: 14 }}>
+        {/* alignSelf: بدنه وسط‌چین است و بی این، ردیفِ دکمه‌ها به اندازه‌ی محتوایش جمع می‌شد */}
+        <div className="lc-hide-sm" style={{ marginTop: 'auto', alignSelf: 'stretch', display: 'flex', gap: 8, borderTop: '1px solid rgba(28,28,26,0.06)', paddingTop: 12 }}>
           <div style={{ flex: 1 }}>
             <Link href={`/manufacturers/${mfr.id}`} onClick={e => e.stopPropagation()} style={{
               display: 'block', padding: '10px 0', borderRadius: 10, textAlign: 'center', textDecoration: 'none',
@@ -591,6 +595,8 @@ export function ManufacturersClient({ initialProfiles }: { initialProfiles: Remo
   return (
     <>
       <style>{`
+        /* کارتِ شبکه‌ای وسط‌چین است؛ ردیفِ متا و تخصص هم وسط می‌نشینند (نمای فهرستی دست نمی‌خورد) */
+        .lc-body-center .mfr-meta, .lc-body-center .mfr-spec { justify-content: center; }
         @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
         @keyframes softBlink { 0%,100%{opacity:1} 50%{opacity:0.5} }
         @keyframes spin { to { transform: rotate(360deg); } }
@@ -770,7 +776,7 @@ export function ManufacturersClient({ initialProfiles }: { initialProfiles: Remo
               <p style={{ fontSize: 14 }}>{loadFailed ? 'اتصال اینترنت را بررسی کنید و صفحه را دوباره باز کنید' : 'فیلترها را تغییر دهید یا جستجو را پاک کنید'}</p>
             </div>
           ) : view === 'grid' ? (
-            <div className="lc-grid" style={{ marginBottom: 56 }}>
+            <div className="lc-grid lc-grid--compact" style={{ marginBottom: 56 }}>
               {filtered.map((m, i) => (
                 <div key={m.id} style={{ animation: `fadeUp ${0.3 + i * 0.05}s ease both` }}>
                   <MfrCard mfr={m} view="grid" />

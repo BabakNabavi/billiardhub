@@ -29,6 +29,10 @@ export interface RealClub {
   tags: string[]
   hasStory: boolean
   workingHours?: unknown
+  /** امکانات (کافه، پارکینگ، WiFi، مربی، پلی‌استیشن) — ستون‌های خامِ باشگاه.
+   *  نبودنش (باشگاهِ ویژه‌ی ادمین که اسنپ‌شات است) یعنی «نمی‌دانیم» ⟵ ردیف نمایش داده نمی‌شود،
+   *  نه آیکونِ خاموش که بگوید «ندارد». */
+  amenities?: Record<string, boolean | number | null | undefined>
   /** تیک آبی — `verificationStatus === 'verified'`. «منتشر بدون
    *  تیک» (`approved`) هم در فهرست هست ولی تیک نمی‌گیرد. */
   verified: boolean

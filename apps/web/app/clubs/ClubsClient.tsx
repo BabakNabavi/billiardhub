@@ -6,7 +6,9 @@ import { useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
 import api from '../../lib/api';
 import ClubStoryModal from '../../components/ClubStoryModal';
-import FavoriteButton from '../../components/FavoriteButton';
+import { useClubOpenStatus } from '@/hooks/use-club-open-status';
+import { ClubAmenities } from '@/components/club/ClubAmenities';
+import { clubOpenStatus } from '@/lib/clubs/open-status';
 import ClubLogo from '../../components/club/ClubLogo';
 import VerifiedBadge from '../../components/VerifiedBadge';
 import {
@@ -77,6 +79,10 @@ const CLUB_IMG_POOL = [
 function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view: 'grid' | 'list'; idx?: number; tournaments?: Tournament[] }) {
   const [hov, setHov] = useState(false);
   const [storyOpen, setStoryOpen] = useState(false);
+  /* ── باز/بسته از ساعتِ کاریِ واقعی، به وقتِ تهران (آذرِ ۱۴۰۵) ──
+     همان هوکِ کارتِ باشگاهِ صفحه‌ی اصلی. پیش‌تر کارت `club.isOpen` را می‌خواند که
+     فهرست هرگز پر نمی‌کرد، پس هیچ کارتی نشانی نداشت. null = ساعتِ امروز معلوم نیست ⟵ بی‌نشان. */
+  const { isOpen } = useClubOpenStatus(club.workingHours);
   const poolImg = CLUB_IMG_POOL[idx % CLUB_IMG_POOL.length]!;
   const apiImg  = club.images?.[0];
   /* بندانگشتیِ ۹۶۰: کارتِ شبکه در موبایل تمام‌عرض (~۳۴۰–۵۳۰px) است. عکسِ خامِ
@@ -131,8 +137,8 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
           {/* open badge روی تصویر — same pill style as table type badges.
               ⚠️ فقط وقتی وضعیت معلوم است: API فهرست ساعتِ کاری نمی‌فرستد،
               پس `isOpen` خالی بود و هر کارت «بسته» می‌گفت. */}
-          {typeof club.isOpen === 'boolean' && <div style={{ position: 'absolute', bottom: 8, insetInlineEnd: 8, fontSize: 10, fontWeight: 700, color: club.isOpen ? '#30C55A' : '#ef4444', background: club.isOpen ? 'rgba(48,197,90,0.10)' : 'rgba(239,68,68,0.10)', border: `1px solid ${club.isOpen ? 'rgba(48,197,90,0.22)' : 'rgba(239,68,68,0.22)'}`, borderRadius: 20, padding: '2px 7px' }}>
-            {club.isOpen ? 'باز' : 'بسته'}
+          {isOpen !== null && <div style={{ position: 'absolute', bottom: 8, insetInlineEnd: 8, fontSize: 10, fontWeight: 700, color: isOpen ? '#30C55A' : '#ef4444', background: isOpen ? 'rgba(48,197,90,0.10)' : 'rgba(239,68,68,0.10)', border: `1px solid ${isOpen ? 'rgba(48,197,90,0.22)' : 'rgba(239,68,68,0.22)'}`, borderRadius: 20, padding: '2px 7px' }}>
+            {isOpen ? 'باز' : 'بسته'}
           </div>}
           {/* story ring */}
           {club.hasActiveStory && club.storyMediaUrl && (
@@ -173,7 +179,7 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
           )}
           <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', alignItems: 'center' }}>
             {activeTables.slice(0, 3).map(t => (
-              <span key={t.key} style={{ fontSize: 12, color: t.ink, background: `${t.color}12`, border: `1px solid ${t.color}22`, borderRadius: 20, padding: '2px 8px', fontWeight: 700 }}>
+              <span key={t.key} style={{ fontSize: 11, color: t.ink, background: `${t.color}12`, border: `1px solid ${t.color}22`, borderRadius: 20, padding: '2px 8px', fontWeight: 600 }}>
                 {toFa(t.n)} {t.label}
               </span>
             ))}
@@ -215,7 +221,7 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
       >
         {/* image */}
         {/* عکس بلندتر و بی کفِ ارتفاعِ کارت (خواستِ مالک، آذرِ ۱۴۰۵): فضای سفیدِ زیرِ عکس زیاد بود */}
-        <div className="cl-media" style={{ position: 'relative', overflow: 'hidden', flexShrink: 0 }}>
+        <div className="lc-media-tall" style={{ position: 'relative', overflow: 'hidden', flexShrink: 0 }}>
           {/* The first four cards sit above the fold. Two were not enough: on the live
               list the LCP was the third card, still lazy (Lighthouse, Nov 2026). */}
           <img loading={idx < 4 ? 'eager' : 'lazy'} fetchPriority={idx < 2 ? 'high' : undefined} decoding="async" src={img} alt={club.name}
@@ -224,27 +230,15 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, transparent 40%, rgba(6,13,10,0.88) 100%)' }} />
 
           {/* تیک تأیید کنار نام است، نه روی عکس. */}
-          {/* علاقه‌مندی — خودش کلیک را متوقف می‌کند وگرنه کارت باز
-              می‌شود. */}
-          <div style={{ position: 'absolute', top: 10, left: 10 }}>
-            <FavoriteButton type="club" id={club.id} size={15} />
-          </div>
-          {/* open/close — same pill style as table type badges.
-              ⚠️ گوشه‌ی مقابلِ دکمه‌ی علاقه‌مندی: هر دو `top/left: 10` بودند و
-              «بسته» دقیقاً روی قلب می‌نشست — نه برچسب خوانا بود نه دکمه.
-              ⚠️ فقط وقتی وضعیت معلوم است (همان دلیلِ نمای فهرست). */}
-          {typeof club.isOpen === 'boolean' && <div style={{
-            position: 'absolute', top: 10, insetInlineStart: 10,
-            fontSize: 12, fontWeight: 700,
-            color: club.isOpen ? '#30C55A' : '#ef4444',
-            background: club.isOpen ? 'rgba(48,197,90,0.10)' : 'rgba(239,68,68,0.10)',
-            border: `1px solid ${club.isOpen ? 'rgba(48,197,90,0.22)' : 'rgba(239,68,68,0.22)'}`,
-            borderRadius: 20, padding: '2px 8px',
-            display: 'flex', alignItems: 'center', gap: 4,
-          }}>
-            <span style={{ width: 5, height: 5, borderRadius: '50%', background: club.isOpen ? '#30C55A' : '#ef4444', display: 'inline-block', animation: club.isOpen ? 'gentlePulse 2.8s ease-in-out infinite' : 'none' }} />
-            {club.isOpen ? `تا ${club.closeTime}` : 'بسته'}
-          </div>}
+          {/* ── باز/بسته به‌جای قلب (خواستِ مالک، آذرِ ۱۴۰۵) ──
+              قلبِ علاقه‌مندی برداشته شد و نشانِ وضعیت همان گوشه نشست — عیناً نشانِ
+              کارتِ باشگاهِ صفحه‌ی اصلی، تا کاربر همین‌جا ببیند کدام باشگاه باز است. */}
+          {isOpen !== null && (
+            <span className="open-badge" data-open={isOpen ? '1' : undefined}>
+              <span className="open-badge-dot" aria-hidden />
+              <span>{isOpen ? 'باز' : 'بسته'}</span>
+            </span>
+          )}
 
           {/* رزرو badge — same pill style as table type badges (gold) */}
           <div className="lc-hide-sm" style={{
@@ -258,7 +252,7 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
             رزرو آنلاین
           </div>
 
-          <div style={{ position: 'absolute', bottom: 10, right: 10, background: 'rgba(0,0,0,0.50)', borderRadius: 20, padding: '3px 9px', fontSize: 13, color: 'rgba(255,255,255,0.88)', display: 'flex', alignItems: 'center', gap: 3 }}>
+          <div style={{ position: 'absolute', bottom: 10, insetInlineStart: 10, background: 'rgba(0,0,0,0.50)', borderRadius: 20, padding: '3px 9px', fontSize: 13, color: 'rgba(255,255,255,0.88)', display: 'flex', alignItems: 'center', gap: 3 }}>
             <MapPin size={9} color={PIN_GREEN} />{club.city}
           </div>
           {/* story ring */}
@@ -276,7 +270,7 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
 
         {/* body */}
         {/* همه‌چیزِ بدنه وسط‌چین (خواستِ مالک، آذرِ ۱۴۰۵) */}
-        <div className="cl-body">
+        <div className="lc-body-center">
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, flexWrap: 'wrap' }}>
             {/* این عنوان می‌پیچد، پس تیک داخل h2 می‌آید تا دنبال
                 آخرین کلمه بماند و تنها به خط بعد نیفتد. */}
@@ -295,23 +289,18 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
             {club.description}
           </div>
 
-          {/* table type pills */}
+          {/* table type pills — اندازه‌ی برچسبِ کارتِ باشگاهِ صفحه‌ی اصلی: ۱۱px و وزنِ ۶۰۰ (خواستِ مالک، آذرِ ۱۴۰۵) */}
           <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', justifyContent: 'center' }}>
             {activeTables.slice(0, 3).map(t => (
-              <span key={t.key} style={{ fontSize: 12, color: t.ink, background: `${t.color}10`, border: `1px solid ${t.color}22`, borderRadius: 20, padding: '2px 8px', fontWeight: 700 }}>
+              <span key={t.key} style={{ fontSize: 11, color: t.ink, background: `${t.color}10`, border: `1px solid ${t.color}22`, borderRadius: 20, padding: '2px 8px', fontWeight: 600 }}>
                 {toFa(t.n)} {t.label}
               </span>
             ))}
           </div>
 
-          {/* amenity icons */}
-          <div className="lc-hide-sm" style={{ display: 'flex', gap: 4, justifyContent: 'center' }}>
-            {AMENITIES.map(a => (
-              <div key={a.key} title={a.label} style={{ width: 28, height: 28, borderRadius: 8, background: (num(club, a.key) > 0) ? 'rgba(199,166,106,0.10)' : 'rgba(0,0,0,0.03)', border: `1px solid ${(num(club, a.key) > 0) ? 'rgba(199,166,106,0.28)' : 'rgba(0,0,0,0.06)'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: (num(club, a.key) > 0) ? '#A07840' : 'rgba(0,0,0,0.18)' }}>
-                {a.icon}
-              </div>
-            ))}
-          </div>
+          {/* amenity icons — در موبایل هم (خواستِ مالک، آذرِ ۱۴۰۵؛ پیش‌تر lc-hide-sm پنهانش می‌کرد).
+              منبعِ مشترک با کارتِ باشگاهِ صفحه‌ی اصلی */}
+          <ClubAmenities values={club} />
 
           {/* tournament badge */}
           {tournBadge && (
@@ -324,7 +313,7 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
         </div>
 
         {/* footer */}
-        <div className="cl-foot">
+        <div className="lc-foot">
           <div style={{ height: 1, background: 'rgba(0,0,0,0.06)', marginBottom: 8 }} />
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
             <span style={{ fontSize: 13, color: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', gap: 4 }}>
@@ -469,7 +458,8 @@ export function ClubsClient({ initialClubs }: { initialClubs: Club[] | null }) {
   const filtered = withDist.filter(c => {
     if (search && !hit(c.name, c.city, c.address)) return false;
     if (city !== 'همه شهرها' && c.city !== city) return false;
-    if (onlyOpen && !c.isOpen) return false;
+    /* «فقط باز» هم از ساعتِ کاری؛ `c.isOpen` هیچ‌وقت پر نمی‌شد و این فیلتر همه را پنهان می‌کرد */
+    if (onlyOpen && clubOpenStatus(c.workingHours, new Date()).isOpen !== true) return false;
     if (onlyVerified && !c.isVerified) return false;
     if (onlyTournament && !(tournByClub.get(c.id) ?? []).some(t => t.status === 'registration_open')) return false;
     if (selectedTypes.length > 0 && !selectedTypes.every(t => num(c, t) > 0)) return false;
@@ -498,21 +488,9 @@ export function ClubsClient({ initialClubs }: { initialClubs: Club[] | null }) {
         .city-scroll::-webkit-scrollbar { height:0 }
         .dd-item:hover { background:rgba(199,166,106,0.08)!important;color:#A07840!important }
 
-        /* شبکه (شمارِ ستون و فاصله) از استانداردِ مشترکِ lc-grid در globals.css؛ خودِ کارتِ شبکه‌ای از آذرِ ۱۴۰۵ کلاس‌های cl-* خودش را دارد — پایین */
-        /* ── کارتِ شبکه‌ایِ باشگاه (آذرِ ۱۴۰۵) ──
-           کفِ ارتفاعِ ۴۳۲ِ استانداردِ lc-* برای باشگاه برداشته شد و عکس به‌جای ۱۶۰px
-           نسبتِ ۴:۳ گرفت (نزدیک به کارتِ باشگاهِ صفحه‌ی اصلی)، پس سفیدیِ زیرِ عکس کم شد.
-           ردیف‌ها همچنان هم‌قد می‌مانند (grid-auto-rows: 1fr). فقط همین صفحه؛ تولیدکنندگان
-           همان استانداردِ قبلی را دارند. */
-        .lc-grid.cl-grid > * { min-height: 0; }
-        .cl-media { aspect-ratio: 4 / 3; }
-        .cl-body { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 16px 16px 0; }
-        .cl-foot { padding: 8px 16px 16px; margin-top: auto; }
-        @media (max-width: 600px) {
-          .cl-media { aspect-ratio: 5 / 4; }
-          .cl-body { gap: 4px; padding: 12px 8px 0; }
-          .cl-foot { padding: 8px 8px 12px; }
-        }
+        /* شبکه از lc-grid؛ گونه‌ی جمع‌وجور و وسط‌چینِ کارت (lc-grid--compact، lc-media-tall،
+           lc-body-center، lc-foot) در globals.css — با تولیدکنندگان مشترک */
+        /* نشانِ باز/بسته: کلاسِ مشترکِ open-badge در globals.css (همان کارتِ صفحه‌ی اصلی) */
         @media(max-width:560px)  {
           .toolbar-row { flex-wrap:wrap; gap:6px }
           .toolbar-search { min-width:100%!important; order:-1 }
@@ -587,9 +565,9 @@ export function ClubsClient({ initialClubs }: { initialClubs: Club[] | null }) {
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 6, paddingTop: 12, borderTop: '1px solid rgba(0,0,0,0.06)' }}>
                       {[
-                        /* ⚠️ «باز» فقط وقتی وضعیتِ باز/بسته واقعاً معلوم است: API فهرست
-                           ساعتِ کاری نمی‌فرستد و این کلید همه‌ی باشگاه‌ها را حذف می‌کرد. */
-                        ...(clubs.some(c => typeof c.isOpen === 'boolean')
+                        /* «باز» فقط وقتی دستِ‌کم یک باشگاه ساعتِ کاری دارد (آذرِ ۱۴۰۵).
+                           پیش‌تر به `isOpen` وابسته بود که هرگز پر نمی‌شد، پس کلید هیچ‌وقت دیده نمی‌شد. */
+                        ...(clubs.some(c => c.workingHours != null)
                           ? [{ label: 'باشگاه‌های باز', val: onlyOpen, set: setOnlyOpen }] : []),
                         { label: 'تأیید شده‌ها',                     val: onlyVerified,   set: setOnlyVer     },
                         { label: 'در حال ثبت‌نام مسابقه',            val: onlyTournament, set: setOnlyTourn   },
@@ -692,7 +670,7 @@ export function ClubsClient({ initialClubs }: { initialClubs: Club[] | null }) {
               )}
             </div>
           ) : view === 'grid' ? (
-            <div className="lc-grid cl-grid">
+            <div className="lc-grid lc-grid--compact">
               {filtered.map((club, i) => (
                 <div key={club.id} style={{ animation: `fadeUp 0.5s ease ${i * 0.05}s both` }}>
                   <ClubCard club={club} view="grid" idx={i} tournaments={tournByClub.get(club.id) ?? []} />

@@ -39,6 +39,8 @@ export interface EntitySnapshot {
    *  از دست می‌داد. */
   verified?: boolean
   workingHours?: unknown
+  /** امکاناتِ باشگاه (hasCafe، hasParking، hasWifi، hasProfessionalCoach، playstations) — کارتِ صفحه‌ی اصلی آیکونشان را نشان می‌دهد */
+  amenities?: Record<string, boolean | number | null | undefined>
   /** آمار واقعی موجودیت — نبودنش یعنی «نداریم»، نه صفر */
   stats?: { tables?: number; snooker?: number; pocket?: number; highball?: number }
 }
@@ -102,7 +104,7 @@ async function resolveClubs(rawRefs: string[]): Promise<Map<string, EntitySnapsh
   const refs = rawRefs.filter(x => UUID.test(x))
   if (!refs.length) return out
   const { data } = await sb().from('clubs')
-    .select('id,name,city,images,logo,"isActive","verificationStatus","workingHours"')
+    .select('id,name,city,images,logo,"isActive","verificationStatus","workingHours","hasCafe","hasParking","hasWifi","hasProfessionalCoach","playstations"')
     .in('id', refs)
   for (const r of (data as Record<string, unknown>[] ?? [])) {
     if (r.isActive === false) continue
@@ -116,6 +118,7 @@ async function resolveClubs(rawRefs: string[]): Promise<Map<string, EntitySnapsh
       href: `/clubs/${s(r.id)}`,
       city: s(r.city),
       workingHours: r.workingHours,
+      amenities: { hasCafe: r.hasCafe as boolean | null, hasParking: r.hasParking as boolean | null, hasWifi: r.hasWifi as boolean | null, hasProfessionalCoach: r.hasProfessionalCoach as boolean | null, playstations: r.playstations as number | null },
       verified: s(r.verificationStatus) === 'verified',
     })
   }

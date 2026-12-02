@@ -87,7 +87,7 @@ async function loadHomeFeaturedUncached(): Promise<HomeFeatured> {
          NULL. یعنی حلقه‌ی استوری روی کارت باشگاه صفحه‌ی اصلی هرگز
          روشن نمی‌شد. مثل `app/api/clubs/route.ts` از تاریخ انقضا
          مشتق می‌شود تا با گذشتن ۲۴ ساعت خودش خاموش شود. */
-      .select('id,name,city,images,storyExpiresAt,"workingHours","verificationStatus",snookerTables,pocketTables,highballTables,vipSnookerTables,vipPocketTables')
+      .select('id,name,city,images,storyExpiresAt,"workingHours","verificationStatus",snookerTables,pocketTables,highballTables,vipSnookerTables,vipPocketTables,"hasCafe","hasParking","hasWifi","hasProfessionalCoach","playstations"')
       .eq('isActive', true).order('createdAt', { ascending: false }).limit(FEATURED_CLUBS_MAX),
     sb.from('products')
       .select('id,title,brand,model,category,images,price,negotiable,discountPrice,discountPercent,city,condition')
@@ -106,6 +106,8 @@ async function loadHomeFeaturedUncached(): Promise<HomeFeatured> {
     workingHours?: unknown
     snookerTables?: number | null; pocketTables?: number | null; highballTables?: number | null
     vipSnookerTables?: number | null; vipPocketTables?: number | null
+  hasCafe?: boolean | null; hasParking?: boolean | null; hasWifi?: boolean | null
+  hasProfessionalCoach?: boolean | null; playstations?: number | null
   }
   type P = {
     id: string; title: string; brand?: string | null; model?: string | null
@@ -131,6 +133,7 @@ async function loadHomeFeaturedUncached(): Promise<HomeFeatured> {
     price: 0, badge: null, tags: [],
     hasStory: !!c.storyExpiresAt && new Date(c.storyExpiresAt).getTime() > Date.now(),
     workingHours: c.workingHours,
+    amenities: { hasCafe: c.hasCafe, hasParking: c.hasParking, hasWifi: c.hasWifi, hasProfessionalCoach: c.hasProfessionalCoach, playstations: c.playstations },
     verified: c.verificationStatus === 'verified',
   }))
 

@@ -62,6 +62,8 @@ export interface EntitySnapshot {
   /** تیک آبی — کارت تبلیغاتی همان تیک کارت عادی را نشان می‌دهد */
   verified?: boolean
   workingHours?: unknown
+  /** امکاناتِ باشگاه (hasCafe، hasParking، hasWifi، hasProfessionalCoach، playstations) — کارتِ صفحه‌ی اصلی آیکونشان را نشان می‌دهد */
+  amenities?: Record<string, boolean | number | null | undefined>
   /** آمار واقعی موجودیت (مثلا تعداد میز باشگاه)؛ نبودنش = نداریم */
   stats?: { tables?: number; snooker?: number; pocket?: number; highball?: number }
 }

@@ -17,6 +17,8 @@ export interface Club {
   hasCafe: boolean; hasParking: boolean; hasWifi: boolean; hasProfessionalCoach: boolean;
   images: string[]; rating?: number; reviewCount?: number;
   isVerified?: boolean; isOpen?: boolean; closeTime?: string;
+  /** ساعتِ کاریِ خام — فهرستِ عمومی (lib/clubs/public-list) می‌فرستد؛ باز/بسته از آن حساب می‌شود */
+  workingHours?: unknown;
   memberCount?: number; totalTables?: number; distance?: number;
   hasActiveStory?: boolean; storyMediaUrl?: string; storyType?: string; storyText?: string; logo?: string;
 }

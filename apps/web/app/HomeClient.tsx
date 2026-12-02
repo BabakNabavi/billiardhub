@@ -274,6 +274,7 @@ export type { RealClub, RealProduct, RealStore } from '../lib/home-types';
 import type { RealClub, RealProduct, RealStore } from '../lib/home-types';
 import { tableSummary } from '../lib/clubs/tables';
 import { useClubOpenStatus } from '@/hooks/use-club-open-status';
+import { ClubAmenities } from '@/components/club/ClubAmenities';
 import { adPath } from '@/lib/market/ad-url'
 
 /* پاسخ خام APIها */
@@ -283,6 +284,7 @@ interface ApiClub {
   workingHours?: unknown
   snookerTables?: number; pocketTables?: number; highballTables?: number
   vipSnookerTables?: number; vipPocketTables?: number
+  hasCafe?: boolean; hasParking?: boolean; hasWifi?: boolean; hasProfessionalCoach?: boolean; playstations?: number
 }
 interface ApiProduct {
   id: string; title: string; brand?: string | null; model?: string | null
@@ -376,27 +378,20 @@ function ClubCard({ club, h = '360px', featured = false }: { club: RealClub; h?:
             <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '40%',
               background: 'linear-gradient(to bottom,transparent,rgba(255,255,255,0.28))',
               pointerEvents: 'none', zIndex: 1 }} />
-            {/* باز/بسته badge */}
-            {isOpen !== null && <span className="club-open-btn"
-              style={{ position: 'absolute', top: '8px', insetInlineEnd: '8px', height: '24px', borderRadius: '20px',
-                background: isOpen ? 'rgba(48,197,90,0.08)' : 'rgba(239,68,68,0.08)',
-                backdropFilter: 'blur(16px) saturate(200%)',
-                WebkitBackdropFilter: 'blur(16px) saturate(200%)',
-                border: isOpen ? '1px solid rgba(48,197,90,0.32)' : '1px solid rgba(239,68,68,0.32)',
-                boxShadow: isOpen
-                  ? 'inset 0 1px 0 rgba(48,197,90,0.28), 0 3px 10px rgba(0,0,0,0.22)'
-                  : 'inset 0 1px 0 rgba(239,68,68,0.28), 0 3px 10px rgba(0,0,0,0.22)',
-                alignItems: 'center', justifyContent: 'center', gap: '5px',
-                zIndex: 3, paddingBlock: 0, paddingInlineStart: '9px', paddingInlineEnd: '7px' }}>
-              <span className="open-dot" style={{
-                width: '7px', height: '7px', borderRadius: '50%', flexShrink: 0,
-                background: isOpen ? '#30C55A' : '#ef4444',
-                boxShadow: isOpen ? '0 0 5px rgba(48,197,90,0.8)' : '0 0 5px rgba(239,68,68,0.8)',
-              }} />
-              <span style={{ fontSize: '10px', fontWeight: 700, color: isOpen ? '#30C55A' : '#ef4444', letterSpacing: '0.01em' }}>
-                {isOpen ? 'باز' : 'بسته'}
+            {/* باز/بسته — کلاسِ مشترکِ open-badge (globals.css)، همان کارتِ صفحه‌ی باشگاه‌ها */}
+            {isOpen !== null && (
+              <span className="club-open-btn open-badge" data-open={isOpen ? '1' : undefined}>
+                <span className="open-dot open-badge-dot" aria-hidden />
+                <span>{isOpen ? 'باز' : 'بسته'}</span>
               </span>
-            </span>}
+            )}
+            {/* ── شهر روی عکس (خواستِ مالک، آذرِ ۱۴۰۵) ──
+                مثلِ کارتِ صفحه‌ی باشگاه‌ها؛ جایش در پنلِ پایین به آیکون‌های امکانات رسید */}
+            {club.city && (
+              <span className="club-city-pill">
+                <MapPin size={10} style={{ color: PIN_GREEN, flexShrink: 0 }} aria-hidden />{club.city}{club.dist ? `، ${club.dist}` : ''}
+              </span>
+            )}
           </div>
 
           {/* ── Desktop info panel ── */}
@@ -413,10 +408,8 @@ function ClubCard({ club, h = '360px', featured = false }: { club: RealClub; h?:
             <div style={{ fontSize: featured ? '17px' : '14px', fontWeight: 600, color: '#1a1a1a', letterSpacing: '-0.02em', lineHeight: 1.2 }}>
               {club.name}{club.verified && <VerifiedBadge title="باشگاه تأیید شده" />}
             </div>
-            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '10px', marginTop: '3px' }}>
-              <span style={{ display: 'flex', alignItems: 'center', gap: '4px', color: 'rgba(0,0,0,0.40)', fontSize: '12px' }}>
-                <MapPin size={10} style={{ color: PIN_GREEN }} />{club.city}{club.dist ? `، ${club.dist}` : ''}
-              </span>
+            {/* ردیفِ امتیاز؛ بی امتیاز پنهان تا فاصله‌ی خالی نسازد (شهر به روی عکس رفت) */}
+            <div style={{ display: club.rating > 0 ? 'flex' : 'none', justifyContent: 'center', alignItems: 'center', gap: '10px', marginTop: '3px' }}>
               {/* امتیاز فقط وقتی واقعا داریمش — صفر یعنی «هنوز نظری نیست» */}
               {club.rating > 0 && (
                 <span style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
@@ -439,6 +432,7 @@ function ClubCard({ club, h = '360px', featured = false }: { club: RealClub; h?:
               ))}
             </div>
             )}
+            {club.amenities && <div style={{ marginTop: '6px' }}><ClubAmenities values={club.amenities} /></div>}
             <div style={{ flex: 1 }} />
             <div style={{ alignSelf: 'stretch', height: '1px', background: 'linear-gradient(to left, transparent, var(--brand), transparent)', margin: '6px 0' }} />
             <div style={{ alignSelf: 'stretch', display: 'flex', justifyContent: 'center' }}>
@@ -491,9 +485,8 @@ function ClubCard({ club, h = '360px', featured = false }: { club: RealClub; h?:
               ))}
             </div>
             )}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '2px', color: 'rgba(0,0,0,0.40)', fontSize: '11px' }}>
-              <MapPin size={9} style={{ color: PIN_GREEN, flexShrink: 0 }} />{club.city}
-            </div>
+            {/* شهر به روی عکس رفت؛ این‌جا آیکون‌های امکانات (خواستِ مالک، آذرِ ۱۴۰۵) */}
+            {club.amenities && <ClubAmenities values={club.amenities} />}
             <div style={{ flex: 1 }} />
             <div className="cta-lq cta-lq-sm" style={{ borderRadius: rad }}>
               مشاهده و رزرو
@@ -875,6 +868,7 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
         price: 0, badge: null as string | null, tags: [] as string[],
         hasStory: !!c.hasActiveStory,
         workingHours: c.workingHours,
+        amenities: { hasCafe: c.hasCafe, hasParking: c.hasParking, hasWifi: c.hasWifi, hasProfessionalCoach: c.hasProfessionalCoach, playstations: c.playstations },
         verified: !!c.isVerified,
       })));
 
@@ -966,6 +960,7 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
       rating: 0, reviews: 0, type: 'اسنوکر', img: thumbUrl(e.image, CLUB_W), img2: thumbUrl(e.image, CLUB_W),
       price: 0, badge: e.badge ?? null as string | null, tags: [] as string[], hasStory: false,
       workingHours: e.workingHours,
+      amenities: e.amenities,
       verified: e.verified === true,
     }));
   }, [featClubs, clubSlot.mode, clubSlot.status, realClubs]);
@@ -1371,6 +1366,14 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
           .club-card-x { box-shadow: 0 4px 14px rgba(0,0,0,0.08) !important; transform: none !important; }
         }
         .club-open-btn   { display:flex; }
+        /* شهر روی عکسِ کارتِ باشگاه — همان قرصِ کارتِ صفحه‌ی باشگاه‌ها */
+        .club-city-pill {
+          position:absolute; bottom:8px; inset-inline-start:8px; z-index:3; max-width:calc(100% - 16px);
+          display:flex; align-items:center; gap:4px; padding:4px 8px; border-radius:20px;
+          background:rgba(0,0,0,0.50); color:rgba(255,255,255,0.92); font-size:12px; line-height:1.2;
+          white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+        }
+        @media(max-width:600px){ .club-city-pill { font-size:11px; padding:4px 8px; } }
         @keyframes open-dot-blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.25;transform:scale(0.55)} }
         .open-dot { animation:open-dot-blink 3.5s ease-in-out infinite; }
         @media(max-width:600px){

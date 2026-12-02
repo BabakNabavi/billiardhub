@@ -1907,6 +1907,32 @@ select:disabled { opacity: 0.55; cursor: not-allowed; }
    امروز (فروشگاه با لوگو و توضیح و برند) همین است، و هدف هم‌قدیِ سه صفحه است، نه محتوا.
    ارتفاعِ کفِ کارتِ شبکه در دسکتاپ — کارتِ کم‌محتوا (بی‌توضیح) کوتاه‌تر از همسایه‌ی صفحه‌ی دیگر نماند */
 @media (min-width: 601px) { .lc-grid > * { min-height: 432px; } }
+/* ── گونه‌ی جمع‌وجور و وسط‌چین (آذرِ ۱۴۰۵، خواستِ مالک) — باشگاه‌ها و تولیدکنندگان ──
+   کفِ ارتفاعِ ۴۳۲ برداشته می‌شود و عکس به‌جای ۱۶۰px نسبتِ خودش را می‌گیرد،
+   پس سفیدیِ خالیِ زیرِ عکس کم می‌شود؛ بعد کمی کوتاه‌تر شد (۱۶:۱۱، موبایل ۳:۲) تا آیکون‌های امکانات در موبایل هم جا شوند؛ ردیف‌ها با grid-auto-rows هم‌قد می‌مانند.
+   بدنه و ردیف‌هایش وسط‌چین‌اند. فروشگاه‌ها کارتِ هم‌شکلِ مربی دارند و این را نمی‌گیرند. */
+.lc-grid.lc-grid--compact > * { min-height: 0; }
+.lc-media-tall { aspect-ratio: 16 / 11; }
+.lc-body-center { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 16px 16px 0; }
+.lc-body-center:last-child { padding-bottom: 16px; }
+.lc-foot { padding: 8px 16px 16px; margin-top: auto; }
+/* ── نشانِ باز/بسته‌ی باشگاه ── یک تعریف برای کارتِ صفحه‌ی اصلی و صفحه‌ی باشگاه‌ها
+   (آذرِ ۱۴۰۵). پیش‌تر صفحه‌ی اصلی همین را با style اینلاین می‌ساخت. */
+.open-badge {
+  position: absolute; top: 8px; inset-inline-end: 8px; z-index: 3;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  height: 24px; padding-inline: 8px; border-radius: 20px;
+  font-size: 10px; font-weight: 700; color: #ef4444;
+  background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.32);
+  box-shadow: inset 0 1px 0 rgba(239,68,68,0.28), 0 3px 10px rgba(0,0,0,0.22);
+  -webkit-backdrop-filter: blur(16px) saturate(200%); backdrop-filter: blur(16px) saturate(200%);
+}
+.open-badge[data-open] {
+  color: #30C55A; background: rgba(48,197,90,0.08); border-color: rgba(48,197,90,0.32);
+  box-shadow: inset 0 1px 0 rgba(48,197,90,0.28), 0 3px 10px rgba(0,0,0,0.22);
+}
+.open-badge-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: #ef4444; box-shadow: 0 0 5px rgba(239,68,68,0.8); }
+.open-badge[data-open] .open-badge-dot { background: #30C55A; box-shadow: 0 0 5px rgba(48,197,90,0.8); }
 .lc-list-img { width: 176px !important; }
 .lc-list-body { text-align: start; align-items: stretch !important; justify-content: center; }
 @media (max-width: 600px) {
@@ -1921,6 +1947,10 @@ select:disabled { opacity: 0.55; cursor: not-allowed; }
   .lc-list { min-height: 104px !important; }
   .lc-list-img { width: 104px !important; }
   .lc-list-body { padding: 12px !important; gap: 6px !important; }
+  .lc-media-tall { aspect-ratio: 3 / 2; }
+  .lc-body-center { gap: 4px; padding: 12px 8px 0; }
+  .lc-body-center:last-child { padding-bottom: 12px; }
+  .lc-foot { padding: 8px 8px 12px; }
 }
 
 /* ── حالتِ سبک برای گوشیِ ضعیف (آذرِ ۱۴۰۵) ──
