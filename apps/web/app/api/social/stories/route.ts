@@ -1,7 +1,8 @@
 export const dynamic = 'force-dynamic'
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
-import { CORS, DAY, P, readJson, writeJson, removeStoryMedia } from '@/lib/social-server'
+import { CORS, DAY, P, readJsonStrict, writeJsonStrict, removeStoryMedia, StorageReadError, StorageWriteError } from '@/lib/social-server'
+import { withStoryIndex, StoryIndexTimeout } from '@/lib/stories/social-index'
 import { actorFromRequest } from '@/lib/finance/db'
 import { getStoryQuotaState, type StoryVia } from '@/lib/stories/quota'
 import { pickStoryRole } from '@/lib/story-store'
@@ -39,8 +40,14 @@ const PostZ = z.object({
 export function OPTIONS() { return new NextResponse(null, { status: 204, headers: CORS }) }
 
 export async function GET() {
-  /* بدنه در lib/stories/public-social است — صفحه‌ی اصلی هم همان را جاسازی می‌کند */
-  return NextResponse.json(await listPublicSocialStories(), { headers: CORS })
+  /* بدنه در lib/stories/public-social است — صفحه‌ی اصلی هم همان را جاسازی می‌کند.
+     خطای خواندن ⟵ ۵۰۳، نه [] با ۲۰۰: نوار فهرستِ قبلی‌اش را نگه می‌دارد */
+  try {
+    return NextResponse.json(await listPublicSocialStories(), { headers: { ...CORS, 'Cache-Control': 'no-store' } })
+  } catch (e) {
+    console.error('[social/stories] list failed:', e instanceof Error ? e.message : e)
+    return NextResponse.json({ message: 'فهرست استوری موقتا در دسترس نیست' }, { status: 503, headers: { ...CORS, 'Cache-Control': 'no-store' } })
+  }
 }
 
 export async function POST(req: NextRequest) {
@@ -56,7 +63,23 @@ export async function POST(req: NextRequest) {
 
   const ownerKey = actor.id
 
-  const all = await readJson<SStory[]>(P.stories, [])
+  /* خواندن تا نوشتن پشتِ یک صف (lib/stories/social-index) — انتشارِ هم‌زمان یا پاک‌سازی
+     دیگر استوریِ کسی را پاک نمی‌کند. خواندنِ ناموفق ⟵ ۵۰۳، نه نوشتن روی فهرستِ خالی */
+  try {
+    return await withStoryIndex(() => publish(s, ownerKey, actor))
+  } catch (e) {
+    if (!(e instanceof StorageReadError || e instanceof StorageWriteError || e instanceof StoryIndexTimeout)) throw e
+    console.error('[social/stories] publish failed:', e.message)
+    return NextResponse.json({ message: 'انتشار استوری موقتا ممکن نشد، چند لحظه بعد دوباره بزنید' }, { status: 503, headers: CORS })
+  }
+}
+
+async function publish(
+  s: z.infer<typeof PostZ>,
+  ownerKey: string,
+  actor: NonNullable<ReturnType<typeof actorFromRequest>>,
+): Promise<NextResponse> {
+  const all = await readJsonStrict<SStory[]>(P.stories, [])
   const now = Date.now()
   const live = all.filter(x => now - x.createdAt < DAY)
 
@@ -109,7 +132,7 @@ export async function POST(req: NextRequest) {
     via: quota.via,
   }
   live.unshift(story)
-  await writeJson(P.stories, live)
+  await writeJsonStrict(P.stories, live)
   bustStoryCaches()
   return NextResponse.json(story, { status: 201, headers: CORS })
 }

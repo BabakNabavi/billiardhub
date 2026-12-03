@@ -5,13 +5,14 @@ import { createPortal } from 'react-dom';
 import { X, Plus, Heart, Send, Check, Smile } from 'lucide-react';
 import { useAuthStore } from '../store/auth.store';
 import api from '../lib/api';
-import { getStoredStories, addStoredStory, pickStoryRole, storyLimitFor, canPostStory, countTodayStories, type StoredStory } from '../lib/story-store';
+import { getStoredStories, pickStoryRole, storyLimitFor, canPostStory, countTodayStories, type StoredStory } from '../lib/story-store';
 import { publicDisplayName } from '../lib/public-name';
 import { addStoryReply } from '../lib/story-inbox';
 import { useSocialInteractions } from './features/FeatureFlags';
 import Avatar from './ui/Avatar';
+import { StoryBubble } from './stories/StoryBubble';
 import { uploadFile } from '../lib/supabase';
-import { fetchStories, postStory, sendDM, fetchSeen, markSeen, type SStory } from '../lib/social';
+import { fetchStoriesOrNull, postStory, sendDM, fetchSeen, markSeen, type SStory } from '../lib/social';
 import { useVisualViewport } from '../lib/useVisualViewport';
 import { readEmbeddedFeed, fetchStoryFeed, readEmbeddedSocial, type FeedGroup } from '../lib/story-feed-client';
 import { StoryCaption } from './stories/StoryCaption';
@@ -127,6 +128,48 @@ function buildServerGroups(stories: SStory[]): StoryGroup[] {
     };
   });
 }
+
+/* فیدِ باشگاه/فروشگاه ⟵ گروه‌های نوار (نقش، رنگ، برچسب، گیرنده‌ی دایرکت) */
+const feedToGroups = (feed: FeedGroup[]): StoryGroup[] => feed.map((g): StoryGroup => {
+    const stories: StoryItem[] = g.stories.map(st => ({
+      id: st.id,
+      caption: st.text || undefined,
+      createdAt: relativeTime(st.expiresAt),
+      mediaUrl: st.mediaUrl,
+      mediaType: st.mediaType || 'image',
+    }))
+    return g.kind === 'club'
+      ? {
+        userId: `api-club-${g.id}`,
+        userName: g.name,
+        userAvatar: g.name?.[0] ?? '؟',
+        logoUrl: g.logo,
+        userRole: 'club',
+        roleColor: '#8F6531',
+        roleLabel: 'باشگاه',
+        allSeen: false,
+        stories,
+      }
+      : {
+        userId: `api-seller-${g.id}`,
+        /* پاسخ به استوری فروشگاه باید به دایرکت **مالک** برسد، نه نامک */
+        ownerKey: g.ownerKey,
+        userName: g.name,
+        userAvatar: g.name[0] ?? 'ف',
+        logoUrl: g.logo,
+        userRole: 'shop',
+        roleColor: '#f59e0b',
+        roleLabel: 'فروشگاه',
+        allSeen: false,
+        stories,
+      }
+  })
+
+/* همان فهرست؟ (شناسه، عکس، نام، استوری‌ها) — پاسخِ بی‌تغییرِ تازه‌سازی رندر و
+   بارگذاریِ دوباره‌ی عکس‌ها را راه نیندازد */
+const groupsKey = (gs: StoryGroup[]) => gs.map(g =>
+  `${g.userId}|${g.logoUrl ?? ''}|${g.userName}|${g.roleColor}|${g.stories.map(x => `${x.id}:${x.mediaUrl}`).join(',')}`).join(' ¦ ');
+const sameGroups = (a: StoryGroup[], b: StoryGroup[]) => a.length === b.length && groupsKey(a) === groupsKey(b);
 
 /* ── استوری فروشگاه از لوکال‌استوریج حذف شد ──
    تابع قبلی `listSellerProfiles()` را می‌خواند، یعنی حافظه‌ی همان
@@ -469,20 +512,76 @@ export default function Stories() {
   const reloadLocal = () => {
     setLocalGroups(buildLocalGroups(getStoredStories()));
   };
+  /* ⚠️ شکستِ شبکه (null) فهرستِ قبلی را نگه می‌دارد. پیش‌تر هر خطای لحظه‌ای
+     فهرست را [] می‌کرد و استوری‌ها تا تازه‌سازیِ بعد غیب می‌شدند و دوباره
+     می‌آمدند (گزارشِ مالک، آذرِ ۱۴۰۵). پاسخِ بی‌تغییر هم state را عوض نمی‌کند. */
   const reloadServer = async () => {
-    const s = await fetchStories();
-    if (Array.isArray(s)) setServerGroups(buildServerGroups(s));
+    const s = await fetchStoriesOrNull();
+    if (s) { const next = buildServerGroups(s); setServerGroups(prev => sameGroups(prev, next) ? prev : next); }
+  };
+  const reloadFeed = async () => {
+    const f = await fetchStoryFeed();
+    if (f) { const next = feedToGroups(f); setApiGroups(prev => sameGroups(prev, next) ? prev : next); }
   };
 
+  /* ── تازه‌ماندنِ نوار ──
+     HTMLِ صفحه‌ی اصلی ISR است و مرورگر/اپِ نصب‌شده هم می‌تواند نسخه‌ی قبلی‌اش
+     را نشان دهد؛ فیدِ جاسازی‌شده فقط برای نمایشِ اولِ بی‌درنگ است. پس:
+       ۱) نمایشِ اول از HTML
+       ۲) بلافاصله پس از آن، هر دو فهرست تازه از سرور
+       ۳) هر ۲۰ ثانیه، فقط وقتی صفحه دیده می‌شود
+       ۴) برگشت به تب/اپ (visibilitychange، focus، pageshow) ⟵ همان لحظه
+     استوری‌های باشگاه و فروشگاه پیش‌تر هرگز تازه نمی‌شدند — فقط با بستن و
+     بازکردنِ اپ می‌آمدند. */
   useEffect(() => {
     setMounted(true); reloadLocal();
-    /* صفحه‌ی اصلی همین فهرست را در HTML جاسازی کرده ⟵ نمایشِ اول بی درخواست */
-    const embedded = readEmbeddedSocial<SStory>();
-    if (embedded) setServerGroups(buildServerGroups(embedded)); else void reloadServer();
-    /* تازه‌سازی دوره‌ای تا استوری دستگاه‌های دیگر هم بیاید */
-    const iv = setInterval(reloadServer, 25000);
-    return () => clearInterval(iv);
+    const social = readEmbeddedSocial<SStory>();
+    if (social) setServerGroups(buildServerGroups(social));
+    const feed = readEmbeddedFeed();
+    if (feed) setApiGroups(feedToGroups(feed));
+
+    /* با داده‌ی جاسازی، focusِ هنگامِ بارگذاری نباید پیش از تایمرِ زیر درخواست بزند */
+    let last = social && feed ? Date.now() : 0;
+    const refresh = (force = false) => {
+      if (document.visibilityState !== 'visible') return;
+      const now = Date.now();
+      if (!force && now - last < 3000) return;
+      last = now;
+      void reloadServer();
+      void reloadFeed();
+    };
+    /* نبودِ داده‌ی جاسازی (ناوبریِ نرم، خطای سرور) ⟵ همین حالا؛ وگرنه کمی پس از
+       hydration تا با بارگذاریِ صفحه روی شبکه‌ی کند رقابت نکند */
+    const first = window.setTimeout(() => refresh(true), social && feed ? 1500 : 0);
+    const iv = window.setInterval(() => refresh(), 20000);
+    const onVisible = () => refresh();
+    const onShow = (e: PageTransitionEvent) => { if (e.persisted) refresh(true); };
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('focus', onVisible);
+    window.addEventListener('pageshow', onShow);
+    return () => {
+      window.clearTimeout(first); window.clearInterval(iv);
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('focus', onVisible);
+      window.removeEventListener('pageshow', onShow);
+    };
   }, []);
+
+  /* نوارِ تعاملی نقاشی شد ⟵ نسخه‌ی سروری (components/stories/StoryStripShell) کنار برود.
+     useEffect پس از همان رندری اجرا می‌شود که گروه‌های جاسازی‌شده را دارد، پس بینِ
+     دو نسخه لحظه‌ی خالی نیست */
+  useEffect(() => { if (mounted) document.documentElement.dataset.storiesLive = '1'; }, [mounted]);
+
+  /* بارِ بعد نسخه‌ی سروری بداند دکمه‌ی «جدید» را جا بگذارد (اسکریپتِ layout ⟵
+     html[data-story-poster]) — وگرنه هنگامِ جایگزینی همه‌ی حباب‌ها یک خانه می‌پرند */
+  const posterNow = mounted && !!user && canPost;
+  useEffect(() => {
+    if (!mounted) return;
+    try {
+      if (posterNow) localStorage.setItem('bh-story-poster', '1');
+      else localStorage.removeItem('bh-story-poster');
+    } catch { /* حالتِ خصوصی/حافظه‌ی پر — فقط جاخالیِ نسخه‌ی سروری از دست می‌رود */ }
+  }, [mounted, posterNow]);
 
   /* ── «دیده‌شدن» در سه لایه ──
 
@@ -578,32 +677,22 @@ export default function Stories() {
       const id = `st-${Date.now()}-${Math.floor(Math.random() * 1e4)}`;
       const file = dataUrlToFile(storyImg, `${id}.jpg`);
       const mediaUrl = file ? (await uploadFile('club-media', file, `social/stories/img/${id}.jpg`)) || '' : '';
-      if (!mediaUrl) throw new Error('upload');   // ⇒ فالبک آفلاین
+      if (!mediaUrl) { setPostErr('بارگذاری عکس انجام نشد، اتصال را بررسی کنید و دوباره بزنید'); return; }
       const res = await postStory({
         ownerKey, userName: meName(),
         roleKey: roleInfo.key, roleLabel: roleInfo.label, roleColor: roleInfo.color,
         avatar: (user.firstName ?? 'ک').charAt(0) || 'ک',
         logoUrl: user.avatar || undefined, mediaUrl, caption: storyCaption.trim(),
       });
-      if (!res.ok) {
-        /* خطای واقعی سرور (سقف/عدم‌مجوز) — فالبک لوکال نکن */
-        if (res.status >= 400 && res.status < 500) { setPostErr(res.message || 'انتشار ممکن نشد'); setPublishing(false); return; }
-        throw new Error('server');   // ۵xx/شبکه ⇒ فالبک
-      }
+      /* هر خطا ⟵ پیام و پنجره باز می‌ماند. پیش‌تر ۵xx و خطای شبکه استوری را فقط
+         در localStorageِ همین گوشی می‌گذاشت: کاربر «منتشر شد» می‌دید و هیچ‌کسِ
+         دیگر آن را نمی‌دید (گزارشِ مالک، آذرِ ۱۴۰۵) */
+      if (!res.ok) { setPostErr(res.status > 0 && res.message ? res.message : 'انتشار استوری انجام نشد، اتصال را بررسی کنید و دوباره بزنید'); return; }
       await reloadServer();
       void refreshQuota();
       setPosting(false); setStoryImg(''); setStoryCaption('');
     } catch {
-      /* آفلاین ⇒ ذخیره‌ی محلی (تک‌دستگاهی) */
-      if (quotaOn && countTodayStories(ownerKey) >= dailyLimit) { setPostErr(`سقف استوری امروز شما (${dailyLimit.toLocaleString('fa-IR')}) پر شده است`); setPublishing(false); return; }
-      addStoredStory({
-        id: `st-${Date.now()}-${Math.floor(Math.random() * 1e4)}`, ownerKey,
-        userName: meName(), roleKey: roleInfo.key, roleLabel: roleInfo.label, roleColor: roleInfo.color,
-        avatar: (user.firstName ?? 'ک').charAt(0) || 'ک', logoUrl: user.avatar || undefined,
-        mediaUrl: storyImg, caption: storyCaption.trim(), createdAt: Date.now(),
-      });
-      reloadLocal();
-      setPosting(false); setStoryImg(''); setStoryCaption('');
+      setPostErr('انتشار استوری انجام نشد، اتصال را بررسی کنید و دوباره بزنید');
     } finally { setPublishing(false); }
   };
 
@@ -617,51 +706,7 @@ export default function Stories() {
        ۲) نبودِ آن (مثلاً ناوبریِ نرم) ⟵ یک درخواست به /api/stories/feed
 
      نگاشتِ گروه‌ها همان قبلی است (نقش، رنگ، برچسب، گیرنده‌ی دایرکت). */
-  useEffect(() => {
-    const toGroups = (feed: FeedGroup[]): StoryGroup[] => feed.map((g): StoryGroup => {
-      const stories: StoryItem[] = g.stories.map(st => ({
-        id: st.id,
-        caption: st.text || undefined,
-        createdAt: relativeTime(st.expiresAt),
-        mediaUrl: st.mediaUrl,
-        mediaType: st.mediaType || 'image',
-      }))
-      return g.kind === 'club'
-        ? {
-          userId: `api-club-${g.id}`,
-          userName: g.name,
-          userAvatar: g.name?.[0] ?? '؟',
-          logoUrl: g.logo,
-          userRole: 'club',
-          roleColor: '#8F6531',
-          roleLabel: 'باشگاه',
-          allSeen: false,
-          stories,
-        }
-        : {
-          userId: `api-seller-${g.id}`,
-          /* پاسخ به استوری فروشگاه باید به دایرکت **مالک** برسد، نه نامک */
-          ownerKey: g.ownerKey,
-          userName: g.name,
-          userAvatar: g.name[0] ?? 'ف',
-          logoUrl: g.logo,
-          userRole: 'shop',
-          roleColor: '#f59e0b',
-          roleLabel: 'فروشگاه',
-          allSeen: false,
-          stories,
-        }
-    })
-
-    const embedded = readEmbeddedFeed()
-    if (embedded) { setApiGroups(toGroups(embedded)); return }
-
-    let alive = true
-    fetchStoryFeed()
-      .then(feed => { if (alive) setApiGroups(toGroups(feed)) })
-      .catch(() => {})
-    return () => { alive = false }
-  }, []);
+  /* استوری‌های باشگاه‌ها و فروشگاه‌ها: نمایشِ اول و تازه‌سازی در همان اثرِ بالا */
 
   const closeStory = () => { setActiveGroup(null); setShowEmojis(false); setComment(''); };
 
@@ -781,48 +826,19 @@ export default function Stories() {
 
   return (
     <>
-      <style>{`
-        .st-strip {
-          display: flex; gap: 13px; overflow-x: auto;
-          padding: 6px 2px 9px; scrollbar-width: none;
-          -ms-overflow-style: none; direction: ltr;
-        }
-        .st-strip::-webkit-scrollbar { display: none; }
-        .st-item {
-          display: flex; flex-direction: column; align-items: center;
-          gap: 5px; cursor: pointer; flex-shrink: 0;
-          transition: transform 0.22s cubic-bezier(0.4,0,0.2,1);
-          background: none; border: none; padding: 0;
-        }
-        .st-item:hover { transform: translateY(-2px) scale(1.05); }
-        .st-ring {
-          padding: 3px; border-radius: 50%;
-          transition: box-shadow 0.22s ease;
-        }
-        .st-item:hover .st-ring { box-shadow: 0 6px 20px rgba(0,0,0,0.36); }
-        .st-inner {
-          width: 67px; height: 67px; border-radius: 50%;
-          display: flex; align-items: center; justify-content: center;
-          font-weight: 700; font-size: 24px; color: #fff;
-          border: 2px solid rgba(4,2,10,0.55); overflow: hidden;
-        }
-        .st-name {
-          font-size: 10px; font-weight: 600; white-space: nowrap;
-          overflow: hidden; text-overflow: ellipsis; max-width: 79px;
-          line-height: 1.2;
-        }
-      `}</style>
+      {/* CSS نوار در components/stories/story-strip.css — مشترک با نسخه‌ی سروری */}
 
       <div className="st-strip">
         {/* Add story button — فقط نقش‌های واجد استوری (کاربر عادی نمی‌بیند) */}
         {user && canPost && (
           <button type="button" className="st-item" onClick={() => { setPostErr(''); setPosting(true); }} aria-label="استوری جدید">
-            <div className="st-ring" style={{ background: 'var(--brand-tint-2)', border: '1.5px dashed var(--brand)' }}>
-              <div className="st-inner" style={{ background: 'var(--brand-tint)', border: 'none' }}>
-                <Plus size={18} style={{ color: 'var(--brand)' }} />
+            {/* همان شکلِ دکمه‌ی جاخالیِ StoryStripShell (کلاس‌ها در story-strip.css) */}
+            <div className="st-ring st-new-ring">
+              <div className="st-inner st-new-inner">
+                <Plus size={18} color="var(--brand)" />
               </div>
             </div>
-            <span className="st-name" style={{ color: 'var(--brand)' }}>جدید</span>
+            <span className="st-name st-new-name">جدید</span>
           </button>
         )}
 
@@ -834,38 +850,8 @@ export default function Stories() {
              پس‌زمینه‌ی محو زیر عکس می‌رفت که عملا دیده نمی‌شد. */
           const official = g.userRole === 'admin';
           return (
-            <button key={g.userId} className="st-item" onClick={() => openStory(i)}>
-              <div className="st-ring" style={{
-                background: isSeen
-                  ? 'rgba(255,255,255,0.08)'
-                  : official
-                    ? 'linear-gradient(45deg, #0E7A38, #34D058, #0E7A38)'
-                    : 'linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5)',
-                boxShadow: isSeen
-                  ? 'none'
-                  : official ? '0 0 14px rgba(52,208,88,0.50)' : '0 0 14px rgba(214,41,118,0.45)',
-              }}>
-                {/* عکس پروفایل؛ اگر نبود آدمک استاندارد — نه حرف اول نام.
-                    این نوار روی صفحه‌ی اول است و یک حرف فارسی روی دایره‌ی
-                    رنگی، هم ناخوانا بود هم ظاهر صفحه را می‌شکست.
-
-                    `avatarOf` عکس زنده‌ی خود کاربر را بر `logoUrl`
-                    ذخیره‌شده در استوری ترجیح می‌دهد: آن یکی عکس لحظه‌ی
-                    انتشار است و با عوض‌کردن عکس پروفایل به‌روز نمی‌شد. */}
-                <div className="st-inner" style={{ background: `linear-gradient(135deg,${g.roleColor}28,${g.roleColor}0E)`, padding: 0 }}>
-                  <Avatar
-                    src={avatarOf(g)}
-                    alt=""
-                    size={63}
-                    background="transparent"
-                    iconColor={isSeen ? 'rgba(255,255,255,0.45)' : 'rgba(255,255,255,0.88)'}
-                  />
-                </div>
-              </div>
-              <span className="st-name" style={{ color: isSeen ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.65)' }}>
-                {g.userName}
-              </span>
-            </button>
+            <StoryBubble key={g.userId} name={g.userName} avatar={avatarOf(g)} roleColor={g.roleColor}
+              official={official} seen={isSeen} onClick={() => openStory(i)} />
           );
         })}
       </div>

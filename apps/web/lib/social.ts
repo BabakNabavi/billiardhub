@@ -26,7 +26,11 @@ const j = async <T>(p: Promise<Response>, fallback: T): Promise<T> => {
 }
 
 /* ── استوری ── */
-export const fetchStories = () => j<SStory[]>(apiFetch('/api/social/stories', { cache: 'no-store' }), [])
+/** همان فهرست، ولی شکست = null (نه []): نوار با خطای لحظه‌ایِ شبکه خالی نشود */
+export const fetchStoriesOrNull = async (): Promise<SStory[] | null> => {
+  const v = await j<SStory[] | null>(apiFetch('/api/social/stories', { cache: 'no-store' }), null)
+  return Array.isArray(v) ? v : null
+}
 export async function postStory(s: Partial<SStory>): Promise<{ ok: boolean; status: number; id?: string; message?: string }> {
   try {
     const r = await apiFetch('/api/social/stories', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(s) })

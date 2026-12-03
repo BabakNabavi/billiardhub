@@ -44,12 +44,16 @@ export function readEmbeddedFeed(): FeedGroup[] | null {
   }
 }
 
-/** یک درخواست به‌جای آبشارِ قبلی */
-export async function fetchStoryFeed(): Promise<FeedGroup[]> {
-  const r = await fetch('/api/stories/feed')
-  if (!r.ok) return []
-  const parsed: unknown = await r.json()
-  return Array.isArray(parsed) ? fresh(parsed as FeedGroup[]) : []
+/** یک درخواست به‌جای آبشارِ قبلی. شکست = null (نه []): نوار فهرستِ قبلی را نگه دارد */
+export async function fetchStoryFeed(): Promise<FeedGroup[] | null> {
+  try {
+    const r = await fetch('/api/stories/feed', { cache: 'no-store' })
+    if (!r.ok) return null
+    const parsed: unknown = await r.json()
+    return Array.isArray(parsed) ? fresh(parsed as FeedGroup[]) : null
+  } catch {
+    return null
+  }
 }
 
 /* ── استوری‌های اجتماعی (کاربران و حسابِ رسمی) ──

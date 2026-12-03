@@ -1,5 +1,6 @@
 import 'server-only'
-import { DAY, P, readJson, writeJson, removeStoryMedia } from '@/lib/social-server'
+import { DAY, P, readJsonStrict } from '@/lib/social-server'
+import { purgeExpiredStories } from '@/lib/stories/social-index'
 import { plainUsersMayPost, usersWithStoryPlan, type StoryVia } from '@/lib/stories/quota'
 import { hideLiveStory } from '@/lib/stories/visibility'
 import { redactList } from '@/lib/privacy'
@@ -21,28 +22,19 @@ interface SStory {
   via?: StoryVia
 }
 
-/** `purge`: پاک‌کردنِ منقضی‌ها از فهرست و فایلشان — فقط مسیرِ GETِ API.
- *  صفحه‌ی اصلی (prerender در build و بازسازیِ ISR) با false صدا می‌زند تا یک
- *  `npm run build` روی هر ماشینی که به دیتابیسِ زنده وصل است چیزی ننویسد. */
+/** `purge`: فقط مسیرِ GETِ API. پاک‌سازی دیگر این‌جا نمی‌نویسد — پشتِ صفِ
+ *  lib/stories/social-index می‌رود (هر ۱۰ دقیقه، بی اثر بر این پاسخ). صفحه‌ی اصلی
+ *  (prerender در build و بازسازیِ ISR) با false صدا می‌زند تا یک `npm run build`
+ *  روی هر ماشینی که به دیتابیسِ زنده وصل است چیزی ننویسد.
+ *
+ *  ⚠️ خطای خواندنِ Storage throw می‌شود (StorageReadError)، نه «فهرستِ خالی»:
+ *  پاسخِ خالیِ ۲۰۰ نوارِ استوریِ همه‌ی گوشی‌ها را تا تازه‌سازیِ بعد خالی می‌کرد. */
 export async function listPublicSocialStories({ purge = true }: { purge?: boolean } = {}): Promise<Record<string, unknown>[]> {
-  const all = await readJson<SStory[]>(P.stories, [])
+  /* صفحه‌ی اصلی (purge: false) با دانلود می‌خواند تا ISR بماند — readJsonStrict */
+  const all = await readJsonStrict<SStory[]>(P.stories, [], { fresh: purge })
   const now = Date.now()
   const live = all.filter(s => now - s.createdAt < DAY)
-  if (purge && live.length !== all.length) {
-    writeJson(P.stories, live).catch(() => {})
-    /* عکس/ویدیوی استوری منقضی هم پاک می‌شود.
-
-       تا امروز فقط ردیف از فهرست بیرون می‌رفت و فایل تا ابد در باکت
-       می‌ماند. با یک استوری در روز برای هر کاربر فعال، این تنها
-       منبع *تکرارشونده*ی فایل مرده است: هزار کاربر یعنی سالی حدود
-       سیصدوشصت هزار فایلی که هیچ‌کس دیگر نمی‌بیندشان.
-
-       فقط فایل‌های زیر `social/stories/` پاک می‌شوند. اگر `mediaUrl`
-       به جای دیگری اشاره کند — مثلا عکسی که کاربر جای دیگری هم از
-       آن استفاده می‌کند — دست نمی‌خورد. */
-    const gone = all.filter(s => now - s.createdAt >= DAY)
-    void removeStoryMedia(gone.map(s => s.mediaUrl))
-  }
+  if (purge && live.length !== all.length) purgeExpiredStories()
 
   /* عکس پروفایل *زنده* به هر استوری وصل می‌شود.
 

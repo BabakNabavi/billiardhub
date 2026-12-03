@@ -97,6 +97,58 @@ export async function readJsonFresh<T>(path: string, fallback: T): Promise<T> {
   } catch { return fallback }
 }
 
+/* ── خواندنِ سخت‌گیر: «نیست» با «نشد» یکی نیست ──
+   readJson و readJsonFresh هر خطایی را fallback می‌کنند. برای فهرستِ استوری
+   این یعنی: یک خطای لحظه‌ایِ Storage ⟵ «هیچ استوری‌ای نیست» ⟵ نوار در همه‌ی
+   گوشی‌ها خالی می‌شد، و بدتر، انتشارِ استوری روی همان [] می‌نوشت و همه‌ی
+   استوری‌های دیگر را پاک می‌کرد (آذرِ ۱۴۰۵، گزارشِ مالک: «استوری غیب می‌شود»).
+   این‌جا فقط نبودنِ فایل fallback است؛ هر خطای دیگر throw می‌شود.
+   تازه هم هست (همان مسیرِ readJsonFresh، بی کشِ لبه). */
+export class StorageReadError extends Error {}
+
+export async function readJsonStrict<T>(path: string, missing: T, { fresh = true }: { fresh?: boolean } = {}): Promise<T> {
+  /* `fresh: false` = دانلود با کلیدِ سرویس، بی fetchِ no-store. صفحه‌ی ISR باید
+     همین را بزند: fetch با cache: 'no-store' هنگامِ prerender صفحه را بی‌صدا پویا
+     می‌کند (هر بازدید یک رندرِ کامل). Route Handlerها خودشان پویا هستند و
+     نشانیِ عمومیِ ضدکش را می‌خوانند */
+  if (isPrivatePath(path) || !fresh) {
+    const { data, error } = await getSupabaseServer().storage.from(bucketFor(path)).download(path)
+    if (error) {
+      if (/not.?found/i.test(error.message)) return missing
+      throw new StorageReadError(`read ${path}: ${error.message}`)
+    }
+    try { return JSON.parse(await data.text()) as T }
+    catch (e) { throw new StorageReadError(`read ${path}: bad JSON ${e instanceof Error ? e.message : ''}`) }
+  }
+  const bust = `${Date.now()}_${Math.random().toString(36).slice(2)}`
+  const url = `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${path}?t=${bust}`
+  let r: Response
+  try { r = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(8000) }) }
+  catch (e) { throw new StorageReadError(`read ${path}: ${e instanceof Error ? e.message : String(e)}`) }
+  /* Storageِ خودمیزبان برای «نیست» گاهی ۴۰۰ با بدنه‌ی not_found می‌دهد، نه ۴۰۴ */
+  if (r.status === 404) return missing
+  if (r.status === 400) {
+    const body = await r.text().catch(() => '')
+    if (/not.?found/i.test(body)) return missing
+    throw new StorageReadError(`read ${path}: HTTP 400 ${body.slice(0, 120)}`)
+  }
+  if (!r.ok) throw new StorageReadError(`read ${path}: HTTP ${r.status}`)
+  try { return (await r.json()) as T }
+  catch (e) { throw new StorageReadError(`read ${path}: bad JSON ${e instanceof Error ? e.message : ''}`) }
+}
+
+/* نوشتنِ سخت‌گیر — writeJson خطای upload را نمی‌بیند (supabase-js خطا را برمی‌گرداند،
+   throw نمی‌کند)، پس شکستِ نوشتن «منتشر شد» جواب می‌داد. فهرستِ استوری از این می‌نویسد */
+export class StorageWriteError extends Error {}
+
+export async function writeJsonStrict(path: string, obj: unknown): Promise<void> {
+  const buf = Buffer.from(JSON.stringify(obj), 'utf8')
+  const { error } = await getSupabaseServer().storage.from(bucketFor(path)).upload(path, buf, {
+    upsert: true, contentType: 'application/json', cacheControl: '0',
+  })
+  if (error) throw new StorageWriteError(`write ${path}: ${error.message}`)
+}
+
 export async function writeJson(path: string, obj: unknown): Promise<void> {
   const buf = Buffer.from(JSON.stringify(obj), 'utf8')
   await getSupabaseServer().storage.from(bucketFor(path)).upload(path, buf, {

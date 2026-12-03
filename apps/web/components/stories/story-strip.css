@@ -1,0 +1,60 @@
+/* ─────────────────────────────────────────────────────────────
+   نوارِ استوری — یک‌جا برای نوارِ تعاملی (components/Stories) و نسخه‌ی سروریِ
+   همان نوار (components/stories/StoryStripShell). پیش‌تر داخلِ <style>ِ خودِ
+   Stories بود، پس پیش از hydration هیچ‌جا وجود نداشت.
+   ───────────────────────────────────────────────────────────── */
+.st-strip {
+  display: flex; gap: 13px; overflow-x: auto;
+  padding: 6px 2px 9px; scrollbar-width: none;
+  -ms-overflow-style: none; direction: ltr;
+}
+.st-strip::-webkit-scrollbar { display: none; }
+.st-item, .st-item-shell {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 5px; cursor: pointer; flex-shrink: 0;
+  transition: transform 0.22s cubic-bezier(0.4,0,0.2,1);
+  background: none; border: none; padding: 0;
+}
+.st-item:hover { transform: translateY(-2px) scale(1.05); }
+.st-item:focus-visible { outline: 2px solid rgba(255,255,255,0.8); outline-offset: 3px; border-radius: 12px; }
+.st-ring {
+  padding: 3px; border-radius: 50%;
+  transition: box-shadow 0.22s ease;
+}
+.st-item:hover .st-ring { box-shadow: 0 6px 20px rgba(0,0,0,0.36); }
+.st-inner {
+  width: 67px; height: 67px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 24px; color: #fff;
+  border: 2px solid rgba(4,2,10,0.55); overflow: hidden;
+}
+.st-name {
+  font-size: 10px; font-weight: 600; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; max-width: 79px;
+  line-height: 1.2;
+}
+
+/* ── نسخه‌ی سروری ──
+   همان جای نوارِ Navbar (top ۷۲ + safe-area، همان padding و عرض). absolute نه
+   fixed: پیش از hydration محوشدنِ با اسکرولِ Navbar هنوز کار نمی‌کند، پس با
+   صفحه بالا برود. به‌محضِ آماده‌شدنِ نوارِ تعاملی (html[data-stories-live]) کنار
+   می‌رود. */
+.st-shell {
+  position: absolute; top: calc(72px + env(safe-area-inset-top));
+  inset-inline: 0; z-index: 49;
+  padding: 6px clamp(16px,3vw,32px) 4px;
+  /* همان گرادیان و zoomِ .hero-stories-bar (Navbar، HomeClient) — جایگزینی بی‌پرش */
+  background: linear-gradient(to bottom, rgba(4,2,10,0.48) 0%, rgba(4,2,10,0) 100%);
+  pointer-events: none;
+}
+@media (max-height: 900px) and (min-width: 601px) {
+  .st-shell { zoom: 0.9; }
+}
+.st-shell-in { max-width: 1440px; margin: 0 auto; }
+html[data-stories-live] .st-shell { display: none; }
+/* دکمه‌ی «جدید» فقط برای نقش‌هایی که استوری می‌گذارند (اسکریپتِ layout) */
+.st-shell-new { display: none; }
+html[data-story-poster] .st-shell-new { display: flex; }
+.st-new-ring { background: var(--brand-tint-2); border: 1.5px dashed var(--brand); }
+.st-new-inner { background: var(--brand-tint); border: none; }
+.st-new-name { color: var(--brand); }

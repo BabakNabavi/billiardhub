@@ -3,14 +3,16 @@ import { loadStoryFeed } from '@/lib/story-feed'
 
 /* همه‌ی استوری‌های فعالِ باشگاه‌ها و فروشگاه‌ها در یک پاسخ — جای
    آبشارِ «فهرستِ باشگاه + فهرستِ فروشگاه + یک درخواست برای هرکدام»
-   (lib/story-feed). عمومی و بی‌نشست، پس کشِ کوتاهِ مرورگر/پراکسی امن است. */
+   (lib/story-feed). عمومی و بی‌نشست؛ کش فقط در حافظه‌ی سرور (۲۰ ثانیه، با انتشار شکسته می‌شود). */
 export const dynamic = 'force-dynamic'
 
 export async function GET() {
   try {
     const groups = await loadStoryFeed()
     return NextResponse.json(groups, {
-      headers: { 'Cache-Control': 'public, max-age=15, stale-while-revalidate=60' },
+      /* بی کشِ مرورگر: استوریِ تازه باید با تازه‌سازیِ بعدیِ نوار برسد، نه ۱۵+۶۰ ثانیه بعد.
+         بار روی سرور را کشِ ۲۰ ثانیه‌ایِ حافظه (lib/story-feed) نگه می‌دارد که با انتشار شکسته می‌شود */
+      headers: { 'Cache-Control': 'no-store' },
     })
   } catch (e) {
     console.error('[stories/feed] ساختنِ فید شکست خورد:', e)

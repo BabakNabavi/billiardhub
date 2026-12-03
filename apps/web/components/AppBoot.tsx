@@ -130,16 +130,10 @@ export default function AppBoot() {
     const playing = () =>
       Array.from(document.querySelectorAll<HTMLMediaElement>('video, audio')).some(m => !m.paused && !m.ended)
 
-    /* اجرای سردِ اپِ نصب‌شده: صفحه‌ی اصلی ISR است و سرآیندش
-       `stale-while-revalidate`ِ یک‌ساله دارد که WebKit ممکن است در کشِ
-       خودش هم اعمال کند — سندِ کهنه بی‌تماس با سرور. `transferSize === 0`
-       همین را می‌گوید. ⚠️ نمی‌دانم WebKit این عدد را در حالتِ نصب‌شده
-       درست پر می‌کند یا نه: اگر نکند این شرط هیچ‌وقت روشن نمی‌شود، و اگر
-       همیشه ۰ بدهد هر اجرای سرد یک بازبارگذاریِ ۳۰۴ِ ارزان دارد. نوعِ
-       reload دوباره روشنش نمی‌کند، پس حلقه ممکن نیست. */
-    const nav = performance.getEntriesByType?.('navigation')[0] as PerformanceNavigationTiming | undefined
-    let coldStale = standalone() && !!nav && nav.type !== 'reload'
-      && nav.transferSize === 0 && nav.decodedBodySize > 0
+    /* «اجرای سردِ کهنه» (سندِ ISR از کشِ WebKit با stale-while-revalidateِ یک‌ساله) دیگر
+       بازبارگذاری نمی‌شود: سند حالا no-cache است (next.config.js ⟵ headers) و هر اجرا
+       از سرور می‌پرسد. آن بازبارگذاری همان «صفحه می‌آید، می‌رود و استوری‌ها غیب و
+       دوباره ظاهر می‌شوند» بود که مالک در اپِ نصب‌شده دید (آذرِ ۱۴۰۵). */
 
     let hiddenAt = 0, wasPlaying = false, busy = false
 
@@ -160,9 +154,7 @@ export default function AppBoot() {
         try { seen = sessionStorage.getItem('bh-reloaded-for') } catch { /* حافظه‌ی نشست در دسترس نیست */ }
         const newBuild = !!sha && !!mine && sha !== 'dev' && mine !== 'dev' && sha !== mine
           && seen !== sha   // فقط یک‌بار برای هر نسخه
-        const stale = coldStale
-          || (!played && away >= (standalone() ? STANDALONE_AWAY_MS : TAB_AWAY_MS))
-        coldStale = false
+        const stale = !played && away >= (standalone() ? STANDALONE_AWAY_MS : TAB_AWAY_MS)
         if (!newBuild && !stale) return
 
         /* ── چرا وسط کار بازبارگذاری نمی‌کنیم ──

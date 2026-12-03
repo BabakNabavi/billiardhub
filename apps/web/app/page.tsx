@@ -10,6 +10,7 @@ import { loadHeroData, EMPTY_HERO } from '../lib/home-hero'
 import { loadStoryFeed } from '../lib/story-feed'
 import { STORY_FEED_ID, SOCIAL_FEED_ID } from '../lib/story-feed-client'
 import { listPublicSocialStories } from '../lib/stories/public-social'
+import { StoryStripShell } from '../components/stories/StoryStripShell'
 /* از ماژول مشترک، نه از AdSlot که 'use client' است — صداکردن تابع
    یک فایل کلاینت از Server Component همان چیزی بود که صفحه را ۵۰۰ کرد */
 import { toPlacementState, type PlacementKey, type PlacementState, type PlacementPayload } from '../lib/ads/placement-state'
@@ -142,6 +143,12 @@ export default async function HomePage() {
           dangerouslySetInnerHTML={{ __html: embedJson(socialStories.value) }}
         />
       )}
+      {/* همان استوری‌ها در خودِ HTML، تا پیش از hydration هم نوار سرِ جایش باشد —
+          نوارِ تعاملی که آماده شد این کنار می‌رود (components/stories/StoryStripShell) */}
+      <StoryStripShell
+        social={socialStories.status === 'fulfilled' ? socialStories.value : null}
+        feed={storyFeed.status === 'fulfilled' ? storyFeed.value : null}
+      />
       {/* تصویر هیرو در HTMLِ سرور هست، ولی پس از بلوکِ بزرگِ <style>ِ
           HomeClient — یعنی اسکنرِ مرورگر دیر به آن می‌رسد. preload آن را
           به همان ابتدای <head> می‌آورد («LCP request discovery»).

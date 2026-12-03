@@ -6,6 +6,14 @@ import { dirname, join } from 'node:path';
    `require` دارد نه `__dirname`. */
 const HERE = dirname(fileURLToPath(import.meta.url));
 
+/* صفحه‌هایی که `export const revalidate` دارند (ISR) — سندشان no-cache می‌گیرد،
+   توضیح در headers(). صفحه‌ی ISRِ تازه ⟵ این‌جا هم اضافه شود */
+const ISR_DOCS = [
+  '/', '/clubs', '/coaches', '/live', '/manufacturers', '/media/channels',
+  '/media/playlist/:slug', '/news/:id', '/ranking', '/referees', '/sellers',
+  '/services', '/shop', '/terms', '/tournaments',
+];
+
 /* شناسه‌ی این build — از فایلی که `deploy.sh` می‌نویسد. نبودنش یعنی
    محیطِ توسعه، و آن‌جا بازبارگذاریِ خودکار لازم نیست. */
 function buildSha() {
@@ -117,6 +125,28 @@ const nextConfig = {
           { key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' },
         ],
       },
+      /* ── سندِ HTML: مرورگر هر بار از سرور بپرسد (آذرِ ۱۴۰۵) ──
+           Next برای صفحه‌های ISR (صفحه‌ی اصلی، فهرست‌ها) می‌فرستد
+           `s-maxage=…, stale-while-revalidate=31536000`. s-maxage مالِ کشِ مشترک
+           است و مرورگر نادیده‌اش می‌گیرد؛ ولی stale-while-revalidateِ یک‌ساله را
+           مرورگر و اپِ نصب‌شده‌ی آیفون روی *سند* اجرا می‌کنند: صفحه‌ی بازدیدِ
+           قبلی بی‌تماس با سرور نشان داده می‌شود و تازه‌اش فقط بارِ بعد می‌رسد.
+           گزارشِ مالک: «استوری را فقط بعد از بستن و بازکردنِ دوباره می‌بینم» و
+           AppBoot برای همین در هر اجرای سرد یک بازبارگذاری می‌کرد («صفحه می‌آید و
+           می‌رود»). nginx کشِ پراکسی ندارد، پس s-maxage جای دیگری به کار نمی‌آید.
+
+           no-cache = هر بار با ETag بپرس؛ صفحه‌ی بی‌تغییر ۳۰۴ِ چندصدبایتی است.
+           فقط درخواستِ سند (Accept: text/html)، نه RSC، تصویر یا فایلِ ثابت.
+
+           ⚠️ فقط صفحه‌های ISR (ISR_DOCS بالای فایل). هدرِ این‌جا بر هدرِ خودِ Next
+           می‌چربد؛ روی صفحه‌ی پویا/خصوصی (داشبورد، دایرکت، ادمین) no-storeِ Next را
+           برمی‌داشت و صفحه‌ی کاربرِ قبلی بعد از خروج با «برگشت» دیده می‌شد. صفحه‌ی
+         تازه با `export const revalidate` ⟵ به ISR_DOCS اضافه شود */
+      ...ISR_DOCS.map(source => ({
+        source,
+        has: [{ type: 'header', key: 'accept', value: '(.*)text/html(.*)' }],
+        headers: [{ key: 'Cache-Control', value: 'private, no-cache' }],
+      })),
       {
         /* فونت‌ها هرگز عوض نمی‌شوند ⇒ کش یک‌ساله‌ی تغییرناپذیر */
         source: '/fonts/:path*',
