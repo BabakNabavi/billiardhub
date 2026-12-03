@@ -7,6 +7,7 @@ import { closureState, isDateClosed, closedHours, BOOKING_HORIZON_DAYS, lastBook
 import { hoursOutsideWorking, dayHoursLabel } from '@/lib/booking/working-hours';
 import { toFaDigits } from '@/lib/jalali';
 import { z } from 'zod';
+import { vpnPaymentBlock } from '@/lib/net/vpn';
 
 /* ⚠️ Zod روی مرز — قاعده‌ی پروژه. تا امروز این مسیر **هیچ** اعتبارسنجیِ
    ساختاری نداشت و فقط `!clubId` را چک می‌کرد، در حالی که مسیرِ پول
@@ -36,6 +37,10 @@ const HOLD_MINUTES = 15;
 export async function POST(req: NextRequest) {
   const actor = actorFromRequest(req);
   if (!actor) return NextResponse.json({ message: 'احراز هویت الزامی است' }, { status: 401 });
+  /* هر رزرو مستقیم به درگاه می‌رود (payments/create)؛ هشدارِ VPN پیش از گرفتنِ ساعت،
+     نه بعد از آن — وگرنه ساعت گرفته و دوباره آزاد می‌شد */
+  const vpn = vpnPaymentBlock(req);
+  if (vpn) return vpn;
 
   const parsed = BookingInput.safeParse(await req.json().catch(() => ({})));
   if (!parsed.success) {

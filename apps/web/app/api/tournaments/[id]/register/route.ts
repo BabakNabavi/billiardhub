@@ -6,6 +6,7 @@ import { hitRateLimit, tooMany } from '@/lib/auth/rate-limit';
 import { audit, clientIp, sb, rpc } from '@/lib/finance/db';
 import { getTournament, registerForTournament, seatsLeft } from '@/lib/tournaments/server';
 import { getPaymentProvider, hasRealGateway } from '@/lib/payments';
+import { vpnPaymentBlock } from '@/lib/net/vpn';
 import { notifyOrganizerOfRegistration } from '@/lib/notify';
 import { promoteWaitlist } from '@/lib/tournaments/waitlist';
 
@@ -62,6 +63,13 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ id: string
   if (!t) return NextResponse.json({ message: 'مسابقه پیدا نشد' }, { status: 404 });
 
   const body = await req.json().catch(() => ({}));
+
+  /* مسابقه‌ی پولی با VPNِ روشن: پیش از گرفتنِ جا بگوییم، وگرنه ثبت‌نامِ در انتظارِ پرداخت
+     می‌ماند و تلاشِ دوباره «قبلا ثبت‌نام کرده‌اید» می‌گرفت (lib/net/vpn) */
+  if (Number(t.entry_fee) > 0) {
+    const vpn = vpnPaymentBlock(req);
+    if (vpn) return vpn;
+  }
   /* نام نمایشی از پروفایل خوانده می‌شود؛ آنچه کلاینت می‌فرستد فقط
      برای نمایش است و روی مبلغ یا مالکیت اثری ندارد. */
   const { data: me } = await sb().from('users')

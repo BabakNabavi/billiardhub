@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { sb, actorFromRequest, ownsClub, audit, clientIp } from '@/lib/finance/db';
 import { can } from '@/lib/admin/permissions';
 import { getPaymentProvider } from '@/lib/payments';
+import { vpnPaymentBlock } from '@/lib/net/vpn';
 import { CLUB_TEMPLATES, clubTemplate, faJalali } from '@/lib/sms/club-templates';
 import { pricing, quote } from '@/lib/sms/club-campaign';
 import { registeredPatterns } from '@/lib/sms-server';
@@ -118,6 +119,10 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ id: string
   const { id } = await ctx.params;
   const g = await guard(req, id);
   if (g.err) return g.err;
+
+  /* VPN روشن ⟵ درگاهِ بانکی باز نمی‌شود؛ پیش از ساختِ سفارش بگوییم (lib/net/vpn) */
+  const vpn = vpnPaymentBlock(req);
+  if (vpn) return vpn;
 
   const body = await req.json().catch(() => ({})) as { template?: string; args?: unknown };
   const key = String(body.template ?? '');

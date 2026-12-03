@@ -88,6 +88,7 @@
     "check:perf-budget": "node scripts/check-perf-budget.mjs",
     "test:identity": "npx --yes tsx scripts/test-identity-verify.mjs",
     "test:story-rights": "npx --yes tsx scripts/test-story-rights.mjs",
+    "test:ip-region": "npx --yes tsx scripts/test-ip-region.mjs",
     "test:enforcement:live": "node scripts/test-enforcement-live.mjs"
   },
   "dependencies": {

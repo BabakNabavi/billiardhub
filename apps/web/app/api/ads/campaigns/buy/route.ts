@@ -3,6 +3,7 @@ import { callbackOrigin } from '@/lib/site-url';
 import { NextRequest, NextResponse } from 'next/server';
 import { sb, actorFromRequest, audit, clientIp } from '@/lib/finance/db';
 import { getPaymentProvider } from '@/lib/payments';
+import { vpnPaymentBlock } from '@/lib/net/vpn';
 import { quote, createOrder, eligibleFor } from '@/lib/ads/booking';
 
 /* خرید جایگاه تبلیغاتی → درگاه.
@@ -12,6 +13,10 @@ import { quote, createOrder, eligibleFor } from '@/lib/ads/booking';
 export async function POST(req: NextRequest) {
   const actor = actorFromRequest(req);
   if (!actor) return NextResponse.json({ message: 'برای خرید تبلیغ ابتدا وارد شوید' }, { status: 401 });
+
+  /* VPN روشن ⟵ درگاهِ بانکی باز نمی‌شود؛ پیش از ساختِ سفارش بگوییم (lib/net/vpn) */
+  const vpn = vpnPaymentBlock(req);
+  if (vpn) return vpn;
 
   const b = await req.json().catch(() => ({}));
   const placementKey = String(b?.placementKey ?? '').trim();

@@ -4,12 +4,17 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { sb, actorFromRequest, audit, clientIp } from '@/lib/finance/db';
 import { getPaymentProvider, hasRealGateway } from '@/lib/payments';
+import { vpnPaymentBlock } from '@/lib/net/vpn';
 
 /* ایجاد پرداخت برای یک رزرو در انتظار.
    مبلغ همیشه از رکورد رزرو (سروری) خوانده می‌شود، نه از کلاینت. */
 export async function POST(req: NextRequest) {
   const actor = actorFromRequest(req);
   if (!actor) return NextResponse.json({ message: 'احراز هویت الزامی است' }, { status: 401 });
+
+  /* VPN روشن ⟵ درگاهِ بانکی باز نمی‌شود؛ پیش از ساختِ سفارش بگوییم (lib/net/vpn) */
+  const vpn = vpnPaymentBlock(req);
+  if (vpn) return vpn;
 
   /* شناسه مستقیم در دو پرس‌وجو می‌رود — در مرز اعتبارسنجی می‌شود */
   const parsed = z.object({ bookingId: z.string().min(1).max(64) })

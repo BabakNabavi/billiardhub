@@ -9,6 +9,7 @@ import SessionBridge from "../components/auth/SessionBridge";
 import { ToastProvider } from '../components/ui/Toast';
 import ScrollToTop from '../components/ScrollToTop';
 import AppBoot from '../components/AppBoot';
+import { VpnNotice } from '../components/net/VpnNotice';
 import PersianDigits from '../components/PersianDigits';
 import AddToHomeScreenGate from '../components/pwa/AddToHomeScreenGate';
 import LiveIndicator from '../components/live/LiveIndicator';
@@ -137,6 +138,10 @@ export default function RootLayout({
             آیفون عمداً بیرون است (سافاری حافظه نمی‌گوید و آیفون‌ها قوی‌اند). پیش از
             اولین نقاشی اجرا می‌شود تا ظاهر وسطِ کار عوض نشود. */}
         <script dangerouslySetInnerHTML={{ __html: "try{var n=navigator,m=n.deviceMemory,c=n.hardwareConcurrency,a=/Android/i.test(n.userAgent);if(a&&((m&&m<=4)||(c&&c<=4)))document.documentElement.classList.add('lite')}catch(e){}" }} />
+        {/* نوارِ استوریِ سروری (StoryStripShell) دکمه‌ی «جدید» را فقط برای کسی نشان
+            می‌دهد که بارِ قبل نوارِ تعاملی برایش داشت (Stories این را می‌نویسد)؛
+            وگرنه هنگامِ جایگزینی همه‌ی حباب‌ها یک خانه می‌پریدند */}
+        <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('bh-story-poster'))document.documentElement.setAttribute('data-story-poster','')}catch(e){}" }} />
 
         {/* ── پیش‌بارگذاری فونت ──
             فونت‌ها `font-display: swap` دارند، پس مرورگر اول با
@@ -239,6 +244,8 @@ export default function RootLayout({
           {/* AppBoot داخل Provider است چون تازه‌سازی اشتراک پوش را به
               پرچم تعاملات گره زده — پوش امروز فقط برای دایرکت است. */}
           <AppBoot />
+          {/* VPN روشن ⟵ یک پیامِ کوتاه در هر نشست (components/net/VpnNotice) */}
+          <VpnNotice />
           <ErrorBeacon />
           <Navbar />
           <main>{children}</main>

@@ -3,6 +3,7 @@ import { callbackOrigin } from '@/lib/site-url';
 import { NextRequest, NextResponse } from 'next/server';
 import { sb, actorFromRequest, audit, clientIp } from '@/lib/finance/db';
 import { getPaymentProvider } from '@/lib/payments';
+import { vpnPaymentBlock } from '@/lib/net/vpn';
 import { getPlan, createOrder } from '@/lib/ads/plans';
 
 /* خرید بسته‌ی آگهی → درگاه.
@@ -10,6 +11,10 @@ import { getPlan, createOrder } from '@/lib/ads/plans';
 export async function POST(req: NextRequest) {
   const actor = actorFromRequest(req);
   if (!actor) return NextResponse.json({ message: 'برای خرید بسته ابتدا وارد شوید' }, { status: 401 });
+
+  /* VPN روشن ⟵ درگاهِ بانکی باز نمی‌شود؛ پیش از ساختِ سفارش بگوییم (lib/net/vpn) */
+  const vpn = vpnPaymentBlock(req);
+  if (vpn) return vpn;
 
   const { planId } = await req.json().catch(() => ({}));
   if (!planId) return NextResponse.json({ message: 'بسته انتخاب نشده است' }, { status: 400 });

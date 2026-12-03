@@ -3,6 +3,7 @@ import { callbackOrigin } from '@/lib/site-url';
 import { NextRequest, NextResponse } from 'next/server';
 import { sb, actorFromRequest, audit, clientIp } from '@/lib/finance/db';
 import { getPaymentProvider, hasRealGateway } from '@/lib/payments';
+import { vpnPaymentBlock } from '@/lib/net/vpn';
 import { boostPricing, boostState, KIND_LABEL, type BoostKind } from '@/lib/market/boost';
 
 /* ارتقای یک آگهی — «تازه‌سازی» یا «فوری».
@@ -59,6 +60,10 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ id: string
 
   const actor = actorFromRequest(req);
   if (!actor) return NextResponse.json({ message: 'برای ارتقای آگهی ابتدا وارد شوید' }, { status: 401 });
+
+  /* VPN روشن ⟵ درگاهِ بانکی باز نمی‌شود؛ پیش از ساختِ سفارش بگوییم (lib/net/vpn) */
+  const vpn = vpnPaymentBlock(req);
+  if (vpn) return vpn;
 
   const body = await req.json().catch(() => ({}));
   const kind = String(body?.kind ?? '') as BoostKind;
