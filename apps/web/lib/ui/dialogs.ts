@@ -39,6 +39,8 @@ export interface AlertState {
   body?: string
   tone: Tone
   okLabel: string
+  /** فقط با دکمه بسته شود — نه با کلیکِ بیرون یا Escape (پیامی که نباید از دست برود) */
+  requireOk?: boolean
   resolve: () => void
 }
 
@@ -120,7 +122,7 @@ const alertQueue: AlertState[] = []
 
 export function alertBox(
   title: string,
-  opts: { body?: string; tone?: Tone; okLabel?: string } = {},
+  opts: { body?: string; tone?: Tone; okLabel?: string; requireOk?: boolean } = {},
 ): Promise<void> {
   if (typeof window === 'undefined') return Promise.resolve()
   return new Promise<void>(resolve => {
@@ -129,6 +131,7 @@ export function alertBox(
       body: opts.body,
       tone: opts.tone ?? 'danger',
       okLabel: opts.okLabel ?? 'باشه',
+      requireOk: opts.requireOk,
       resolve,
     }
     /* پیامِ تکراری دو بار نشان داده نمی‌شود — دو مسیر می‌توانند به

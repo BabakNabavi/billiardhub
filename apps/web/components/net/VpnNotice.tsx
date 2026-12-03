@@ -1,15 +1,15 @@
 'use client'
 
 import { useEffect } from 'react'
-import { notify } from '@/lib/ui/dialogs'
+import { alertBox } from '@/lib/ui/dialogs'
 
 /* ─────────────────────────────────────────────────────────────
    پیامِ «VPN را خاموش کنید» — یک بار در هر نشستِ مرورگر (آذرِ ۱۴۰۵، خواستِ مالک)
 
    سایت با VPN هم کار می‌کند؛ این فقط راهنماست، نه مانع. پرسش ۲٫۵ ثانیه پس از
    بارگذاری و بی هیچ وابستگی می‌رود تا روی بارگذاریِ صفحه اثری نگذارد. پاسخ
-   از سرور است (lib/net/vpn): IPِ غیرِایرانی ⟵ VPN. پیام از همان پیامِ کوتاهِ
-   سراسری (DialogHost) است و خودش بسته می‌شود.
+   از سرور است (lib/net/vpn): IPِ غیرِایرانی ⟵ VPN. پیام همان پنجره‌ی سراسریِ
+   alertBox (DialogHost) است: وسطِ صفحه، فقط با دکمه بسته می‌شود.
    ───────────────────────────────────────────────────────────── */
 
 const KEY = 'bh-vpn-checked'
@@ -28,7 +28,9 @@ export function VpnNotice() {
         if (!r.ok || !alive) return
         const { vpn } = (await r.json()) as { vpn?: boolean }
         try { sessionStorage.setItem(KEY, '1') } catch { /* بی‌اهمیت */ }
-        if (vpn) notify('برای عملکرد بهتر پلتفرم، لطفا VPN خود را خاموش کنید', 'gold')
+        /* پنجره‌ی وسطِ صفحه که فقط با دکمه بسته می‌شود — پیامِ کوچکِ پایینِ صفحه دیده
+           نمی‌شد و خودش می‌رفت (گزارشِ مالک، آذرِ ۱۴۰۵) */
+        if (vpn) void alertBox('برای عملکرد بهتر پلتفرم، لطفا VPN خود را خاموش کنید', { tone: 'gold', okLabel: 'متوجه شدم', requireOk: true })
       } catch { /* بی‌شبکه ⟵ بارِ بعد */ }
     }, 2500)
     return () => { alive = false; window.clearTimeout(t) }

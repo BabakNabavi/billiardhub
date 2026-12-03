@@ -21,34 +21,20 @@ export function looksLikeVpn(req: NextRequest): boolean {
 
 export const VPN_PAY_MESSAGE = 'درگاه بانکی با VPN باز نمی‌شود، لطفا VPN را خاموش کنید و دوباره پرداخت را بزنید'
 
-/* ── هشدار، نه قفل ──
-   داده‌ی IP یک عکسِ ثابت از RIPE است. اگر بازه‌ای ایرانی در آن نباشد (ثبت‌شده
-   به نامِ کشورِ دیگر، یا تازه‌تر از فایل)، قفلِ سخت مشتریِ واقعی را کاملا پشتِ
-   در نگه می‌داشت. پس بارِ اول پیام می‌دهیم؛ اگر همان دستگاه ظرفِ ۱۰ دقیقه
-   دوباره بزند، به درگاه می‌رود — یا VPN را خاموش کرده، یا ما اشتباه کرده‌ایم،
-   یا خودش خواسته؛ در هر حال تصمیم با کاربر است. */
-const WARNED_FOR_MS = 10 * 60 * 1000
-const warned = new Map<string, number>()
+/* ── قفل، هر بار ──
+   تا وقتی IP غیرِایرانی است، هیچ سفارشِ پولی ساخته نمی‌شود و کاربر به درگاه
+   نمی‌رود. نسخه‌ی قبلی فقط بارِ اول هشدار می‌داد و تلاشِ دوم را رد می‌کرد به
+   درگاه؛ مالک آن را باگ گزارش کرد (آذرِ ۱۴۰۵): «پیام را بستم، دوباره زدم و به
+   درگاه رفت».
 
-function deviceKey(req: NextRequest): string {
-  return `${ipOf(req)}|${req.headers.get('user-agent') ?? ''}`
-}
+   ⚠️ داده‌ی IP عکسِ ثابتی از RIPE است (lib/net/ir-ip-ranges). اگر کاربری بی VPN
+   این پیام را گرفت، یعنی بازه‌ی IPِ اینترنتش در فایل نیست: فایل را با
+   scripts/gen-ir-ip-ranges.cjs تازه کنید. لاگِ سرور هر قفل را ثبت می‌کند. */
 
-/** پیش از ساختِ سفارشِ پولی: پاسخِ ۴۰۹ اگر VPN روشن است و این دستگاه تازگی
- *  هشدار نگرفته، وگرنه null. بی درگاهِ واقعی (mock، توسعه) هیچ‌وقت جلو نمی‌گیرد. */
+/** پیش از ساختِ سفارشِ پولی: پاسخِ ۴۰۹ اگر VPN روشن است، وگرنه null.
+ *  بی درگاهِ واقعی (mock، توسعه) هیچ‌وقت جلو نمی‌گیرد. */
 export function vpnPaymentBlock(req: NextRequest): NextResponse | null {
   if (!hasRealGateway() || !looksLikeVpn(req)) return null
-  const now = Date.now()
-  const key = deviceKey(req)
-  const at = warned.get(key)
-  if (at !== undefined && now - at < WARNED_FOR_MS) {
-    console.info('[vpn] payment continued after warning: non-Iranian IP')
-    return null
-  }
-  if (warned.size > 5000) {
-    for (const [k, t] of warned) if (now - t >= WARNED_FOR_MS) warned.delete(k)
-  }
-  warned.set(key, now)
-  console.info('[vpn] payment warned: non-Iranian IP')
+  console.info('[vpn] payment blocked: non-Iranian IP')
   return NextResponse.json({ message: VPN_PAY_MESSAGE, code: 'VPN_ON' }, { status: 409 })
 }

@@ -67,7 +67,7 @@ export default function DialogHost() {
     document.body.style.overflow = 'hidden'
 
     const key = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { resolveAlert(); return }
+      if (e.key === 'Escape') { if (!s.alert?.requireOk) resolveAlert(); return }
       /* تله‌ی فوکوس: تنها عنصرِ فوکوس‌پذیرِ این پنجره همان دکمه است،
          پس جلوگیری از Tab کافی است. `aria-modal` فقط به صفحه‌خوان
          می‌گوید؛ خودِ Tab را نمی‌گیرد. */
@@ -227,7 +227,7 @@ export default function DialogHost() {
       {s.alert && createPortal(
         <div role="alertdialog" aria-modal="true" aria-labelledby="bh-alert-title"
           aria-describedby={s.alert.body ? 'bh-alert-body' : undefined}
-          onClick={e => { if (e.target === e.currentTarget) resolveAlert() }}
+          onClick={e => { if (e.target === e.currentTarget && !s.alert?.requireOk) resolveAlert() }}
           data-bh-alert
           style={{
             position: 'fixed', inset: 0, zIndex: 5000, background: 'rgba(20,18,14,0.5)',
