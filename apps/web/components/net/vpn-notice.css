@@ -1,0 +1,87 @@
+/* پنجره‌ی «VPN را خاموش کنید» — components/net/VpnNoticeDialog.tsx
+   روشن، کارتِ سفید با سایه‌ی نرم، دکمه‌ی طلاییِ LQ (تنها رنگِ تأکیدِ سایت).
+   فقط «VPN» قرمز است و چشمک می‌زند؛ متن بولد نیست (خواستِ مالک، آذرِ ۱۴۰۵) */
+
+.vpn-overlay {
+  position: fixed; inset: 0; z-index: 5000;
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+  padding-top: calc(16px + env(safe-area-inset-top));
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  /* پنجره فقط با دکمه بسته می‌شود؛ اگر کارت از صفحه بلندتر شد (گوشیِ افقی، قلمِ
+     بزرگ) دکمه باید با اسکرول در دسترس بماند */
+  overflow-y: auto; overscroll-behavior: contain;
+  background: rgba(20, 18, 14, 0.45);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  animation: vpnFade .2s ease-out both;
+}
+
+.vpn-card {
+  width: 100%; max-width: 400px;
+  margin: auto;
+  padding: 32px 24px 24px;
+  border-radius: 24px;
+  background: #fff;
+  border: 1px solid rgba(28, 27, 23, 0.06);
+  box-shadow: 0 1px 2px rgba(20, 18, 14, 0.05), 0 24px 64px rgba(20, 18, 14, 0.22);
+  text-align: center;
+  font-family: var(--font-base);
+  animation: vpnPop .32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.vpn-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 64px; height: 64px; border-radius: 50%;
+  color: var(--brand);
+  background: radial-gradient(circle at 50% 35%, rgba(199, 166, 106, 0.22), rgba(199, 166, 106, 0.08));
+  border: 1px solid rgba(199, 166, 106, 0.34);
+  animation: vpnHalo 2.4s ease-out infinite;
+}
+
+.vpn-text {
+  margin: 24px 0 0;
+  font-size: 16px; font-weight: 400; line-height: 2;
+  color: #1C1B17;
+}
+
+.vpn-word {
+  display: inline-block;
+  color: #E11D48;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  animation: vpnBlink 1.1s ease-in-out infinite;
+}
+
+/* دکمه به طرحِ LQ: تینتِ طلایی */
+.vpn-ok {
+  width: 100%; margin-top: 24px; padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(199, 166, 106, 0.34);
+  background: rgba(199, 166, 106, 0.12);
+  color: #9A6E38;
+  font: inherit; font-size: 15px; font-weight: 500;
+  cursor: pointer; outline: none;
+  transition: transform .16s ease, background-color .16s ease, box-shadow .16s ease;
+}
+.vpn-ok:hover { background: rgba(199, 166, 106, 0.2); transform: translateY(-1px); }
+.vpn-ok:active { transform: translateY(0) scale(0.98); }
+.vpn-ok:focus-visible { box-shadow: 0 0 0 3px rgba(199, 166, 106, 0.4); }
+
+@keyframes vpnFade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes vpnPop {
+  from { opacity: 0; transform: translateY(8px) scale(0.96) }
+  to { opacity: 1; transform: none }
+}
+@keyframes vpnBlink {
+  0%, 100% { opacity: 1 }
+  50% { opacity: 0.2 }
+}
+@keyframes vpnHalo {
+  0% { box-shadow: 0 0 0 0 rgba(199, 166, 106, 0.35) }
+  70%, 100% { box-shadow: 0 0 0 12px rgba(199, 166, 106, 0) }
+}
+
+/* کاهشِ حرکت: «VPN» قرمز می‌ماند ولی چشمک نمی‌زند */
+@media (prefers-reduced-motion: reduce) {
+  .vpn-overlay, .vpn-card, .vpn-icon, .vpn-word { animation: none; }
+}
