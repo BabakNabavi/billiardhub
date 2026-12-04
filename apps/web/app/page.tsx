@@ -155,12 +155,24 @@ export default async function HomePage() {
 
           این preload در <head> می‌نشیند و دانلود همان اولین لحظه شروع
           می‌شود. `fetchPriority=high` هم می‌گوید از بقیه‌ی منابع جلو
-          بیفتد. عکس همان پس‌زمینه‌ی هیروست (components/home/hero). */}
+          بیفتد. عکس همان پس‌زمینه‌ی هیروست (components/home/hero).
+
+          دو عکس با دو media، همان مرزِ <picture>ِ هیرو (۹۰۰px): مرورگر فقط
+          یکی را می‌گیرد — گوشی عمودی، دسکتاپ افقی. */}
       <link
         rel="preload"
         as="image"
-        href="/images/hero/1.webp"
+        href="/images/hero/bg-mobile.webp"
         type="image/webp"
+        media="(max-width: 900px)"
+        fetchPriority="high"
+      />
+      <link
+        rel="preload"
+        as="image"
+        href="/images/hero/bg-desktop.webp"
+        type="image/webp"
+        media="(min-width: 901px)"
         fetchPriority="high"
       />
       {/* پس‌زمینه‌ی تیره‌ی زیر نوار بالا.

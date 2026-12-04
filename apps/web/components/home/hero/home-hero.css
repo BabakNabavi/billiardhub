@@ -19,15 +19,17 @@
 /* گوشیِ ۳۲۰ (SE نسلِ اول، اندرویدِ کوچک): در اندازه‌ی پیش‌فرض تیتر سه‌خطی می‌شد */
 @media (max-width: 359px) { #hh-title { font-size: 1.5rem } }
 
-/* پرده: سمتِ متن (راست) تیره، سمتِ کارت‌ها بازتر تا عکس دیده شود */
+/* پرده (آذرِ ۱۴۰۵، عکس‌های تازه): عکس‌ها خودشان تیره‌اند، پس پرده‌ی ۹۴٪ِ قبلی
+   (برای عکسِ روشنِ قدیمی) آن‌ها را کاملاً می‌پوشاند. حالا فقط زیرِ متن (راست/بالا)
+   تیره‌تر، و لبه‌ی پایین برای دوختن به بخشِ بعد. */
 .hh-veil {
   background:
-    linear-gradient(270deg, rgb(4 2 10 / .94) 28%, rgb(4 2 10 / .72) 58%, rgb(4 2 10 / .45)),
-    linear-gradient(180deg, rgb(4 2 10 / .55) 0, transparent 30%, transparent 70%, rgb(4 2 10 / .9));
+    linear-gradient(270deg, rgb(4 2 10 / .62) 18%, rgb(4 2 10 / .3) 46%, rgb(4 2 10 / .08) 72%),
+    linear-gradient(180deg, rgb(4 2 10 / .5) 0, transparent 26%, transparent 72%, rgb(4 2 10 / .9));
 }
 @media (max-width: 900px) {
   .hh-veil {
-    background: linear-gradient(180deg, rgb(4 2 10 / .78) 0, rgb(4 2 10 / .72) 45%, rgb(4 2 10 / .94));
+    background: linear-gradient(180deg, rgb(4 2 10 / .6) 0, rgb(4 2 10 / .3) 38%, rgb(4 2 10 / .3) 60%, rgb(4 2 10 / .9));
   }
 }
 
@@ -173,7 +175,9 @@
   -webkit-text-fill-color: transparent; color: transparent;
 }
 
-.hh-live-thumb { background: url(/images/hero/1.webp) center / cover }   /* همان عکسِ پس‌زمینه — از کش، بی‌درخواستِ تازه */
+/* همان عکسِ پس‌زمینه‌ی همان دستگاه — از کش، بی‌درخواستِ تازه */
+.hh-live-thumb { background: url(/images/hero/bg-mobile.webp) center / cover }
+@media (min-width: 901px) { .hh-live-thumb { background-image: url(/images/hero/bg-desktop.webp) } }
 
 /* رنگِ هر بخش — همان رنگ‌های کاروسلِ قبلی، کمی روشن‌تر برای زمینه‌ی تیره */
 .hh-c-blue { color: #7DB8FF } .hh-c-green { color: #5FD37F } .hh-c-violet { color: #C89BFF }

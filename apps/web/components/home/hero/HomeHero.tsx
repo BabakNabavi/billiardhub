@@ -42,20 +42,25 @@ export function HomeHero({ data, newestClubs, newestProducts, stores }: {
   const hasCards = !!(data.live || newestClubs.length || data.tournament || newestProducts.length || data.ranking.length)
   return (
     <section aria-labelledby="hh-title" className="hh relative overflow-hidden text-white">
-      {/* پس‌زمینه: همان عکسی که page.tsx پیش‌بارگذاری می‌کند */}
-      {/* eslint-disable-next-line @next/next/no-img-element -- LCP؛ next/image این‌جا بهینه‌ساز ندارد و فقط لایه اضافه می‌کند */}
-      <img src="/images/hero/1.webp" alt="" aria-hidden fetchPriority="high" decoding="async"
-        className="absolute inset-0 h-full w-full object-cover" />
+      {/* پس‌زمینه: عکسِ عمودی برای گوشی/تبلت (≤۹۰۰)، افقی برای دسکتاپ (آذرِ ۱۴۰۵) —
+          همان دو عکسی که page.tsx با همین media پیش‌بارگذاری می‌کند. هر دستگاه فقط یکی را می‌گیرد. */}
+      <picture>
+        <source media="(max-width: 900px)" srcSet="/images/hero/bg-mobile.webp" type="image/webp" />
+        {/* <img> ساده نه next/image: LCP است و next/image این‌جا بهینه‌سازی ندارد، فقط لایه اضافه می‌کند */}
+        <img src="/images/hero/bg-desktop.webp" alt="" aria-hidden fetchPriority="high" decoding="async"
+          className="absolute inset-0 h-full w-full object-cover" />
+      </picture>
       <div aria-hidden className="hh-veil absolute inset-0" />
       <div aria-hidden className="hh-streak pointer-events-none absolute -inset-x-24 inset-y-0" />
 
       <div className={`relative mx-auto grid max-w-screen-xl grid-cols-1 items-center gap-8 px-4 pb-8 md:px-8 ${hasCards ? 'min-[901px]:grid-cols-2' : ''} min-[901px]:gap-12`}>
         {/* ── متن ── */}
         <div className="min-w-0">
-          {/* همان تیتر و زیرنویسِ هیروی قبلی (خواستِ مالک) — کلیدواژه‌ی اصلیِ سئو هم همین است */}
+          {/* همان تیترِ قبلی — کلیدواژه‌ی اصلیِ سئو هم همین است. یک‌دست سفید (آذرِ ۱۴۰۵، خواستِ مالک):
+              «بیلیارد»ِ زرد به عکسِ تازه نمی‌خورد و غیرحرفه‌ای دیده می‌شد */}
           {/* suppressHydrationWarning: HoldTitleLine تا رسیدنِ فونت سبکِ درون‌خطیِ موقت می‌گذارد */}
           <h1 id="hh-title" className="hh-rise text-display font-extrabold max-[900px]:text-center" suppressHydrationWarning>
-            {HERO_TITLE_LEAD} <span className="text-gold-light">{HERO_TITLE_ACCENT}</span>
+            {HERO_TITLE_LEAD} {HERO_TITLE_ACCENT}
           </h1>
           {/* متن و پهنای اندازه‌گرفته‌اش یک‌جا در hero-title — آزمون: test-hero-title */}
           <HoldTitleLine targetId="hh-title" danaEm={HERO_TITLE_DANA_EM} />
