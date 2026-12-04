@@ -11,6 +11,8 @@ const GOLD_TXT = WORDMARK_GREEN;   /* فوتر همیشه روشن است — ف
 /* هاورِ لینک‌ها و نامِ سازنده: طلاییِ متن (۶٫۶:۱)، نه سبزِ لوگو.
    تصمیمِ ۲۱ مهرِ ۱۴۰۵: سبز فقط در خودِ نشانِ برند. */
 const ACCENT_TXT = 'rgb(var(--c-gold-text))';
+/* آیکون‌های تلفن، ایمیل و موقعیت: سبزِ برند (خواستِ مالک، آذرِ ۱۴۰۵) — استثنا بر تصمیمِ مهر */
+const CONTACT_ICON = WORDMARK_GREEN;
 const TEXT    = '#1A1917';
 /* آلفا از ۰٫۵۲ به ۰٫۶۲: روی پس‌زمینه‌ی فوتر ۳٫۴۷:۱ می‌داد (محاسبه‌شده) */
 const DIM     = 'rgba(26,25,23,0.62)';
@@ -232,13 +234,14 @@ export default function Footer() {
         .ft-copy-short { display: none; }
         /* تبلت و موبایل: همان فضای پایین + ناحیه‌ی امن (توضیح در بلوکِ ≤۵۲۰ پایین‌تر) */
         @media (max-width: 1023.98px) {
-          /* مرورگر (سافاری/کرومِ آیفون): نوارِ شناورِ پایین ~۷۰–۸۰px روی صفحه است و iOS آن را
-             در safe-area گزارش نمی‌کند ⟵ فضای ثابتِ کافی. اپِ نصب‌شده: فقط نشانگرِ خانه (env). */
-          .ft-inner { padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important; }
+          /* مرورگر (سافاری/کرومِ آیفون): ۹۶ ⟵ ۲۴ (آذرِ ۱۴۰۵). ۹۶ فاصله‌ی زیادی زیرِ اعتبارِ سازنده
+             می‌گذاشت؛ مالک روی آیفونِ واقعی تأیید کرد که با ۲۴ + env کپی‌رایت و اعتبار بالای نوارِ
+             مرورگر دیده می‌شوند. ⚠️ بی تستِ دوباره روی گوشیِ واقعی بزرگش نکن. */
+          .ft-inner { padding-bottom: calc(24px + env(safe-area-inset-bottom)) !important; }
         }
-        /* اپِ نصب‌شده (هوم‌اسکرین): نوارِ مرورگر نیست، فقط نشانگرِ خانه که در env می‌آید */
+        /* اپِ نصب‌شده (هوم‌اسکرین): نوارِ مرورگر نیست، فقط نشانگرِ خانه که در env می‌آید — ۲۸ ⟵ ۱۶ (آذرِ ۱۴۰۵) */
         @media (max-width: 1023.98px) and (display-mode: standalone) {
-          footer .ft-inner { padding-bottom: calc(28px + env(safe-area-inset-bottom)) !important; }
+          footer .ft-inner { padding-bottom: calc(16px + env(safe-area-inset-bottom)) !important; }
         }
         /* سه ستون PLATFORM/EXPLORE/ACCOUNT در یک سطر می‌مانند، با دو
            ستون، ستون سوم به سطر بعد می‌افتاد و فوتر بی‌دلیل بلند
@@ -259,8 +262,9 @@ export default function Footer() {
           .ft-tagline { margin-bottom: 10px !important; }
           /* ⚠️ فضای پایین + ناحیه‌ی امن: نوارِ شناورِ پایینِ سافاری/کرومِ آیفون (iOS 26) و
              نشانگرِ خانه‌ی اپِ نصب‌شده روی همین آخرین خط می‌نشستند و کپی‌رایت و اعتبارِ
-             سازنده روی گوشیِ واقعی اصلاً دیده نمی‌شد (گزارشِ مالک، آبانِ ۱۴۰۵) */
-          .ft-inner { padding: 26px 18px calc(96px + env(safe-area-inset-bottom)) !important; }
+             سازنده روی گوشیِ واقعی اصلاً دیده نمی‌شد (گزارشِ مالک، آبانِ ۱۴۰۵).
+             آذرِ ۱۴۰۵: ۹۶ ⟵ ۲۴، با تأییدِ مالک روی آیفون (توضیح در بلوکِ ≤۱۰۲۳ بالا). */
+          .ft-inner { padding: 26px 18px calc(24px + env(safe-area-inset-bottom)) !important; }
           /* نوار آدرس/تلفن: gap ۲۴ برای چیدمان یک‌سطری دسکتاپ بود، در موبایل آیتم‌ها می‌شکنند و
              همان عدد به فاصله‌ی عمودی بین سطرها تبدیل می‌شد — سطری ۲۴px. حالا عمودی ۴، افقی ۱۶. */
           /* وسط‌چین (خواست مالک) */
@@ -341,7 +345,7 @@ export default function Footer() {
             <div className="ft-contact-desk">
               {CONTACT.map(({ Icon, text, ltr }) => (
                 <span key={text} className="ft-contact-item">
-                  <Icon size={17} aria-hidden style={{ color: GOLD, flexShrink: 0 }} />
+                  <Icon size={17} aria-hidden style={{ color: CONTACT_ICON, flexShrink: 0 }} />
                   <span dir={ltr ? 'ltr' : undefined}>{text}</span>
                 </span>
               ))}
@@ -389,9 +393,9 @@ export default function Footer() {
             یک شکاف بی‌دلیل می‌ساختند. */}
         <div className="ft-contact" style={{ borderTop: `1px solid ${BORDER}`, borderBottom: `1px solid ${BORDER}`, padding: '11px 0', marginTop: '-10px', marginBottom: '14px', display: 'flex', gap: '24px', flexWrap: 'wrap' }}>
           {[
-            { icon: <MapPin size={13} style={{ color: GOLD, flexShrink: 0 }} />, text: 'تهران' },
-            { icon: <Phone  size={13} style={{ color: GOLD, flexShrink: 0 }} />, text: '۰۲۱-۲۲۸۵۹۵۵۱' },
-            { icon: <Mail   size={13} style={{ color: GOLD, flexShrink: 0 }} />, text: 'info@billiardhub.net' },
+            { icon: <MapPin size={13} aria-hidden style={{ color: CONTACT_ICON, flexShrink: 0 }} />, text: 'تهران' },
+            { icon: <Phone  size={13} aria-hidden style={{ color: CONTACT_ICON, flexShrink: 0 }} />, text: '۰۲۱-۲۲۸۵۹۵۵۱' },
+            { icon: <Mail   size={13} aria-hidden style={{ color: CONTACT_ICON, flexShrink: 0 }} />, text: 'info@billiardhub.net' },
           ].map((c, i) => (
             <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '7px', color: DIM, fontSize: '13.5px' }}>
               {c.icon}{c.text}

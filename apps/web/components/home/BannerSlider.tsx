@@ -111,13 +111,14 @@ export default function BannerSlider({ slides }: { slides: readonly BannerSlide[
             </button>
           ))}
         </div>
-        {/* Arrow prev/next */}
+        {/* Arrow prev/next — RTL: «قبلی» سمتِ شروع (راست) با فلشِ →، «بعدی» سمتِ پایان (چپ) با فلشِ ←.
+            پیش‌تر جاها برعکس بود و هر دو فلش رو به داخل بودند (گزارشِ مالک، آذرِ ۱۴۰۵). */}
         <button aria-label="اسلاید قبلی" onClick={() => { setActiveBanner(p => (p - 1 + BANNER_SLIDES.length) % BANNER_SLIDES.length); startBannerTimer(); }}
-          style={{ position: 'absolute', insetInlineEnd: '16px', top: '50%', transform: 'translateY(-50%)', background: 'rgba(0,0,0,0.42)', border: '1px solid rgba(255,255,255,0.22)', borderRadius: '50%', width: '38px', height: '38px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff' }}>
+          style={{ position: 'absolute', insetInlineStart: '16px', top: '50%', transform: 'translateY(-50%)', background: 'rgba(0,0,0,0.42)', border: '1px solid rgba(255,255,255,0.22)', borderRadius: '50%', width: '38px', height: '38px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff' }}>
           <ArrowRight size={16} />
         </button>
         <button aria-label="اسلاید بعدی" onClick={() => { setActiveBanner(p => (p + 1) % BANNER_SLIDES.length); startBannerTimer(); }}
-          style={{ position: 'absolute', insetInlineStart: '16px', top: '50%', transform: 'translateY(-50%)', background: 'rgba(0,0,0,0.42)', border: '1px solid rgba(255,255,255,0.22)', borderRadius: '50%', width: '38px', height: '38px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff' }}>
+          style={{ position: 'absolute', insetInlineEnd: '16px', top: '50%', transform: 'translateY(-50%)', background: 'rgba(0,0,0,0.42)', border: '1px solid rgba(255,255,255,0.22)', borderRadius: '50%', width: '38px', height: '38px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff' }}>
           <ArrowLeft size={16} />
         </button>
       </div>
