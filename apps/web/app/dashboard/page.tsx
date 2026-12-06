@@ -10,7 +10,6 @@ import { useAuthStore } from '../../store/auth.store';
 import api from '../../lib/api';
 import { apiFetch } from '../../lib/http';
 import { fetchNotifs, markNotifsRead, type Notif as SocialNotif } from '../../lib/social';
-import { findCoachByOwner } from '../../lib/coach-store';
 import { findRefereeByOwner } from '../../lib/referee-store';
 import {
   Calendar, Trophy, Bell,
@@ -22,6 +21,7 @@ import {
 import ScrollReveal from '../../components/ScrollReveal/ScrollReveal';
 import AuthGuard from '../../components/AuthGuard';
 import MyBookings from '../../components/booking/MyBookings';
+import { MyCoachRequestsCard } from '../../components/coach/MyCoachRequestsCard';
 
 
 
@@ -205,10 +205,26 @@ export default function DashboardPage() {
       .finally(() => setClubLoading(false));
   }, [user]);
 
+  /* از سرور، نه localStorage (آذرِ ۱۴۰۵): نمونه‌ی اولیه‌ی coach-store فقط روی همان
+     مرورگری که پروفایل ساخته بود درست می‌گفت؛ روی گوشیِ تازه مربیِ پروفایل‌دار
+     «ساخت پروفایل» می‌دید. فقط برای حسابِ مربی — بقیه این درخواست را نمی‌زنند. */
+  const coachRole = !!user && [user.primaryRole, ...(user.secondaryRoles ?? [])].includes('coach');
   useEffect(() => {
-    if (!user) { setHasCoachProfile(false); return; }
-    setHasCoachProfile(!!findCoachByOwner(user));
-  }, [user?.id, user?.phone]);
+    if (!coachRole) { setHasCoachProfile(false); return; }
+    let alive = true;
+    void (async () => {
+      try {
+        const r = await apiFetch('/api/coach/me', { cache: 'no-store' });
+        if (!r.ok) return;
+        const j = await r.json() as { hasProfile?: boolean };
+        if (alive) setHasCoachProfile(j.hasProfile === true);
+      } catch (e) {
+        /* برچسب «ساخت پروفایل» می‌ماند؛ لینک همان پنل است و چیزی خراب نمی‌شود */
+        console.error('[dashboard] coach profile check', e);
+      }
+    })();
+    return () => { alive = false; };
+  }, [coachRole, user?.id]);
 
   useEffect(() => {
     if (!user) { setHasRefereeProfile(false); return; }
@@ -554,6 +570,9 @@ export default function DashboardPage() {
                   </div>
                 </div>
               </ScrollReveal>
+
+              {/* درخواست‌های کلاسِ شاگرد از مربی‌ها — فقط اگر دست‌کم یکی فرستاده */}
+              <MyCoachRequestsCard userId={user.id} />
 
               {/* Registration Status */}
               {myRegs.length > 0 && (

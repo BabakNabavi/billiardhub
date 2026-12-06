@@ -3,8 +3,9 @@
 /* ─────────────────────────────────────────────────────────────
    فرمِ درخواستِ کلاس یا مشاوره از مربی — سمتِ شاگرد (آذرِ ۱۴۰۵).
 
-   شاگرد زمان تعیین نمی‌کند: نوع، رشته، سطح، زمان‌های مناسبِ کلی و پیامی
-   کوتاه. مربی پیامکی با نام و شماره‌ی شاگرد می‌گیرد و خودش تماس می‌گیرد.
+   شاگرد زمان تعیین نمی‌کند: نوع، رشته، سطح، روزها و بازه‌ی ساعتی که آزاد است
+   (پیشنهاد، نه رزرو — آذرِ ۱۴۰۵) و پیامی کوتاه. مربی پیامکی با نام و شماره‌ی
+   شاگرد می‌گیرد، خودش تماس می‌گیرد و زمانِ نهایی را او تعیین می‌کند.
    گزینه‌ها از lib/coach/request-options (همان کلیدهای API و مهاجرت).
 
    ── چرا وضعیت در مرورگر خوانده می‌شود ──
@@ -18,7 +19,9 @@ import { Loader2, Send } from 'lucide-react'
 import { ChoiceChips } from '../ui/ChoiceChips'
 import { apiFetch } from '../../lib/http'
 import { toFaDigits } from '../../lib/jalali'
-import { REQUEST_KINDS, REQUEST_LEVELS, REQUEST_TIMES, REQUEST_MESSAGE_MAX } from '../../lib/coach/request-options'
+import {
+  REQUEST_KINDS, REQUEST_LEVELS, REQUEST_DAYS, REQUEST_HOUR_MIN, REQUEST_HOUR_MAX, REQUEST_MESSAGE_MAX, scheduleText,
+} from '../../lib/coach/request-options'
 import { RequestSkeleton, GuestState, SelfState, ErrorState, UnavailableState, OpenState, SentState } from './CoachRequestStates'
 
 type View =
@@ -38,7 +41,10 @@ export function CoachRequestForm({ coachSlug, coachName, disciplines }: {
   const [kind, setKind] = useState<string[]>([])
   const [discipline, setDiscipline] = useState<string[]>([])
   const [level, setLevel] = useState<string[]>([])
-  const [times, setTimes] = useState<string[]>([])
+  const [days, setDays] = useState<string[]>([])
+  /* '' ⟵ بی‌بازه؛ بازه یا کامل است یا نیست (همان CHECKِ مهاجرتِ ۱۱۹) */
+  const [hourFrom, setHourFrom] = useState('')
+  const [hourTo, setHourTo] = useState('')
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
@@ -79,7 +85,8 @@ export function CoachRequestForm({ coachSlug, coachName, disciplines }: {
 
   const submit = async () => {
     const r = await send('POST', {
-      coachSlug, kind: kind[0], discipline: discipline[0] ?? null, level: level[0], availability: times, message,
+      coachSlug, kind: kind[0], discipline: discipline[0] ?? null, level: level[0], days,
+      hourFrom: hourFrom ? Number(hourFrom) : null, hourTo: hourTo ? Number(hourTo) : null, message,
     })
     if (r.ok) setView({ v: 'sent' })
     else if (r.status === 401) setView({ v: 'guest' })
@@ -105,7 +112,9 @@ export function CoachRequestForm({ coachSlug, coachName, disciplines }: {
   }
 
   const needDiscipline = disciplines.length > 1
-  const ready = kind.length > 0 && level.length > 0 && (!needDiscipline || discipline.length > 0)
+  /* نیمه‌بازه («از ۱۷» بی «تا») ارسال نمی‌شود — پیامِ زیرِ دکمه می‌گوید چرا */
+  const hoursHalf = !!hourFrom !== !!hourTo
+  const ready = kind.length > 0 && level.length > 0 && (!needDiscipline || discipline.length > 0) && !hoursHalf
 
   /* پیشرفتِ فرم: فقط گام‌های اجباری */
   const required = needDiscipline ? 3 : 2
@@ -118,8 +127,14 @@ export function CoachRequestForm({ coachSlug, coachName, disciplines }: {
     ...pick(REQUEST_KINDS, kind).map(l => ({ k: `kind-${l}`, l })),
     ...pick(disciplines, discipline).map(l => ({ k: `disc-${l}`, l })),
     ...pick(REQUEST_LEVELS, level).map(l => ({ k: `level-${l}`, l })),
-    ...pick(REQUEST_TIMES, times).map(l => ({ k: `time-${l}`, l })),
   ]
+  const sched = scheduleText({ days, hourFrom: hourFrom && hourTo ? Number(hourFrom) : null, hourTo: hourFrom && hourTo ? Number(hourTo) : null })
+  if (sched) summary.push({ k: 'sched', l: sched })
+
+  const faH = (h: number) => toFaDigits(h)
+  const fromOpts = Array.from({ length: REQUEST_HOUR_MAX - REQUEST_HOUR_MIN }, (_, i) => REQUEST_HOUR_MIN + i)
+  const toOpts = Array.from({ length: REQUEST_HOUR_MAX - REQUEST_HOUR_MIN }, (_, i) => REQUEST_HOUR_MIN + 1 + i)
+    .filter(h => !hourFrom || h > Number(hourFrom))
 
   return (
     <form className="cr-glass p-6 sm:p-8" onSubmit={e => { e.preventDefault(); if (ready && !busy) void submit() }}>
@@ -136,8 +151,33 @@ export function CoachRequestForm({ coachSlug, coachName, disciplines }: {
         <p className="mt-8 text-sm text-ink-2">رشته: <b className="font-semibold text-ink">{disciplines[0]!.label}</b></p>
       )}
       <ChoiceChips step={needDiscipline ? 3 : 2} legend="سطح شما" name="level" options={REQUEST_LEVELS} value={level} onChange={setLevel} disabled={busy} />
-      <ChoiceChips step={needDiscipline ? 4 : 3} legend="زمان‌های مناسب" hint="اختیاری" name="times" multiple
-        options={REQUEST_TIMES} value={times} onChange={setTimes} disabled={busy} />
+      <ChoiceChips step={needDiscipline ? 4 : 3} legend="روزهایی که آزادید" hint="اختیاری، پیشنهاد شما به مربی" name="days" multiple
+        options={REQUEST_DAYS} value={days} onChange={setDays} disabled={busy} />
+
+      {/* بازه‌ی ساعت — پیشنهاد است؛ زمانِ نهایی را مربی در تماس تعیین می‌کند */}
+      <fieldset className="m-0 mt-6 border-0 p-0" aria-describedby="cr-hours-hint">
+        <legend className="p-0 text-sm font-semibold text-ink">
+          <span className="cr-legend-row"><span>ساعت‌هایی که آزادید</span><span className="cr-hint">اختیاری</span></span>
+        </legend>
+        <div className="mt-3 grid grid-cols-2 gap-3">
+          <label className="flex flex-col gap-1 text-xs text-ink-2">
+            از ساعت
+            <select className="cr-field" value={hourFrom} disabled={busy}
+              onChange={e => { const v = e.target.value; setHourFrom(v); if (v && hourTo && Number(hourTo) <= Number(v)) setHourTo('') }}>
+              <option value="">انتخاب</option>
+              {fromOpts.map(h => <option key={h} value={h}>{faH(h)}</option>)}
+            </select>
+          </label>
+          <label className="flex flex-col gap-1 text-xs text-ink-2">
+            تا ساعت
+            <select className="cr-field" value={hourTo} disabled={busy} onChange={e => setHourTo(e.target.value)}>
+              <option value="">انتخاب</option>
+              {toOpts.map(h => <option key={h} value={h}>{h === 24 ? `${faH(24)} (نیمه‌شب)` : faH(h)}</option>)}
+            </select>
+          </label>
+        </div>
+        <p id="cr-hours-hint" className="mt-2 text-xs text-ink-3">مثلا شنبه و دوشنبه از ساعت ۱۷ تا ۲۰؛ مربی در تماس، زمان کلاس را با شما هماهنگ می‌کند</p>
+      </fieldset>
 
       <div className="mt-8">
         <label htmlFor="cr-msg" className="cr-legend-row text-sm font-semibold text-ink">
@@ -179,7 +219,11 @@ export function CoachRequestForm({ coachSlug, coachName, disciplines }: {
         {busy ? <><Loader2 size={18} className="animate-spin motion-reduce:animate-none" aria-hidden />در حال ارسال</>
           : <><Send size={18} aria-hidden className="-scale-x-100" />ارسال درخواست</>}
       </button>
-      {!ready && <p className="mt-3 text-center text-xs text-ink-2">نوع درخواست{needDiscipline ? '، رشته' : ''} و سطح را انتخاب کنید</p>}
+      {!ready && (
+        <p className="mt-3 text-center text-xs text-ink-2">
+          {hoursHalf ? 'برای بازه ساعت، هم «از ساعت» و هم «تا ساعت» را انتخاب کنید' : `نوع درخواست${needDiscipline ? '، رشته' : ''} و سطح را انتخاب کنید`}
+        </p>
+      )}
     </form>
   )
 }

@@ -7,6 +7,8 @@
    پیامک جا نمی‌شود (سطح، زمان‌های مناسب، پیام). «تماس گرفتم» برنمی‌گردد:
    شرطِ نظر دادنِ شاگرد رویش سوار است (api/coach/requests).
    بی پروفایلِ مربی چیزی نشان نمی‌دهد — این پنل فرمِ ساختِ پروفایل هم هست.
+   صفحه‌بندی با نشانگر (`before` = زمانِ آخرین ردیف): مربیِ پرکار صدها درخواست
+   دارد و گوشیِ ضعیف همه را یک‌جا نمی‌کشد.
    ───────────────────────────────────────────────────────────── */
 
 import { useCallback, useEffect, useState } from 'react'
@@ -16,23 +18,45 @@ import { toFaDigits } from '../../lib/jalali'
 import { ask, notify } from '../../lib/ui/dialogs'
 import { CoachRequestItem, type CoachRequest } from './CoachRequestItem'
 
-type State = { s: 'loading' } | { s: 'error' } | { s: 'hidden' } | { s: 'ready'; list: CoachRequest[] }
+type State = { s: 'loading' } | { s: 'error' } | { s: 'hidden' } | { s: 'ready'; list: CoachRequest[]; next: string | null }
+type Page = { hasProfile?: boolean; requests?: CoachRequest[]; nextCursor?: string | null }
 
 export function CoachRequestInbox() {
   const [state, setState] = useState<State>({ s: 'loading' })
   const [busy, setBusy] = useState('')
+  const [more, setMore] = useState<'idle' | 'loading' | 'error'>('idle')
 
+  /* بعد از هر تغییر از صفحه‌ی اول — صفحه‌های بعدی را دوباره با «نمایش بیشتر» */
   const load = useCallback(async () => {
     try {
       const r = await apiFetch('/api/coach/requests?role=coach', { cache: 'no-store' })
       if (!r.ok) { setState({ s: 'error' }); return }
-      const j = await r.json() as { hasProfile?: boolean; requests?: CoachRequest[] }
-      setState(j.hasProfile ? { s: 'ready', list: j.requests ?? [] } : { s: 'hidden' })
+      const j = await r.json() as Page
+      setState(j.hasProfile ? { s: 'ready', list: j.requests ?? [], next: j.nextCursor ?? null } : { s: 'hidden' })
     } catch (e) {
       console.error('[coach-requests] inbox', e)
       setState({ s: 'error' })
     }
   }, [])
+
+  const loadMore = async () => {
+    if (state.s !== 'ready' || !state.next) return
+    setMore('loading')
+    try {
+      const r = await apiFetch(`/api/coach/requests?role=coach&before=${encodeURIComponent(state.next)}`, { cache: 'no-store' })
+      if (!r.ok) { setMore('error'); return }
+      const j = await r.json() as Page
+      setState(prev => {
+        if (prev.s !== 'ready') return prev
+        const seen = new Set(prev.list.map(x => x.id))
+        return { s: 'ready', list: [...prev.list, ...(j.requests ?? []).filter(x => !seen.has(x.id))], next: j.nextCursor ?? null }
+      })
+      setMore('idle')
+    } catch (e) {
+      console.error('[coach-requests] more', e)
+      setMore('error')
+    }
+  }
 
   useEffect(() => { void load() }, [load])
 
@@ -48,8 +72,14 @@ export function CoachRequestInbox() {
       if (!r.ok) {
         const j = await r.json().catch(() => ({})) as { message?: string }
         notify(j.message ?? 'ثبت تغییر انجام نشد')
+        await load()
+        return
       }
-      await load()
+      /* همان ردیف در جا — بارگذاریِ دوباره صفحه‌های «قدیمی‌تر» را می‌انداخت */
+      setState(prev => prev.s !== 'ready' ? prev : {
+        ...prev,
+        list: prev.list.map(x => x.id !== id ? x : { ...x, status: action, phone: action === 'closed' ? '' : x.phone }),
+      })
     } catch {
       notify('ارتباط با سرور برقرار نشد')
     } finally { setBusy('') }
@@ -93,6 +123,15 @@ export function CoachRequestInbox() {
             <CoachRequestItem key={r.id} r={r} busy={busy === r.id} onAction={(id, a) => void act(id, a)} />
           ))}
         </ul>
+      )}
+
+      {state.s === 'ready' && state.next && (
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+          {more === 'error' && <p role="alert" className="text-sm text-ink-2">بارگذاری ادامه انجام نشد</p>}
+          <Button size="sm" variant="secondary" loading={more === 'loading'} onClick={() => void loadMore()}>
+            {more === 'error' ? 'تلاش دوباره' : 'نمایش درخواست‌های قدیمی‌تر'}
+          </Button>
+        </div>
       )}
     </section>
   )

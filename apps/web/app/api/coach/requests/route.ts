@@ -9,7 +9,8 @@ import { notifyPattern } from '@/lib/sms-server';
 import { sendServicePush } from '@/lib/push-server';
 import { DISCIPLINES, disciplineLabel } from '@/lib/coach-store';
 import {
-  REQUEST_KIND_KEYS, REQUEST_LEVEL_KEYS, REQUEST_TIME_KEYS, REQUEST_MESSAGE_MAX, requestTitle,
+  REQUEST_KIND_KEYS, REQUEST_LEVEL_KEYS, REQUEST_TIME_KEYS, REQUEST_DAY_KEYS, REQUEST_HOUR_MIN, REQUEST_HOUR_MAX,
+  REQUEST_MESSAGE_MAX, requestTitle,
 } from '@/lib/coach/request-options';
 
 /* ─────────────────────────────────────────────────────────────
@@ -20,6 +21,17 @@ import {
    زمان‌های مناسبِ کلی و پیامی کوتاه می‌فرستد؛ مربی پیامکی با نام و شماره‌ی
    شاگرد می‌گیرد و خودش برای هماهنگی تماس می‌گیرد — همان الگوی سایت‌های
    معلم‌یابی (درخواست ⟵ تماسِ مربی)، بی گفت‌وگوی درون‌سایتی.
+
+   ── روز و ساعت (آذرِ ۱۴۰۵، مهاجرتِ ۱۱۹) ──
+   شاگرد روزهای آزاد و یک بازه‌ی ساعت را *پیشنهاد* می‌دهد؛ زمانِ نهایی با مربی
+   است. `availability`ِ قدیمی (صبح/عصر/…) فقط برای ردیف‌های قبلی خوانده می‌شود.
+   تا مهاجرتِ ۱۱۹ اجرا نشده، ثبت و خواندن بی‌این ستون‌ها انجام می‌شود (پایین:
+   `missingColumn`) — دیپلوی پیش از مهاجرت جریانِ درخواست را نمی‌شکند.
+
+   ── خبر به شاگرد (آذرِ ۱۴۰۵) ──
+   «تماس گرفتم» و «بستن» مربی برای شاگرد پوش و پیامک می‌فرستد (الگوهای
+   coach_request_contacted و coach_request_closed؛ بی کدِ ثبت‌شده‌ی الگو، پیامک
+   بی‌صدا نمی‌رود). صفحه‌ی «درخواست‌های من» (?role=student) همان فهرست است.
 
    ── چرخه ──
    new ⟵ contacted («تماس گرفتم»، مربی) ⟵ closed (مربی)؛ و شاگرد از new یا
@@ -48,10 +60,22 @@ const PostBody = z.object({
   kind: z.enum(REQUEST_KIND_KEYS),
   discipline: z.string().max(20).nullish(),
   level: z.enum(REQUEST_LEVEL_KEYS),
+  /* فرمِ قدیمیِ کش‌شده در مرورگر هنوز ممکن است این را بفرستد */
   availability: z.array(z.enum(REQUEST_TIME_KEYS)).max(REQUEST_TIME_KEYS.length).default([]),
+  days: z.array(z.enum(REQUEST_DAY_KEYS)).max(REQUEST_DAY_KEYS.length).default([]),
+  hourFrom: z.number().int().min(REQUEST_HOUR_MIN).max(REQUEST_HOUR_MAX - 1).nullish(),
+  hourTo: z.number().int().min(REQUEST_HOUR_MIN + 1).max(REQUEST_HOUR_MAX).nullish(),
   /* سقفِ واقعی پس از پاک‌سازی سنجیده می‌شود (پایین) */
   message: z.string().max(2000).default(''),
 });
+/* صفحه‌بندیِ صندوق‌ها (آذرِ ۱۴۰۵): پیش‌تر ۱۰۰تای آخر، یک‌جا و بی ادامه */
+const PAGE = 20;
+const Cursor = z.string().datetime({ offset: true });
+
+/* ستون‌های مهاجرتِ ۱۱۹ هنوز نیستند؟ (PostgREST: PGRST204 در نوشتن، 42703 در خواندن) */
+const missingColumn = (e: { code?: string; message: string } | null) =>
+  !!e && (e.code === 'PGRST204' || e.code === '42703' || /preferred_days|hour_from|hour_to/.test(e.message));
+
 const PatchBody = z.object({
   id: z.string().uuid(),
   action: z.enum(['contacted', 'closed', 'cancelled']),
@@ -103,8 +127,96 @@ async function userRow(id: string) {
   return { row: (data ?? null) as UserRow | null, error };
 }
 
+/* ── «درخواست‌های من» — سمتِ شاگرد (آذرِ ۱۴۰۵) ──
+   همه‌ی درخواست‌های خودم با نام و نامکِ مربی، صفحه‌بندی‌شده. «می‌توانم نظر بدهم؟»
+   همان شرطِ مسیرِ نظرها (تماسِ ثبت‌شده‌ی بیش از ۲۴ ساعت) و اینکه هنوز ننوشته‌ام. */
+async function studentList(userId: string, rawBefore: string | null) {
+  const before = Cursor.safeParse(rawBefore ?? '');
+  const list = (cols: string) => {
+    let qq = sb().from('coach_requests').select(cols).eq('user_id', userId);
+    if (before.success) qq = qq.lt('created_at', before.data);
+    return qq.order('created_at', { ascending: false }).limit(PAGE + 1);
+  };
+  const BASE = 'id,coach_id,kind,discipline,level,availability,status,created_at,contacted_at';
+  let res = await list(`${BASE},preferred_days,hour_from,hour_to`);
+  if (missingColumn(res.error)) res = await list(BASE);
+  if (res.error) return fail('student list', res.error);
+  type Row = {
+    id: string; coach_id: string; kind: string; discipline: string | null; level: string; availability: string[] | null
+    status: string; created_at: string; contacted_at: string | null
+    preferred_days?: string[] | null; hour_from?: number | null; hour_to?: number | null
+  };
+  const all = (res.data ?? []) as unknown as Row[];
+  const rows = all.slice(0, PAGE);
+  const coachIds = [...new Set(rows.map(r => r.coach_id))];
+
+  type Coach = { id: string; slug: string; fn: string | null; ln: string | null; photo: string | null };
+  const coaches = new Map<string, Coach>();
+  const reviewed = new Set<string>();
+  if (coachIds.length) {
+    const [cs, rv] = await Promise.all([
+      /* فقط همین چند فیلد — `data`ِ کامل گالری را هم می‌آورد */
+      sb().from('profiles').select('id,slug,fn:data->>firstNameFa,ln:data->>lastNameFa,photo:data->>photo').in('id', coachIds),
+      sb().from('profile_reviews').select('profile_id').eq('user_id', userId).in('profile_id', coachIds),
+    ]);
+    if (cs.error) return fail('student coaches', cs.error);
+    if (rv.error) return fail('student reviews', rv.error);
+    for (const c of (cs.data ?? []) as Coach[]) coaches.set(c.id, c);
+    for (const r of (rv.data ?? []) as { profile_id: string }[]) reviewed.add(r.profile_id);
+  }
+  const reviewAfter = Date.now() - 24 * 60 * 60 * 1000;
+  return NextResponse.json({
+    nextCursor: all.length > PAGE ? rows[rows.length - 1]!.created_at : null,
+    requests: rows.map(r => {
+      const c = coaches.get(r.coach_id);
+      const photo = c?.photo ?? '';
+      return {
+        id: r.id,
+        coachName: `${c?.fn ?? ''} ${c?.ln ?? ''}`.trim() || 'مربی',
+        coachSlug: c?.slug ?? '',
+        /* عکسِ data URLِ پروفایل‌های قدیمی سنگین است؛ فقط نشانیِ Storage */
+        coachPhoto: /^https?:|^\//.test(photo) ? photo : '',
+        title: requestTitle(r.kind, r.discipline ? disciplineLabel(r.discipline) : ''),
+        level: r.level,
+        availability: r.availability ?? [],
+        days: r.preferred_days ?? [],
+        hourFrom: r.hour_from ?? null,
+        hourTo: r.hour_to ?? null,
+        status: r.status,
+        createdAt: r.created_at,
+        contactedAt: r.contacted_at,
+        reviewed: reviewed.has(r.coach_id),
+        canReview: !!r.contacted_at && Date.parse(r.contacted_at) < reviewAfter && !reviewed.has(r.coach_id),
+      };
+    }),
+  }, { headers: { 'Cache-Control': 'no-store' } });
+}
+
+/* ── خبر به شاگرد پس از «تماس گرفتم» و «بستن» ──
+   بی‌صدا: خطای پیامک یا پوش نباید تغییرِ وضعیت را بشکند. «لغو» کارِ خودِ شاگرد
+   است و خبری نمی‌خواهد. */
+async function notifyStudent(r: { id: string; coach_id: string; user_id: string; status: string }, action: 'contacted' | 'closed') {
+  const [{ row: student }, coachRes] = await Promise.all([
+    userRow(r.user_id),
+    sb().from('profiles').select('fn:data->>firstNameFa,ln:data->>lastNameFa').eq('id', r.coach_id).maybeSingle(),
+  ]);
+  const c = (coachRes.data ?? null) as { fn: string | null; ln: string | null } | null;
+  const coachName = `${c?.fn ?? ''} ${c?.ln ?? ''}`.trim() || 'مربی';
+  const studentName = fullName(student) || 'کاربر';
+  notifyPattern(student?.phone, action === 'contacted' ? 'coach_request_contacted' : 'coach_request_closed', [studentName, coachName]);
+  /* کلیدِ اشتراکِ پوش همان کلیدِ دایرکت است (شماره، وگرنه شناسه) — api/social/push */
+  const pushKey = (student?.phone || r.user_id).trim();
+  await sendServicePush(pushKey, action === 'contacted'
+    ? { title: 'مربی با شما تماس گرفت', body: `${coachName} تماس درباره درخواست شما را ثبت کرد`, url: '/dashboard/coach-requests', tag: `coach-req-${r.id}` }
+    : { title: 'درخواست شما بسته شد',
+        /* بستن پس از تماس معمولا یعنی کار انجام شد — «مربی‌های دیگر» فقط برای درخواستِ بی‌پاسخ */
+        body: r.status === 'contacted' ? `${coachName} پرونده درخواست شما را بست` : `${coachName} درخواست شما را بست؛ مربی‌های دیگر را هم ببینید`,
+        url: '/dashboard/coach-requests', tag: `coach-req-${r.id}` });
+}
+
 /* GET ?coach=slug — وضعیتِ من نزدِ این مربی (فرمِ شاگرد)
-   GET ?role=coach — صندوقِ درخواست‌های مربی */
+   GET ?role=coach — صندوقِ درخواست‌های مربی (?before= صفحه‌ی بعد)
+   GET ?role=student — «درخواست‌های من» (?before= صفحه‌ی بعد) */
 export async function GET(req: NextRequest) {
   const actor = await actorOf(req);
   if (!actor) return NextResponse.json(UNAUTHENTICATED, { status: 401 });
@@ -119,12 +231,25 @@ export async function GET(req: NextRequest) {
     const ids = ((ps ?? []) as { id: string }[]).map(p => p.id);
     if (!ids.length) return NextResponse.json({ hasProfile: false, requests: [] }, noStore);
 
-    const { data, error } = await sb().from('coach_requests')
-      .select('id,user_id,kind,discipline,level,availability,message,status,created_at')
-      .in('coach_id', ids).order('created_at', { ascending: false }).limit(100);
-    if (error) return fail('list', error);
-    type Row = { id: string; user_id: string; kind: string; discipline: string | null; level: string; availability: string[]; message: string | null; status: string; created_at: string };
-    const rows = (data ?? []) as Row[];
+    const before = Cursor.safeParse(q.get('before') ?? '');
+    const list = (cols: string) => {
+      let qq = sb().from('coach_requests').select(cols).in('coach_id', ids);
+      if (before.success) qq = qq.lt('created_at', before.data);
+      /* یکی بیشتر: «ادامه دارد؟» بی شمارشِ جدا */
+      return qq.order('created_at', { ascending: false }).limit(PAGE + 1);
+    };
+    const BASE = 'id,user_id,kind,discipline,level,availability,message,status,created_at';
+    let res = await list(`${BASE},preferred_days,hour_from,hour_to`);
+    if (missingColumn(res.error)) res = await list(BASE);
+    if (res.error) return fail('list', res.error);
+    type Row = {
+      id: string; user_id: string; kind: string; discipline: string | null; level: string; availability: string[]
+      message: string | null; status: string; created_at: string
+      preferred_days?: string[] | null; hour_from?: number | null; hour_to?: number | null
+    };
+    const all = (res.data ?? []) as unknown as Row[];
+    const rows = all.slice(0, PAGE);
+    const nextCursor = all.length > PAGE ? rows[rows.length - 1]!.created_at : null;
     const uids = [...new Set(rows.map(r => r.user_id))];
     const people = new Map<string, { name: string; phone: string }>();
     if (uids.length) {
@@ -137,6 +262,7 @@ export async function GET(req: NextRequest) {
     }
     return NextResponse.json({
       hasProfile: true,
+      nextCursor,
       requests: rows.map(r => ({
         id: r.id,
         name: people.get(r.user_id)?.name ?? 'کاربر بیلیارد هاب',
@@ -145,12 +271,17 @@ export async function GET(req: NextRequest) {
         title: requestTitle(r.kind, r.discipline ? disciplineLabel(r.discipline) : ''),
         level: r.level,
         availability: r.availability ?? [],
+        days: r.preferred_days ?? [],
+        hourFrom: r.hour_from ?? null,
+        hourTo: r.hour_to ?? null,
         message: r.message ?? '',
         status: r.status,
         createdAt: r.created_at,
       })),
     }, noStore);
   }
+
+  if (q.get('role') === 'student') return studentList(actor.id, q.get('before'));
 
   const slug = Slug.safeParse(q.get('coach') ?? '');
   if (!slug.success) return NextResponse.json({ message: 'مربی مشخص نیست' }, { status: 400 });
@@ -194,6 +325,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ message: `پیام حداکثر ${REQUEST_MESSAGE_MAX.toLocaleString('fa-IR')} نویسه است` }, { status: 400 });
   }
 
+  /* بازه یا کامل است یا نیست، و شروع پیش از پایان — همان CHECKِ ۱۱۹ */
+  const hasFrom = b.hourFrom != null, hasTo = b.hourTo != null;
+  if (hasFrom !== hasTo || (hasFrom && hasTo && b.hourFrom! >= b.hourTo!)) {
+    return NextResponse.json({ message: 'بازه ساعت را درست انتخاب کنید' }, { status: 400 });
+  }
+
   const coach = await acceptingCoach(b.coachSlug);
   if (coach === undefined) return NextResponse.json({ message: MSG_FAILED }, { status: 500 });
   if (!coach) return NextResponse.json({ message: 'این مربی فعلا درخواست نمی‌پذیرد' }, { status: 404 });
@@ -227,10 +364,26 @@ export async function POST(req: NextRequest) {
   if (today.error) return fail('daily', today.error);
   if ((today.count ?? 0) >= DAILY_LIMIT) return NextResponse.json({ message: MSG_DAILY }, { status: 429 });
 
-  const { data, error } = await sb().from('coach_requests').insert({
+  const row = {
     coach_id: coach.id, user_id: actor.id, kind: b.kind, discipline, level: b.level,
     availability: [...new Set(b.availability)], message: message || null,
+  };
+  const days = [...new Set(b.days)];
+  let ins = await sb().from('coach_requests').insert({
+    ...row, preferred_days: days, hour_from: b.hourFrom ?? null, hour_to: b.hourTo ?? null,
   }).select('id').single();
+  /* مهاجرتِ ۱۱۹ هنوز اجرا نشده: درخواست بی روز و ساعت ثبت شود، نه اینکه شکست بخورد */
+  if (missingColumn(ins.error)) {
+    console.error('[coach-requests] migration 119 missing — saving without days/hours');
+    ins = await sb().from('coach_requests').insert(row).select('id').single();
+  }
+  /* همان: CHECKِ رشته‌ی ۱۱۸ کارامبول را نمی‌شناسد — بی رشته ثبت شود (پیامکِ مربی
+     عنوانِ کامل را دارد)، نه ۵۰۰. بعد از ۱۱۹ این شاخه دیگر رخ نمی‌دهد. */
+  if (ins.error?.code === '23514' && /disc_chk/.test(ins.error.message) && discipline) {
+    console.error('[coach-requests] discipline CHECK predates 119 — saving without discipline');
+    ins = await sb().from('coach_requests').insert({ ...row, discipline: null }).select('id').single();
+  }
+  const { data, error } = ins;
   if (error) {
     if (error.code === 'BH429') return NextResponse.json({ message: MSG_DAILY }, { status: 429 });
     if (error.code === 'BH430') return NextResponse.json({ message: MSG_SAME_COACH }, { status: 429 });
@@ -299,6 +452,10 @@ export async function PATCH(req: NextRequest) {
   if (error) return fail('update', error);
   if ((done ?? []).length === 0) {
     return NextResponse.json({ message: 'وضعیت این درخواست هم‌زمان عوض شد، صفحه را تازه کنید' }, { status: 409 });
+  }
+
+  if (action !== 'cancelled') {
+    void notifyStudent(r, action).catch(e => console.error('[coach-requests] notify student:', e instanceof Error ? e.message : e));
   }
 
   void audit({

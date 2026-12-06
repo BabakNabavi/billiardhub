@@ -5,6 +5,12 @@
    درخواست‌های شاگردان می‌آید و مربی تأیید یا رد می‌کند. همین تأیید
    است که بعدا به شاگرد اجازه‌ی امتیازدادن می‌دهد (بعد از گذشتن
    زمان جلسه)، پس عمدا ساده و صریح نگه داشته شده.
+
+   ── فقط کارهای باز (آذرِ ۱۴۰۵) ──
+   جلسه‌ی زمان‌دار دیگر ساخته نمی‌شود (درخواستِ بی‌زمان جایش را گرفت، مهاجرتِ ۱۱۸)
+   و این صندوق همه‌ی تاریخچه را — تا ۱۰۰ ردیف، بی‌صفحه‌بندی — نشان می‌داد. حالا
+   فقط آنچه هنوز کاری دارد: درخواستِ بی‌پاسخ و جلسه‌ی تأییدشده‌ای که هنوز نرسیده.
+   وقتی چیزی نمانده، کارت خودش از پنل می‌رود.
    ───────────────────────────────────────────────────────────── */
 
 import { useCallback, useEffect, useState } from 'react'
@@ -76,7 +82,8 @@ export default function SessionInbox() {
       </p>
     )
   }
-  if (!list || list.length === 0) return null
+  const open = (list ?? []).filter(x => x.status === 'requested' || (x.status === 'confirmed' && !x.past))
+  if (open.length === 0) return null
 
   return (
     <div style={{ background: '#fff', border: LINE, borderRadius: 16, padding: '22px 24px', boxShadow: '0 2px 16px rgba(17,17,16,0.05)' }}>
@@ -94,7 +101,7 @@ export default function SessionInbox() {
       {err && <p role="alert" style={{ fontSize: 12.5, color: RED, fontWeight: 700, margin: '0 0 10px' }}>{err}</p>}
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-        {list.map(s => {
+        {open.map(s => {
           const l = LABEL[s.status] ?? LABEL.requested!
           return (
             <div key={s.id} style={{ border: LINE, borderRadius: 12, padding: '11px 13px', background: '#FAFAF7' }}>

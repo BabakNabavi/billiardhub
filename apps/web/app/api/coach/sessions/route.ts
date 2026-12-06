@@ -55,7 +55,8 @@ export async function GET(req: NextRequest) {
   if (asCoach) {
     const p = await myCoachProfile(actor.id);
     if (!p) return NextResponse.json({ sessions: [] });
-    q = q.eq('coach_id', p.id);
+    /* صندوقِ مربی فقط کارهای باز را نشان می‌دهد (components/coach/SessionInbox) */
+    q = q.eq('coach_id', p.id).in('status', ['requested', 'confirmed']);
   } else {
     q = q.eq('user_id', actor.id);
   }

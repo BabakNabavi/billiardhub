@@ -1,16 +1,19 @@
 /* ─────────────────────────────────────────────────────────────
-   یک درخواستِ شاگرد در صندوقِ مربی — نام، عنوان، سطح، زمان‌های مناسب،
+   یک درخواستِ شاگرد در صندوقِ مربی — نام، عنوان، سطح، روز و ساعتِ پیشنهادی،
    پیام و شماره (فقط تا وقتی درخواست باز است؛ سرور بعدش نمی‌فرستد).
+   زمان پیشنهادِ شاگرد است، نه قرار — مربی خودش تعیین می‌کند.
    ───────────────────────────────────────────────────────────── */
 
 import { Phone } from 'lucide-react'
 import { Button } from '../ui/Button'
 import { faDateTime, toFaDigits } from '../../lib/jalali'
-import { levelLabel, timeLabel } from '../../lib/coach/request-options'
+import { levelLabel, scheduleText } from '../../lib/coach/request-options'
 
 export interface CoachRequest {
   id: string; name: string; phone: string; title: string; level: string
   availability: string[]; message: string; status: string; createdAt: string
+  /* پیشنهادِ روز و ساعت — ردیف‌های پیش از مهاجرتِ ۱۱۹ خالی‌اند */
+  days?: string[]; hourFrom?: number | null; hourTo?: number | null
 }
 
 const STATUS: Record<string, { label: string; cls: string }> = {
@@ -27,7 +30,7 @@ export function CoachRequestItem({ r, busy, onAction }: {
 }) {
   const st = STATUS[r.status] ?? STATUS.closed!
   const done = r.status === 'closed' || r.status === 'cancelled'
-  const times = r.availability.map(timeLabel).filter(Boolean)
+  const when = scheduleText(r)
   return (
     <li className={`rounded-card border border-line/10 bg-surface p-4 ${done ? 'opacity-70' : ''}`}>
       <div className="flex items-start justify-between gap-3">
@@ -38,7 +41,7 @@ export function CoachRequestItem({ r, busy, onAction }: {
         <span className={`shrink-0 rounded-chip px-2 py-1 text-xs font-semibold ${st.cls}`}>{st.label}</span>
       </div>
 
-      {times.length > 0 && <p className="mt-2 text-xs text-ink-3">زمان‌های مناسب: {times.join('، ')}</p>}
+      {when && <p className="mt-2 text-xs text-ink-2">زمان پیشنهادی شاگرد: {when}</p>}
       {r.message && <p className="mt-2 whitespace-pre-line break-words text-sm text-ink">{r.message}</p>}
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
