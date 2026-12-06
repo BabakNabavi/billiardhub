@@ -30,7 +30,7 @@ const STATUS: Record<string, { label: string; color: string; bg: string }> = {
   REJECTED:  { label: 'رد شد',       color: MUT,    bg: 'rgba(0,0,0,0.05)' },
 }
 const TARGET_LABEL: Record<string, string> = {
-  product: 'آگهی بیلیارد بازار', club: 'باشگاه', user: 'کاربر', media: 'ویدیو', ad: 'تبلیغ',
+  product: 'آگهی بیلیارد بازار', club: 'باشگاه', user: 'کاربر', media: 'ویدیو', ad: 'تبلیغ', coach: 'مربی',
 }
 const FILTERS: [string, string][] = [
   ['OPEN', 'بررسی‌نشده'], ['REVIEWING', 'در حال بررسی'], ['RESOLVED', 'رسیدگی‌شده'], ['REJECTED', 'رد شده'], ['', 'همه'],

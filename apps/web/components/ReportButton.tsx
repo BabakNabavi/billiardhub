@@ -17,7 +17,7 @@ const GOLD_D = '#8F6531', FELT = '#0E7A38', RED = '#B23B2E'
 
 
 interface Props {
-  targetType?: 'product' | 'club' | 'user' | 'media' | 'ad'
+  targetType?: 'product' | 'club' | 'user' | 'media' | 'ad' | 'coach'
   targetId: string | number
   targetTitle?: string
   variant?: 'icon' | 'link' | 'button'

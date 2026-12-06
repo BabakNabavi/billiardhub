@@ -133,7 +133,7 @@ export async function notifyReportCreated(input: {
     if (!phone) return
 
     const KIND: Record<string, string> = {
-      product: 'آگهی', club: 'باشگاه', user: 'کاربر', media: 'ویدیو', ad: 'تبلیغ',
+      product: 'آگهی', club: 'باشگاه', user: 'کاربر', media: 'ویدیو', ad: 'تبلیغ', coach: 'مربی',
     }
     const what = `${KIND[input.targetType] ?? 'محتوا'}${input.targetTitle ? ` «${input.targetTitle.slice(0, 40)}»` : ''}`
     notifyPattern(phone, 'report_created', [what, input.reasonLabel])

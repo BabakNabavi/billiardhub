@@ -13,7 +13,9 @@ import { notifyReportCreated } from '@/lib/notify';
 export { REPORT_REASONS } from '@/lib/moderation/reasons';
 import { REPORT_REASONS } from '@/lib/moderation/reasons';
 
-const TARGETS = new Set(['product', 'club', 'user', 'media', 'ad']);
+/* «coach» آذرِ ۱۴۰۵: کلاس‌های مربی گاهی شاگردِ نوجوان دارند و پروفایلِ مربی تا امروز
+   هیچ راهِ گزارشی نداشت. ستونِ target_type متن است و CHECK ندارد (مهاجرتِ ۰۰۳). */
+const TARGETS = new Set(['product', 'club', 'user', 'media', 'ad', 'coach']);
 
 export async function GET() {
   return NextResponse.json({ reasons: REPORT_REASONS });

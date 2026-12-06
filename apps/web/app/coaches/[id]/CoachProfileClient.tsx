@@ -26,10 +26,16 @@ import { useParams } from 'next/navigation'
 import Link from 'next/link'
 import { useProfileImageViewer } from '@/components/ProfileImageViewer'
 import { useProfileVideoViewer } from '@/components/profile/ProfileVideoViewer'
-import { normalizeDigits } from '@/lib/text-fa'
-import { toFaDigits, faNum } from '@/lib/jalali'
+import { toFaDigits } from '@/lib/jalali'
 import { MessageSquarePlus } from 'lucide-react'
 import { getCoachProfile, badgeFromGrades, disciplineLabel, GRADES, type CoachProfile } from '@/lib/coach-store'
+import { priceShort } from '@/lib/coach/list-card'
+import { coachingSinceYear } from '@/lib/coach/meta'
+import type { CoachClub } from '@/lib/coach/clubs'
+import { CoachClubsSection } from '@/components/coach/CoachClubsSection'
+import FavoriteButton from '@/components/FavoriteButton'
+import ReportButton from '@/components/ReportButton'
+import { useCoachViewBeacon } from '@/components/coach/useCoachViewBeacon'
 
 /* همان سقفی که پنل اعمال می‌کند */
 /* ترتیبِ نوارِ تب. بیرونِ کامپوننت چون مرجعش باید بین رندرها یکی بماند. */
@@ -80,7 +86,7 @@ function mapLocalToView(p: CoachProfile): CoachView {
 /* همان شکلی که پاسخِ API در اثرِ پایین می‌گیرد */
 const fromRemote = (p: PublicProfile<CoachProfile>): CoachProfile => ({ ...p.data, slug: p.slug, verified: p.verified })
 
-export function CoachProfileClient({ initial }: { initial: PublicProfile<CoachProfile> | null }) {
+export function CoachProfileClient({ initial, clubs = [] }: { initial: PublicProfile<CoachProfile> | null; clubs?: CoachClub[] }) {
   const { id } = useParams<{id:string}>()
   /* پروفایلِ تأییدشده همراهِ HTML می‌آید (page.tsx) ⟵ بی‌اسکلت و بی‌پرش (آذرِ ۱۴۰۵).
      درخواستِ مرورگرِ پایین همچنان می‌رود و مالکیت و نسخه‌ی تازه را می‌آورد؛
@@ -100,6 +106,8 @@ export function CoachProfileClient({ initial }: { initial: PublicProfile<CoachPr
   /* پرچم قطعی سرور — مقایسه‌ی مرورگر فقط فالبک است */
   const [mine, setMine] = useState<boolean | undefined>(undefined)
   const [sessionPrice, setSessionPrice] = useState(() => Number(initial?.sessionPrice ?? 0))
+  /* امتیاز ستونِ خودِ ردیف است (مهاجرتِ ۰۸۹)، نه jsonb — کارتِ فهرست هم همین را نشان می‌دهد */
+  const [rating, setRating] = useState(() => ({ avg: Number(initial?.ratingAvg ?? 0) || 0, count: Number(initial?.ratingCount ?? 0) || 0 }))
   /* پروفایلِ نمایشی صاحبی ندارد که درخواستِ کلاس بگیرد ⟵ دکمه‌ها پنهان */
   const [isDemo, setIsDemo] = useState(() => initial?.isDemo === true)
   const [vidBusy, setVidBusy] = useState(false)
@@ -131,6 +139,7 @@ export function CoachProfileClient({ initial }: { initial: PublicProfile<CoachPr
           /* مبلغ جلسه ستون خود ردیف است (مهاجرت ۰۹۱)، نه داخل jsonb —
              پس از پاسخ سرور خوانده می‌شود. */
           setSessionPrice(Number(r.profile.sessionPrice ?? 0))
+          setRating({ avg: Number(r.profile.ratingAvg ?? 0) || 0, count: Number(r.profile.ratingCount ?? 0) || 0 })
           setIsDemo(r.profile.isDemo === true)
         }
         else if (r.state === 'error') setNetFail(true)
@@ -176,6 +185,11 @@ export function CoachProfileClient({ initial }: { initial: PublicProfile<CoachPr
   /* ⚠️ بالای هر early return — این فایل قبلا دقیقا با یک هوکِ
      زیرِ گارد، خطای React #310 روی سایتِ زنده داد. */
   useProfileSections(SECTION_IDS, [checked, reloadKey])
+  /* بازدیدِ پروفایل برای آمارِ پنلِ مربی (آذرِ ۱۴۰۵) — هوک است، پس همین‌جا بالای
+     returnهای زودهنگام. پروفایلِ نمایشی شمرده نمی‌شود؛ بازدیدِ خودِ مالک را سرور کنار می‌گذارد. */
+  useCoachViewBeacon(checked && localP && !isDemo ? (localP.slug || id) : null)
+  /* صاحبِ پروفایل برای علاقه‌مندی: پاسخِ مرورگر، وگرنه همان که همراهِ HTML آمد */
+  const favOwner = ownerId ?? initial?.ownerId ?? ''
 
   const { dialog: videoEditDialog, edit: editVideo } = useVideoEdit(
     async (target, detail) => {
@@ -272,14 +286,13 @@ export function CoachProfileClient({ initial }: { initial: PublicProfile<CoachPr
       .map(g => [g.key, g.year] as const),
   )
 
-  /* «از سال» = کوچک‌ترین سال واقعی، مستقل از ترتیب تایم‌لاین.
-     ارقام فارسی و عربی با هلپر مشترک `normalizeDigits` نرمال
-     می‌شوند — وگرنه `Number('۱۳۹۸')` برابر NaN است. */
+  /* «از سال» = کوچک‌ترین سال واقعی، مستقل از ترتیب تایم‌لاین (ارقام فارسی هم —
+     `Number('۱۳۹۸')` برابر NaN است؛ lib/coach/meta نرمالشان می‌کند). */
+  /* آذرِ ۱۴۰۵: سالی که خودِ مربی در پنل گفته مقدم است (مربیِ آزادِ بی‌درجه فقط از
+     این راه سال دارد) — همان قاعده‌ی کارتِ فهرست (lib/coach/meta.coachingSinceYear) */
   const sinceYear = (() => {
-    const years = (localP?.grades ?? [])
-      .map(g => Number(normalizeDigits(String(g.year))))
-      .filter(n => Number.isFinite(n) && n > 0)
-    return years.length ? String(Math.min(...years)) : ''
+    const y = localP ? coachingSinceYear(localP) : null
+    return y ? String(y) : ''
   })()
   const paragraphs = (coach.fullBio || coach.bio || '').split(/\n{2,}/).map(s => s.trim()).filter(Boolean)
   const publicUrl = `www.billiardhub.net/coaches/${coach.id}`
@@ -406,6 +419,12 @@ export function CoachProfileClient({ initial }: { initial: PublicProfile<CoachPr
             )}
             {grade && <li><b className="ch-stats-t">{grade.label}</b><span>بالاترین درجه</span></li>}
             {sinceYear && <li><b>{toFaDigits(sinceYear)}</b><span>شروع مربیگری</span></li>}
+            {/* امتیازِ بی‌نظر نشان داده نمی‌شود — صفرِ ستاره ادعای بد است، نه «بی‌نظر» */}
+            {rating.count > 0 && (
+              <li><b>★ {rating.avg.toLocaleString('fa-IR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</b><span>{toFaDigits(rating.count)} نظر</span></li>
+            )}
+            {/* قیمتی که مربی گذاشته، وگرنه «توافقی» (تصمیمِ مالک) */}
+            {!isDemo && <li><b className="ch-stats-t">{sessionPrice > 0 ? priceShort(sessionPrice) : 'توافقی'}</b><span>هزینه هر جلسه</span></li>}
           </ul>
         }
         actions={
@@ -416,6 +435,11 @@ export function CoachProfileClient({ initial }: { initial: PublicProfile<CoachPr
               <Link className="ch-hero-cta" href={`/coaches/${encodeURIComponent(coach.id)}/request`}>
                 <MessageSquarePlus size={17} aria-hidden />درخواست کلاس یا مشاوره
               </Link>
+            )}
+            {/* علاقه‌مندی (آذرِ ۱۴۰۵) — بک‌اند نوعِ coach را با شناسه‌ی *کاربرِ* صاحب
+                می‌پذیرد (api/favorites)، نه شناسه‌ی پروفایل */}
+            {!edit.isOwner && !isDemo && favOwner && (
+              <FavoriteButton type="coach" id={favOwner} showLabel size={16} style={{ minHeight: 44 }} />
             )}
           </>
         }
@@ -486,7 +510,7 @@ export function CoachProfileClient({ initial }: { initial: PublicProfile<CoachPr
                     <h2 id="ch-sess-h">کلاس خصوصی یا مشاوره با {coach.name}</h2>
                     <p>
                       درخواستتان را بفرستید، مربی برای هماهنگی با شما تماس می‌گیرد
-                      {sessionPrice > 0 ? ` · هر جلسه ${faNum(sessionPrice)} تومان` : ''}
+                      {sessionPrice > 0 ? `، هر جلسه ${priceShort(sessionPrice)}` : '، هزینه توافقی'}
                     </p>
                   </div>
                   <Link className="ch-book-cta" href={`/coaches/${encodeURIComponent(coach.id)}/request`}>
@@ -513,6 +537,7 @@ export function CoachProfileClient({ initial }: { initial: PublicProfile<CoachPr
                       : 'هنوز درجه‌ای ثبت نشده است'} />
                 </div>
               </section>
+              <CoachClubsSection clubs={clubs} />
             </div>
           </div>
 
@@ -542,6 +567,14 @@ export function CoachProfileClient({ initial }: { initial: PublicProfile<CoachPr
             <Reviews endpoint={`/api/profiles/coach/${encodeURIComponent(id)}/reviews`} subject="این مربی"
               cannotReviewNote="برای ثبت نظر باید دست‌کم یک روز از تماس مربی با شما گذشته باشد، یا در باشگاهی که این مربی در آن ثبت شده رزرو قطعی داشته باشید" />
           </section>
+
+          {/* گزارشِ تخلف (آذرِ ۱۴۰۵) — کلاس‌ها گاهی شاگردِ نوجوان دارند */}
+          {!edit.isOwner && !isDemo && (
+            <div className="mt-6 flex justify-end">
+              <ReportButton variant="link" targetType="coach" targetId={coach.id} targetTitle={coach.name}
+                stopPropagation={false} style={{ minHeight: 44 }} />
+            </div>
+          )}
 
         </div>
       </div>
