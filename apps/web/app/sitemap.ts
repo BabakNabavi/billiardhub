@@ -232,6 +232,33 @@ const profileEntries = (root: string) => guarded('profiles', async () => {
     }))
 })
 
+/* ── صفحه‌های شهریِ مربیان (آذرِ ۱۴۰۵) ──
+   هر شهری که دست‌کم یک مربیِ تأییدشده‌ی غیرنمایشی دارد — همان قاعده‌ی خودِ صفحه
+   (شهرِ بی‌مربی ۴۰۴ است). lastmod = تازه‌ترین پروفایلِ همان شهر. */
+const coachCityEntries = (root: string) => guarded('coach-cities', async () => {
+  if (isClosedSection('/coaches')) return []
+  const { sb } = await import('@/lib/finance/db')
+  const { coachCityPath } = await import('@/lib/coach/city-pages')
+  const { data, error } = await sb().from('profiles')
+    .select('city:data->>city,updated_at')
+    .eq('kind', 'coach').eq('status', 'approved').not('is_demo', 'is', true)
+    .limit(SITEMAP_LIMIT)
+  if (error) throw new Error(error.message)
+  const newestBy = new Map<string, string | null>()
+  for (const r of (data ?? []) as { city?: string | null; updated_at?: string | null }[]) {
+    const city = (r.city ?? '').trim()
+    if (!city) continue
+    const prev = newestBy.get(city)
+    if (prev === undefined || (r.updated_at && (!prev || r.updated_at > prev))) newestBy.set(city, r.updated_at ?? null)
+  }
+  return [...newestBy.entries()].map(([city, at]) => ({
+    url: `${root}${coachCityPath(city)}`,
+    lastModified: lastMod(at),
+    changeFrequency: 'weekly' as const,
+    priority: 0.7,
+  }))
+})
+
 function hubLastMod(path: string, items: MetadataRoute.Sitemap, root: string): Date | undefined {
   if (path === '/') return newest(items.map(i => i.lastModified))
   const prefix = `${root}${path}/`
@@ -241,9 +268,9 @@ function hubLastMod(path: string, items: MetadataRoute.Sitemap, root: string): D
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const root = base()
   /* هم‌زمان: هر کدام سقفِ دو ثانیه‌ی خودش را دارد */
-  const [news, clubs, tournaments, ads, profiles, mediaCats] = await Promise.all([
+  const [news, clubs, tournaments, ads, profiles, mediaCats, coachCities] = await Promise.all([
     newsEntries(root), clubEntries(root), tournamentEntries(root), marketAdEntries(root), profileEntries(root),
-    mediaCategoryEntries(root),
+    mediaCategoryEntries(root), coachCityEntries(root),
   ])
   return [
     /* بخش‌های تحریریه و خود خبرها — فقط بخش دارای خبر */
@@ -258,6 +285,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...clubs,
     ...profiles,
+    ...coachCities,
     ...tournaments,
     ...ads,
     ...mediaCats,
