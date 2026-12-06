@@ -56,10 +56,15 @@ export function CoachesClient({ initialCards, generatedAt }: { initialCards: Coa
       const res = await fetchProfilesResult<CoachProfile>('coach')
       if (!alive) return
       if (res.state === 'error') { setLoadFailed(true); setLoading(false); return }
-      /* استانِ ردیف‌های قدیمیِ فقط‌شهر را سرور پر کرده بود (lib/coach/list-card-server)؛
-         نگاشتِ خامِ مرورگر آن را ندارد — از نسخه‌ی سرور، به‌ازای شهر */
+      /* استانِ ردیف‌های قدیمیِ فقط‌شهر و حلقه‌ی استوری را سرور پر کرده بود
+         (lib/coach/list-card-server)؛ نگاشتِ خامِ مرورگر آن‌ها را ندارد — از نسخه‌ی سرور */
       const prov = new Map((initialCards ?? []).filter(c => c.province && c.city).map(c => [c.city, c.province]))
-      setCards(toCoachCards(res.profiles).map(c => (c.province || !prov.has(c.city) ? c : { ...c, province: prov.get(c.city)! })))
+      const story = new Set((initialCards ?? []).filter(c => c.hasStory).map(c => c.slug))
+      setCards(toCoachCards(res.profiles).map(c => ({
+        ...c,
+        province: c.province || prov.get(c.city) || '',
+        hasStory: story.has(c.slug),
+      })))
       setLoading(false)
     })().catch(err => { console.error('[profiles] list load failed', err); if (alive) { setLoadFailed(true); setLoading(false) } })
     return () => { alive = false }

@@ -14,6 +14,7 @@
 
 import RoleGlyph, { type RoleGlyphKind } from './RoleGlyph'
 import { thumbUrl } from '../../lib/media/thumb'
+import { STORY_RING } from '../../lib/stories/ring'
 
 const GOLD_D = '#8F6531'
 
@@ -21,7 +22,7 @@ const GOLD_D = '#8F6531'
    screens. Lighthouse (Nov 2026): the raw upload took 5.4s on /coaches. */
 const AVATAR_W = 360
 
-export default function RoleAvatar({ kind, photo, name, size, priority = false }: {
+export default function RoleAvatar({ kind, photo, name, size, priority = false, story = false }: {
   kind: RoleGlyphKind
   /** نبودنش یعنی نشان نقش نشان داده شود */
   photo?: string
@@ -29,13 +30,15 @@ export default function RoleAvatar({ kind, photo, name, size, priority = false }
   size: string
   /** First cards of a list hold the largest image on the page (LCP): not lazy */
   priority?: boolean
+  /** استوریِ زنده ⟵ حلقه‌ی رنگی به‌جای قابِ طلایی (۴px: گرادیانِ چندرنگ در ۳px گِلی می‌شود) */
+  story?: boolean
 }) {
   return (
     <div
       className="cavatar"
-      style={{ width: size, aspectRatio: '1 / 1', borderRadius: '50%', padding: '3px', flexShrink: 0,
-        background: 'linear-gradient(150deg,#FFFDF8,#EBDFC6)',
-        boxShadow: '0 4px 16px rgba(0,0,0,0.12)', display: 'flex' }}>
+      style={{ width: size, aspectRatio: '1 / 1', borderRadius: '50%', padding: story ? '4px' : '3px', flexShrink: 0,
+        background: story ? STORY_RING : 'linear-gradient(150deg,#FFFDF8,#EBDFC6)',
+        boxShadow: story ? '0 6px 18px rgba(214,41,118,0.30)' : '0 4px 16px rgba(0,0,0,0.12)', display: 'flex' }}>
       <div style={{ width: '100%', height: '100%', borderRadius: '50%', overflow: 'hidden',
         border: '2.5px solid #FFFFFF', background: '#E7ECF1',
         display: 'flex', alignItems: 'center', justifyContent: 'center' }}>

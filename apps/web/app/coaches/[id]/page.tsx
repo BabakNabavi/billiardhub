@@ -1,6 +1,7 @@
 import { CoachProfileClient } from './CoachProfileClient'
 import { loadPublicProfile } from '@/lib/profiles/public-detail'
 import { coachClubs, type CoachClub } from '@/lib/coach/clubs'
+import { storiesOfOwner, type CoachStory } from '@/lib/coach/stories'
 import { TIMED_OUT, withTimeout } from '@/lib/seo/timeout'
 import type { CoachProfile } from '@/lib/coach-store'
 
@@ -28,9 +29,25 @@ async function clubsOf(id: string, slug: string): Promise<CoachClub[]> {
   }
 }
 
+/* استوری‌های زنده‌ی صاحبِ پروفایل ⟵ حلقه‌ی رنگیِ آواتار (lib/coach/stories)؛
+   همان قاعده‌ی مهلت: دیر برسد، حلقه نمی‌آید */
+async function storiesOf(ownerId: string): Promise<CoachStory[]> {
+  try {
+    const r = await withTimeout(storiesOfOwner(ownerId), 800)
+    if (r === TIMED_OUT) { console.error('[coach] stories timed out'); return [] }
+    return r
+  } catch (e) {
+    console.error('[coach] stories', e instanceof Error ? e.message : e)
+    return []
+  }
+}
+
 export default async function CoachProfilePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   const initial = await loadPublicProfile<CoachProfile>('coach', id)
-  const clubs = initial && !initial.isDemo ? await clubsOf(initial.id, initial.slug) : []
-  return <CoachProfileClient key={id} initial={initial} clubs={clubs} />
+  const real = initial && !initial.isDemo ? initial : null
+  const [clubs, stories] = real
+    ? await Promise.all([clubsOf(real.id, real.slug), storiesOf(real.ownerId)])
+    : [[], []]
+  return <CoachProfileClient key={id} initial={initial} clubs={clubs} stories={stories} />
 }

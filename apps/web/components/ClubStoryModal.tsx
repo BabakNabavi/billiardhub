@@ -23,11 +23,15 @@ interface Props {
   count?: number;
   onNext?: () => void;
   onPrev?: () => void;
+  /* `contain`: کلِ عکس روی پس‌زمینه‌ی محوِ همان عکس، با بارگذاریِ فوری —
+     مثلِ نمایشگرِ نوارِ استوری (Stories.tsx) که استوریِ مربی از آن منتشر
+     می‌شود. پیش‌فرض `cover` تا باشگاه و فروشگاه دست‌نخورده بمانند. */
+  fit?: 'cover' | 'contain';
 }
 
 const STORY_DURATION = 12000;
 
-export default function ClubStoryModal({ club, onClose, index = 0, count = 1, onNext, onPrev }: Props) {
+export default function ClubStoryModal({ club, onClose, index = 0, count = 1, onNext, onPrev, fit = 'cover' }: Props) {
   const [mounted, setMounted] = useState(false);
   const [progress, setProgress] = useState(0);
 
@@ -95,7 +99,16 @@ export default function ClubStoryModal({ club, onClose, index = 0, count = 1, on
         {/* Media */}
         {club.storyType === 'video'
           ? <video src={club.storyMediaUrl} autoPlay muted playsInline loop style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
-          : <img loading="lazy" decoding="async" src={club.storyMediaUrl} alt="story" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />}
+          : fit === 'contain'
+            ? (
+              <div style={{ position: 'absolute', inset: 0, background: '#0B0B0C' }}>
+                <img aria-hidden="true" loading="eager" decoding="async" src={club.storyMediaUrl} alt=""
+                  style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(28px) brightness(0.55)', transform: 'scale(1.15)' }} />
+                <img loading="eager" decoding="async" fetchPriority="high" src={club.storyMediaUrl} alt="story"
+                  style={{ position: 'relative', width: '100%', height: '100%', objectFit: 'contain' }} />
+              </div>
+            )
+            : <img loading="lazy" decoding="async" src={club.storyMediaUrl} alt="story" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />}
 
         {/* ناحیه‌ی ضربه برای جابه‌جایی — ده استوری دوازده‌ثانیه‌ای یعنی
             دو دقیقه پخش بی‌گریز. جهت‌ها منطقی‌اند: «بعدی» سمت پایان

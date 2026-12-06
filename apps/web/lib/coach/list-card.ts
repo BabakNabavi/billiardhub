@@ -37,6 +37,8 @@ export interface CoachCardData {
   levels: string[]
   /** پروفایلِ نمایشی — در فهرست می‌ماند، ولی صفحه‌ی شهری و نقشه‌ی سایت نمی‌گیرد */
   isDemo: boolean
+  /** استوریِ زنده دارد ⟵ حلقه‌ی رنگی؛ فقط سرور پرش می‌کند (lib/coach/list-card-server) */
+  hasStory: boolean
 }
 
 const DISC_KEYS = new Set(DISCIPLINES.map(d => d.key))
@@ -73,6 +75,7 @@ export function toCoachCard(p: Pick<RemoteProfile<CoachProfile>, 'slug' | 'data'
     teachesWomen: d.teachesWomen === true,
     levels: strs(d.studentLevels).filter(k => LEVEL_KEYS.has(k)),
     isDemo: p.isDemo === true,
+    hasStory: false,
   }
 }
 

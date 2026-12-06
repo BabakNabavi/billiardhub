@@ -32,6 +32,8 @@ import { getCoachProfile, badgeFromGrades, disciplineLabel, GRADES, type CoachPr
 import { priceShort } from '@/lib/coach/list-card'
 import { coachingSinceYear } from '@/lib/coach/meta'
 import type { CoachClub } from '@/lib/coach/clubs'
+import type { CoachStory } from '@/lib/coach/stories'
+import { useCoachStory } from '@/components/coach/useCoachStory'
 import { CoachClubsSection } from '@/components/coach/CoachClubsSection'
 import FavoriteButton from '@/components/FavoriteButton'
 import ReportButton from '@/components/ReportButton'
@@ -86,7 +88,7 @@ function mapLocalToView(p: CoachProfile): CoachView {
 /* همان شکلی که پاسخِ API در اثرِ پایین می‌گیرد */
 const fromRemote = (p: PublicProfile<CoachProfile>): CoachProfile => ({ ...p.data, slug: p.slug, verified: p.verified })
 
-export function CoachProfileClient({ initial, clubs = [] }: { initial: PublicProfile<CoachProfile> | null; clubs?: CoachClub[] }) {
+export function CoachProfileClient({ initial, clubs = [], stories = [] }: { initial: PublicProfile<CoachProfile> | null; clubs?: CoachClub[]; stories?: CoachStory[] }) {
   const { id } = useParams<{id:string}>()
   /* پروفایلِ تأییدشده همراهِ HTML می‌آید (page.tsx) ⟵ بی‌اسکلت و بی‌پرش (آذرِ ۱۴۰۵).
      درخواستِ مرورگرِ پایین همچنان می‌رود و مالکیت و نسخه‌ی تازه را می‌آورد؛
@@ -188,6 +190,8 @@ export function CoachProfileClient({ initial, clubs = [] }: { initial: PublicPro
   /* بازدیدِ پروفایل برای آمارِ پنلِ مربی (آذرِ ۱۴۰۵) — هوک است، پس همین‌جا بالای
      returnهای زودهنگام. پروفایلِ نمایشی شمرده نمی‌شود؛ بازدیدِ خودِ مالک را سرور کنار می‌گذارد. */
   useCoachViewBeacon(checked && localP && !isDemo ? (localP.slug || id) : null)
+  /* حلقه‌ی استوری و نمایشگرش — استوری‌ها از سرور (app/coaches/[id]/page) */
+  const story = useCoachStory(stories, coach?.name ?? '', coach?.photo)
   /* صاحبِ پروفایل برای علاقه‌مندی: پاسخِ مرورگر، وگرنه همان که همراهِ HTML آمد */
   const favOwner = ownerId ?? initial?.ownerId ?? ''
 
@@ -403,6 +407,7 @@ export function CoachProfileClient({ initial, clubs = [] }: { initial: PublicPro
         grade={grade}
         disciplines={disciplines}
         onOpenPhoto={u => openImage(u, { title: coach.name, alt: `عکس ${coach.name}` })}
+        story={story.hero}
         role="coach" backHref="/coaches" backLabel="مربیان"
         publicUrl={publicUrl}
         posterBase="coach"
@@ -583,6 +588,7 @@ export function CoachProfileClient({ initial, clubs = [] }: { initial: PublicPro
       {videoViewer}
       {channelGate}
       {videoEditDialog}
+      {story.viewer}
     </div>
   )
 }

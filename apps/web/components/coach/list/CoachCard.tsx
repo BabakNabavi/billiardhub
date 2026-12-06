@@ -54,6 +54,19 @@ function PriceText({ c }: { c: CoachCardData }) {
     : <><span className="font-normal text-ink-2">هزینه: </span>توافقی</>
 }
 
+/** آواتارِ استوری‌دار مستقیم به استوریِ پروفایل می‌رود (`?story=1` آن را باز می‌کند) —
+ *  حلقه‌ی رنگی استوری را وعده می‌دهد؛ بی استوری همان آواتارِ ساده */
+function StoryLink({ coach, href, grid, children }: { coach: CoachCardData; href: string; grid?: boolean; children: React.ReactNode }) {
+  if (!coach.hasStory) return <>{children}</>
+  return (
+    <Link href={`${href}?story=1`} aria-label={`مشاهده استوری ${coach.name}`}
+      className="block rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep"
+      style={grid ? { width: '58%' } : undefined}>
+      {children}
+    </Link>
+  )
+}
+
 export function CoachCard({ coach, view, idx }: { coach: CoachCardData; view: 'grid' | 'list'; idx: number }) {
   const specText = coach.disciplines.length ? coach.disciplines.map(disciplineLabel).join(SPEC_SEP) : 'بیلیارد'
   const href = `/coaches/${encodeURIComponent(coach.slug)}`
@@ -70,7 +83,9 @@ export function CoachCard({ coach, view, idx }: { coach: CoachCardData; view: 'g
         animation:`fadeUp .34s ${(delay * 0.04).toFixed(2)}s ease both`,
       }}>
         <div style={{ position:'relative', zIndex:2 }}>
-          <RoleAvatar kind="coach" photo={coach.photo || undefined} name={coach.name} size="58px" priority={idx < 4} />
+          <StoryLink coach={coach} href={href}>
+            <RoleAvatar kind="coach" photo={coach.photo || undefined} name={coach.name} size="58px" priority={idx < 4} story={coach.hasStory} />
+          </StoryLink>
         </div>
         <div style={{ flex:1, minWidth:0 }}>
           <div style={{ display:'flex', alignItems:'center', gap:5, marginBottom:2, minWidth:0 }}>
@@ -114,7 +129,9 @@ export function CoachCard({ coach, view, idx }: { coach: CoachCardData; view: 'g
       </div>
       {/* avatar */}
       <div style={{ display:'flex', justifyContent:'center', marginTop:'-31%', position:'relative', zIndex:2 }}>
-        <RoleAvatar kind="coach" photo={coach.photo || undefined} name={coach.name} size="58%" priority={idx < 4} />
+        <StoryLink coach={coach} href={href} grid>
+          <RoleAvatar kind="coach" photo={coach.photo || undefined} name={coach.name} size={coach.hasStory ? '100%' : '58%'} priority={idx < 4} story={coach.hasStory} />
+        </StoryLink>
       </div>
       {/* body */}
       <div style={{ padding:'12px 14px 18px', flex:1, display:'flex', flexDirection:'column', alignItems:'center', textAlign:'center' }}>

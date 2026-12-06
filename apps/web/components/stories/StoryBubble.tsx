@@ -1,5 +1,6 @@
 import Avatar from '../ui/Avatar'
 import './story-strip.css'
+import { STORY_RING } from '../../lib/stories/ring'
 
 /* ─────────────────────────────────────────────────────────────
    یک حبابِ نوارِ استوری — مشترکِ نوارِ تعاملی (components/Stories) و
@@ -8,7 +9,7 @@ import './story-strip.css'
    ───────────────────────────────────────────────────────────── */
 
 const RING_OFFICIAL = 'linear-gradient(45deg, #0E7A38, #34D058, #0E7A38)'
-const RING_DEFAULT = 'linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5)'
+const RING_DEFAULT = STORY_RING
 
 export interface StoryBubbleProps {
   name: string
