@@ -24,6 +24,7 @@ import { PillChoice } from '../../../components/coach/PillChoice'
 import { CoachStatsCard } from '../../../components/coach/CoachStatsCard'
 import { CoachShareKit } from '../../../components/coach/CoachShareKit'
 import { CoachCardFields, CoachCardReminder } from '../../../components/coach/CoachCardFields'
+import { CoachCompletenessCard } from '../../../components/coach/CoachCompletenessCard'
 import { parseValidUntil } from '../../../lib/coach/credential'
 import { priceShort } from '../../../lib/coach/list-card'
 import { REQUEST_LEVELS } from '../../../lib/coach/request-options'
@@ -187,6 +188,16 @@ function CoachDashboardInner() {
   const [reloadKey, setReloadKey] = useState(0)
   const [warnOpen, setWarn]   = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  /* ── «ذخیره‌نشده» برای کارتِ کامل‌بودن ──
+     پیوندِ رسانه‌ی آن کارت پنل را ترک می‌کند و پنل گاردِ ترک ندارد. مبنا همان
+     فرمی است که پس از خواندنِ سرور یا ذخیره روی صفحه نشسته: `baseTick` در همان
+     دسته‌ی `setForm` بالا می‌رود، پس مبنا همان شیءِ تازه است. مقایسه با مرجع است،
+     نه محتوا — تایپ و پاک‌کردن هم «تغییر» حساب می‌شود؛ محافظه‌کارانه و بی‌هزینه
+     (JSON کردنِ فرمِ عکس‌دار در هر کلید روی گوشیِ ضعیف گران است). */
+  const [baseTick, setBaseTick] = useState(0)
+  const [base, setBase] = useState<{ tick: number; form: FormState; price: string; min: string; card: string } | null>(null)
+  if (baseTick > 0 && base?.tick !== baseTick) setBase({ tick: baseTick, form, price: sessionPrice, min: sessionMin, card: cardNumber })
+  const dirty = !base || form !== base.form || sessionPrice !== base.price || sessionMin !== base.min || cardNumber !== base.card
 
 
   /* prefill from the logged-in user; load existing submission if any.
@@ -259,6 +270,7 @@ function CoachDashboardInner() {
         ...(user?.lastName ? { lastNameFa: user.lastName } : {}),
         slug: remote.slug,
       }))
+      setBaseTick(t => t + 1)
     })()
     return () => { alive = false }
   }, [_hydrated, user?.id, reloadKey])
@@ -405,6 +417,9 @@ function safeRemote(raw: unknown): Partial<FormState> {
 
   const doSubmit = async () => {
     setWarn(false)
+    /* همان چیزی که واقعاً فرستاده می‌شود — دکمه حینِ ذخیره قفل نیست؛ ویرایشِ وسطِ
+       فشرده‌سازی و آپلود نباید پس از موفقیت «ذخیره‌شده» حساب شود (مبنای `dirty`) */
+    const sent = { form, price: sessionPrice, min: sessionMin, card: cardNumber }
     // re-compress every image (covers images loaded from an earlier draft, not just fresh uploads)
     const [photo, coverImage] = await Promise.all([
       compressDataUrl(form.photo, 480, 0.8),
@@ -465,6 +480,8 @@ function safeRemote(raw: unknown): Partial<FormState> {
       /* کش مرورگر پر است — مهم نیست، داده روی سرور ذخیره شده */
     }
     setSubmitted(true)
+    /* tick همان می‌ماند تا بررسیِ حینِ رندر این مبنا را با فرمِ فعلی بازنویسی نکند */
+    setBase(b => ({ tick: b?.tick ?? baseTick, ...sent }))
     if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
@@ -566,6 +583,8 @@ function safeRemote(raw: unknown): Partial<FormState> {
               priceText: Number(sessionPrice) > 0 ? `هر جلسه ${priceShort(Number(sessionPrice))}` : 'هزینه: توافقی',
             }} />
           )}
+          {/* کامل بودن پروفایل (فازِ ۲-۸) — زنده با همین فرم؛ پیوندهایش به بخش‌های پایین (`#coach-…`) */}
+          <CoachCompletenessCard profile={form} slug={savedSlug || null} dirty={dirty} />
 
           {/* 1 — Basic info */}
           <div style={card}>
@@ -650,7 +669,7 @@ function safeRemote(raw: unknown): Partial<FormState> {
                 error={errors.gender} />
             </div>
 
-            <div style={{ marginTop: 16, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(230px,1fr))', gap: 16 }}>
+            <div id="coach-photos" className="scroll-mt-24" style={{ marginTop: 16, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(230px,1fr))', gap: 16 }}>
               <div>
                 <label style={lbl}>عکس پروفایل</label>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -685,7 +704,7 @@ function safeRemote(raw: unknown): Partial<FormState> {
           </div>
 
           {/* 2 — About */}
-          <div style={card}>
+          <div id="coach-about" className="scroll-mt-24" style={card}>
             {sectionTitle('معرفی', 2)}
             <div style={{ marginBottom: 14 }}>
               <label style={lbl}>بیو کوتاه (یک خط، برای کارت مربیان)</label>
@@ -698,68 +717,72 @@ function safeRemote(raw: unknown): Partial<FormState> {
             </div>
           </div>
 
-          {/* 3 — Coaching grades */}
-          <div style={card}>
-            {sectionTitle('درجه مربیگری', 3)}
-            <div style={{ background: 'rgba(199,166,106,0.08)', border: '1px solid rgba(199,166,106,0.22)', borderRadius: 10, padding: '10px 14px', fontSize: 12.5, color: GOLD_D, lineHeight: 1.8, marginBottom: 14 }}>
-              مدارکی که دریافت کرده‌اید را به‌ترتیب انتخاب کنید و سال دریافت هر کدام را وارد نمایید
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              {GRADES.map((g, idx) => {
-                const on = gradeSelected(g.key)
-                const yr = form.grades.find(x => x.key === g.key)?.year ?? ''
-                return (
-                  /* ── سال زیر نام درجه می‌نشیند، نه کنارش ──
-                     قبلا هر دو در یک ردیف افقی بودند: نام درجه با
-                     `flex:1` و دراپ‌داون سال با عرض ثابت ۱۵۰. روی
-                     عرض موبایل چیزی حدود نصف ردیف را همان دراپ‌داون
-                     می‌گرفت و فهرست درجه‌ها این شکلی خوانده می‌شد:
-                     «توجیهی — سال دریافت». یعنی فیلد سال وسط فهرست
-                     درجه‌ها می‌افتاد.
+          {/* درجه و سالِ شروع با هم — هدفِ «درجه مربیگری یا سال شروع» در کارتِ کامل‌بودن؛
+              مربیِ آزاد فقط سالِ شروع دارد و نباید زیرِ فهرستِ درجه‌ها دنبالش بگردد */}
+          <div id="coach-grades" className="scroll-mt-24 flex flex-col gap-4">
+            {/* 3 — Coaching grades */}
+            <div style={card}>
+              {sectionTitle('درجه مربیگری', 3)}
+              <div style={{ background: 'rgba(199,166,106,0.08)', border: '1px solid rgba(199,166,106,0.22)', borderRadius: 10, padding: '10px 14px', fontSize: 12.5, color: GOLD_D, lineHeight: 1.8, marginBottom: 14 }}>
+                مدارکی که دریافت کرده‌اید را به‌ترتیب انتخاب کنید و سال دریافت هر کدام را وارد نمایید
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                {GRADES.map((g, idx) => {
+                  const on = gradeSelected(g.key)
+                  const yr = form.grades.find(x => x.key === g.key)?.year ?? ''
+                  return (
+                    /* ── سال زیر نام درجه می‌نشیند، نه کنارش ──
+                       قبلا هر دو در یک ردیف افقی بودند: نام درجه با
+                       `flex:1` و دراپ‌داون سال با عرض ثابت ۱۵۰. روی
+                       عرض موبایل چیزی حدود نصف ردیف را همان دراپ‌داون
+                       می‌گرفت و فهرست درجه‌ها این شکلی خوانده می‌شد:
+                       «توجیهی — سال دریافت». یعنی فیلد سال وسط فهرست
+                       درجه‌ها می‌افتاد.
 
-                     حالا ردیف بالا فقط انتخاب درجه است و سال، وقتی
-                     درجه‌ای تیک خورد، زیرش با برچسب خودش باز می‌شود. */
-                  <div key={g.key} style={{ padding: '9px 12px', borderRadius: 10, border: on ? '1px solid rgba(199,166,106,0.40)' : '1px solid rgba(17,17,16,0.10)', background: on ? 'rgba(199,166,106,0.07)' : '#fff' }}>
-                    <button type="button" onClick={() => toggleGrade(idx)} style={{ display: 'flex', alignItems: 'center', gap: 9, background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit', width: '100%', textAlign: 'start', padding: 0 }}>
-                      <span style={{ width: 19, height: 19, borderRadius: 6, flexShrink: 0, border: on ? 'none' : '1.5px solid rgba(17,17,16,0.22)', background: on ? GOLD : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                        {on && <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>}
-                      </span>
-                      <span dir="auto" className={g.label.startsWith('WPBSA') ? 'bh-latin' : undefined} style={{ fontSize: 13.5, fontWeight: on ? 700 : 500, color: on ? TEXT : TEXT_S, unicodeBidi: 'isolate' }}>{g.label}</span>
-                    </button>
-                    {on && (
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 8, paddingInlineStart: 28 }}>
-                        <span style={{ fontSize: 12, color: TEXT_S, flexShrink: 0 }}>سال دریافت</span>
-                        <div style={{ maxWidth: 130, flex: 1 }}>
-                        <Select
-                            compact value={yr} ariaLabel={`سال دریافت ${g.label}`} placeholder="انتخاب"
-                          options={YEARS.map(y => ({ value: String(y), label: faNum(y) }))}
-                          onChange={v => setGradeYear(g.key, v)} />
-                      </div>
-                      </div>
-                    )}
-                  </div>
-                )
-              })}
+                       حالا ردیف بالا فقط انتخاب درجه است و سال، وقتی
+                       درجه‌ای تیک خورد، زیرش با برچسب خودش باز می‌شود. */
+                    <div key={g.key} style={{ padding: '9px 12px', borderRadius: 10, border: on ? '1px solid rgba(199,166,106,0.40)' : '1px solid rgba(17,17,16,0.10)', background: on ? 'rgba(199,166,106,0.07)' : '#fff' }}>
+                      <button type="button" onClick={() => toggleGrade(idx)} style={{ display: 'flex', alignItems: 'center', gap: 9, background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit', width: '100%', textAlign: 'start', padding: 0 }}>
+                        <span style={{ width: 19, height: 19, borderRadius: 6, flexShrink: 0, border: on ? 'none' : '1.5px solid rgba(17,17,16,0.22)', background: on ? GOLD : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          {on && <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>}
+                        </span>
+                        <span dir="auto" className={g.label.startsWith('WPBSA') ? 'bh-latin' : undefined} style={{ fontSize: 13.5, fontWeight: on ? 700 : 500, color: on ? TEXT : TEXT_S, unicodeBidi: 'isolate' }}>{g.label}</span>
+                      </button>
+                      {on && (
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 8, paddingInlineStart: 28 }}>
+                          <span style={{ fontSize: 12, color: TEXT_S, flexShrink: 0 }}>سال دریافت</span>
+                          <div style={{ maxWidth: 130, flex: 1 }}>
+                          <Select
+                              compact value={yr} ariaLabel={`سال دریافت ${g.label}`} placeholder="انتخاب"
+                            options={YEARS.map(y => ({ value: String(y), label: faNum(y) }))}
+                            onChange={v => setGradeYear(g.key, v)} />
+                        </div>
+                        </div>
+                      )}
+                    </div>
+                  )
+                })}
+              </div>
             </div>
-          </div>
 
-          {/* سالِ شروعِ مربیگری — «مربیگری از سالِ …» روی کارتِ فهرست. خالی ⟵ قدیمی‌ترین
-              سالِ درجه‌ها (lib/coach/meta.coachingSinceYear)؛ مربیِ آزادِ بی‌درجه فقط از این راه
-              سال می‌گیرد. */}
-          <div style={card}>
-            <p style={lbl}>سال شروع مربیگری</p>
-            <div className="max-w-48">
-              <Select value={form.coachingSince} ariaLabel="سال شروع مربیگری" placeholder="انتخاب سال"
-                options={[{ value: '', label: 'ثبت نشود' }, ...YEARS.map(y => ({ value: String(y), label: faNum(y) }))]}
-                onChange={v => set('coachingSince', v)} />
+            {/* سالِ شروعِ مربیگری — «مربیگری از سالِ …» روی کارتِ فهرست. خالی ⟵ قدیمی‌ترین
+                سالِ درجه‌ها (lib/coach/meta.coachingSinceYear)؛ مربیِ آزادِ بی‌درجه فقط از این راه
+                سال می‌گیرد. */}
+            <div style={card}>
+              <p style={lbl}>سال شروع مربیگری</p>
+              <div className="max-w-48">
+                <Select value={form.coachingSince} ariaLabel="سال شروع مربیگری" placeholder="انتخاب سال"
+                  options={[{ value: '', label: 'ثبت نشود' }, ...YEARS.map(y => ({ value: String(y), label: faNum(y) }))]}
+                  onChange={v => set('coachingSince', v)} />
+              </div>
+              <p style={hint}>روی کارت شما در فهرست مربیان نوشته می‌شود «مربیگری از سال …»؛ اگر خالی بماند، سال قدیمی‌ترین مدرک شما نمایش داده می‌شود</p>
             </div>
-            <p style={hint}>روی کارت شما در فهرست مربیان نوشته می‌شود «مربیگری از سال …»؛ اگر خالی بماند، سال قدیمی‌ترین مدرک شما نمایش داده می‌شود</p>
           </div>
 
           {/* کلاس‌ها و شاگردها — مبلغ و مدت، سطح‌ها و آموزش به بانوان. مبلغ را مربی
               خودش می‌گذارد؛ خالی یعنی «توافقی». پرداخت مستقیم بینِ مربی و شاگرد است
               (تصمیمِ مالک: نه درگاه، نه کمیسیون). */}
-          <div style={card}>
+          <div id="coach-classes" className="scroll-mt-24" style={card}>
             {sectionTitle('کلاس‌ها و شاگردها', 4)}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 14 }}>
               <div>
