@@ -8,12 +8,14 @@
    ۱) لینکِ پروفایل برای بیوی اینستاگرام (کپی با یک لمس)؛
    ۲) کارتِ تصویری برای واتساپ و استوری — در همین مرورگر ساخته می‌شود
       (lib/coach/share-card، فقط با کلیک بارگذاری می‌شود) و با «اشتراک‌گذاری»ِ
-      خودِ گوشی مستقیم به واتساپ می‌رود؛ جایی که نشد، دانلود.
+      خودِ گوشی مستقیم به واتساپ می‌رود؛ جایی که نشد، دانلود؛
+   ۳) کدِ QR برای چاپ (CoachQrCode، سازنده‌ی دست‌نویسِ lib/qr).
    ───────────────────────────────────────────────────────────── */
 
 import { useEffect, useState } from 'react'
 import { Check, Copy, Download, ImageIcon, Loader2, Share2 } from 'lucide-react'
 import type { ShareCardInput } from '../../lib/coach/share-card'
+import { CoachQrCode } from './CoachQrCode'
 
 const SITE = 'billiardhub.net'
 
@@ -85,6 +87,8 @@ export function CoachShareKit({ slug, card }: { slug: string; card: Omit<ShareCa
           </button>
         </div>
       </div>
+
+      <CoachQrCode url={url} fileName={`billiardhub-qr-${slug}.png`} />
 
       <div className="mt-6 border-t border-line/[.08] pt-6">
         <p className="text-sm font-semibold text-ink">کارت واتساپ و استوری</p>

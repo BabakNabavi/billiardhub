@@ -85,6 +85,7 @@
     "test:private-fields": "node scripts/test-private-fields.mjs",
     "test:hero-title": "node scripts/test-hero-title.mjs",
     "test:coach-requests": "node scripts/test-coach-requests.mjs",
+    "test:qr": "node scripts/test-qr.mjs",
     "check:perf-budget": "node scripts/check-perf-budget.mjs",
     "test:identity": "npx --yes tsx scripts/test-identity-verify.mjs",
     "test:story-rights": "npx --yes tsx scripts/test-story-rights.mjs",
