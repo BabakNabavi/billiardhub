@@ -46,6 +46,11 @@ function setLocal(key: string, on: boolean) {
   listeners.forEach(fn => fn())
 }
 
+/** حذف از جای دیگر (صفحه‌ی «علاقه‌مندی‌ها») — تا قلبِ صفحه‌ی بعدی از کشِ ۳۰ ثانیه‌ای پر نماند */
+export function forgetFavorite(type: FavoriteType, id: string) {
+  if (cache) setLocal(`${type}:${id}`, false)
+}
+
 export default function FavoriteButton({
   type, id, size = 18, className, style, showLabel = false,
 }: {

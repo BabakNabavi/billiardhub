@@ -8,7 +8,7 @@ import {
   Search, Bell, ChevronDown, User, X, Trophy,
   Users, BookOpen, ShoppingBag, Building2, Radio, Star, Wrench,
   Newspaper, Calendar, Menu, ArrowLeft, LogOut, Settings,
-  Zap, Crown, LayoutDashboard, Factory, GraduationCap, Home, Store, Clapperboard, Send, LifeBuoy, BadgeCheck,
+  Zap, Crown, LayoutDashboard, Factory, GraduationCap, Home, Store, Clapperboard, Send, LifeBuoy, BadgeCheck, Heart,
 } from 'lucide-react';
 import { useRouter, usePathname } from 'next/navigation';
 import { fetchConversations, fetchNotifs, markNotifsRead, type Notif } from '../lib/social';
@@ -746,6 +746,10 @@ export default function Navbar() {
                         { href: '/dashboard/shop', icon: <ShoppingBag size={13} />,
                           label: roles.includes('seller') ? 'فروشگاه من' : 'آگهی‌های من' },
                         ...(roles.includes('club_owner') ? [{ href: '/dashboard/club', label: 'مدیریت باشگاه', icon: <Building2 size={13} /> }] : []),
+                        /* شاگرد بعد از ارسالِ درخواست به مربی و زدنِ قلب جایی برای
+                           دیدنِ آن‌ها نداشت (آذرِ ۱۴۰۵) */
+                        { href: '/dashboard/coach-requests', label: 'درخواست‌های کلاس', icon: <GraduationCap size={13} /> },
+                        { href: '/dashboard/favorites', label: 'علاقه‌مندی‌ها', icon: <Heart size={13} /> },
                         { href: '/profile/me', label: 'ویرایش پروفایل', icon: <Settings size={13} /> },
                         /* بدون این، پاسخ پشتیبانی جایی برای دیده‌شدن ندارد
                            و تیکت همان صندوق یک‌طرفه می‌ماند. */

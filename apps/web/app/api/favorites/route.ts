@@ -14,7 +14,7 @@ const TYPES = new Set(['club', 'coach', 'referee', 'seller', 'product']);
 
 /* جدول مقصد هر نوع — برای غنی‌سازی فهرست و انداختن رکورد یتیم */
 const SOURCE: Record<string, { table: string; cols: string }> = {
-  club:    { table: 'clubs',    cols: 'id,name,city,images,logo,"ratingAvg","ratingCount"' },
+  club:    { table: 'clubs',    cols: 'id,slug,name,city,images,logo,"ratingAvg","ratingCount"' },
   seller:  { table: 'users',    cols: 'id,"firstName","lastName",avatar' },
   coach:   { table: 'users',    cols: 'id,"firstName","lastName",avatar' },
   referee: { table: 'users',    cols: 'id,"firstName","lastName",avatar' },
@@ -49,6 +49,29 @@ export async function GET(req: NextRequest) {
       entities.set(`${t}:${String(e.id)}`, e);
     }
   }));
+
+  /* مربی با شناسه‌ی *کاربر* ذخیره می‌شود (قلبِ صفحه‌ی مربی) ولی صفحه‌اش با نامکِ
+     پروفایل است — نام، عکس و نامکِ پروفایلِ تأییدشده کنارش (صفحه‌ی «علاقه‌مندی‌ها»).
+     فقط ستون‌های لازم، نه `data`ِ کامل با گالری. */
+  const coachOwners = byType.get('coach') ?? [];
+  if (coachOwners.length) {
+    const { data: ps, error: pErr } = await sb().from('profiles')
+      .select('owner_id,slug,fn:data->>firstNameFa,ln:data->>lastNameFa,photo:data->>photo,city:data->>city')
+      .eq('kind', 'coach').eq('status', 'approved').eq('is_demo', false).in('owner_id', coachOwners);
+    if (pErr) console.error('[favorites] coach profiles:', pErr.message);
+    for (const p of (ps ?? []) as { owner_id: string; slug: string; fn: string | null; ln: string | null; photo: string | null; city: string | null }[]) {
+      const e = entities.get(`coach:${p.owner_id}`);
+      if (!e || e.profile) continue;
+      const photo = p.photo ?? '';
+      e.profile = {
+        slug: p.slug,
+        name: `${p.fn ?? ''} ${p.ln ?? ''}`.trim(),
+        /* data URLِ پروفایل‌های قدیمی سنگین است — فقط نشانیِ Storage */
+        photo: /^https?:|^\//.test(photo) ? photo : '',
+        city: p.city ?? '',
+      };
+    }
+  }
 
   /* موجودیت حذف‌شده از فهرست می‌افتد (FK چندمقصدی ممکن نیست) */
   const favorites = rows
