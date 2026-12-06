@@ -4,8 +4,14 @@
    and /coaches/[id] (public profile, by slug).
    ───────────────────────────────────────────────────────────── */
 import { provinceOfCity } from './iran-geo'
+import type { CoachGrade } from './coach/meta'
 
-export interface CoachGrade  { key: string; label: string; year: string }
+/* ثابت‌ها و توابعِ خالص در lib/coach/meta‌اند (بی لودرِ استان/شهر)؛ این‌جا فقط
+   دوباره صادر می‌شوند تا واردکننده‌های قدیمی دست نخورند. */
+export {
+  GRADES, DISCIPLINES, COACH_GENDERS, badgeFromGrades, certificationLines, disciplineLabel, coachingSinceYear,
+  type CoachGrade, type CoachGender,
+} from './coach/meta'
 /* ── عضویت آلبوم ──
    `album` نام آلبوم است، نه شناسه — و نام آلبوم‌ها جدا در
    `albums` اعلام می‌شود (پایین‌تر). آن نسخه‌ی خیلی قدیمی که
@@ -25,7 +31,12 @@ export interface CoachProfile {
   firstNameEn: string; lastNameEn: string
   province: string
   city: string
-  disciplines: string[]                 // discipline keys (snooker/pocket/highball)
+  disciplines: string[]                 // discipline keys (snooker/pocket/highball/carom)
+  /* ── برای فیلترهای فهرست (آذرِ ۱۴۰۵) ── همه اختیاری: پروفایل‌های قدیمی ندارندشان */
+  gender?: 'male' | 'female' | ''
+  teachesWomen?: boolean                // «آموزش به بانوان»
+  studentLevels?: string[]              // کلیدهای REQUEST_LEVELS (beginner/intermediate/advanced)
+  coachingSince?: string                // سالِ شمسیِ شروعِ مربیگری
   shortBio: string
   fullBio: string
   grades: CoachGrade[]                  // selected coaching grades + year received
@@ -54,29 +65,6 @@ export interface CoachProfile {
   ownerId: string                       // کلید مالکیت = user.id (همیشه موجود؛ phone اختیاری است)
   ownerPhone: string                    // شماره‌ی مالک — فقط fallback رکوردهای قدیمی
 }
-
-/* Coaching grades — ordered from the first (entry) certificate upward. */
-/* ⚠️ `color` برای نردبانِ درجه‌ها (`GradeLadder`) است. بدونش رنگ از
-   `dots` ساخته می‌شد و دو پله‌ی هم‌نقطه — «توجیهی» و «درجه ۳» —
-   یک رنگ می‌گرفتند. همان نردبانِ معناییِ داور: هرچه بالاتر، گرم‌تر. */
-export const GRADES: { key: string; label: string; dots: number; color: string }[] = [
-  { key: 'orientation', label: 'توجیهی',                            dots: 1, color: '#64748b' },
-  { key: 'd3',          label: 'درجه ۳',                            dots: 1, color: '#16A34A' },
-  { key: 'd2',          label: 'درجه ۲',                            dots: 2, color: '#15803D' },
-  { key: 'd1',          label: 'درجه ۱',                            dots: 2, color: '#C2410C' },
-  { key: 'asiaC',       label: 'C آسیایی',                          dots: 3, color: '#B45309' },
-  { key: 'asiaB',       label: 'B آسیایی',                          dots: 3, color: '#8F6531' },
-  { key: 'asiaA',       label: 'A آسیایی',                          dots: 4, color: '#C7A66A' },
-  { key: 'wpbsa1',      label: 'WPBSA Level 1',                     dots: 4, color: '#94A3B8' },
-  { key: 'wpbsa2',      label: 'WPBSA Level 2 (1st4sport Certificate)', dots: 5, color: '#4F46E5' },
-  { key: 'wpbsa3',      label: 'WPBSA Level 3 Advance Coach',       dots: 5, color: '#7C3AED' },
-]
-
-export const DISCIPLINES: { key: string; label: string; color: string }[] = [
-  { key: 'snooker',  label: 'اسنوکر',       color: '#7C3AED' },
-  { key: 'pocket',   label: 'پاکت بیلیارد', color: '#8F6531' },
-  { key: 'highball', label: 'هی‌بال',       color: '#C2410C' },
-]
 
 const KEY = 'bh_coach_profiles'
 
@@ -144,37 +132,4 @@ export function findCoachByOwner(
 /* رکورد قدیمی بی‌صاحب (بدون ownerId و ownerPhone) — امن برای تصاحب کاربر فعلی. */
 export function findUnclaimedCoach(): CoachProfile | null {
   return listCoachProfiles().find(p => !p.ownerId && !p.ownerPhone) ?? null
-}
-
-/* Highest selected grade → the badge shown on the profile («درجه مربیگری»). */
-export function badgeFromGrades(grades: CoachGrade[]): { label: string; dots: number } | null {
-  let bestIdx = -1
-  let best: CoachGrade | null = null
-  for (const g of grades) {
-    const idx = GRADES.findIndex(x => x.key === g.key)
-    if (idx > bestIdx) { bestIdx = idx; best = g }
-  }
-  const meta = GRADES[bestIdx]
-  return best && meta ? { label: best.label, dots: meta.dots } : null
-}
-
-/* Certifications list for the profile: «درجه ۲ آسیایی — ۱۳۹۸» style, highest first. */
-export function certificationLines(grades: CoachGrade[]): string[] {
-  return [...grades]
-    .sort((a, b) => GRADES.findIndex(x => x.key === b.key) - GRADES.findIndex(x => x.key === a.key))
-    /* ── چرا جداکننده‌های دوجهته ──
-       برچسب درجه می‌تواند حرف لاتین داشته باشد («A آسیایی») و سال با
-       ارقام فارسی نوشته می‌شود. در بند راست‌به‌چپ، الگوریتم دوجهته این
-       دو را با هم قاطی می‌کرد و سال وسط خود برچسب می‌افتاد — کاربر
-       «۱۴۰۳» را بین «آسیایی» و «A» می‌دید.
-
-       U+2068/U+2069 (FSI/PDI) هر تکه را جدا می‌کنند: هیچ‌کدام روی
-       ترتیب دیگری اثر نمی‌گذارد و خط‌تیره سر جایش بینشان می‌ماند.
-       داخل خود رشته گذاشته شده‌اند تا هرجا این متن رندر شود درست
-       بماند، نه فقط جایی که کامپوننت یادش باشد «isolate» بدهد. */
-    .map(g => (g.year ? `\u2068${g.label}\u2069 — \u2068${g.year}\u2069` : g.label))
-}
-
-export function disciplineLabel(key: string): string {
-  return DISCIPLINES.find(d => d.key === key)?.label ?? key
 }
