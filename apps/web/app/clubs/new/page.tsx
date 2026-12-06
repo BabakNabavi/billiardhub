@@ -13,6 +13,7 @@ import { persianToSlug } from '../../../lib/slug';
 import SiteAddressField, { type SlugStatus } from '../../../components/SiteAddressField';
 import WorkingHours, { DAYS, type Hours } from '../../../components/club/WorkingHours';
 import BankCardVerify, { type BankResult } from '../../../components/club/BankCardVerify';
+import { ClubLocationCard } from '../../../components/club/ClubLocationNotice';
 
 // استان/شهر از ProvinceCitySelect می‌آید — لیست هاردکد حذف شد (single source of truth)
 
@@ -408,7 +409,12 @@ export default function NewClubPage() {
                 rows={2} placeholder="خیابان، کوچه، پلاک…" />
             </div>
 
-            <div>
+            {/* ── محل باشگاه (آذرِ ۱۴۰۵، خواستِ مالک) ──
+                همان کارتِ پنل: پیامِ اهمیت + دکمه‌ی موقعیت. کد پستی این‌جا نیست چون
+                استعلامش مستقیم روی باشگاه ذخیره می‌شود و باشگاه هنوز ساخته نشده —
+                راهنمای زیر جایش را در پنل می‌گوید. */}
+            <ClubLocationCard headingId="new-club-loc-h">
+              <div>
               <label className={labelCls} style={{ ...labelStyle, display: 'block', marginBottom: '8px' }}>موقعیت مکانی</label>
               <button type="button" onClick={getLocation} disabled={locationLoading}
                 style={{
@@ -426,7 +432,12 @@ export default function NewClubPage() {
                   موقعیت ثبت شد: {parseFloat(form.latitude).toFixed(4)}، {parseFloat(form.longitude).toFixed(4)}
                 </p>
               )}
-            </div>
+              <p className="mt-2 text-xs leading-6" style={{ color: '#6F6A5C' }}>
+                اگر الان داخل باشگاه هستید، این دکمه دقیق‌ترین موقعیت را ثبت می‌کند. پس از ثبت باشگاه، در
+                «مدیریت باشگاه ← اطلاعات» با کد پستی هم می‌توانید آدرس و موقعیت را تکمیل کنید.
+              </p>
+              </div>
+            </ClubLocationCard>
           </div>
 
           {/* جواز کسب */}

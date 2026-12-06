@@ -41,6 +41,7 @@ import ConfirmDialog from '../../../components/ui/ConfirmDialog';
 import JalaliDatePicker from '../../../components/ui/JalaliDatePicker';
 import { toJalali, jalaliToGregorian, faDate, faTimeRange } from '../../../lib/jalali';
 import FaNumberInput, { toFa as faDigit, groupFa, amountInWords } from '../../../components/ui/FaNumberInput';
+import { ClubLocationCard } from '../../../components/club/ClubLocationNotice';
 import {
   GAME_TYPE_LABELS, STATUS_LABELS, STATUS_COLORS, formatFee,
   type Tournament, type GameType,
@@ -2397,10 +2398,15 @@ export default function ClubDashboardPage() {
                   checkUrl={s => `/api/clubs/slug-check?slug=${encodeURIComponent(s)}${selectedClub ? `&excludeId=${selectedClub.id}` : ''}`}
                 />
               </div>
+              {/* ── کارتِ «محل باشگاه» (آذرِ ۱۴۰۵، خواستِ مالک) ──
+                  کد پستی و موقعیتِ مکانی پیش‌تر جدا بودند (آدرس و توضیحاتش میانشان) و خیلی از
+                  باشگاه‌دارها نادیده‌شان می‌گرفتند. حالا یک‌جا، با پیامی که اهمیتشان را می‌گوید:
+                  «نزدیک‌ترین باشگاه» فقط از همین مختصات ساخته می‌شود. */}
+              <ClubLocationCard headingId="club-loc-h" className="col-span-full">
               {/* «کشور» برداشته شد — همه‌ی باشگاه‌ها ایران‌اند و آن فیلد
                   فقط داده‌ی ناهمگون می‌ساخت. جایش کد پستی، که آدرس را
                   خودش می‌آورد. */}
-              <div style={{ gridColumn: '1 / -1' }}>
+              <div>
                 <label style={{ fontSize: 12, color: '#6B7280', fontWeight: 500 }}>کد پستی</label>
                 {/* در موبایل هر دو تمام‌عرض و هم‌ارتفاع می‌شوند؛ پیش‌تر با
                     flex-wrap دکمه به اندازه‌ی متنش کوچک می‌ماند و زیر
@@ -2459,44 +2465,9 @@ export default function ClubDashboardPage() {
                   </div>
                 )}
               </div>
-              {/* ── آدرس ──
-                  خروجی استعلام کد پستی است، پس ورودی کاربر نیست. با
-                  `<input>` تک‌خطی هم در موبایل فقط اولش دیده می‌شد و
-                  بقیه‌اش بیرون کادر می‌ماند؛ حالا چندخطی است و کاملا
-                  خوانده می‌شود. */}
-              <div style={{ gridColumn: '1 / -1' }}>
-                <label style={{ fontSize: 12, color: '#6B7280', fontWeight: 500 }}>آدرس</label>
-                {/* بلوک خودرشد به‌جای textarea: هر ارتفاع ثابتی در عرض
-                    باریک آدرس را می‌برید، و `rows` هم چون به عرض بستگی
-                    ندارد جواب نمی‌داد. این‌جا ارتفاع از خود متن می‌آید،
-                    پس در هیچ عرضی چیزی پنهان نمی‌ماند. */}
-                <div data-field="address" style={{
-                  ...inputStyle, marginTop: 4, lineHeight: 1.95, minHeight: 42,
-                  height: 'auto', whiteSpace: 'pre-wrap', wordBreak: 'break-word',
-                  background: '#F3F4F6', color: clubInfo.address ? '#4B5563' : '#9CA3AF', cursor: 'default',
-                }}>
-                  {clubInfo.address || 'با استعلام کد پستی پر می‌شود'}
-                </div>
-                <div style={{ fontSize: 11, color: '#9CA3AF', marginTop: 4, lineHeight: 1.9 }}>
-                  از استعلام کد پستی — قابل تغییر نیست، توضیح‌های تکمیلی را در فیلد زیر بنویسید
-                </div>
-              </div>
-
-              {/* جای «طبقه‌ی سوم»، «ورودی از کوچه‌ی پشتی» و مانند این —
-                  تا آدرس رسمی دست‌نخورده بماند. */}
-              <div style={{ gridColumn: '1 / -1' }}>
-                <label style={{ fontSize: 12, color: '#6B7280', fontWeight: 500 }}>توضیحات آدرس</label>
-                <textarea value={clubInfo.addressNote} rows={2}
-                  onChange={e => setClubInfo(p => ({ ...p, addressNote: e.target.value.slice(0, 300) }))}
-                  placeholder="مثلا: طبقه‌ی دوم، واحد ۵ — ورودی از کوچه‌ی روبه‌رو"
-                  style={{ ...inputStyle, marginTop: 4, resize: 'vertical', lineHeight: 1.95, minHeight: 58 }} />
-              </div>
-
-              {/* ── موقعیت مکانی ──
-                  کاربران می‌توانند باشگاه‌ها را بر اساس فاصله مرتب کنند؛
-                  باشگاهی که مختصات ندارد در آن فهرست اصلا نمی‌آید. تا
-                  امروز فقط موقع ثبت اولیه قابل تعیین بود. */}
-              <div style={{ gridColumn: '1 / -1' }}>
+              {/* ── موقعیت مکانی ── همان مختصاتی که «نزدیک‌ترین باشگاه» از آن ساخته می‌شود.
+                  استعلامِ کد پستیِ بالا هم پرش می‌کند؛ این دکمه از داخلِ باشگاه دقیق‌تر است. */}
+              <div>
                 <label style={{ fontSize: 12, color: '#6B7280', fontWeight: 500 }}>موقعیت مکانی</label>
                 <div style={{
                   marginTop: 5, padding: '12px 14px', borderRadius: 12,
@@ -2539,11 +2510,45 @@ export default function ClubDashboardPage() {
                     </div>
                   )}
                   <div style={{ fontSize: 11, color: '#9CA3AF', marginTop: 7, lineHeight: 1.95 }}>
-                    کاربران می‌توانند باشگاه‌ها را بر اساس نزدیکی مرتب کنند؛ بدون موقعیت، باشگاه شما در آن فهرست نمی‌آید
                     استعلام کد پستی هم موقعیت را ثبت می‌کند، ولی اگر داخل باشگاه هستید این دکمه دقیق‌تر است
                   </div>
                 </div>
               </div>
+              </ClubLocationCard>
+
+              {/* ── آدرس ──
+                  خروجی استعلام کد پستی است، پس ورودی کاربر نیست. با
+                  `<input>` تک‌خطی هم در موبایل فقط اولش دیده می‌شد و
+                  بقیه‌اش بیرون کادر می‌ماند؛ حالا چندخطی است و کاملا
+                  خوانده می‌شود. */}
+              <div style={{ gridColumn: '1 / -1' }}>
+                <label style={{ fontSize: 12, color: '#6B7280', fontWeight: 500 }}>آدرس</label>
+                {/* بلوک خودرشد به‌جای textarea: هر ارتفاع ثابتی در عرض
+                    باریک آدرس را می‌برید، و `rows` هم چون به عرض بستگی
+                    ندارد جواب نمی‌داد. این‌جا ارتفاع از خود متن می‌آید،
+                    پس در هیچ عرضی چیزی پنهان نمی‌ماند. */}
+                <div data-field="address" style={{
+                  ...inputStyle, marginTop: 4, lineHeight: 1.95, minHeight: 42,
+                  height: 'auto', whiteSpace: 'pre-wrap', wordBreak: 'break-word',
+                  background: '#F3F4F6', color: clubInfo.address ? '#4B5563' : '#9CA3AF', cursor: 'default',
+                }}>
+                  {clubInfo.address || 'با استعلام کد پستی پر می‌شود'}
+                </div>
+                <div style={{ fontSize: 11, color: '#9CA3AF', marginTop: 4, lineHeight: 1.9 }}>
+                  از استعلام کد پستی — قابل تغییر نیست، توضیح‌های تکمیلی را در فیلد زیر بنویسید
+                </div>
+              </div>
+
+              {/* جای «طبقه‌ی سوم»، «ورودی از کوچه‌ی پشتی» و مانند این —
+                  تا آدرس رسمی دست‌نخورده بماند. */}
+              <div style={{ gridColumn: '1 / -1' }}>
+                <label style={{ fontSize: 12, color: '#6B7280', fontWeight: 500 }}>توضیحات آدرس</label>
+                <textarea value={clubInfo.addressNote} rows={2}
+                  onChange={e => setClubInfo(p => ({ ...p, addressNote: e.target.value.slice(0, 300) }))}
+                  placeholder="مثلا: طبقه‌ی دوم، واحد ۵ — ورودی از کوچه‌ی روبه‌رو"
+                  style={{ ...inputStyle, marginTop: 4, resize: 'vertical', lineHeight: 1.95, minHeight: 58 }} />
+              </div>
+
               {/* ── کد شهر ──
                   placeholderِ قبلی «021-...» بود و باشگاه‌دار را به
                   واردکردنِ کد تشویق می‌کرد، ولی جای دیگری از سایت آن
