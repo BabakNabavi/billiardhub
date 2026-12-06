@@ -29,6 +29,8 @@ interface ApiProfile {
   /* مدرک/جواز — ستون ردیف است، نه فیلد فرم */
   licenseUrl?: string | null
   licenseVerified?: boolean
+  /* شماره‌ی کارت/جواز — خصوصی، فقط برای مقایسه با تصویرِ مدرک */
+  licenseNumber?: string | null
   data?: Record<string, unknown> | null
 }
 
@@ -96,7 +98,7 @@ export async function loadProfileRows(kind: ProfileKind): Promise<AdminRow[]> {
    نمی‌گفت — بدتر: کش محلی خوش‌بینانه به‌روز می‌شد و ردیف عوض‌شده
    به‌نظر می‌رسید تا اولین بازخوانی. «می‌زنم ولی کار نمی‌کند» دقیقا
    همین بود. حالا شکست دیده می‌شود. */
-export interface AdminActionResult { ok: boolean; message?: string }
+export interface AdminActionResult { ok: boolean; message?: string; status?: number }
 
 async function patchProfile(body: Record<string, unknown>): Promise<AdminActionResult> {
   try {
@@ -107,7 +109,7 @@ async function patchProfile(body: Record<string, unknown>): Promise<AdminActionR
     })
     if (r.ok) return { ok: true }
     const j = await r.json().catch(() => null) as { message?: string } | null
-    return { ok: false, message: j?.message ?? `خطای سرور (${r.status})` }
+    return { ok: false, status: r.status, message: j?.message ?? `خطای سرور (${r.status})` }
   } catch {
     return { ok: false, message: 'ارتباط با سرور برقرار نشد' }
   }
@@ -131,7 +133,7 @@ export async function toggleProfile(id: string, current: 'approved' | 'pending' 
  *  نیاز دارند و نامک برای شناسایی ردیف کافی نیست. */
 export async function fetchAdminProfiles<T extends object>(
   kind: ProfileKind,
-): Promise<Array<T & { id: string; licenseUrl: string; licenseVerified: boolean }>> {
+): Promise<Array<T & { id: string; licenseUrl: string; licenseVerified: boolean; licenseNumber: string }>> {
   /* ⚠️ خطا پرتاب می‌شود، نه []: صفحه‌ی مربی/داور/فروشنده باید «خوانده نشد» نشان بدهد، نه «خالی» */
   {
     const r = await apiFetch(`/api/admin/profiles?kind=${kind}`, { cache: 'no-store' })
@@ -150,11 +152,12 @@ export async function fetchAdminProfiles<T extends object>(
       verified: p.verified === true,
       licenseUrl: p.licenseUrl ?? '',
       licenseVerified: p.licenseVerified === true,
+      licenseNumber: p.licenseNumber ?? '',
       /* ⚠️ کست دومرحله‌ای لازم است و کوتاهی نیست: `p.data` یک
          `Record<string, unknown>` است و TS نمی‌تواند بداند شکلش با `T`
          می‌خواند. تک‌مرحله‌ای کامپایل نمی‌شود. مرز واقعی اعتماد
          سمت سرور است، نه این‌جا. */
-    })) as unknown as Array<T & { id: string; licenseUrl: string; licenseVerified: boolean }>
+    })) as unknown as Array<T & { id: string; licenseUrl: string; licenseVerified: boolean; licenseNumber: string }>
   }
 }
 
@@ -190,6 +193,8 @@ export async function patchAdminProfile(
   /* ⚠️ تایید مدرک ستون جداگانه است و تا امروز از این‌جا رد
      نمی‌شد، در حالی که مسیر سرور از قبل پشتیبانی‌اش می‌کرد. */
   if (typeof patch.licenseVerified === 'boolean') body.licenseVerified = patch.licenseVerified
+  /* آنچه ادمین هنگامِ تأییدِ کارتِ مربی دید — سرور با ردیفِ فعلی می‌سنجد (۴۰۹ اگر عوض شده) */
+  if (patch.expectCredential && typeof patch.expectCredential === 'object') body.expectCredential = patch.expectCredential
   if (!('status' in body) && !('verified' in body) && !('licenseVerified' in body)) {
     return { ok: false, message: 'چیزی برای تغییر نبود' }
   }

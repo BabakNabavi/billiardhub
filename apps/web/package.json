@@ -86,6 +86,7 @@
     "test:hero-title": "node scripts/test-hero-title.mjs",
     "test:coach-requests": "node scripts/test-coach-requests.mjs",
     "test:qr": "node scripts/test-qr.mjs",
+    "test:coach-credential": "node scripts/test-coach-credential.mjs",
     "check:perf-budget": "node scripts/check-perf-budget.mjs",
     "test:identity": "npx --yes tsx scripts/test-identity-verify.mjs",
     "test:story-rights": "npx --yes tsx scripts/test-story-rights.mjs",

@@ -102,7 +102,7 @@ export async function GET(req: NextRequest) {
   const kindCounts = await Promise.all(
     PROFILE_KINDS.map(async k => {
       try {
-        const [pending, unverifiedDoc] = await Promise.all([
+        const [pending, unverifiedDoc, cardRecheck] = await Promise.all([
           sb().from('profiles').select('id', { count: 'exact', head: true })
             .eq('status', 'pending').eq('kind', k),
           sb().from('profiles').select('id', { count: 'exact', head: true })
@@ -112,8 +112,19 @@ export async function GET(req: NextRequest) {
                «۱ کار بی‌پاسخ» می‌ماند. NULL هم «نه» حساب می‌شود، پس or نه eq. */
             .or('verified.is.null,verified.eq.false').or('license_verified.is.null,license_verified.eq.false')
             .not('license_url', 'is', null).neq('license_url', ''),
+          /* ── کارتِ مربیگریِ مربیِ تیک‌دار (آذرِ ۱۴۰۵) ──
+             تیک آبی کار را از شمارشِ بالا بیرون می‌برد، ولی ثبت یا تمدیدِ «معتبر تا» تأییدِ
+             مدرک را برمی‌دارد و تا ادمین دوباره نبیند روی پروفایل نمی‌آید. فقط تیک‌دارها —
+             بی‌تیک‌ها همین حالا در شمارشِ قبلی‌اند و دوبار شمرده نمی‌شوند. */
+          k === 'coach'
+            ? sb().from('profiles').select('id', { count: 'exact', head: true })
+              .eq('kind', k).eq('status', 'approved').eq('verified', true)
+              .or('license_verified.is.null,license_verified.eq.false')
+              .not('license_url', 'is', null).neq('license_url', '')
+              .not('data->>credentialValidUntil', 'is', null)
+            : Promise.resolve({ count: 0 }),
         ]);
-        return (pending.count ?? 0) + (unverifiedDoc.count ?? 0);
+        return (pending.count ?? 0) + (unverifiedDoc.count ?? 0) + (cardRecheck.count ?? 0);
       } catch { return 0; }
     }),
   );

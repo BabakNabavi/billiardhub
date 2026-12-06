@@ -5,6 +5,7 @@ import { PROFILE_KINDS, listProfiles, reviewProfile, type ProfileKind } from '@/
 import { can, canAny, PROFILE_KIND_KEY } from '@/lib/admin/permissions';
 import { lockState } from '@/lib/roles/revoke';
 import { bustProfileCaches } from '@/lib/profiles/cache-bust';
+import { coachCredentialChanged } from '@/lib/coach/credential';
 
 /* بررسی پروفایل‌ها توسط ادمین — تأیید/رد، تیک آبی و تأیید جواز کسب
 
@@ -75,12 +76,27 @@ export async function PATCH(req: NextRequest) {
   /* تأیید، رد و جواز کار صفحه‌ی همان نوع (یا «نقش‌ها») است. نوع از دیتابیس
      خوانده می‌شود، نه از بدنه: درخواست دستکاری‌شده نمی‌تواند نوع دیگری بگوید. */
   if (patch.status !== undefined || patch.licenseVerified !== undefined || patch.licenseNote !== undefined) {
-    const { data: row } = await sb().from('profiles').select('kind,owner_id,is_demo').eq('id', id).maybeSingle();
-    const r = row as { kind?: string; owner_id?: string; is_demo?: boolean } | null;
+    const { data: row } = await sb().from('profiles')
+      .select('kind,owner_id,is_demo,license_number,cred:data->>credentialValidUntil,cert:data->certificate->>url')
+      .eq('id', id).maybeSingle();
+    const r = row as { kind?: string; owner_id?: string; is_demo?: boolean; license_number?: string | null; cred?: string | null; cert?: string | null } | null;
     const kindKey = PROFILE_KIND_KEY[String(r?.kind ?? '')];
     if (!kindKey) return NextResponse.json({ message: 'پروفایل یافت نشد' }, { status: 404 });
     if (!(await canAny(actor.id, [kindKey, 'roles']))) {
       return NextResponse.json({ message: 'دسترسی به این بخش مجاز نیست' }, { status: 403 });
+    }
+    /* ── تأییدِ کارتِ مربی روی همان چیزی که ادمین دید (آذرِ ۱۴۰۵) ──
+       فهرستِ ادمین یک‌بار خوانده می‌شود. اگر مربی پس از آن تاریخ، شماره یا تصویرِ کارت را
+       عوض کرده باشد، «تایید مدرک» مقدارِ دیده‌نشده را تأیید می‌کرد — همان تمدیدِ ادعایی که
+       بازنشانیِ `license_verified` در saveProfile برای بستنش است. */
+    const seen = b?.expectCredential as { validUntil?: unknown; licenseNumber?: unknown; certificateUrl?: unknown } | undefined;
+    if (patch.licenseVerified === true && r?.kind === 'coach' && seen && typeof seen === 'object'
+        && coachCredentialChanged(
+          { licenseNumber: r.license_number ?? null, data: { credentialValidUntil: r.cred ?? '', certificate: { url: r.cert ?? '' } } },
+          { credentialValidUntil: String(seen.validUntil ?? ''), certificate: { url: String(seen.certificateUrl ?? '') } },
+          String(seen.licenseNumber ?? ''),
+        )) {
+      return NextResponse.json({ message: 'مربی کارت یا مدرکش را همین حالا عوض کرده؛ فهرست تازه شد، دوباره بررسی کنید' }, { status: 409 });
     }
     /* پروفایلِ کسی که مدیریت نقشش را برداشته از تبِ «ردشده» دوباره منتشر یا به صف
        برگردانده نمی‌شود — اول نقش از «کاربران» بازگردانده شود (lib/roles/revoke) */

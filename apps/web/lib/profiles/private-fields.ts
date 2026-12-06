@@ -32,7 +32,11 @@ export function withoutPrivateFields<T extends object>(row: T, opts: { keepOwner
   const out = strip(row as Record<string, unknown>, opts.keepOwnerId)
   const data = (row as { data?: unknown }).data
   if (data && typeof data === 'object' && !Array.isArray(data)) {
-    out.data = strip(data as Record<string, unknown>, opts.keepOwnerId)
+    const d = strip(data as Record<string, unknown>, opts.keepOwnerId)
+    /* «معتبر تا …»ِ کارتِ مربیگری فقط پس از تأییدِ مدرک (lib/coach/credential):
+       تاریخی که ادمین هنوز روی کارت ندیده، ادعای خودِ مربی است نه اعتبار */
+    if ((row as { licenseVerified?: unknown }).licenseVerified !== true) delete d.credentialValidUntil
+    out.data = d
   }
   return out as T
 }

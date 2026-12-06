@@ -12,6 +12,7 @@ import { cleanAlbums, ALBUM_NAME_MAX, NAMED_ALBUM_KINDS } from './albums'
 import { getSupabaseServer } from '../supabase-server'
 import { cache } from 'react'
 import { autoSlug, AUTO_SLUG_PREFIX } from '../slug'
+import { coachCredentialChanged, formatValidUntil, parseValidUntil } from '../coach/credential'
 
 export type ProfileKind = 'seller' | 'manufacturer' | 'coach' | 'referee' | 'technician' | 'player'
 export const PROFILE_KINDS: ProfileKind[] = ['seller', 'manufacturer', 'coach', 'referee', 'technician', 'player']
@@ -242,6 +243,14 @@ export interface SaveInput {
    هر دو مسیر نوشتن (ذخیره‌ی کاربر و ساخت پروفایل نمایشی) از این‌جا
    رد می‌شوند؛ وگرنه نصف مرز، مرز نیست. */
 export function sanitizeProfileData(kind: ProfileKind, clean: Record<string, unknown>): void {
+  /* «معتبر تا»ِ کارتِ مربیگری: فقط `YYYY/MM` شمسی؛ هر شکلِ دیگر حذف می‌شود
+     (صفحه‌ی عمومی آن را به برچسبِ ماه تبدیل می‌کند — lib/coach/credential) */
+  if (kind === 'coach' && 'credentialValidUntil' in clean) {
+    const p = parseValidUntil(clean.credentialValidUntil)
+    /* شکلِ یکدست (بی‌فاصله) — مقایسه‌ی «عوض شد؟» و تأییدِ ادمین روی همین رشته است */
+    if (p) clean.credentialValidUntil = formatValidUntil(p.y, p.m)
+    else delete clean.credentialValidUntil
+  }
   /* ⚠️ فقط مربی و داور: «آلبوم» در پروفایل بازیکن و خدمات فنی یک
      آرایه از *شیء* است (`{id, title, photos[]}`) و `cleanAlbums` —
      که هر عضو غیررشته را می‌اندازد — همه‌ی آلبوم‌ها و عکس‌هایشان را
@@ -337,6 +346,14 @@ export async function saveProfile(input: SaveInput): Promise<ProfileRow> {
   if (input.sessionMin !== undefined) row.session_min = Math.max(15, Math.min(480, Math.round(input.sessionMin)))
   if (input.licenseNumber !== undefined) row.license_number = input.licenseNumber
   if (input.licenseUrl !== undefined) row.license_url = input.licenseUrl
+  /* ── کارتِ مربیگری: هر تغییر یعنی بررسیِ دوباره (آذرِ ۱۴۰۵) ──
+     «معتبر تا …» فقط با `license_verified` عمومی می‌شود (private-fields). اگر مربی
+     پس از تأیید تاریخ، شماره یا تصویرِ کارت را عوض کند، روی صفحه همان تاریخِ
+     تازه با برچسبِ تأییدِ قبلی می‌نشست — یعنی تمدیدِ ادعایی. پس تأیید برمی‌دارد
+     تا ادمین کارتِ تازه را ببیند. */
+  if (existing && input.kind === 'coach' && coachCredentialChanged(existing, clean, input.licenseNumber)) {
+    row.license_verified = false
+  }
   if (input.status !== undefined) row.status = input.status
   /* فقط روی ساخت اولیه. روی ویرایش دست نمی‌خورد: پروفایل تأییدشده
      نباید با هر ذخیره‌ی کاربر دوباره از سایت برداشته شود. */

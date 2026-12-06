@@ -11,6 +11,7 @@ import ScrollList from '../../../components/ui/ScrollList'
 import { AdminHeader } from '../../../components/admin/AdminHeader'
 import { LoadErrorBanner } from '../../../components/admin/LoadErrorBanner'
 import VerifiedBadge from '../../../components/VerifiedBadge'
+import { credentialState, validUntilLabel } from '../../../lib/coach/credential'
 
 const ADMIN_PHONE = '09121327283'
 
@@ -33,9 +34,12 @@ const btn = (bg: string, color: string, border: string): React.CSSProperties => 
   fontFamily: 'inherit', border, background: bg, color, display: 'inline-flex', alignItems: 'center', gap: 6,
 })
 
+type Row = CoachProfile & { id: string; licenseUrl: string; licenseVerified: boolean; licenseNumber: string }
+type ExpectCredential = { validUntil: string; licenseNumber: string; certificateUrl: string }
+
 export default function AdminCoachesPage() {
   const { user, _hydrated } = useAuthStore()
-  const [list, setList]         = useState<Array<CoachProfile & { id: string; licenseUrl: string; licenseVerified: boolean }>>([])
+  const [list, setList]         = useState<Row[]>([])
   const [expanded, setExpanded] = useState<string | null>(null)
   const [loadErr, setLoadErr] = useState('')
   const [tick, setTick]         = useState(0)
@@ -71,12 +75,14 @@ export default function AdminCoachesPage() {
    پروفایل نیست و جدا اضافه می‌شود. */
   const act = async (
     row: { id: string; slug: string },
-    patch: Partial<CoachProfile> & { licenseVerified?: boolean },
+    patch: Partial<CoachProfile> & { licenseVerified?: boolean; expectCredential?: ExpectCredential },
   ) => {
     const res = await patchAdminProfile(row, patch as Record<string, unknown>)
-    if (!res.ok) { setErr(res.message ?? 'انجام نشد'); return }
+    if (!res.ok) { setErr(res.message ?? 'انجام نشد'); if (res.status === 409) setTick(t => t + 1); return }
     setErr('')
-    updateCoachProfile(row.slug, patch)
+    const { expectCredential: _seen, ...local } = patch
+    void _seen
+    updateCoachProfile(row.slug, local)
     setTick(t => t + 1)
   }
 
@@ -97,6 +103,11 @@ export default function AdminCoachesPage() {
   }
 
   const pending = list.filter(c => c.status === 'pending')
+  /* کارتی که مربی تازه ثبت یا تمدید کرده (تأییدِ قبلی با تغییر برداشته شده) — حتی برای
+     مربیِ تیک‌دار. بالای فهرست، تا «معتبر تا …»ِ او منتظرِ باز کردنِ تصادفیِ ردیف نماند. */
+  const cardPending = (c: Row) => !!c.credentialValidUntil && !c.licenseVerified && !!c.licenseUrl
+  const ordered = [...list].sort((a, b) => Number(cardPending(b)) - Number(cardPending(a)))
+  const cardCount = list.filter(cardPending).length
 
   return (
     <main className="adm-page">
@@ -104,9 +115,10 @@ export default function AdminCoachesPage() {
         title="تایید مربیان"
         description={<>
           درخواست‌های ثبت‌شده‌ی مربیان را بررسی کنید، تایید به معنی اجازه‌ی داشتن پروفایل در سایت است؛ در صورت آپلود مدرک می‌توانید تیک آبی بدهید، در غیر این صورت مربی «آزاد» معرفی می‌شود
-          <span className="mt-2 block text-xs text-ink-2">در انتظار: {pending.length} · کل: {list.length}</span>
+          <span className="mt-2 block text-xs text-ink-2">در انتظار: {pending.length} · کل: {list.length}{cardCount > 0 && <> · <b className="text-danger-ink">کارت در انتظار بررسی: {cardCount}</b></>}</span>
         </>} />
       {loadErr && <LoadErrorBanner message={loadErr} onRetry={() => setTick(t => t + 1)} />}
+
 
         {/* شکست سرور باید دیده شود، وگرنه ادمین دکمه را می‌زند و
             فکر می‌کند انجام شد. */}
@@ -120,7 +132,7 @@ export default function AdminCoachesPage() {
           <div style={{ ...card, padding: '48px 24px', textAlign: 'center', color: TEXT_M, fontSize: 14 }}>هنوز درخواستی ثبت نشده است</div>
         ) : (
           <ScrollList count={list.length} min={5} gap={12}>
-            {list.map(c => {
+            {ordered.map(c => {
               const st = STATUS[c.status] ?? STATUS.pending!
               const b  = badgeFromGrades(c.grades)
               const isOpen = expanded === c.slug
@@ -136,6 +148,9 @@ export default function AdminCoachesPage() {
                       <div style={{ display: 'flex', alignItems: 'center', gap: 7, flexWrap: 'wrap' }}>
                         <span style={{ fontSize: 15.5, fontWeight: 800 }}>{c.firstNameFa} {c.lastNameFa}</span>
                         {c.verified && <VerifiedBadge title="تیک آبی" style={{ marginInlineStart: 0 }} />}
+                        {cardPending(c) && (
+                          <span className="rounded-chip border border-danger/30 bg-danger/[.06] px-2 py-1 text-xs font-semibold text-danger-ink">کارت تازه برای بررسی</span>
+                        )}
                         {c.freeCoach && c.status === 'approved' && !c.verified && (
                           <span style={{ fontSize: 10.5, fontWeight: 700, color: TEXT_S, background: 'rgba(17,17,16,0.05)', border: CBOR, borderRadius: 20, padding: '2px 8px' }}>مربی آزاد</span>
                         )}
@@ -178,6 +193,21 @@ export default function AdminCoachesPage() {
                         {c.gallery.length > 0 && <span>تصاویر: {c.gallery.length}</span>}
                         {c.videos.length  > 0 && <span>ویدیوها: {c.videos.length}</span>}
                       </div>
+                      {/* کارتِ مربیگری (آذرِ ۱۴۰۵): «تایید مدرک» یعنی همین شماره و تاریخ روی
+                          تصویرِ مدرک دیده شد — پس از آن «معتبر تا …» روی پروفایل عمومی می‌شود.
+                          مربی هر کدام را عوض کند، تأیید خودبه‌خود برداشته می‌شود. */}
+                      {(c.licenseNumber || c.credentialValidUntil) && (
+                        <div className="flex flex-wrap gap-4 text-xs text-ink-2">
+                          {c.licenseNumber && <span>شماره کارت: <bdi dir="ltr" className="font-semibold text-ink">{c.licenseNumber}</bdi></span>}
+                          {c.credentialValidUntil && (
+                            <span>
+                              معتبر تا: <b className="text-ink">{validUntilLabel(c.credentialValidUntil) || c.credentialValidUntil}</b>
+                              {credentialState(c.credentialValidUntil) === 'expired' && <span className="ms-2 font-semibold text-danger-ink">منقضی شده</span>}
+                            </span>
+                          )}
+                          <span className="text-ink-3">با تصویر مدرک مقایسه کنید، بعد «تایید مدرک» را بزنید</span>
+                        </div>
+                      )}
                       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
                         {c.certificate && (
                           <a href={c.certificate.url} target="_blank" rel="noopener noreferrer" style={btn('rgba(37,99,235,0.08)', '#2563EB', '1px solid rgba(37,99,235,0.22)')}>
@@ -212,7 +242,10 @@ export default function AdminCoachesPage() {
                         پروفایلی که از هر نظر تایید شده بود هرگز پاک
                         نمی‌شد و ادمین می‌دید دکمه‌ها کاری نمی‌کنند. */}
                     {c.licenseUrl && !c.licenseVerified && (
-                      <button onClick={() => act(c, { licenseVerified: true })}
+                      /* همان شماره، تاریخ و تصویری که ادمین دید همراهِ تأیید می‌رود؛ اگر مربی
+                         در این فاصله عوضشان کرده باشد، سرور ۴۰۹ می‌دهد و فهرست تازه می‌شود */
+                      <button onClick={() => act(c, { licenseVerified: true, expectCredential: {
+                        validUntil: c.credentialValidUntil ?? '', licenseNumber: c.licenseNumber, certificateUrl: c.certificate?.url ?? '' } })}
                         style={btn('rgba(124,58,237,0.10)', '#6D28D9', '1px solid rgba(124,58,237,0.26)')}>
                         تایید مدرک
                       </button>

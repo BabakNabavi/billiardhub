@@ -27,7 +27,8 @@ import Link from 'next/link'
 import { useProfileImageViewer } from '@/components/ProfileImageViewer'
 import { useProfileVideoViewer } from '@/components/profile/ProfileVideoViewer'
 import { toFaDigits } from '@/lib/jalali'
-import { MessageSquarePlus } from 'lucide-react'
+import { MessageSquarePlus, ShieldCheck } from 'lucide-react'
+import { credentialState, validUntilLabel } from '../../../lib/coach/credential'
 import { getCoachProfile, badgeFromGrades, disciplineLabel, GRADES, type CoachProfile } from '@/lib/coach-store'
 import { priceShort } from '@/lib/coach/list-card'
 import { coachingSinceYear } from '@/lib/coach/meta'
@@ -95,6 +96,10 @@ export function CoachProfileClient({ initial, clubs = [], stories = [] }: { init
      دکمه‌های ویرایش تا آن پاسخ بسته‌اند (ownerId فقط از همان پاسخ)؛ ذخیره هم تا تأییدِ سرور
      نسخه‌ی کاملِ مالک را زیرِ نسخه‌ی صفحه می‌گذارد (useOwnerEdit). */
   const [localP, setLocalP]   = useState<CoachProfile | null>(() => (initial ? fromRemote(initial) : null))
+  /* «معتبر تا …» حالتِ خودش را دارد، جدا از localP: صاحبِ پروفایل ردیفِ کامل (با تاریخِ
+     تأییدنشده) را می‌گیرد و ویرایشِ درجا (useOwnerEdit) localP را با نسخه‌ی کاملِ ?mine=1
+     عوض می‌کند — برچسب نباید از آن مسیرها برگردد. فقط پاسخِ سرور این را تعیین می‌کند. */
+  const [cardDate, setCardDate] = useState<string>(() => initial?.data?.credentialValidUntil ?? '')
   const [checked, setChecked] = useState(initial != null)
   /* با نسخه‌ی سرور، کشِ محلی رویش نمی‌نشیند — کهنه‌تر از سرور است */
   const hadServer = useRef(initial != null)
@@ -136,6 +141,10 @@ export function CoachProfileClient({ initial, clubs = [], stories = [] }: { init
         if (!alive) return
         if (r.state === 'found') {
           setLocalP({ ...(r.profile.data as CoachProfile), slug: r.profile.slug, verified: r.profile.verified })
+          /* صاحب ردیفِ کامل می‌گیرد: تاریخِ تأییدنشده برای او هم نشان داده نشود تا فکر نکند
+             از همین حالا عمومی است. بقیه نسخه‌ی پالایش‌شده را می‌گیرند (تاریخ فقط اگر تأییدشده) */
+          const d = (r.profile.data as CoachProfile).credentialValidUntil ?? ''
+          setCardDate(r.isMine ? ((r.profile as { licenseVerified?: boolean }).licenseVerified === true ? d : '') : d)
           setOwnerId(r.profile.ownerId)
           setMine(r.isMine === true)
           /* مبلغ جلسه ستون خود ردیف است (مهاجرت ۰۹۱)، نه داخل jsonb —
@@ -270,6 +279,10 @@ export function CoachProfileClient({ initial, clubs = [], stories = [] }: { init
      اعتبار نیست. */
   const badge = localP ? badgeFromGrades(localP.grades) : null
   const grade = badge ? { label: badge.label, dots: badge.dots } : undefined
+  /* «معتبر تا …» — سرور تاریخ را فقط پس از تأییدِ مدرک می‌فرستد (lib/coach/credential)؛
+     کارتِ منقضی چیزی نشان نمی‌دهد، نه برچسبِ منفی */
+  const cardValid = credentialState(cardDate)
+  const cardLabel = cardValid && cardValid !== 'expired' ? validUntilLabel(cardDate) : ''
   const disciplines = coach.disciplines.map(k => ({ label: disciplineLabel(k) }))
 
   /* ── چرا بر اساس رتبه مرتب می‌شود، نه سال ──
@@ -536,6 +549,12 @@ export function CoachProfileClient({ initial, clubs = [], stories = [] }: { init
                 {/* «مربی آزاد» یک انتخابِ صریح در پنل است، نه پروفایلِ
                     ناتمام؛ متنِ «ثبت نشده» او را ناقص جلوه می‌داد. */}
                 <div className="ch-card ch-ladder">
+                  {cardLabel && (
+                    <p className="mb-4 flex items-center gap-2 text-sm font-semibold text-ink">
+                      <ShieldCheck size={18} aria-hidden className="shrink-0 text-gold-deep" />
+                      کارت مربیگری معتبر تا {cardLabel}
+                    </p>
+                  )}
                   <GradeLadder grades={GRADES} earned={earned} verified={coach.verified}
                     emptyText={localP?.freeCoach
                       ? 'این مربی به‌عنوان مربی آزاد فعالیت می‌کند و مدرک فدراسیونی ثبت نکرده است'

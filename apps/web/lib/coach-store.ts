@@ -37,6 +37,8 @@ export interface CoachProfile {
   teachesWomen?: boolean                // «آموزش به بانوان»
   studentLevels?: string[]              // کلیدهای REQUEST_LEVELS (beginner/intermediate/advanced)
   coachingSince?: string                // سالِ شمسیِ شروعِ مربیگری
+  /** «معتبر تا»ِ کارتِ مربیگری، شمسی `YYYY/MM` — عمومی فقط پس از تأییدِ مدرک (lib/coach/credential) */
+  credentialValidUntil?: string
   shortBio: string
   fullBio: string
   grades: CoachGrade[]                  // selected coaching grades + year received

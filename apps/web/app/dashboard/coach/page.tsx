@@ -23,6 +23,8 @@ import ClubPicker from '../../../components/ClubPicker'
 import { PillChoice } from '../../../components/coach/PillChoice'
 import { CoachStatsCard } from '../../../components/coach/CoachStatsCard'
 import { CoachShareKit } from '../../../components/coach/CoachShareKit'
+import { CoachCardFields, CoachCardReminder } from '../../../components/coach/CoachCardFields'
+import { parseValidUntil } from '../../../lib/coach/credential'
 import { priceShort } from '../../../lib/coach/list-card'
 import { REQUEST_LEVELS } from '../../../lib/coach/request-options'
 import {
@@ -100,6 +102,8 @@ const emptyForm = {
   province: '', city: '', disciplines: [] as string[], shortBio: '', fullBio: '',
   /* برای فیلترهای فهرستِ مربیان (آذرِ ۱۴۰۵) */
   gender: '' as '' | 'male' | 'female', teachesWomen: false, studentLevels: [] as string[], coachingSince: '',
+  /* «معتبر تا»ِ کارتِ مربیگری، `YYYY/MM` شمسی (lib/coach/credential) */
+  credentialValidUntil: '',
   grades: [] as CoachGrade[], gallery: [] as CoachMedia[], videos: [] as CoachVideo[],
   /* نام آلبوم‌ها. ⚠️ بدون این، پرکردن فرم از نسخه‌ی محلی آلبوم‌های
      خالی را می‌انداخت و ذخیره‌ی بعدی پاکشان می‌کرد. */
@@ -172,6 +176,8 @@ function CoachDashboardInner() {
      جدا دارند و کنار ذخیره فرستاده می‌شوند. */
   const [sessionPrice, setSessionPrice] = useState('')
   const [sessionMin, setSessionMin] = useState('60')
+  /* شماره‌ی کارتِ مربیگری هم ستون است (`license_number`، خصوصی)، نه jsonb */
+  const [cardNumber, setCardNumber] = useState('')
   /* نامکی که واقعا روی سرور ثبت شده. تا وقتی خالی است فیلد نشانی
      باز می‌ماند؛ نامک خودکار فرم نباید قفلش کند. */
   const [savedSlug, setSavedSlug] = useState<string | null>(null)
@@ -208,6 +214,7 @@ function CoachDashboardInner() {
         photo: mine.photo, coverImage: mine.coverImage, certificate: mine.certificate,
         gender: mine.gender ?? '', teachesWomen: mine.teachesWomen === true,
         studentLevels: mine.studentLevels ?? [], coachingSince: mine.coachingSince ?? '',
+        credentialValidUntil: mine.credentialValidUntil ?? '',
       })
     } else if (user) {
       setForm(f => ({ ...f, firstNameFa: user.firstName || '', lastNameFa: user.lastName || '', city: user.city || '', province: provinceOfCity(user.city || ''), phone: user.phone || '' }))
@@ -233,6 +240,7 @@ function CoachDashboardInner() {
       setSavedSlug(remote.slug)
       /* مبلغ و مدت جلسه از ستون ردیف می‌آیند، نه از jsonb */
       if (remote.sessionPrice !== undefined) setSessionPrice(String(remote.sessionPrice || ''))
+      setCardNumber(remote.licenseNumber ?? '')
       if (remote.sessionMin !== undefined) setSessionMin(String(remote.sessionMin || 60))
       /* ── چرا نام حساب دوباره نوشته می‌شود ──
          داده‌ی سرور روی مقدارهای پیش‌پرشده می‌نشیند. پروفایلی که با
@@ -437,7 +445,7 @@ function safeRemote(raw: unknown): Partial<FormState> {
        به دیتابیس نمی‌رسید و پنل ادمین آن را نمی‌دید. */
     if (savedSlug === null) { setAlert({ title: 'یک لحظه', lines: ['نشانی اختصاصی هنوز خوانده نشده — چند لحظه صبر کنید یا صفحه را تازه کنید'] }); return }
     const res = await saveProfileRemote('coach', profile.slug, profile as unknown as Record<string, unknown>,
-      { number: '', url: profile.certificate?.url ?? '' },
+      { number: cardNumber.trim(), url: profile.certificate?.url ?? '' },
       { price: Number(sessionPrice) || 0, minutes: Number(sessionMin) || 60 })
     if (!res.ok) {
       setAlert({ title: 'ذخیره نشد', lines: [res.message ?? 'ذخیره روی سرور انجام نشد'] })
@@ -461,6 +469,11 @@ function safeRemote(raw: unknown): Partial<FormState> {
   }
 
   const onSubmit = () => {
+    /* ماه یا سالِ تنها ذخیره نمی‌شود (سرور هم شکلِ ناقص را می‌اندازد) — بی‌صدا گم نشود */
+    if (form.credentialValidUntil && !parseValidUntil(form.credentialValidUntil)) {
+      setAlert({ title: 'تاریخ اعتبار کارت ناقص است', lines: ['ماه و سال پایان اعتبار کارت را هر دو انتخاب کنید، یا «پاک کردن تاریخ» را بزنید'] })
+      return
+    }
     if (!validate()) { window.scrollTo({ top: 0, behavior: 'smooth' }); return }
     if (!form.certificate) { setWarn(true); return }  // no certificate → warn first
     void doSubmit()
@@ -538,6 +551,8 @@ function safeRemote(raw: unknown): Partial<FormState> {
               زمان‌دارِ پیش از آن را نشان می‌دهد و بی‌جلسه چیزی رندر نمی‌کند */}
           <CoachRequestInbox />
           <SessionInbox />
+          {/* یادآوریِ تمدیدِ کارتِ مربیگری — فقط وقتی تا ماهِ بعد تمام می‌شود یا تمام شده */}
+          <CoachCardReminder validUntil={form.credentialValidUntil} />
           {/* آمار و کیتِ اشتراک‌گذاری (آذرِ ۱۴۰۵) — فقط وقتی پروفایل روی سرور ثبت شده */}
           <CoachStatsCard />
           {savedSlug && (
@@ -815,6 +830,8 @@ function safeRemote(raw: unknown): Partial<FormState> {
               {form.certificate ? 'آپلود مدرک جدید (جایگزین مدرک قبلی)' : 'انتخاب فایل مدرک (تصویر یا PDF)'}
               <input type="file" accept="image/*,.pdf" hidden onChange={e => addCertificate(e.target.files?.[0])} />
             </label>
+            <CoachCardFields number={cardNumber} onNumber={setCardNumber}
+              validUntil={form.credentialValidUntil} onValidUntil={v => set('credentialValidUntil', v)} />
           </div>
 
           {/* Submit */}
