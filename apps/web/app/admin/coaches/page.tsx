@@ -10,6 +10,7 @@ import { fetchAdminProfiles, patchAdminProfile } from '../../../lib/admin/profil
 import ScrollList from '../../../components/ui/ScrollList'
 import { AdminHeader } from '../../../components/admin/AdminHeader'
 import { LoadErrorBanner } from '../../../components/admin/LoadErrorBanner'
+import { CoachFunnelCard } from '../../../components/admin/CoachFunnelCard'
 import VerifiedBadge from '../../../components/VerifiedBadge'
 import { credentialState, validUntilLabel } from '../../../lib/coach/credential'
 
@@ -119,6 +120,8 @@ export default function AdminCoachesPage() {
         </>} />
       {loadErr && <LoadErrorBanner message={loadErr} onRetry={() => setTick(t => t + 1)} />}
 
+      {/* بازدید ⟵ درخواست ⟵ تماس (آذرِ ۱۴۰۵) — جدا از فهرستِ تأیید، با خواندنِ خودش */}
+      <CoachFunnelCard />
 
         {/* شکست سرور باید دیده شود، وگرنه ادمین دکمه را می‌زند و
             فکر می‌کند انجام شد. */}

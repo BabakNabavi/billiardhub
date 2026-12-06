@@ -10,20 +10,14 @@ import { useCallback, useEffect, useState } from 'react'
 import { Eye, Inbox, Timer } from 'lucide-react'
 import { apiFetch } from '../../lib/http'
 import { toFaDigits } from '../../lib/jalali'
+import { responseDuration as duration } from '../../lib/coach/funnel'
 import { Button } from '../ui/Button'
 
 interface Stats { hasProfile: boolean; views30?: number | null; requests30?: number; responseMedianMin?: number | null; answered90?: number }
 type State = { s: 'loading' } | { s: 'error' } | { s: 'ready'; d: Stats }
 
-/** «۴۰ دقیقه» / «۳ ساعت» / «۲ روز» */
-function duration(min: number): string {
-  if (min < 60) return `${toFaDigits(Math.max(1, Math.round(min)))} دقیقه`
-  const h = min / 60
-  if (h < 48) return `${toFaDigits(Math.round(h))} ساعت`
-  return `${toFaDigits(Math.round(h / 24))} روز`
-}
-
-function Tile({ icon, value, label, sub }: { icon: React.ReactNode; value: string; label: string; sub?: string }) {
+/** کاشیِ عدد — مشترک با قیفِ ادمین (components/admin/CoachFunnelCard) */
+export function Tile({ icon, value, label, sub }: { icon: React.ReactNode; value: string; label: string; sub?: string }) {
   return (
     <div className="flex flex-col gap-1 rounded-card border border-line/[.08] bg-surface p-4">
       <span className="flex items-center gap-2 text-xs font-semibold text-ink-2">{icon}{label}</span>

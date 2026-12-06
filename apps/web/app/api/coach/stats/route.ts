@@ -2,6 +2,7 @@ export const dynamic = 'force-dynamic';
 import { NextRequest, NextResponse } from 'next/server';
 import { actorOf, UNAUTHENTICATED } from '@/lib/auth/ownership';
 import { sb } from '@/lib/finance/db';
+import { median } from '@/lib/coach/funnel';
 
 /* ─────────────────────────────────────────────────────────────
    آمارِ پنلِ مربی (آذرِ ۱۴۰۵): بازدیدِ پروفایل و شمارِ درخواست در ۳۰ روزِ
@@ -15,12 +16,6 @@ import { sb } from '@/lib/finance/db';
 const DAY = 24 * 60 * 60 * 1000;
 const tehranDay = (t: number) => new Date(t).toLocaleDateString('en-CA', { timeZone: 'Asia/Tehran' });
 
-function median(xs: number[]): number | null {
-  if (!xs.length) return null;
-  const s = [...xs].sort((a, b) => a - b);
-  const m = Math.floor(s.length / 2);
-  return s.length % 2 ? s[m]! : (s[m - 1]! + s[m]!) / 2;
-}
 
 export async function GET(req: NextRequest) {
   const actor = await actorOf(req);
