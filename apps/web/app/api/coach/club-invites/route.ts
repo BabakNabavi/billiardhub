@@ -44,7 +44,7 @@ export async function GET(req: NextRequest) {
   if (!actor) return NextResponse.json(UNAUTHENTICATED, { status: 401 });
 
   const p = await myCoachProfile(actor.id);
-  if (!p) return NextResponse.json({ invites: [] });
+  if (!p) return NextResponse.json({ invites: [], hasProfile: false });
 
   const { data, error } = await sb().from('clubs').select('id,name,slug,logo,coaches');
   if (error) {
@@ -66,7 +66,7 @@ export async function GET(req: NextRequest) {
       status: typeof mine.status === 'string' ? mine.status : 'accepted',
     });
   }
-  return NextResponse.json({ invites }, { headers: { 'Cache-Control': 'no-store' } });
+  return NextResponse.json({ invites, hasProfile: true }, { headers: { 'Cache-Control': 'no-store' } });
 }
 
 /* POST { clubId, action } — پذیرفتن یا ردکردن دعوت */

@@ -7,9 +7,12 @@
    مربی نپذیرد، نه در صفحه‌ی عمومی باشگاه دیده می‌شود و نه کسی از آن
    راه به او امتیاز می‌دهد.
 
-   ── چرا وقتی دعوتی نیست هیچ‌چیز رندر نمی‌شود ──
-   پنل مربی از قبل شش بخش دارد؛ یک کارت همیشگی «دعوتی ندارید» فقط
-   طول می‌دهد. کارت وقتی می‌آید که واقعا چیزی برای تصمیم‌گرفتن باشد.
+   ── «باشگاه‌های محل تدریس» (آذرِ ۱۴۰۵) ──
+   پیش‌تر بی‌دعوت هیچ‌چیز رندر نمی‌شد و مربی نمی‌فهمید باشگاه‌ها از چه راهی در
+   پروفایلش می‌آیند؛ انتخابگرِ «باشگاهی که در آن فعالید» (عضویتِ club_members) را
+   هم با همین اشتباه می‌گرفت. حالا برای هر مربیِ پروفایل‌دار یک کارت هست: دعوت‌ها،
+   یا یک خطِ توضیح که راهش را می‌گوید. پذیرفته‌ها همان‌هایی‌اند که در پروفایلِ
+   عمومی زیرِ «باشگاه‌های محل تدریس» می‌آیند (lib/coach/clubs).
    ───────────────────────────────────────────────────────────── */
 
 import { useCallback, useEffect, useState } from 'react'
@@ -29,6 +32,7 @@ interface Invite {
 
 export default function ClubInvites() {
   const [list, setList] = useState<Invite[] | null>(null)
+  const [hasProfile, setHasProfile] = useState(false)
   const [busy, setBusy] = useState('')
   const [err, setErr] = useState('')
 
@@ -36,8 +40,9 @@ export default function ClubInvites() {
     try {
       const r = await apiFetch('/api/coach/club-invites', { cache: 'no-store' })
       if (!r.ok) { setList([]); return }
-      const j = await r.json() as { invites?: Invite[] }
+      const j = await r.json() as { invites?: Invite[]; hasProfile?: boolean }
       setList(j.invites ?? [])
+      setHasProfile(j.hasProfile === true)
     } catch { setList([]) }
   }, [])
 
@@ -58,9 +63,9 @@ export default function ClubInvites() {
     } catch { setErr('ارتباط با سرور برقرار نشد') } finally { setBusy('') }
   }
 
-  /* کارت وقتی می‌آید که واقعا باشگاهی نام این مربی را گذاشته باشد */
+  /* بی پروفایلِ مربی (یا تا پاسخ نیامده) کارتی نیست */
   const shown = list ?? []
-  if (shown.length === 0) return null
+  if (!hasProfile && shown.length === 0) return null
 
   return (
     <div style={{
@@ -71,11 +76,12 @@ export default function ClubInvites() {
         <span style={{ width: 24, height: 24, borderRadius: 8, background: 'rgba(199,166,106,0.14)', color: GOLD_D, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
           <Building2 size={13} />
         </span>
-        باشگاه‌ها
+        باشگاه‌های محل تدریس
       </h2>
-      <p style={{ fontSize: 12.5, color: MUT, lineHeight: 1.9, margin: '0 0 14px' }}>
-        این باشگاه‌ها شما را در فهرست مربیانشان گذاشته‌اند، تا وقتی نپذیرید،
-        نامتان در صفحه‌ی آن باشگاه دیده نمی‌شود
+      <p style={{ fontSize: 12.5, color: MUT, lineHeight: 1.9, margin: shown.length ? '0 0 14px' : 0 }}>
+        {shown.length
+          ? 'این باشگاه‌ها شما را در فهرست مربیانشان گذاشته‌اند. هر کدام را بپذیرید، در صفحه آن باشگاه و در پروفایل شما زیر «باشگاه‌های محل تدریس» نمایش داده می‌شود'
+          : 'باشگاهی که در آن کلاس دارید، از پنل باشگاه شما را به فهرست مربیانش اضافه می‌کند. دعوتش همین‌جا می‌آید و پس از پذیرش، نام باشگاه در پروفایل شما نمایش داده می‌شود'}
       </p>
 
       {err && <p role="alert" style={{ fontSize: 12.5, color: RED, fontWeight: 700, margin: '0 0 10px' }}>{err}</p>}

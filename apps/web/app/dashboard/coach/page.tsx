@@ -20,8 +20,13 @@ import { fetchMyProfileResult, saveProfileRemote } from '../../../lib/profiles/c
 import ProvinceCitySelect from '../../../components/ProvinceCitySelect'
 import ProfileSlugField from '../../../components/ProfileSlugField'
 import ClubPicker from '../../../components/ClubPicker'
+import { PillChoice } from '../../../components/coach/PillChoice'
+import { CoachStatsCard } from '../../../components/coach/CoachStatsCard'
+import { CoachShareKit } from '../../../components/coach/CoachShareKit'
+import { priceShort } from '../../../lib/coach/list-card'
+import { REQUEST_LEVELS } from '../../../lib/coach/request-options'
 import {
-  GRADES, DISCIPLINES, getCoachProfiles, saveCoachProfile, findCoachByOwner, findUnclaimedCoach,
+  GRADES, DISCIPLINES, COACH_GENDERS, badgeFromGrades, coachingSinceYear, disciplineLabel, getCoachProfiles, saveCoachProfile, findCoachByOwner, findUnclaimedCoach,
   type CoachProfile, type CoachGrade, type CoachMedia, type CoachVideo,
 } from '../../../lib/coach-store'
 import VerificationPrompt from '../../../components/VerificationPrompt'
@@ -93,6 +98,8 @@ const compressDataUrl = (dataUrl: string, maxDim: number, quality = 0.72): Promi
 const emptyForm = {
   slug: '', firstNameFa: '', lastNameFa: '', firstNameEn: '', lastNameEn: '',
   province: '', city: '', disciplines: [] as string[], shortBio: '', fullBio: '',
+  /* برای فیلترهای فهرستِ مربیان (آذرِ ۱۴۰۵) */
+  gender: '' as '' | 'male' | 'female', teachesWomen: false, studentLevels: [] as string[], coachingSince: '',
   grades: [] as CoachGrade[], gallery: [] as CoachMedia[], videos: [] as CoachVideo[],
   /* نام آلبوم‌ها. ⚠️ بدون این، پرکردن فرم از نسخه‌ی محلی آلبوم‌های
      خالی را می‌انداخت و ذخیره‌ی بعدی پاکشان می‌کرد. */
@@ -129,6 +136,7 @@ const FIELD_LABELS: Record<string, string> = {
   city: 'شهر',
   slug: 'نام کوتاه صفحه‌ی شما',
   disciplines: 'رشته‌های تخصصی',
+  gender: 'جنسیت مربی',
   fullBio: 'معرفی کامل',
 }
 
@@ -198,6 +206,8 @@ function CoachDashboardInner() {
         grades: mine.grades, gallery: mine.gallery, videos: mine.videos, albums: mine.albums ?? [],
         phone: mine.phone, whatsapp: mine.whatsapp, instagram: mine.instagram, telegram: mine.telegram,
         photo: mine.photo, coverImage: mine.coverImage, certificate: mine.certificate,
+        gender: mine.gender ?? '', teachesWomen: mine.teachesWomen === true,
+        studentLevels: mine.studentLevels ?? [], coachingSince: mine.coachingSince ?? '',
       })
     } else if (user) {
       setForm(f => ({ ...f, firstNameFa: user.firstName || '', lastNameFa: user.lastName || '', city: user.city || '', province: provinceOfCity(user.city || ''), phone: user.phone || '' }))
@@ -351,6 +361,8 @@ function safeRemote(raw: unknown): Partial<FormState> {
       else if (slugTaken())         e.slug = 'این نشانی قبلا استفاده شده است'
     }
     if (form.disciplines.length === 0) e.disciplines = 'حداقل یک رشته را انتخاب کنید'
+    /* جنسیت برای فیلترِ «مربی خانم/آقا» است؛ بی‌آن، مربی در آن فیلتر هرگز پیدا نمی‌شود */
+    if (!form.gender) e.gender = 'الزامی'
     if (!form.fullBio.trim())     e.fullBio     = 'الزامی'
     setErrors(e)
     const keys = Object.keys(e)
@@ -464,15 +476,15 @@ function safeRemote(raw: unknown): Partial<FormState> {
           </div>
           <h1 style={{ fontSize: 20, fontWeight: 800, marginBottom: 10 }}>اطلاعات شما ثبت شد</h1>
           <p style={{ fontSize: 13.5, color: TEXT_S, lineHeight: 1.9, marginBottom: 8 }}>
-            پروفایل شما برای بررسی و تایید به ادمین سیستم ارسال شد
+            پروفایل شما منتشر شد و از همین حالا در فهرست مربیان دیده می‌شود
           </p>
           <p style={{ fontSize: 12.5, color: TEXT_M, lineHeight: 1.9, marginBottom: 22 }}>
             {form.certificate
-              ? 'پس از تایید مدرک توسط ادمین، پروفایل شما تیک آبی تایید دریافت می‌کند'
-              : 'چون مدرکی آپلود نکرده‌اید، پس از تایید ادمین به‌عنوان «مربی آزاد» (بدون تیک آبی) نمایش داده می‌شوید'}
+              ? 'تیک آبی پس از بررسی مدرک مربیگری شما توسط ادمین اضافه می‌شود'
+              : 'چون مدرکی آپلود نکرده‌اید، به‌عنوان «مربی آزاد» (بدون تیک آبی) نمایش داده می‌شوید'}
           </p>
           <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link href={`/coaches/${form.slug}`} style={lqBtn}>مشاهده پیش‌نمایش پروفایل</Link>
+            <Link href={`/coaches/${form.slug}`} style={lqBtn}>مشاهده پروفایل</Link>
             <button onClick={() => setSubmitted(false)} style={{ ...lqBtn, background: 'transparent', border: '1px solid rgba(17,17,16,0.14)', color: TEXT_S }}>ویرایش اطلاعات</button>
           </div>
           <div style={{ marginTop: 16, fontSize: 12, color: TEXT_M, direction: 'ltr' }}>www.billiardhub.net/coaches/{form.slug}</div>
@@ -526,6 +538,19 @@ function safeRemote(raw: unknown): Partial<FormState> {
               زمان‌دارِ پیش از آن را نشان می‌دهد و بی‌جلسه چیزی رندر نمی‌کند */}
           <CoachRequestInbox />
           <SessionInbox />
+          {/* آمار و کیتِ اشتراک‌گذاری (آذرِ ۱۴۰۵) — فقط وقتی پروفایل روی سرور ثبت شده */}
+          <CoachStatsCard />
+          {savedSlug && (
+            <CoachShareKit slug={savedSlug} card={{
+              name: `${form.firstNameFa} ${form.lastNameFa}`.trim(),
+              photo: form.photo,
+              disciplines: form.disciplines.map(disciplineLabel),
+              grade: badgeFromGrades(form.grades)?.label ?? '',
+              city: form.city,
+              since: coachingSinceYear(form),
+              priceText: Number(sessionPrice) > 0 ? `هر جلسه ${priceShort(Number(sessionPrice))}` : 'هزینه: توافقی',
+            }} />
+          )}
 
           {/* 1 — Basic info */}
           <div style={card}>
@@ -577,7 +602,11 @@ function safeRemote(raw: unknown): Partial<FormState> {
                 </div>
               </div>
               <div style={{ gridColumn: '1 / -1' }}>
-                <ClubPicker />
+                {/* عضویت (club_members) — یک باشگاه برای هر حساب، برای شمارِ اعضا. با
+                    «باشگاه‌های محل تدریس» (دعوتِ باشگاه، کارتِ بالای صفحه) فرق دارد و
+                    برچسبش همین را می‌گوید تا مربی دو مفهوم را با هم اشتباه نگیرد (آذرِ ۱۴۰۵). */}
+                <ClubPicker label="باشگاهی که عضو آن هستید"
+                  hint="فقط در شمار اعضای باشگاه حساب می‌شود؛ باشگاه‌های محل تدریس از کارت «باشگاه‌های محل تدریس» بالای همین صفحه می‌آیند" />
               </div>
             </div>
 
@@ -596,6 +625,14 @@ function safeRemote(raw: unknown): Partial<FormState> {
                 })}
               </div>
               {err('disciplines')}
+            </div>
+
+            {/* جنسیت — برای فیلترِ «مربی خانم/آقا» در فهرستِ مربیان (آذرِ ۱۴۰۵) */}
+            <div className="mt-4">
+              <PillChoice legend="جنسیت مربی" required field="gender" options={COACH_GENDERS}
+                value={form.gender ? [form.gender] : []}
+                onChange={v => set('gender', (v[0] ?? '') as FormState['gender'])}
+                error={errors.gender} />
             </div>
 
             <div style={{ marginTop: 16, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(230px,1fr))', gap: 16 }}>
@@ -691,10 +728,24 @@ function safeRemote(raw: unknown): Partial<FormState> {
             </div>
           </div>
 
-          {/* جلسه‌ی خصوصی — مبلغ و مدت. پرداخت حضوری است و همین‌جا هم
-              نوشته می‌شود تا کسی منتظر درگاه نماند. */}
+          {/* سالِ شروعِ مربیگری — «مربیگری از سالِ …» روی کارتِ فهرست. خالی ⟵ قدیمی‌ترین
+              سالِ درجه‌ها (lib/coach/meta.coachingSinceYear)؛ مربیِ آزادِ بی‌درجه فقط از این راه
+              سال می‌گیرد. */}
           <div style={card}>
-            {sectionTitle('جلسه‌ی خصوصی', 4)}
+            <p style={lbl}>سال شروع مربیگری</p>
+            <div className="max-w-48">
+              <Select value={form.coachingSince} ariaLabel="سال شروع مربیگری" placeholder="انتخاب سال"
+                options={[{ value: '', label: 'ثبت نشود' }, ...YEARS.map(y => ({ value: String(y), label: faNum(y) }))]}
+                onChange={v => set('coachingSince', v)} />
+            </div>
+            <p style={hint}>روی کارت شما در فهرست مربیان نوشته می‌شود «مربیگری از سال …»؛ اگر خالی بماند، سال قدیمی‌ترین مدرک شما نمایش داده می‌شود</p>
+          </div>
+
+          {/* کلاس‌ها و شاگردها — مبلغ و مدت، سطح‌ها و آموزش به بانوان. مبلغ را مربی
+              خودش می‌گذارد؛ خالی یعنی «توافقی». پرداخت مستقیم بینِ مربی و شاگرد است
+              (تصمیمِ مالک: نه درگاه، نه کمیسیون). */}
+          <div style={card}>
+            {sectionTitle('کلاس‌ها و شاگردها', 4)}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 14 }}>
               <div>
                 <label style={lbl}>مبلغ هر جلسه (تومان)</label>
@@ -708,9 +759,19 @@ function safeRemote(raw: unknown): Partial<FormState> {
               </div>
             </div>
             <p style={{ fontSize: 12, color: TEXT_S, lineHeight: 1.9, margin: '10px 0 0' }}>
-              شاگرد از صفحه‌ی شما درخواست جلسه می‌فرستد و شما تأیید می‌کنید
-              پرداخت فعلا حضوری است، مبلغ صفر یعنی «توافقی»
+              اگر مبلغ را وارد کنید روی پروفایل و کارت شما نمایش داده می‌شود؛ خالی بگذارید تا «توافقی» نوشته شود.
+              پرداخت مستقیم بین شما و شاگرد است
             </p>
+
+            <div className="mt-6 flex flex-col gap-4">
+              <PillChoice legend="سطح شاگردانی که می‌پذیرید" hint="چند انتخابی" multiple
+                options={REQUEST_LEVELS} value={form.studentLevels} onChange={v => set('studentLevels', v)} />
+              <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-semibold text-ink">
+                <input type="checkbox" checked={form.teachesWomen} onChange={e => set('teachesWomen', e.target.checked)}
+                  className="h-5 w-5 shrink-0 cursor-pointer accent-gold-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep" />
+                به بانوان هم آموزش می‌دهم
+              </label>
+            </div>
           </div>
 
           {/* 5 — Contact */}
