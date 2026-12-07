@@ -82,6 +82,7 @@
     "test:role-revoke": "node scripts/test-role-revoke.mjs",
     "test:working-hours": "node scripts/test-working-hours.mjs",
     "test:club-open-status": "node scripts/test-club-open-status.mjs",
+    "test:club-schema": "node scripts/test-club-schema.mjs",
     "test:private-fields": "node scripts/test-private-fields.mjs",
     "test:hero-title": "node scripts/test-hero-title.mjs",
     "test:coach-requests": "node scripts/test-coach-requests.mjs",

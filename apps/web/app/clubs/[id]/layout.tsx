@@ -4,6 +4,8 @@ import { sb } from '@/lib/finance/db'
 import { AsyncJsonLd } from '@/components/seo/AsyncJsonLd'
 import { TIMED_OUT, withTimeout } from '@/lib/seo/timeout'
 import { SITE_URL } from '@/lib/site-url'
+import { iranTel } from '@/lib/iran-geo'
+import { intlTel, openingHoursSpec } from '@/lib/clubs/schema-hours'
 
 /* متادیتای صفحه‌ی یک باشگاه.
    صفحه Client Component است و نمی‌تواند metadata صادر کند، پس این لایه
@@ -21,6 +23,7 @@ interface ClubSeo {
   id: string; slug?: string | null; name?: string; city?: string; province?: string; address?: string
   logo?: string | null; images?: unknown; latitude?: number | null; longitude?: number | null
   verificationStatus?: string; isActive?: boolean; is_demo?: boolean | null
+  phone?: string | null; workingHours?: unknown; ratingAvg?: number | string | null; ratingCount?: number | null
 }
 
 const loadClub = cache(async (raw: string): Promise<ClubSeo | null> => {
@@ -30,7 +33,7 @@ const loadClub = cache(async (raw: string): Promise<ClubSeo | null> => {
   if (!/^[0-9a-z-]{1,64}$/.test(id)) return null
   try {
     const q = sb().from('clubs')
-      .select('id,slug,name,city,province,address,logo,images,latitude,longitude,"verificationStatus","isActive",is_demo')
+      .select('id,slug,name,city,province,address,logo,images,latitude,longitude,"verificationStatus","isActive",is_demo,phone,"workingHours","ratingAvg","ratingCount"')
     const res = await withTimeout(UUID.test(id) ? q.eq('id', id).maybeSingle() : q.eq('slug', id).maybeSingle())
     if (res === TIMED_OUT) return null
     return (res.data as ClubSeo | null) ?? null
@@ -74,17 +77,39 @@ export async function generateMetadata(
 }
 
 /* داده‌ی ساخت‌یافته: باشگاه = SportsActivityLocation (زیرنوعِ LocalBusiness) —
-   نام، نشانی، مختصات و تصویر؛ گوگل از همین برای نتیجه‌ی محلی استفاده می‌کند. */
+   نام، نشانی، مختصات و تصویر؛ گوگل از همین برای نتیجه‌ی محلی استفاده می‌کند.
+
+   آذرِ ۱۴۰۵: ساعتِ کاری، تلفن و امتیاز هم آمد — سه چیزی که کارتِ نتیجه‌ی
+   محلی بی آن‌ها خالی است. هر سه فقط وقتی داده‌ی واقعی هست:
+     · ساعت: روزِ نامعلوم نمی‌آید (lib/clubs/schema-hours)
+     · تلفن: فقط شماره‌ی کامل با کدِ شهر، همان که دکمه‌ی تماسِ صفحه می‌سازد
+     · امتیاز: فقط با دست‌کم یک نظر. نظرها را بازیکنانِ رزروکرده یا عضو
+       می‌نویسند، نه خودِ باشگاه — پس «خودستایی» در قاعده‌ی گوگل نیست، و
+       همان نظرها روی صفحه دیده می‌شوند (شرطِ گوگل).
+   «priceRange» نیامد: قیمت روی ردیفِ باشگاه نیست و حدسش ادعای ساختگی است. */
 async function clubJsonLd(id: string) {
   const c = await loadClub(id)
   if (!c?.name || !isPublished(c)) return null
   const url = `${SITE_URL}${pathOf(c)}`
   const image = imageOf(c)
+  const hours = openingHoursSpec(c.workingHours)
+  const telephone = intlTel(iranTel(c.phone, c.province, c.city).href)
+  const ratingCount = Number(c.ratingCount) || 0
+  const ratingAvg = Number(c.ratingAvg) || 0
   return [
     {
       '@context': 'https://schema.org', '@type': 'SportsActivityLocation',
       name: c.name, url,
       ...(image ? { image } : {}),
+      ...(telephone ? { telephone } : {}),
+      ...(hours.length ? { openingHoursSpecification: hours } : {}),
+      ...(ratingCount > 0 && ratingAvg > 0 ? {
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: Math.round(ratingAvg * 10) / 10,
+          ratingCount, bestRating: 5, worstRating: 1,
+        },
+      } : {}),
       address: {
         '@type': 'PostalAddress',
         ...(c.address ? { streetAddress: c.address } : {}),
