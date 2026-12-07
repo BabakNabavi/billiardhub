@@ -4,9 +4,10 @@
    ───────────────────────────────────────────────────────────── */
 
 import { sb } from './finance/db'
-import { notifyPattern, faNum } from './sms-server'
+import { notifyPattern, faNum, registeredPatterns } from './sms-server'
 import { faDate, faTimeRange } from './jalali'
 import { rejectLabel, reportSmsSection } from './moderation/reasons'
+import { firstNotice } from './sms/once'
 
 /* نام فارسی نوع میز — برای متن پیامک */
 const TABLE_LABEL: Record<string, string> = {
@@ -143,6 +144,9 @@ export async function notifyReportCreated(input: { targetType: string }): Promis
 
 /** رزرو قطعی شد — به کاربر، و خبر رزرو جدید به باشگاه‌دار */
 export async function notifyBookingConfirmed(bookingId: string): Promise<void> {
+  /* دو کالبکِ هم‌زمان هر دو از «پرداخت PAID است؟» رد می‌شوند و
+     `bh_confirm_payment` برای دومی هم رزروِ CONFIRMED برمی‌گرداند (lib/sms/once) */
+  if (!firstNotice(`booking_confirmed:${bookingId}`)) return
   const b = await loadBooking(bookingId)
   if (!b) return
   const club = await clubOf(b.clubId)
@@ -194,6 +198,8 @@ export async function notifyBookingCancelled(
   bookingId: string, refund: number,
   opts: { by: CancelledBy; wasPaid: boolean } = { by: 'user', wasPaid: false },
 ): Promise<void> {
+  /* دو لغوِ هم‌زمان (دوبار زدن): `bh_cancel_booking` برای دومی بی‌خطا برمی‌گردد */
+  if (!firstNotice(`booking_cancelled:${bookingId}`)) return
   const b = await loadBooking(bookingId)
   if (!b) return
   const club = await clubOf(b.clubId)
@@ -222,8 +228,11 @@ export async function notifyBookingCancelled(
     [ownerName, (await tableNameOf(b.tableId)) || 'یک میز', cName, cDate, faTimeRange(b.timeSlots), by])
 }
 
-/** تسویه به حساب باشگاه‌دار واریز شد */
-export async function notifySettlementPaid(clubId: string, amount: number): Promise<void> {
+/** تسویه به حساب باشگاه‌دار واریز شد.
+ *  `settlementId`: دو «تکمیل»ِ هم‌زمانِ همان تسویه یک پیامک (تکمیلِ دوباره‌ی
+ *  تسویه‌ی از قبل تکمیل‌شده را خودِ مسیرِ ادمین پیش از این کنار می‌گذارد). */
+export async function notifySettlementPaid(clubId: string, amount: number, settlementId: string): Promise<void> {
+  if (!firstNotice(`settlement_paid:${settlementId}`)) return
   const club = await clubOf(clubId)
   if (!club?.ownerId) return
   notifyPattern(await phoneOf(club.ownerId), 'settlement_paid', [await nameOf(club.ownerId), faNum(amount)])
@@ -291,10 +300,36 @@ export async function notifyTournamentCancelled(tournamentId: string, userIds?: 
     ids = ((regs ?? []) as { user_id: string | null }[]).map(r => r.user_id).filter((x): x is string => !!x)
   }
 
-  for (const uid of new Set(ids)) {
+  const unique = [...new Set(ids)]
+  if (!unique.length) return
+
+  /* ── «مبلغ پرداختی بازگردانده می‌شود» فقط برای کسی که آنلاین پرداخته ──
+     متنِ ۱۲ به همه می‌رفت؛ برای مسابقه‌ی رایگان یا ثبت‌نامِ حضوری (پولِ نقد
+     دستِ باشگاه است) آن جمله نادرست است. `bh_tournament_cancel` (۱۰۹) فقط
+     ثبت‌نامِ پرداختِ آنلاین را همان لحظه REFUNDED می‌کند؛ بقیه متنِ ۱۲ب
+     (`tournament_cancelled_no_refund`) می‌گیرند.
+
+     دو حالت به متنِ ۱۲ برمی‌گردند، چون بی‌خبر ماندن از لغو (بازیکنی که
+     سرِ مسابقه می‌رود) از یک جمله‌ی اضافه بدتر است: کدِ ۱۲ب هنوز در پنل
+     ثبت نشده، یا خواندنِ «چه کسی پول پس می‌گیرد» شکست خورد. */
+  let refunded: Set<string> | null = null
+  const { data: paid, error } = await sb().from('tournament_registrations')
+    .select('user_id').eq('tournament_id', tournamentId).in('user_id', unique)
+    .eq('payment_status', 'REFUNDED')
+    /* بازپرداختِ همین لغو — نه بازپرداختِ انصرافِ قدیمیِ همان کاربر */
+    .gte('refunded_at', new Date(Date.now() - 15 * 60_000).toISOString())
+  if (!error) {
+    refunded = new Set(((paid ?? []) as { user_id: string | null }[])
+      .map(r => r.user_id).filter((x): x is string => !!x))
+  }
+  const noRefundReady = (await registeredPatterns(['tournament_cancelled_no_refund'])).size > 0
+
+  for (const uid of unique) {
     const phone = await phoneOf(uid)
     if (!phone) continue
-    notifyPattern(phone, 'tournament_cancelled', [await nameOf(uid), title])
+    const key = refunded && !refunded.has(uid) && noRefundReady
+      ? 'tournament_cancelled_no_refund' : 'tournament_cancelled'
+    notifyPattern(phone, key, [await nameOf(uid), title])
   }
 }
 
@@ -375,9 +410,21 @@ export async function notifyOrganizerOfRegistration(registrationId: string): Pro
 
 /** نوبت کسی که در لیست انتظار بود رسید */
 export async function notifyWaitlistPromoted(registrationId: string, needsPayment: boolean): Promise<void> {
+  /* ── مسابقه‌ی رایگان: ثبت‌نام همین حالا قطعی شد ──
+     متنِ ۱۳ می‌گوید «برای قطعی‌شدن، هزینه را پرداخت کنید» و تا امروز برای
+     جای رایگان هم می‌رفت — جمله‌ای غلط، و بازیکن دنبالِ پرداختی می‌گشت که
+     وجود نداشت. رسیدِ ۱۱ («ثبت‌نام شما در … قطعی شد») دقیقاً همین است، و
+     برگزارکننده هم مثلِ هر ثبت‌نامِ قطعیِ دیگر خبر می‌گیرد. جای پولی این
+     دو را بعد از پرداخت، کالبکِ مسابقه می‌فرستد. */
+  if (!needsPayment) {
+    await notifyTournamentRegistered(registrationId)
+    await notifyOrganizerOfRegistration(registrationId)
+    return
+  }
+
   const { data: r } = await sb().from('tournament_registrations')
-    .select('user_id,tournament_id,amount').eq('id', registrationId).maybeSingle()
-  const reg = r as { user_id?: string; tournament_id?: string; amount?: number } | null
+    .select('user_id,tournament_id').eq('id', registrationId).maybeSingle()
+  const reg = r as { user_id?: string; tournament_id?: string } | null
   if (!reg?.user_id) return
 
   const { data: t } = await sb().from('tournaments')
@@ -386,13 +433,5 @@ export async function notifyWaitlistPromoted(registrationId: string, needsPaymen
 
   const phone = await phoneOf(reg.user_id)
   if (!phone) return
-
-  /* پیام پولی حتما باید فوریت را برساند: صندلی نگه داشته شده ولی
-     تا پرداخت‌نشدن قطعی نیست. */
-  const body = needsPayment
-    ? `جا در «${title}» برای شما باز شد.\nبرای قطعی‌شدن، هزینه‌ی ثبت‌نام را از داشبورد پرداخت کنید`
-    : `جا در «${title}» برای شما باز شد و ثبت‌نامتان قطعی شد`
-
-  void body
   notifyPattern(phone, 'waitlist_promoted', [await nameOf(reg.user_id), title])
 }

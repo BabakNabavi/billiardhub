@@ -15,6 +15,10 @@ import { sendCampaign } from '@/lib/sms/club-campaign';
    ارسال بعد از تأیید انجام می‌شود و ردیف گیرنده کلید مرکب دارد، پس
    حتی اگر این مسیر دوباره اجرا شود کسی پیامک تکراری نمی‌گیرد. */
 
+/* کمپینی که یک درخواست برداشته (پرداخت تأیید شد ⟵ در حال ارسال ⟵ فرستاده شد).
+   هیچ نوشتنی در این مسیر آن را به عقب برنمی‌گرداند — PostgREST: `not.in.(…)` */
+const CLAIMED = '(PAID,SENDING,SENT)';
+
 async function handle(req: NextRequest, providerName: string) {
   const url = req.nextUrl;
   /* پی‌پینگ با POST و فرم برمی‌گردد، نه با کوئری */
@@ -43,7 +47,8 @@ async function handle(req: NextRequest, providerName: string) {
 
   if (ret.canceled) {
     await sb().from('club_sms_campaigns')
-      .update({ status: 'CANCELED', updated_at: new Date().toISOString() }).eq('id', c.id);
+      .update({ status: 'CANCELED', updated_at: new Date().toISOString() })
+      .eq('id', c.id).not('status', 'in', CLAIMED);
     return fail('پرداخت توسط شما لغو شد');
   }
 
@@ -55,9 +60,12 @@ async function handle(req: NextRequest, providerName: string) {
     paymentId: c.id, authority: auth, amount: c.total_amount, refId: ret.refId,
   });
   if (!v.ok || !v.paid) {
+    /* شرطِ CLAIMED: پی‌پینگ به استعلامِ دومِ هم‌زمان ۲۰۲ («در حال پردازش»)
+       می‌دهد؛ درخواستِ بازنده نباید کمپینی را که دیگری برداشته و دارد
+       می‌فرستد FAILED کند — وگرنه کالبکِ سوم دوباره برش می‌داشت. */
     await sb().from('club_sms_campaigns')
       .update({ status: 'FAILED', error_note: v.message ?? null, updated_at: new Date().toISOString() })
-      .eq('id', c.id);
+      .eq('id', c.id).not('status', 'in', CLAIMED);
     return fail(v.message || 'پرداخت تأیید نشد');
   }
 
@@ -65,7 +73,7 @@ async function handle(req: NextRequest, providerName: string) {
   if (typeof v.amount === 'number' && v.amount !== c.total_amount) {
     await sb().from('club_sms_campaigns')
       .update({ status: 'FAILED', error_note: 'مبلغ پرداخت با سفارش هم‌خوانی ندارد' })
-      .eq('id', c.id);
+      .eq('id', c.id).not('status', 'in', CLAIMED);
     void audit({
       action: 'CLUB_SMS_AMOUNT_MISMATCH', entityType: 'club_sms_campaign', entityId: c.id,
       newValue: { got: v.amount, want: c.total_amount }, ip: clientIp(req) ?? undefined,
@@ -73,10 +81,23 @@ async function handle(req: NextRequest, providerName: string) {
     return fail('مبلغ پرداخت با سفارش مطابقت ندارد');
   }
 
-  await sb().from('club_sms_campaigns').update({
+  /* ── برداشتنِ کمپین، اتمیک ──
+     بررسیِ «PAID/SENDING/SENT» بالا پیش از استعلامِ درگاه است و دو کالبکِ
+     هم‌زمان (پی‌پینگ POST می‌زند و کاربر رفرش می‌کند) هر دو از آن رد
+     می‌شدند؛ هر دو `sendCampaign` را صدا می‌زدند و چون هیچ‌کدام هنوز ردیفِ
+     گیرنده‌ای ننوشته بود، پیامکِ پولیِ باشگاه به همه‌ی اعضا دو بار می‌رفت.
+     حالا فقط درخواستی که کمپین را از حالتِ «برداشته‌نشده» به PAID برد
+     می‌فرستد؛ دیگری فقط نتیجه را نشان می‌دهد.
+     شرط «هنوز برداشته نشده» است، نه «همان وضعیتی که خواندم»: اگر درخواستِ
+     بازنده‌ی هم‌زمان (۲۰۲ِ پی‌پینگ) یا سفارشِ تازه‌ی مالک در این فاصله FAILED یا
+     CANCELED نوشته باشد، پرداختِ تأییدشده باید همچنان برنده شود و بفرستد.
+     خطای خودِ نوشتن (نه «صفر ردیف») مثلِ قبل به ارسال می‌رسد: پول گرفته شده و
+     پیامکِ نرفته از پیامکِ احتمالاً تکراری بدتر است. */
+  const { data: claimed, error: claimErr } = await sb().from('club_sms_campaigns').update({
     status: 'PAID', payment_id: c.id, provider_ref: v.refId ?? auth,
     updated_at: new Date().toISOString(),
-  }).eq('id', c.id);
+  }).eq('id', c.id).not('status', 'in', CLAIMED).select('id');
+  if (!claimErr && !(claimed as unknown[] | null)?.length) return done(true, `&campaign=${c.id}`);
 
   void audit({
     action: 'CLUB_SMS_PAID', entityType: 'club_sms_campaign', entityId: c.id,

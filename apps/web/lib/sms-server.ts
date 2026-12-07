@@ -113,6 +113,10 @@ export const PATTERNS = [
      مسابقه‌ای که در چند ساعت پر می‌شود این یعنی دیر فهمیدن. */
   'tournament_reg_for_owner',
   'tournament_cancelled',
+  /* ── لغوِ مسابقه برای کسی که آنلاین نپرداخته (آذرِ ۱۴۰۵) ──
+     متنِ بالا «مبلغ پرداختی بازگردانده می‌شود» دارد و برای مسابقه‌ی رایگان
+     یا ثبت‌نامِ حضوری نادرست است. تا کدش ثبت نشده، همان بالایی می‌رود. */
+  'tournament_cancelled_no_refund',
   'waitlist_promoted',
   'report_created',
   /* ── درخواستِ شاگرد برای مربی ──
@@ -156,8 +160,12 @@ let cache: { at: number; map: Record<string, number> } | null = null
 async function bodyIds(): Promise<Record<string, number>> {
   if (cache && Date.now() - cache.at < 60_000) return cache.map
   try {
-    const { data } = await sb().from('app_settings')
+    const { data, error } = await sb().from('app_settings')
       .select('value').eq('key', 'sms_body_ids').maybeSingle()
+    /* `maybeSingle` throw نمی‌کند — خطا در `error` است. بی این، یک خواندنِ
+       ناموفق `{}` را شصت ثانیه کش می‌کرد و همه‌ی پیامک‌های آن دقیقه با
+       «کد متن ثبت نشده» بی‌صدا می‌افتادند. کش نمی‌شود تا بارِ بعد دوباره بخواند. */
+    if (error) return cache?.map ?? {}
     const raw = (data as { value?: unknown } | null)?.value
     const map: Record<string, number> = {}
     if (raw && typeof raw === 'object') {

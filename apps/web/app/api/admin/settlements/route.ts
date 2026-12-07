@@ -84,6 +84,12 @@ export async function POST(req: NextRequest) {
       }, { status: 409 });
     }
 
+    /* `bh_complete_settlement` روی تسویه‌ی از قبل COMPLETED بی‌خطا همان ردیف را
+       برمی‌گرداند؛ بدونِ این، «تکمیل»ِ دوباره (زبانه‌ی کهنه) پیامکِ واریزِ دوم
+       به باشگاه‌دار می‌فرستاد برای پولی که یک‌بار واریز شده. */
+    const before = await provider.getSettlementStatus(String(b.id));
+    const alreadyDone = before?.status === 'COMPLETED';
+
     const r = await provider.completeSettlement(String(b.id), reference);
     if (!r.ok) return NextResponse.json({ message: r.message }, { status: 400 });
     /* ثبت ممیزی همان چیزی است که این عدد را به یک سند تبدیل می‌کند:
@@ -93,7 +99,9 @@ export async function POST(req: NextRequest) {
 
     /* خبر واریز به باشگاه‌دار — بی‌صدا */
     const st = r.settlement as { club_id?: string; amount?: number } | undefined;
-    if (st?.club_id) void notifySettlementPaid(String(st.club_id), Number(st.amount) || 0).catch(() => { /* بی‌صدا */ });
+    if (st?.club_id && !alreadyDone) {
+      void notifySettlementPaid(String(st.club_id), Number(st.amount) || 0, String(b.id)).catch(() => { /* بی‌صدا */ });
+    }
 
     return NextResponse.json(r.settlement);
   }

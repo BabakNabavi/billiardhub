@@ -34,6 +34,7 @@ const SAMPLE: Record<PatternKey, string[]> = {
      ثبت‌نام‌کننده، همان ساختار `booking_for_owner` */
   tournament_reg_for_owner: ['مدیر آزمایشی', 'بازیکن آزمایشی', 'مسابقات نمونه', '۵', '۱۶'],
   tournament_cancelled:     ['کاربر آزمایشی', 'مسابقات نمونه'],
+  tournament_cancelled_no_refund: ['کاربر آزمایشی', 'مسابقات نمونه'],
   waitlist_promoted:        ['کاربر آزمایشی', 'مسابقات نمونه'],
   /* یک متغیر: یکی از شش «بخش»ِ REPORT_SMS_SECTIONS (lib/moderation/reasons) */
   report_created:           ['باشگاه‌ها'],

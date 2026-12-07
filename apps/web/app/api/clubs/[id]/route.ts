@@ -212,11 +212,17 @@ export async function PUT(
      فرق دارد و اثرهای جانبی فقط مال اولی‌اند. */
   let prevStatus = '';
   if (decision) {
-    try {
-      const { data: prev } = await getSupabaseServer()
-        .from('clubs').select('"verificationStatus"').eq('id', id).maybeSingle();
-      prevStatus = String((prev as { verificationStatus?: string } | null)?.verificationStatus ?? '');
-    } catch { prevStatus = ''; }
+    /* خواندنِ ناموفق نباید «منتشرنشده» تفسیر شود: «برداشتنِ تیک» روی باشگاهِ
+       منتشرشده آن‌وقت انتشارِ تازه حساب می‌شد — پیامکِ «تأیید شد»، و
+       `isActive = true` روی باشگاهی که ادمین غیرفعالش کرده بود. */
+    const { data: prev, error: prevErr } = await getSupabaseServer()
+      .from('clubs').select('"verificationStatus"').eq('id', id).maybeSingle();
+    if (prevErr) {
+      console.error('[clubs/:id] prev status:', prevErr.message);
+      return NextResponse.json(
+        { message: 'وضعیت فعلی باشگاه خوانده نشد؛ دوباره تلاش کنید' }, { status: 503, headers: CORS });
+    }
+    prevStatus = String((prev as { verificationStatus?: string } | null)?.verificationStatus ?? '');
   }
   const wasPublished = prevStatus === 'verified' || prevStatus === 'approved';
 
@@ -381,14 +387,20 @@ export async function PUT(
      «باشگاه شما تأیید شد» فقط یک‌بار معنا دارد. بدون این شرط، هر
      اعطای تیک به باشگاهی که ماه‌ها پیش منتشر شده بود دوباره همان
      پیامک را می‌فرستاد. */
-  if (decision === 'verified' && !wasPublished) {
+  /* ── «تأیید بدون تیک آبی» هم انتشار است ──
+     تا آذرِ ۱۴۰۵ فقط `verified` پیامک و ممیزی داشت؛ باشگاهی که با `approved`
+     منتشر می‌شد بی‌خبر می‌ماند و ردی هم از تصمیم نبود. متنِ ۹ («تأیید شد و
+     از این پس در سایت نمایش داده می‌شود») درباره‌ی تیک چیزی نمی‌گوید و برای
+     هر دو درست است. */
+  const publishes = decision === 'verified' || decision === 'approved';
+  if (publishes && !wasPublished) {
     void notifyClubApproved(id).catch(() => { /* بی‌صدا */ });
     void audit({
       actorId: userId, actorRole: 'admin', action: 'CLUB_APPROVED',
-      entityType: 'club', entityId: id, ip: clientIp(req) ?? undefined,
+      entityType: 'club', entityId: id, newValue: { badge: decision === 'verified' },
+      ip: clientIp(req) ?? undefined,
     });
-  } else if (wasPublished && (decision === 'verified' || decision === 'approved')
-             && decision !== prevStatus) {
+  } else if (wasPublished && publishes && decision !== prevStatus) {
     /* فقط تیک عوض شد — نه انتشار، نه پیامک. ولی همچنان یک تصمیم
        ادمین است و باید ردش بماند. */
     void audit({
@@ -397,7 +409,11 @@ export async function PUT(
       newValue: { from: prevStatus, to: decision }, ip: clientIp(req) ?? undefined,
     });
   } else if (decision === 'rejected') {
-    void notifyClubRejected(id, String(body.rejectionReason ?? '')).catch(() => { /* بی‌صدا */ });
+    /* ردِ دوباره‌ی باشگاهی که همین حالا ردشده است (زبانه‌ی کهنه، فراخوانِ
+       دوباره) ممیزی می‌شود ولی پیامکِ دوم نمی‌فرستد */
+    if (prevStatus !== 'rejected') {
+      void notifyClubRejected(id, String(body.rejectionReason ?? '')).catch(() => { /* بی‌صدا */ });
+    }
     void audit({
       actorId: userId, actorRole: 'admin', action: 'CLUB_REJECTED',
       entityType: 'club', entityId: id,

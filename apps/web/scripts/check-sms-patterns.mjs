@@ -1,5 +1,6 @@
 import fs from 'fs'
 import path from 'path'
+import { fileURLToPath } from 'url'
 
 /* قواعدِ ملی‌پیامک را روی هر متنِ `docs/sms-patterns.md` می‌سنجد.
    از ریشه‌ی پروژه:  node apps/web/scripts/check-sms-patterns.mjs
@@ -17,7 +18,13 @@ const APPROVED_EXEMPT = new Set([
   'booking_confirmed', 'booking_for_owner', 'role_approved',
   'tournament_registered', 'login_otp',
 ])
-const doc = fs.readFileSync(path.join(process.cwd(), 'docs/sms-patterns.md'), 'utf8')
+/* CRLF ⇒ LF: روی ویندوز git سند را با CRLF بیرون می‌آورد و همه‌ی regexهای
+   پایین با `\n` نوشته شده‌اند — بی این، اسکریپت «۰ الگو بررسی شد» می‌گفت و
+   سبز برمی‌گشت، یعنی هیچ‌چیز را نمی‌سنجید. */
+/* مسیر از جای خودِ اسکریپت، نه `cwd` — از ریشه یا از apps/web، هر دو کار کند */
+const DOC_PATH = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../../docs/sms-patterns.md')
+const doc = fs.readFileSync(DOC_PATH, 'utf8')
+  .replace(/\r\n/g, '\n')
 
 /* فقط بلوک‌هایی که یک الگوی واقعی‌اند: زیرشان خطِ `key` — args دارد.
 
@@ -104,5 +111,7 @@ for (const b of blocks) {
 }
 
 console.log(`\n${total} الگو بررسی شد — ${bad} مشکل‌دار`)
+/* هیچ الگویی پیدا نشد ⇒ خواندنِ سند خراب است، نه این‌که همه سالم‌اند */
+if (total === 0) { console.log('⛔ هیچ الگویی در سند پیدا نشد'); process.exit(1) }
 if (filtered) console.log(`${filtered} مورد واژه‌ی فیلترشده`)
 process.exit(bad || filtered ? 1 : 0)
