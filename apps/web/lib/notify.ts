@@ -6,7 +6,7 @@
 import { sb } from './finance/db'
 import { notifyPattern, faNum } from './sms-server'
 import { faDate, faTimeRange } from './jalali'
-import { rejectLabel } from './moderation/reasons'
+import { rejectLabel, reportSmsSection } from './moderation/reasons'
 
 /* نام فارسی نوع میز — برای متن پیامک */
 const TABLE_LABEL: Record<string, string> = {
@@ -119,28 +119,25 @@ export async function notifyRoleRejected(
 
    شماره از تنظیمات `report_alert_phone` خوانده می‌شود، نه از کد:
    شماره‌ی ادمین عوض می‌شود و نباید دیپلوی بخواهد. خالی بودنش یعنی
-   «پیامک نفرست» و هیچ خطایی نمی‌دهد. */
-export async function notifyReportCreated(input: {
-  targetType: string
-  targetTitle: string | null
-  reasonLabel: string
-}): Promise<void> {
+   «پیامک نفرست» و هیچ خطایی نمی‌دهد.
+
+   ── فقط «بخش»، نه عنوان و دلیل (آذرِ ۱۴۰۵) ──
+   ملی‌پیامک دو بار رد کرد: «تخلف» در متن فیلتر است، و «متغیر دلیل مجاز
+   نیست». عنوانِ آزاد هم همان ریسک را داشت (از بدنه‌ی درخواست می‌آید و فیلترِ
+   واژه روی مقدارِ متغیر هم هست). پیامک فقط هشدار است؛ عنوان، دلیل و توضیح
+   در پنلِ گزارش‌هاست. متغیرِ تنها یکی از شش مقدارِ ثابتِ `reportSmsSection`
+   است — docs/sms-patterns.md بخشِ ۱۴. */
+export async function notifyReportCreated(input: { targetType: string }): Promise<void> {
   try {
+    const section = reportSmsSection(input.targetType)
+    if (!section) return
     const { data } = await sb().from('app_settings')
       .select('value').eq('key', 'report_alert_phone').maybeSingle()
     const raw = (data as { value?: unknown } | null)?.value
     const phone = typeof raw === 'string' ? raw.trim() : ''
     if (!phone) return
 
-    const KIND: Record<string, string> = {
-      product: 'آگهی', club: 'باشگاه', user: 'کاربر', media: 'ویدیو', ad: 'تبلیغ', coach: 'مربی',
-    }
-    /* ⚠️ عنوان از بدنه‌ی درخواست می‌آید و فیلترِ واژه‌ی اپراتور روی *مقدارِ*
-       متغیر هم اعمال می‌شود: عنوانی با «کلاهبرداری»/«خلاف»/«تخلف» کلِ هشدار را
-       بی‌صدا رد می‌کرد (docs/sms-patterns.md، فیلترِ واژه) */
-    const title = input.targetTitle?.slice(0, 40).replace(/کلاهبرداری|تخلف|خلاف/g, '…')
-    const what = `${KIND[input.targetType] ?? 'محتوا'}${title ? ` «${title}»` : ''}`
-    notifyPattern(phone, 'report_created', [what, input.reasonLabel])
+    notifyPattern(phone, 'report_created', [section])
   } catch { /* اطلاع‌رسانی هرگز نباید ثبت گزارش را بشکند */ }
 }
 

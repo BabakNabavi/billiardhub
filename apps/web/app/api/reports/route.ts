@@ -11,7 +11,7 @@ import { notifyReportCreated } from '@/lib/notify';
    می‌بیند که سرور نمی‌شناسد. `export` برای سازگاری واردکننده‌های
    قبلی می‌ماند. */
 export { REPORT_REASONS } from '@/lib/moderation/reasons';
-import { reportLabel, reportReasonOfOtherList, reportReasonsFor } from '@/lib/moderation/reasons';
+import { reportReasonOfOtherList, reportReasonsFor } from '@/lib/moderation/reasons';
 
 /* «coach» آذرِ ۱۴۰۵: کلاس‌های مربی گاهی شاگردِ نوجوان دارند و پروفایلِ مربی تا امروز
    هیچ راهِ گزارشی نداشت. ستونِ target_type متن است و CHECK ندارد (مهاجرتِ ۰۰۳). */
@@ -75,13 +75,9 @@ export async function POST(req: NextRequest) {
   /* ادمین بی‌درنگ خبردار می‌شود. `await` عمدی است: روی سرورلس
      Vercel کار رهاشده بعد از پاسخ ممکن است هرگز اجرا نشود، و خود
      تابع هر خطایی را می‌بلعد پس تأخیرش ناچیز و بی‌خطر است. */
-  await notifyReportCreated({
-    targetType,
-    targetTitle: String(body?.targetTitle || '').slice(0, 300) || null,
-    /* فقط برچسبِ اعلام‌شده به ملی‌پیامک؛ دلیلِ تازه‌ی مربی ⇒ نزدیک‌ترینِ اعلام‌شده (پیامک رد نشود).
-       برچسبِ کامل در `reason_label`ِ همین ردیف و پنلِ گزارش‌هاست. */
-    reasonLabel: reportLabel(reason.code),
-  });
+  /* پیامک فقط بخش را می‌گوید (ملی‌پیامک متغیرِ دلیل را نپذیرفت — lib/notify)؛
+     عنوان و دلیلِ کامل در `reason_label`ِ همین ردیف و پنلِ گزارش‌هاست. */
+  await notifyReportCreated({ targetType });
 
   return NextResponse.json({ ok: true, message: 'گزارش شما ثبت شد و بررسی خواهد شد' }, { status: 201 });
 }

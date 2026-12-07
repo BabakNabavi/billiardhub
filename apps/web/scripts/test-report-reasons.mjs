@@ -79,42 +79,47 @@ check('کدِ مشترک همان برچسبِ اعلام‌شده را دارد
   }
 })
 
-check('پیامک فقط مقدارِ اعلام‌شده می‌گیرد — دلیلِ تازه‌ی مربی ⇒ نزدیک‌ترینِ اعلام‌شده', () => {
-  for (const r of [...COACH, ...CLUB, ...M.REPORT_REASONS]) {
-    const sms = M.reportLabel(r.code)
-    assert.ok([...DECLARED.values()].includes(sms), `مقدارِ اعلام‌نشده در پیامک: ${sms}`)
+check('پیامکِ هشدار فقط «بخش» را می‌برد — شش مقدارِ ثابت، نوعِ ناشناخته ⇒ بی‌پیامک', () => {
+  const S = M.REPORT_SMS_SECTIONS
+  assert.deepEqual(Object.keys(S).sort(), ['ad', 'club', 'coach', 'media', 'product', 'user'])
+  for (const t of Object.keys(S)) assert.equal(M.reportSmsSection(t), S[t])
+  /* نوع از بدنه‌ی درخواست می‌آید — نامِ prototype مقدار ندهد */
+  for (const t of ['', 'toString', '__proto__', 'constructor', 'hasOwnProperty', 'nonsense']) {
+    assert.equal(M.reportSmsSection(t), null, `نوعِ «${t}»`)
   }
-  /* فوری‌ترین دلیل در پیامک با «موارد دیگر» یکی نشود */
-  assert.equal(M.reportLabel('coach_conduct'), DECLARED.get('abuse'))
-  assert.equal(M.reportLabel('coach_noshow'), 'موارد دیگر')
-  assert.equal(M.reportLabel('club_staff'), DECLARED.get('abuse'))
-  assert.equal(M.reportLabel('club_booking'), 'موارد دیگر')
-  /* فهرستِ آگهی همان پیامکِ قبلی را می‌فرستد */
-  for (const r of M.REPORT_REASONS) assert.equal(M.reportLabel(r.code), r.label)
+  for (const v of Object.values(S)) {
+    for (const w of FILTERED) assert.ok(!v.includes(w), `واژه‌ی فیلترشده در بخش: ${v}`)
+  }
+  /* هر نوعی که سرور می‌پذیرد بخش دارد — وگرنه گزارشش بی‌صدا پیامک نمی‌گیرد */
+  const targets = /const TARGETS = new Set\(\[([^\]]*)\]\)/.exec(read('app/api/reports/route.ts'))?.[1] ?? ''
+  for (const t of targets.match(/'([a-z]+)'/g)?.map(x => x.slice(1, -1)) ?? []) {
+    assert.ok(M.reportSmsSection(t), `نوعِ «${t}» بخشِ پیامک ندارد`)
+  }
 })
 
-check('دلیل‌های تازه‌ی مربی و باشگاه در سندِ تیکتِ ملی‌پیامک هستند', () => {
-  const doc = readFileSync(join(ROOT, '../../docs/sms-patterns.md'), 'utf8')
-  for (const r of [...COACH, ...CLUB]) if (!DECLARED.has(r.code)) assert.ok(doc.includes(r.label), `در docs/sms-patterns.md نیست: ${r.label}`)
-})
-
-check('متنِ تازه‌ی report_created: بی «تخلف» و فهرستِ کاملِ متغیرِ ۱ هر برچسب را دارد', () => {
+check('متنِ report_created در سند: یک متغیر، بی واژه‌ی فیلترشده، فهرستِ بخش همان کد', () => {
   /* autocrlf=true: سند ممکن است با CRLF روی دیسک باشد */
   const doc = readFileSync(join(ROOT, '../../docs/sms-patterns.md'), 'utf8').replace(/\r\n/g, '\n')
   const sec = doc.slice(doc.indexOf('## ۱۴)'), doc.indexOf('## ۱۵)'))
   const body = /```\n([\s\S]*?)```/.exec(sec)?.[1] ?? ''
-  assert.ok(body.includes('{0}') && body.includes('{1}'), 'متنِ بخشِ ۱۴ پیدا نشد')
+  assert.ok(body.includes('{0}'), 'متنِ بخشِ ۱۴ پیدا نشد')
+  assert.ok(!body.includes('{1}'), 'متغیرِ دوم (دلیل) را ملی‌پیامک نپذیرفت')
+  assert.ok(!/دلیل/.test(body), '«متغیر دلیل مجاز نیست»')
   for (const w of FILTERED) assert.ok(!body.includes(w), `واژه‌ی فیلترشده در متنِ پیامک: ${w}`)
-  const full = doc.slice(doc.indexOf('### دلیلِ گزارش — فهرستِ کامل'))
-  const list = (/```\n([\s\S]*?)```/.exec(full)?.[1] ?? '').trim().split('\n')
-  const all = [...new Set([...M.REPORT_REASONS, ...COACH, ...CLUB].map(r => r.label))]
-  assert.deepEqual([...list].sort(), [...all].sort(), 'فهرستِ کامل با برچسب‌های کد یکی نیست')
+  const part = doc.slice(doc.indexOf('### بخش — `report_created`'))
+  const list = (/```\n([\s\S]*?)```/.exec(part)?.[1] ?? '').trim().split('\n')
+  assert.deepEqual([...list].sort(), Object.values(M.REPORT_SMS_SECTIONS).sort(), 'فهرستِ بخش در سند با کد یکی نیست')
+  /* نمونه‌ی دکمه‌ی آزمایشِ پنل هم یکی از همین‌ها باشد */
+  const sample = /report_created:\s*\[([^\]]*)\]/.exec(read('app/api/admin/sms/test/route.ts'))?.[1] ?? ''
+  const args = sample.match(/'([^']*)'/g)?.map(x => x.slice(1, -1)) ?? []
+  assert.equal(args.length, 1, 'نمونه‌ی آزمایش یک متغیر دارد')
+  assert.ok(Object.values(M.REPORT_SMS_SECTIONS).includes(args[0]), `نمونه‌ی آزمایش در فهرست نیست: ${args[0]}`)
 })
 
 check('سرور و دکمه از همان فهرستِ نوع می‌خوانند', () => {
   const route = read('app/api/reports/route.ts')
   assert.ok(route.includes('reportReasonsFor(targetType).find('), 'سرور دلیل را با فهرستِ همان نوع می‌سنجد')
-  assert.ok(route.includes('reasonLabel: reportLabel(reason.code)'), 'پیامک برچسبِ امن می‌گیرد')
+  assert.ok(route.includes('notifyReportCreated({ targetType })'), 'پیامک فقط نوع را می‌گیرد، نه عنوان و دلیل')
   assert.ok(read('components/ReportButton.tsx').includes('reportReasonsFor(targetType)'), 'دکمه فهرستِ نوع را نشان می‌دهد')
   assert.ok(read('app/clubs/[id]/ClubProfileClient.tsx').includes('targetType="club"'), 'صفحه‌ی باشگاه دکمه‌ی گزارش با نوعِ club دارد')
 })
