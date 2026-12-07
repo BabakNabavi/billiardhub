@@ -36,6 +36,7 @@ import type { CoachClub } from '@/lib/coach/clubs'
 import type { CoachStory } from '@/lib/coach/stories'
 import { useCoachStory } from '@/components/coach/useCoachStory'
 import { CoachClubsSection } from '@/components/coach/CoachClubsSection'
+import { CoachOfferingsSection } from '@/components/coach/CoachOfferingsSection'
 import FavoriteButton from '@/components/FavoriteButton'
 import ReportButton from '@/components/ReportButton'
 import { useCoachViewBeacon } from '@/components/coach/useCoachViewBeacon'
@@ -113,6 +114,8 @@ export function CoachProfileClient({ initial, clubs = [], stories = [] }: { init
   /* پرچم قطعی سرور — مقایسه‌ی مرورگر فقط فالبک است */
   const [mine, setMine] = useState<boolean | undefined>(undefined)
   const [sessionPrice, setSessionPrice] = useState(() => Number(initial?.sessionPrice ?? 0))
+  /* مدتِ کلاسِ خصوصی — ردیفِ اولِ «کلاس‌ها و هزینه‌ها» (فازِ ۲-۱)؛ همان ستونِ ردیف */
+  const [sessionMin, setSessionMin] = useState(() => Number(initial?.sessionMin ?? 60))
   /* امتیاز ستونِ خودِ ردیف است (مهاجرتِ ۰۸۹)، نه jsonb — کارتِ فهرست هم همین را نشان می‌دهد */
   const [rating, setRating] = useState(() => ({ avg: Number(initial?.ratingAvg ?? 0) || 0, count: Number(initial?.ratingCount ?? 0) || 0 }))
   /* پروفایلِ نمایشی صاحبی ندارد که درخواستِ کلاس بگیرد ⟵ دکمه‌ها پنهان */
@@ -150,6 +153,7 @@ export function CoachProfileClient({ initial, clubs = [], stories = [] }: { init
           /* مبلغ جلسه ستون خود ردیف است (مهاجرت ۰۹۱)، نه داخل jsonb —
              پس از پاسخ سرور خوانده می‌شود. */
           setSessionPrice(Number(r.profile.sessionPrice ?? 0))
+          setSessionMin(Number(r.profile.sessionMin ?? 60))
           setRating({ avg: Number(r.profile.ratingAvg ?? 0) || 0, count: Number(r.profile.ratingCount ?? 0) || 0 })
           setIsDemo(r.profile.isDemo === true)
         }
@@ -520,6 +524,14 @@ export function CoachProfileClient({ initial, clubs = [], stories = [] }: { init
                   phone={coach.phone} whatsapp={coach.whatsapp}
                   instagram={coach.instagram} telegram={coach.telegram} />
               </section>
+
+              {/* انواعِ کلاس و بسته‌ها (فازِ ۲-۱) — بی‌نوعِ دیگر و بی‌بسته چیزی رندر نمی‌شود. پروفایلِ
+                  نمایشی مبلغ نشان نمی‌دهد (همان آمارِ بالای صفحه) */}
+              {!isDemo && (
+                <CoachOfferingsSection offerings={localP?.offerings} packages={localP?.packages}
+                  singlePrice={sessionPrice} singleMin={sessionMin}
+                  requestHref={edit.isOwner ? null : `/coaches/${encodeURIComponent(coach.id)}/request`} />
+              )}
 
               {/* ── نوارِ رزرو — برای مالکِ پروفایل معنی ندارد ── */}
               {!edit.isOwner && !isDemo && (

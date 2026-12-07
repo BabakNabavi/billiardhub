@@ -109,7 +109,7 @@ check('نظر دادن: تماسِ ثبت‌شده‌ی مربی پس از یک 
 check('صفحه‌ی مربی فرمِ زمان‌دار ندارد و به صفحه‌ی درخواست می‌رود', () => {
   const page = read('app/coaches/[id]/CoachProfileClient.tsx')
   assert.ok(!page.includes('SessionRequest'))
-  assert.equal((page.match(/\/request`/g) ?? []).length, 2, 'دکمه‌ی هیرو و نوارِ درخواست')
+  assert.equal((page.match(/\/request`/g) ?? []).length, 3, 'دکمه‌ی هیرو، نوارِ درخواست و «کلاس‌ها و هزینه‌ها» (فازِ ۲-۱)')
   assert.ok(read('app/coaches/[id]/request/page.tsx').includes('index: false'), 'صفحه‌ی فرم noindex')
 })
 

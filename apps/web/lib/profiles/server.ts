@@ -13,6 +13,7 @@ import { getSupabaseServer } from '../supabase-server'
 import { cache } from 'react'
 import { autoSlug, AUTO_SLUG_PREFIX } from '../slug'
 import { coachCredentialChanged, formatValidUntil, parseValidUntil } from '../coach/credential'
+import { cleanOfferings, cleanPackages } from '../coach/offerings'
 
 export type ProfileKind = 'seller' | 'manufacturer' | 'coach' | 'referee' | 'technician' | 'player'
 export const PROFILE_KINDS: ProfileKind[] = ['seller', 'manufacturer', 'coach', 'referee', 'technician', 'player']
@@ -251,6 +252,9 @@ export function sanitizeProfileData(kind: ProfileKind, clean: Record<string, unk
     if (p) clean.credentialValidUntil = formatValidUntil(p.y, p.m)
     else delete clean.credentialValidUntil
   }
+  /* انواعِ کلاس و بسته‌ها (فازِ ۲-۱) — شکلِ سخت‌گیرانه؛ عضوِ خراب حذف می‌شود (lib/coach/offerings) */
+  if (kind === 'coach' && 'offerings' in clean) clean.offerings = cleanOfferings(clean.offerings)
+  if (kind === 'coach' && 'packages' in clean) clean.packages = cleanPackages(clean.packages)
   /* ⚠️ فقط مربی و داور: «آلبوم» در پروفایل بازیکن و خدمات فنی یک
      آرایه از *شیء* است (`{id, title, photos[]}`) و `cleanAlbums` —
      که هر عضو غیررشته را می‌اندازد — همه‌ی آلبوم‌ها و عکس‌هایشان را

@@ -22,12 +22,18 @@ import { toFaDigits } from '../../lib/jalali'
 import {
   REQUEST_KINDS, REQUEST_LEVELS, REQUEST_DAYS, REQUEST_HOUR_MIN, REQUEST_HOUR_MAX, REQUEST_MESSAGE_MAX, scheduleText,
 } from '../../lib/coach/request-options'
+import { offerPrefill } from '../../lib/coach/offerings'
 import { RequestSkeleton, GuestState, SelfState, ErrorState, UnavailableState, OpenState, SentState } from './CoachRequestStates'
 
 type View =
-  | { v: 'loading' } | { v: 'guest' } | { v: 'self' } | { v: 'error' } | { v: 'unavailable' } | { v: 'sent' }
+  | { v: 'loading' } | { v: 'guest'; next?: string } | { v: 'self' } | { v: 'error' } | { v: 'unavailable' } | { v: 'sent' }
   | { v: 'open'; id: string; title: string; status: string; createdAt: string }
   | { v: 'form'; phone: string }
+
+/* «کلاس خصوصی» در فرم «کلاس» است: از «کلاس‌ها و هزینه‌ها»ی پروفایل کلینیکِ گروهی و بسته هم
+   همین نوع را می‌گیرند (API فقط class|consult دارد). برچسبِ پیامک (kindLabel) دست نمی‌خورد —
+   الگوهای ملی‌پیامک ثبت‌شده‌اند؛ نوعِ دقیق در آغازِ پیام می‌آید (offerPrefill). */
+const FORM_KINDS = REQUEST_KINDS.map(k => (k.key === 'class' ? { ...k, label: 'کلاس' } : k))
 
 interface StatusReply { self?: boolean; phone?: string; open?: { id: string; title: string; status: string; createdAt: string } | null }
 
@@ -53,7 +59,12 @@ export function CoachRequestForm({ coachSlug, coachName, disciplines }: {
   const load = useCallback(async () => {
     try {
       const r = await apiFetch(`/api/coach/requests?coach=${encodeURIComponent(coachSlug)}`, { cache: 'no-store' })
-      if (r.status === 401) { setView({ v: 'guest' }); return }
+      if (r.status === 401) {
+        /* مهمان پس از ورود به همین فرم برمی‌گردد — `?offer=` معتبر همراهش بماند */
+        const offer = new URLSearchParams(window.location.search).get('offer')
+        setView({ v: 'guest', next: offer && offerPrefill(offer) ? `?offer=${encodeURIComponent(offer)}` : '' })
+        return
+      }
       /* ۴۰۴ خطای شبکه نیست: مربی نمایشی است، یا پس از رندرِ صفحه از تأیید افتاده یا
          مسدود شده — «تلاش دوباره» هیچ‌وقت درست نمی‌شد */
       if (r.status === 404) { setView({ v: 'unavailable' }); return }
@@ -61,7 +72,17 @@ export function CoachRequestForm({ coachSlug, coachName, disciplines }: {
       const j = await r.json() as StatusReply
       if (j.self) setView({ v: 'self' })
       else if (j.open) setView({ v: 'open', ...j.open })
-      else setView({ v: 'form', phone: j.phone ?? '' })
+      else {
+        /* از «کلاس‌ها و هزینه‌ها»ی پروفایل (`?offer=`، فازِ ۲-۱): نوع و آغازِ پیام پیش‌پر —
+           فقط اگر خالی‌اند، تا «تلاش دوباره» نوشته‌ی کاربر را پاک نکند. خواندنِ نشانی در همین
+           کال‌بک است، نه در رندر: صفحه از کش می‌آید و رندرِ سرور نشانی را نمی‌داند */
+        const pre = offerPrefill(new URLSearchParams(window.location.search).get('offer'))
+        if (pre) {
+          setKind(k => (k.length ? k : [pre.kind]))
+          setMessage(m => m || pre.message)
+        }
+        setView({ v: 'form', phone: j.phone ?? '' })
+      }
     } catch (e) {
       console.error('[coach-request] status', e)
       setView({ v: 'error' })
@@ -101,7 +122,7 @@ export function CoachRequestForm({ coachSlug, coachName, disciplines }: {
   }
 
   if (view.v === 'loading') return <RequestSkeleton />
-  if (view.v === 'guest') return <GuestState next={self} />
+  if (view.v === 'guest') return <GuestState next={`${self}${view.next ?? ''}`} />
   if (view.v === 'self') return <SelfState />
   if (view.v === 'error') return <ErrorState onRetry={() => { setView({ v: 'loading' }); void load() }} />
   if (view.v === 'unavailable') return <UnavailableState back={`/coaches/${coachSlug}`} />
@@ -124,7 +145,7 @@ export function CoachRequestForm({ coachSlug, coachName, disciplines }: {
   const pick = (list: readonly { key: string; label: string }[], keys: readonly string[]) =>
     keys.map(k => list.find(x => x.key === k)?.label).filter((x): x is string => !!x)
   const summary = [
-    ...pick(REQUEST_KINDS, kind).map(l => ({ k: `kind-${l}`, l })),
+    ...pick(FORM_KINDS, kind).map(l => ({ k: `kind-${l}`, l })),
     ...pick(disciplines, discipline).map(l => ({ k: `disc-${l}`, l })),
     ...pick(REQUEST_LEVELS, level).map(l => ({ k: `level-${l}`, l })),
   ]
@@ -143,7 +164,7 @@ export function CoachRequestForm({ coachSlug, coachName, disciplines }: {
         <i style={{ ['--p' as string]: done / required }} />
       </div>
 
-      <ChoiceChips step={1} legend="نوع درخواست" name="kind" options={REQUEST_KINDS} value={kind} onChange={setKind} disabled={busy} />
+      <ChoiceChips step={1} legend="نوع درخواست" name="kind" options={FORM_KINDS} value={kind} onChange={setKind} disabled={busy} />
       {needDiscipline && (
         <ChoiceChips step={2} legend="رشته" name="discipline" options={disciplines} value={discipline} onChange={setDiscipline} disabled={busy} />
       )}

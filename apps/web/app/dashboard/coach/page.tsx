@@ -25,6 +25,9 @@ import { CoachStatsCard } from '../../../components/coach/CoachStatsCard'
 import { CoachShareKit } from '../../../components/coach/CoachShareKit'
 import { CoachCardFields, CoachCardReminder } from '../../../components/coach/CoachCardFields'
 import { CoachCompletenessCard } from '../../../components/coach/CoachCompletenessCard'
+import { CoachOfferingsEditor } from '../../../components/coach/CoachOfferingsEditor'
+import { CoachPackagesEditor } from '../../../components/coach/CoachPackagesEditor'
+import { cleanOfferings, cleanPackages, offeringsProblems, type CoachOffering, type CoachPackage } from '../../../lib/coach/offerings'
 import { parseValidUntil } from '../../../lib/coach/credential'
 import { priceShort } from '../../../lib/coach/list-card'
 import { REQUEST_LEVELS } from '../../../lib/coach/request-options'
@@ -105,6 +108,8 @@ const emptyForm = {
   gender: '' as '' | 'male' | 'female', teachesWomen: false, studentLevels: [] as string[], coachingSince: '',
   /* «معتبر تا»ِ کارتِ مربیگری، `YYYY/MM` شمسی (lib/coach/credential) */
   credentialValidUntil: '',
+  /* انواعِ دیگرِ کلاس و بسته‌ها (فازِ ۲-۱) — هنگامِ پرشدن پاک‌سازی می‌شوند، در ویرایش خام می‌مانند */
+  offerings: [] as CoachOffering[], packages: [] as CoachPackage[],
   grades: [] as CoachGrade[], gallery: [] as CoachMedia[], videos: [] as CoachVideo[],
   /* نام آلبوم‌ها. ⚠️ بدون این، پرکردن فرم از نسخه‌ی محلی آلبوم‌های
      خالی را می‌انداخت و ذخیره‌ی بعدی پاکشان می‌کرد. */
@@ -226,6 +231,7 @@ function CoachDashboardInner() {
         gender: mine.gender ?? '', teachesWomen: mine.teachesWomen === true,
         studentLevels: mine.studentLevels ?? [], coachingSince: mine.coachingSince ?? '',
         credentialValidUntil: mine.credentialValidUntil ?? '',
+        offerings: cleanOfferings(mine.offerings), packages: cleanPackages(mine.packages),
       })
     } else if (user) {
       setForm(f => ({ ...f, firstNameFa: user.firstName || '', lastNameFa: user.lastName || '', city: user.city || '', province: provinceOfCity(user.city || ''), phone: user.phone || '' }))
@@ -266,6 +272,8 @@ function CoachDashboardInner() {
       setForm(f => ({
         ...f,
         ...safeRemote(remote.data),
+        /* safeRemote هر آرایه‌ای را می‌پذیرد؛ ویرایشگر شکلِ درست می‌خواهد */
+        offerings: cleanOfferings(remote.data?.offerings), packages: cleanPackages(remote.data?.packages),
         ...(user?.firstName ? { firstNameFa: user.firstName } : {}),
         ...(user?.lastName ? { lastNameFa: user.lastName } : {}),
         slug: remote.slug,
@@ -489,6 +497,13 @@ function safeRemote(raw: unknown): Partial<FormState> {
     /* ماه یا سالِ تنها ذخیره نمی‌شود (سرور هم شکلِ ناقص را می‌اندازد) — بی‌صدا گم نشود */
     if (form.credentialValidUntil && !parseValidUntil(form.credentialValidUntil)) {
       setAlert({ title: 'تاریخ اعتبار کارت ناقص است', lines: ['ماه و سال پایان اعتبار کارت را هر دو انتخاب کنید، یا «پاک کردن تاریخ» را بزنید'] })
+      return
+    }
+    /* پاک‌سازِ سرور ردیفِ نامعتبر را بی‌صدا می‌اندازد — پیش از ذخیره گفته شود */
+    const offerIssues = offeringsProblems(form.offerings, form.packages)
+    if (offerIssues.length) {
+      setAlert({ title: 'انواع کلاس یا بسته‌ها کامل نیست', lines: offerIssues })
+      document.getElementById('coach-classes')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       return
     }
     if (!validate()) { window.scrollTo({ top: 0, behavior: 'smooth' }); return }
@@ -800,6 +815,11 @@ function safeRemote(raw: unknown): Partial<FormState> {
               اگر مبلغ را وارد کنید روی پروفایل و کارت شما نمایش داده می‌شود؛ خالی بگذارید تا «توافقی» نوشته شود.
               پرداخت مستقیم بین شما و شاگرد است
             </p>
+
+            <div className="mt-6 flex flex-col gap-6">
+              <CoachOfferingsEditor value={form.offerings} onChange={v => set('offerings', v)} />
+              <CoachPackagesEditor value={form.packages} onChange={v => set('packages', v)} singlePrice={Number(sessionPrice) || 0} />
+            </div>
 
             <div className="mt-6 flex flex-col gap-4">
               <PillChoice legend="سطح شاگردانی که می‌پذیرید" hint="چند انتخابی" multiple

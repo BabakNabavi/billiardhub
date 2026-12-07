@@ -5,6 +5,7 @@
    ───────────────────────────────────────────────────────────── */
 import { provinceOfCity } from './iran-geo'
 import type { CoachGrade } from './coach/meta'
+import type { CoachOffering, CoachPackage } from './coach/offerings'
 
 /* ثابت‌ها و توابعِ خالص در lib/coach/meta‌اند (بی لودرِ استان/شهر)؛ این‌جا فقط
    دوباره صادر می‌شوند تا واردکننده‌های قدیمی دست نخورند. */
@@ -39,6 +40,9 @@ export interface CoachProfile {
   coachingSince?: string                // سالِ شمسیِ شروعِ مربیگری
   /** «معتبر تا»ِ کارتِ مربیگری، شمسی `YYYY/MM` — عمومی فقط پس از تأییدِ مدرک (lib/coach/credential) */
   credentialValidUntil?: string
+  /** انواعِ دیگرِ کلاس و بسته‌ها، فقط نمایش (lib/coach/offerings) — جلسه‌ی خصوصی همان ستون‌های مبلغ و مدت است */
+  offerings?: CoachOffering[]
+  packages?: CoachPackage[]
   shortBio: string
   fullBio: string
   grades: CoachGrade[]                  // selected coaching grades + year received

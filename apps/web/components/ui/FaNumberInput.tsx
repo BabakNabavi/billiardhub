@@ -70,7 +70,7 @@ export function amountInWords(latin: string): string {
 
 export default function FaNumberInput({
   value, onChange, placeholder, maxLength = 15, grouped = false,
-  style, className, disabled, readOnly, ariaLabel, dir = 'rtl',
+  style, className, disabled, readOnly, ariaLabel, describedBy, dir = 'rtl',
 }: {
   /** همیشه لاتین — همان چیزی که به سرور می‌رود */
   value: string | number
@@ -87,6 +87,8 @@ export default function FaNumberInput({
    *  و قفل است، همین درست است نه خاموش‌کردن کامل. */
   readOnly?: boolean
   ariaLabel?: string
+  /** شناسه‌ی راهنمای زیرِ فیلد */
+  describedBy?: string
   dir?: 'rtl' | 'ltr'
 }) {
   const id = useId()
@@ -97,6 +99,7 @@ export default function FaNumberInput({
     <input
       id={id}
       aria-label={ariaLabel}
+      aria-describedby={describedBy}
       type="text"
       inputMode="numeric"
       dir={dir}
