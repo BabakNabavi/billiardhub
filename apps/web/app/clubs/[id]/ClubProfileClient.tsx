@@ -15,7 +15,7 @@ import { useAuthStore } from '../../../store/auth.store';
 import {
   MapPin, Phone, Globe, Clock, Star, Navigation, Copy,
   ChevronLeft, ChevronRight, Calendar, Check,
-  Camera, Trophy, Users, Medal, Link as LinkIcon,
+  Trophy, Users, Medal, Link as LinkIcon,
 } from 'lucide-react';
 import {
   STATUS_LABELS, STATUS_COLORS, GAME_TYPE_LABELS, type Tournament,
@@ -221,17 +221,6 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
   const { open: openVideo, viewer: videoViewer } = useProfileVideoViewer()
 
 
-  /* ── Tournament Gallery Albums ── */
-  type AlbumItem = { id: string; type: 'image' | 'video'; dataUrl: string; name: string; caption: string; uploadedAt: string };
-  type TournAlbum = {
-    tournamentId: string; tournamentName: string; gameType: string; date: string;
-    createdAt: string; items: AlbumItem[];
-    bracketResult: { matches: any[]; winner: string; savedAt: string } | null;
-  };
-
-  const [tournAlbums, setTournAlbums] = useState<TournAlbum[]>([]);
-  const [openAlbumId, setOpenAlbumId] = useState<string | null>(null);
-
   /* مسابقات این باشگاه — `null` یعنی هنوز نیامده، `[]` یعنی واقعا هیچ */
   const [clubTournaments, setClubTournaments] = useState<Tournament[] | null>(null);
   useEffect(() => {
@@ -243,21 +232,6 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
       setClubTournaments([...list].sort((a, b) => (b.startsAtMs ?? 0) - (a.startsAtMs ?? 0)));
     })();
   }, [id]);
-
-  /* آلبوم عکس مسابقات — بر پایه‌ی همان مسابقات واقعی، نه اسکن کور
-     کلیدهای `tournament-album-t1..t20` که فقط با شناسه‌های نمونه جور بود. */
-  useEffect(() => {
-    if (!clubTournaments) return;
-    const albums: TournAlbum[] = [];
-    for (const t of clubTournaments) {
-      try {
-        const raw = localStorage.getItem(`tournament-album-${t.id}`);
-        if (!raw) continue;
-        albums.push(JSON.parse(raw) as TournAlbum);
-      } catch {}
-    }
-    setTournAlbums(albums);
-  }, [clubTournaments]);
 
   /* ── مربیان، آمار دستی و آلبوم‌ها از خود رکورد باشگاه می‌آیند ──
      تا امروز این سه از `localStorage` **بازدیدکننده** خوانده می‌شدند —
@@ -359,31 +333,13 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
       img.src = url;
     });
 
-  const handleAlbumUpload = async (tId: string, files: FileList) => {
-    const key = `tournament-album-${tId}`;
-    let album: TournAlbum;
-    try { album = JSON.parse(localStorage.getItem(key) ?? 'null'); } catch { return; }
-    if (!album) return;
-    for (const file of Array.from(files)) {
-      const isImg = file.type.startsWith('image/');
-      const isVid = file.type.startsWith('video/');
-      if (!isImg && !isVid) continue;
-      const dataUrl = isImg ? await compressImage(file) : '';
-      const item: AlbumItem = {
-        id: `item-${Date.now()}-${Math.random().toString(36).slice(2)}`,
-        type: isImg ? 'image' : 'video',
-        dataUrl,
-        name: file.name,
-        caption: '',
-        uploadedAt: new Date().toISOString(),
-      };
-      album.items.push(item);
-    }
-    try { localStorage.setItem(key, JSON.stringify(album)); } catch {}
-    setTournAlbums(prev => prev.map(a => a.tournamentId === tId ? album : a));
-  };
-
-  const isOwner = !!(user?.primaryRole === 'admin' || user?.primaryRole === 'club_owner');
+  /* ── آلبومِ مسابقات (آذرِ ۱۴۰۵ برداشته شد) ──
+     از `localStorage.tournament-album-<id>` خوانده می‌شد که فقط صفحه‌ی مرده‌ی
+     `/tournaments/new` آن هم با شناسه‌ی ثابتِ `t1` می‌نوشت؛ برای هیچ مسابقه‌ی
+     واقعی (uuid) چیزی نبود و بخش هرگز رندر نمی‌شد. دکمه‌ی بارگذاری‌اش هم با
+     `isOwner` (هر ادمین یا *هر* باشگاه‌داری، نه مالکِ همین باشگاه) باز می‌شد
+     و عکس را base64 در همان مرورگر نگه می‌داشت. نسخه‌ی واقعی جای ذخیره در
+     سرور می‌خواهد — تا آن روز عکسِ مسابقه در آلبومِ عادیِ گالری می‌رود. */
 
   /* اگر باشگاه نیامد باید همان را بگوییم. پیش‌تر state با یک باشگاه
      ساختگی مقداردهی شده بود، پس شکست درخواست یا شناسه‌ی اشتباه به
@@ -1514,124 +1470,6 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
           {/* ── GALLERY TAB ── */}
           {tab === 'gallery' && (
             <div id="cpanel-gallery" role="tabpanel" aria-labelledby="ctab-gallery" style={{ animation: 'fadeUp 0.4s ease both', display: 'flex', flexDirection: 'column', gap: 28 }}>
-
-              {/* ── Tournament albums ── */}
-              {tournAlbums.length > 0 && (
-                <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
-                    <h3 style={{ fontSize: 17, fontWeight: 800, color: '#111111', margin: 0 }}>آلبوم‌های مسابقات</h3>
-                  </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                    {tournAlbums.map(album => {
-                      const isOpen = openAlbumId === album.tournamentId;
-                      const cover = album.items.find(i => i.type === 'image')?.dataUrl ?? '/images/clubs/club6.webp';
-                      const createdDate = album.createdAt ? new Date(album.createdAt).toLocaleDateString('fa-IR') : '';
-                      return (
-                        <div key={album.tournamentId} className="lqg" style={{ overflow: 'hidden' }}>
-                          {/* Album header */}
-                          <div {...pressable(() => setOpenAlbumId(isOpen ? null : album.tournamentId))} aria-expanded={isOpen}
-                            style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '14px 18px', cursor: 'pointer' }}>
-                            <div style={{ width: 56, height: 56, borderRadius: 12, overflow: 'hidden', flexShrink: 0, background: 'rgba(199,166,106,0.08)', border: '1px solid rgba(199,166,106,0.20)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24 }}>
-                              {album.items.find(i => i.type === 'image')
-                                ? <img loading="lazy" decoding="async" src={thumbUrl(cover, 112)} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                                : '🏆'}
-                            </div>
-                            <div style={{ flex: 1, minWidth: 0 }}>
-                              <div style={{ fontSize: 15, fontWeight: 800, color: '#111', marginBottom: 3, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                                {album.tournamentName}
-                              </div>
-                              <div style={{ fontSize: 12, color: '#999', display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-                                <span>📅 {toFa(album.date || createdDate)}</span>
-                                <span>🖼 {toFa(album.items.filter(i => i.type === 'image').length)} عکس</span>
-                                <span>🎬 {toFa(album.items.filter(i => i.type === 'video').length)} ویدیو</span>
-                                {album.bracketResult && <span style={{ color: '#30C55A', fontWeight: 700 }}>✓ نتایج ثبت شده</span>}
-                              </div>
-                            </div>
-                            <div style={{ fontSize: 18, color: '#ccc', flexShrink: 0, transition: 'transform 0.2s', transform: isOpen ? 'rotate(180deg)' : 'none' }}>▾</div>
-                          </div>
-
-                          {/* Expanded album content */}
-                          {isOpen && (
-                            <div style={{ padding: '0 18px 18px', borderTop: '1px solid rgba(0,0,0,0.06)' }}>
-
-                              {/* Upload button (club owner only) */}
-                              {isOwner && (
-                                <div style={{ paddingTop: 14, marginBottom: 14 }}>
-                                  <label style={{
-                                    display: 'inline-flex', alignItems: 'center', gap: 8,
-                                    padding: '9px 18px', borderRadius: 20, cursor: 'pointer',
-                                    background: 'rgba(199,166,106,0.10)', border: '1px solid rgba(199,166,106,0.35)',
-                                    fontSize: 13, fontWeight: 700, color: '#A07840',
-                                  }}>
-                                    <Camera size={14} />
-                                    بارگذاری عکس / ویدیو
-                                    <input
-                                      type="file" accept="image/*,video/*" multiple style={{ display: 'none' }}
-                                      onChange={e => { if (e.target.files?.length) handleAlbumUpload(album.tournamentId, e.target.files); e.target.value = ''; }}
-                                    />
-                                  </label>
-                                  <span style={{ fontSize: 11, color: '#bbb', marginRight: 10 }}>عکس و ویدیو پشتیبانی می‌شود</span>
-                                </div>
-                              )}
-
-                              {/* Media grid */}
-                              {album.items.length > 0 && (
-                                <div className="gallery-grid" style={{ marginBottom: 16 }}>
-                                  {album.items.map(item => (
-                                    <div key={item.id} style={{ aspectRatio: '1', borderRadius: 12, overflow: 'hidden', position: 'relative', background: '#f5f5f5', cursor: 'pointer', boxShadow: '0 2px 8px rgba(0,0,0,0.08)' }}>
-                                      {item.type === 'image' ? (
-                                        <img loading="lazy" decoding="async" src={thumbUrl(item.dataUrl, 400)} alt={item.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                                      ) : (
-                                        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.06)', gap: 6 }}>
-                                          <div style={{ fontSize: 28 }}>🎬</div>
-                                          <div style={{ fontSize: 10, color: '#888', textAlign: 'center', padding: '0 6px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '90%' }}>{item.name}</div>
-                                        </div>
-                                      )}
-                                    </div>
-                                  ))}
-                                </div>
-                              )}
-
-                              {album.items.length === 0 && !album.bracketResult && (
-                                <div style={{ padding: '24px 0', textAlign: 'center', color: '#ccc', fontSize: 13 }}>
-                                  {isOwner ? 'عکس یا ویدیوی مسابقه را بارگذاری کنید' : 'هنوز محتوایی بارگذاری نشده'}
-                                </div>
-                              )}
-
-                              {/* Bracket Result */}
-                              {album.bracketResult && (
-                                <div style={{ marginTop: 12, padding: '16px', background: 'linear-gradient(135deg,rgba(199,166,106,0.08),rgba(199,166,106,0.03))', border: '1px solid rgba(199,166,106,0.25)', borderRadius: 16 }}>
-                                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-                                    <Trophy size={15} color="#C7A66A" />
-                                    <span style={{ fontSize: 14, fontWeight: 800, color: '#A07840' }}>جدول نهایی مسابقات</span>
-                                  </div>
-                                  <div style={{ fontSize: 15, fontWeight: 900, color: '#C7A66A', marginBottom: 8 }}>
-                                    🏆 قهرمان: {album.bracketResult.winner}
-                                  </div>
-                                  <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                                    {album.bracketResult.matches
-                                      .filter((m: any) => m.status === 'completed' && m.player1 && m.player2)
-                                      .map((m: any, i: number) => (
-                                        <div key={i} style={{ fontSize: 12, color: '#666', display: 'flex', gap: 6, alignItems: 'center', padding: '4px 8px', background: 'rgba(255,255,255,0.7)', borderRadius: 8 }}>
-                                          <span style={{ color: m.winner?.id === m.player1?.id ? '#30C55A' : '#bbb', fontWeight: 700, flex: 1 }}>{m.player1?.name}</span>
-                                          <span style={{ fontWeight: 900, color: '#999', flexShrink: 0 }}>{toFa(m.score1 ?? 0)} – {toFa(m.score2 ?? 0)}</span>
-                                          <span style={{ color: m.winner?.id === m.player2?.id ? '#30C55A' : '#bbb', fontWeight: 700, flex: 1, textAlign: 'left' }}>{m.player2?.name}</span>
-                                        </div>
-                                      ))}
-                                  </div>
-                                  <div style={{ marginTop: 8, fontSize: 11, color: '#bbb' }}>
-                                    ثبت شده: {new Date(album.bracketResult.savedAt).toLocaleDateString('fa-IR')}
-                                  </div>
-                                </div>
-                              )}
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
 
               {/* Static albums */}
               {/* ── گالری: همان کامپوننت مشترک بقیه‌ی نقش‌ها ──
