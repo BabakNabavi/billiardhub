@@ -191,14 +191,6 @@ export default function ReportButton({
                   })}
                 </div>
 
-                {/* گزارشِ سایت راهِ اضطراری نیست — برای خطرِ فوری، شماره‌های رسمی؛ زیرِ همان
-                    گزینه، تا روی گوشیِ کوتاه زیرِ کادرِ توضیح پنهان نماند */}
-                {code === 'coach_conduct' && (
-                  <p role="note" className="mb-3 rounded-card bg-danger/10 px-3 py-2 text-xs font-semibold leading-loose text-danger-ink">
-                    اگر خطر فوری است، با پلیس ۱۱۰ یا اورژانس اجتماعی ۱۲۳ تماس بگیرید
-                  </p>
-                )}
-
                 <textarea value={details} onChange={e => setDetails(e.target.value)} rows={3}
                   placeholder={code === 'other' ? 'توضیح دهید (الزامی)' : 'توضیح بیشتر (اختیاری)'}
                   style={{ width: '100%', boxSizing: 'border-box', padding: '11px 13px', borderRadius: 12, border: `1px solid ${LINE}`, fontSize: 13, fontFamily: 'inherit', outline: 'none', resize: 'vertical', lineHeight: 2, marginBottom: 12, color: INK }} />

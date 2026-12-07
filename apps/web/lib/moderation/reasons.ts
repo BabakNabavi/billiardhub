@@ -91,7 +91,7 @@ export const REPORT_REASONS: RejectReason[] = [
 export const COACH_REPORT_REASONS: RejectReason[] = [
   { code: 'coach_fake',    label: 'پروفایل جعلی یا جعل هویت' },
   { code: 'coach_cred',    label: 'مدرک یا سابقه مربیگری نادرست' },
-  /* فوری‌ترین دلیل (شاگردِ نوجوان) — پنجره کنارش شماره‌های اضطراری را نشان می‌دهد */
+  /* فوری‌ترین دلیل (شاگردِ نوجوان) — در پیامکِ ادمین با «موارد دیگر» یکی نشود (SMS_ALIAS) */
   { code: 'coach_conduct', label: 'رفتار نامناسب یا ناامن با شاگرد' },
   { code: 'coach_price',   label: 'قیمت متفاوت با پروفایل' },
   { code: 'coach_noshow',  label: 'حاضر نشدن سر کلاس یا لغو بی‌خبر' },
