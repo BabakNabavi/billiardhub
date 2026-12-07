@@ -214,28 +214,6 @@ function JalaliCalendar({ jYear, jMonth, selectedDay, todayJY, todayJM, todayJD,
   );
 }
 
-/* ── Print receipt in a new popup window ── */
-function printReceipt(rows: {l:string;v:string}[], title: string, clubName: string) {
-  const trs = rows.map(r=>`<tr><td style="color:#888;padding:9px 12px;border-bottom:1px solid #f0f0f0">${r.l}</td><td style="padding:9px 12px;border-bottom:1px solid #f0f0f0;font-weight:600;text-align:left">${r.v}</td></tr>`).join('');
-  const html = `<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>رسید رزرو — ${clubName}</title>
-<style>body{font-family:Tahoma,Arial,sans-serif;direction:rtl;padding:32px;font-size:14px;color:#111}
-h2{color:#C7A66A;text-align:center;margin-bottom:4px}
-p{text-align:center;color:#888;font-size:12px;margin-bottom:24px}
-table{width:100%;border-collapse:collapse}
-.footer{margin-top:24px;text-align:center;font-size:11px;color:#aaa}</style>
-</head><body>
-<h2>✅ رسید رزرو بیلیارد پلاس</h2>
-<p>${title}</p>
-<table>${trs}</table>
-<div class="footer">billiardplus.ir — این رسید ماشینی است و نیاز به امضا ندارد</div>
-<script>window.onload=function(){window.print()}<\/script>
-</body></html>`;
-  const w = window.open('','_blank','width=560,height=720');
-  if (!w) return;
-  w.document.write(html);
-  w.document.close();
-}
-
 function BookingContent() {
   const params  = useParams();
   const clubId  = params.clubId as string;
