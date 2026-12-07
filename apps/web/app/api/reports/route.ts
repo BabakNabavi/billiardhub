@@ -11,14 +11,15 @@ import { notifyReportCreated } from '@/lib/notify';
    می‌بیند که سرور نمی‌شناسد. `export` برای سازگاری واردکننده‌های
    قبلی می‌ماند. */
 export { REPORT_REASONS } from '@/lib/moderation/reasons';
-import { REPORT_REASONS } from '@/lib/moderation/reasons';
+import { reportLabel, reportReasonOfOtherList, reportReasonsFor } from '@/lib/moderation/reasons';
 
 /* «coach» آذرِ ۱۴۰۵: کلاس‌های مربی گاهی شاگردِ نوجوان دارند و پروفایلِ مربی تا امروز
    هیچ راهِ گزارشی نداشت. ستونِ target_type متن است و CHECK ندارد (مهاجرتِ ۰۰۳). */
 const TARGETS = new Set(['product', 'club', 'user', 'media', 'ad', 'coach']);
 
-export async function GET() {
-  return NextResponse.json({ reasons: REPORT_REASONS });
+/* `?type=coach` فهرستِ مربی را می‌دهد؛ بی‌نوع همان فهرستِ آگهی */
+export async function GET(req: NextRequest) {
+  return NextResponse.json({ reasons: reportReasonsFor(req.nextUrl.searchParams.get('type') ?? '') });
 }
 
 export async function POST(req: NextRequest) {
@@ -30,8 +31,14 @@ export async function POST(req: NextRequest) {
   if (!TARGETS.has(targetType) || !targetId) {
     return NextResponse.json({ message: 'موضوع گزارش مشخص نیست' }, { status: 400 });
   }
-  const reason = REPORT_REASONS.find(r => r.code === reasonCode);
-  if (!reason) return NextResponse.json({ message: 'دلیل گزارش را انتخاب کنید' }, { status: 400 });
+  /* فهرستِ همان نوع — دلیلِ آگهی («کالا فروخته شده») روی مربی پذیرفته نمی‌شود */
+  const reason = reportReasonsFor(targetType).find(r => r.code === reasonCode);
+  if (!reason) {
+    const stale = reportReasonOfOtherList(targetType, reasonCode);
+    return NextResponse.json({
+      message: stale ? 'فهرست دلیل‌ها به‌روز شده؛ صفحه را تازه کنید و دوباره انتخاب کنید' : 'دلیل گزارش را انتخاب کنید',
+    }, { status: 400 });
+  }
 
   const details = String(body?.details || '').slice(0, 1000);
   if (reasonCode === 'other' && details.trim().length < 5) {
@@ -71,7 +78,9 @@ export async function POST(req: NextRequest) {
   await notifyReportCreated({
     targetType,
     targetTitle: String(body?.targetTitle || '').slice(0, 300) || null,
-    reasonLabel: reason.label,
+    /* فقط برچسبِ اعلام‌شده به ملی‌پیامک؛ دلیلِ تازه‌ی مربی ⇒ نزدیک‌ترینِ اعلام‌شده (پیامک رد نشود).
+       برچسبِ کامل در `reason_label`ِ همین ردیف و پنلِ گزارش‌هاست. */
+    reasonLabel: reportLabel(reason.code),
   });
 
   return NextResponse.json({ ok: true, message: 'گزارش شما ثبت شد و بررسی خواهد شد' }, { status: 201 });

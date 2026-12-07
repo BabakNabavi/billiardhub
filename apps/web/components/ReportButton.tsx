@@ -10,7 +10,7 @@ import { Flag, X, Loader2, CheckCircle2 } from 'lucide-react'
 import { apiFetch } from '../lib/http'
 /* همان فهرستی که سرور می‌شناسد — نسخه‌ی جدا داشتن یعنی کاربر دلیلی
    انتخاب کند که `POST /api/reports` ردش می‌کند. */
-import { REPORT_REASONS as REASONS } from '../lib/moderation/reasons'
+import { reportReasonsFor } from '../lib/moderation/reasons'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#EAE5DA'
 const GOLD_D = '#8F6531', FELT = '#0E7A38', RED = '#B23B2E'
@@ -37,6 +37,9 @@ export default function ReportButton({
   const [busy, setBusy] = useState(false)
   const [done, setDone] = useState(false)
   const [err, setErr] = useState('')
+  /* مربی فهرست و یادداشتِ خودش را دارد — دلیل‌های آگهی («کالا فروخته شده») برایش بی‌معناست */
+  const REASONS = reportReasonsFor(targetType)
+  const isCoach = targetType === 'coach'
 
   /* پرتال فقط بعد از mount ممکن است (روی سرور `document` نیست) */
   const [mounted, setMounted] = useState(false)
@@ -192,12 +195,21 @@ export default function ReportButton({
                   placeholder={code === 'other' ? 'توضیح دهید (الزامی)' : 'توضیح بیشتر (اختیاری)'}
                   style={{ width: '100%', boxSizing: 'border-box', padding: '11px 13px', borderRadius: 12, border: `1px solid ${LINE}`, fontSize: 13, fontFamily: 'inherit', outline: 'none', resize: 'vertical', lineHeight: 2, marginBottom: 12, color: INK }} />
 
+                {/* گزارشِ سایت راهِ اضطراری نیست — برای خطرِ فوری، شماره‌های رسمی */}
+                {code === 'coach_conduct' && (
+                  <p role="note" className="mb-3 rounded-card bg-danger/10 px-3 py-2 text-xs font-semibold leading-loose text-danger-ink">
+                    اگر خطر فوری است، با پلیس ۱۱۰ یا اورژانس اجتماعی ۱۲۳ تماس بگیرید
+                  </p>
+                )}
+
                 {err && (
                   <div style={{ fontSize: 12, fontWeight: 700, color: RED, marginBottom: 10, lineHeight: 1.9 }}>{err}</div>
                 )}
 
                 <div style={{ fontSize: 11, color: MUT, lineHeight: 1.95, marginBottom: 14 }}>
-                  گزارش‌های نادرست و تکراری بررسی نمی‌شوند، بیلیارد هاب طرف معامله نیست و صحت آگهی‌ها بر عهده‌ی آگهی‌دهنده است
+                  {isCoach
+                    ? 'گزارش‌های نادرست و تکراری بررسی نمی‌شوند. درستی اطلاعات پروفایل، جز مدرکی که بیلیارد هاب تأیید کرده، بر عهده‌ی خود مربی است؛ هماهنگی و پرداخت کلاس مستقیم میان مربی و شاگرد است و بیلیارد هاب طرف آن نیست'
+                    : 'گزارش‌های نادرست و تکراری بررسی نمی‌شوند، بیلیارد هاب طرف معامله نیست و صحت آگهی‌ها بر عهده‌ی آگهی‌دهنده است'}
                 </div>
 
                 <div style={{ display: 'flex', gap: 10 }}>
