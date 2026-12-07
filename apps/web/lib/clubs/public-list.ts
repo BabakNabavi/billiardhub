@@ -62,6 +62,11 @@ export async function queryClubs(sp: URLSearchParams, { isAdminReq, canSeePrivat
        و چون رسانه انتخاب نمی‌شد حلقه هرگز رندر نمی‌شد. */
     'verificationStatus', 'storyExpiresAt', 'storyMediaUrl', 'storyType', 'storyText',
     'isActive', 'createdAt', 'workingHours',
+    /* ⚠️ بدونِ این دو، ستاره‌ی کارت هرگز رندر نمی‌شد و ترتیبِ پیش‌فرضِ
+       «بهترین امتیاز» هیچ‌چیز را جابه‌جا نمی‌کرد: کارت `club.rating` را
+       می‌خواند که ستون نیست. تریگرِ مهاجرت ۰۳۳ این دو را از club_reviews
+       نگه می‌دارد؛ پایین‌تر به `rating`/`reviewCount` ترجمه می‌شوند. */
+    'ratingAvg', 'ratingCount',
   ].join(',');
 
   /* ── تعداد اعضا ──
@@ -169,11 +174,24 @@ export async function queryClubs(sp: URLSearchParams, { isAdminReq, canSeePrivat
     return Number((raw as { count?: number } | null)?.count ?? 0) || 0;
   };
 
+  /* امتیاز فقط وقتی معنا دارد که دستِ‌کم یک نظر باشد؛ `undefined` (نه ۰)
+     تا کارت «۰» نکشد و باشگاهِ بی‌نظر در ترتیب، زیرِ باشگاهِ پُرنظر بنشیند.
+     فقط فهرستِ عمومی: پنلِ ادمین `*` می‌گیرد و خودِ ستون‌ها را دارد؛ کلیدِ
+     ساختگیِ بیشتر در ردیفی که فرمِ ویرایش برمی‌گرداند فقط ریسک است. */
+  const ratingOf = (c: Record<string, unknown>) => {
+    const count = Number(c.ratingCount) || 0;
+    return count > 0 ? { rating: Number(c.ratingAvg) || 0, reviewCount: count } : { reviewCount: 0 };
+  };
+
   const withBadge = rows.map((c: Record<string, unknown>) => {
+    /* ردیفِ عمومی یک قراردادِ امتیاز دارد (`rating`/`reviewCount`)، نه دو —
+       ستون‌های خام حذف می‌شوند؛ این پاسخ در هر بارِ صفحه‌ی اصلی می‌آید. */
     const { club_members: _m, ...rest } = c;
+    if (!isAdminReq) { delete rest.ratingAvg; delete rest.ratingCount; }
     const base = isAdminReq && !canSeePrivate ? stripClubPrivate(rest) : rest;
     return {
       ...base,
+      ...(isAdminReq ? {} : ratingOf(c)),
       isVerified: c.verificationStatus === 'verified',
       hasActiveStory: !!c.storyExpiresAt && new Date(String(c.storyExpiresAt)).getTime() > now,
       memberCount: memberCountOf(c),

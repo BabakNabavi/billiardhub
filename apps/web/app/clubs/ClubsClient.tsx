@@ -23,6 +23,39 @@ import { tableSummary, TABLE_KINDS } from '../../lib/clubs/tables';
 import { faDistance } from '../../lib/clubs/distance';
 import { makeMatcher } from '@/lib/search/filter'
 import { ListSearch } from '@/components/ui/ListSearch'
+import { faDec, toFaDigits } from '@/lib/jalali'
+
+/* «۴٫۵ (۱۲)» — امتیاز بی شمارِ نظر گمراه‌کننده است: ۵ از یک نظر با ۵ از
+   صد نظر یکی نیست. `rating` فقط وقتی هست که دست‌کم یک نظر باشد
+   (lib/clubs/public-list)، پس `0 &&` هیچ‌وقت «۰» روی کارت نمی‌کشد. */
+/* میانگینِ بیزی برای ترتیب: انگار هر باشگاه پنج نظرِ ۳٫۵ از پیش دارد. با یکی‌دو
+   نظر عدد به ۳٫۵ نزدیک می‌ماند و با ده‌ها نظر به میانگینِ واقعی می‌رسد. عددِ
+   روی کارت همان میانگینِ واقعی است؛ این فقط جایِ کارت را تعیین می‌کند.
+   بی‌نظر ⇒ همان ۳٫۵ِ پیش‌فرض: بالای باشگاهِ کم‌امتیاز، زیرِ خوش‌امتیاز — باشگاهِ
+   تازه به‌خاطرِ نبودِ نظر زیرِ باشگاهی با نظرهای بد نمی‌رود. */
+const PRIOR_N = 5, PRIOR_MEAN = 3.5;
+function rankScore(c: Club): number {
+  const n = c.reviewCount ?? 0;
+  if (c.rating === undefined || n <= 0) return PRIOR_MEAN;
+  return (PRIOR_N * PRIOR_MEAN + c.rating * n) / (PRIOR_N + n);
+}
+
+function ClubRating({ club, pill }: { club: Club; pill?: boolean }) {
+  if (club.rating === undefined || !club.reviewCount) return null;
+  return (
+    /* `role="img"`: نام روی divِ بی‌نقش را صفحه‌خوان نمی‌خواند و بچه‌ها aria-hidden‌اند */
+    <div
+      role="img"
+      className={`flex shrink-0 items-center gap-1 ${pill ? 'rounded-full border border-amber-500/20 bg-amber-500/10 px-2 py-1' : ''}`}
+      aria-label={`امتیاز ${faDec(club.rating)} از ۵، از ${toFaDigits(club.reviewCount)} نظر`}
+    >
+      <Star size={10} className="fill-amber-500 text-amber-500" aria-hidden />
+      {/* amber-700: ۶۰۰ روی زمینه‌ی کهربایی حدودِ ۲٫۹:۱ بود (زیرِ AA) */}
+      <span className="text-sm font-extrabold text-amber-700" aria-hidden>{faDec(club.rating)}</span>
+      <span className="text-xs text-gray-500" aria-hidden>({toFaDigits(club.reviewCount)})</span>
+    </div>
+  );
+}
 
 /* `ink` is the text shade of the same hue: the bright `color` on its own 6%
    tint measured 2.3:1 (green) and 3.7:1 (blue) in Lighthouse, Nov 2026.
@@ -162,12 +195,7 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
               <h2 className="lc-title" style={{ fontSize: 16, fontWeight: 800, color: '#111111', margin: 0, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{club.name}</h2>
               {club.isVerified && <VerifiedBadge title="باشگاه تأیید شده" style={{ marginInlineStart: 0 }} />}
             </div>
-            {club.rating && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: 3, flexShrink: 0, background: 'rgba(245,158,11,0.1)', border: '1px solid rgba(245,158,11,0.2)', borderRadius: 20, padding: '3px 8px' }}>
-                <Star size={10} style={{ color: '#f59e0b', fill: '#f59e0b' }} />
-                <span style={{ fontSize: 14, fontWeight: 800, color: '#f59e0b' }}>{toFa(club.rating)}</span>
-              </div>
-            )}
+            <ClubRating club={club} pill />
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'rgba(0,0,0,0.45)' }}>
             <MapPin size={10} color={PIN_GREEN} />{club.city}
@@ -277,12 +305,7 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
             <h2 className="club-name">
               {club.name}{club.isVerified && <VerifiedBadge title="باشگاه تأیید شده" />}
             </h2>
-            {club.rating && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: 2, flexShrink: 0 }}>
-                <Star size={10} style={{ color: '#f59e0b', fill: '#f59e0b' }} />
-                <span style={{ fontSize: 14, fontWeight: 800, color: '#f59e0b' }}>{toFa(club.rating)}</span>
-              </div>
-            )}
+            <ClubRating club={club} />
           </div>
 
           <div className="lc-hide-sm" style={{ fontSize: 13, color: 'rgba(0,0,0,0.48)', lineHeight: 1.6, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
@@ -467,7 +490,9 @@ export function ClubsClient({ initialClubs }: { initialClubs: Club[] | null }) {
     return true;
   }).sort((a, b) => {
     if (sortBy === 'distance' && a.distance !== undefined && b.distance !== undefined) return a.distance - b.distance;
-    if (sortBy === 'rating')  return (b.rating ?? 0)      - (a.rating ?? 0);
+    /* ترتیبِ پیش‌فرض: امتیازِ وزن‌دار، نه میانگینِ خام — وگرنه یک نظرِ ۵ستاره
+       باشگاهِ چهل‌نظرِ ۴٫۸ را پایین می‌زد. هم‌امتیاز ⇒ پُرنظرتر بالاتر. */
+    if (sortBy === 'rating')  return (rankScore(b) - rankScore(a)) || ((b.reviewCount ?? 0) - (a.reviewCount ?? 0));
     if (sortBy === 'members') return (b.memberCount ?? 0) - (a.memberCount ?? 0);
     /* `totalTables` در پاسخِ فهرست نیست؛ این ترتیب هیچ‌وقت چیزی را جابه‌جا نمی‌کرد */
     if (sortBy === 'tables')  return tableSummary(b).total - tableSummary(a).total;
