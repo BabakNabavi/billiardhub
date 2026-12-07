@@ -11,6 +11,7 @@ import ScrollList from '../../../components/ui/ScrollList'
 import { AdminHeader } from '../../../components/admin/AdminHeader'
 import { LoadErrorBanner } from '../../../components/admin/LoadErrorBanner'
 import { CoachFunnelCard } from '../../../components/admin/CoachFunnelCard'
+import { CoachChatsCard } from '../../../components/admin/CoachChatsCard'
 import VerifiedBadge from '../../../components/VerifiedBadge'
 import { credentialState, validUntilLabel } from '../../../lib/coach/credential'
 
@@ -122,6 +123,8 @@ export default function AdminCoachesPage() {
 
       {/* بازدید ⟵ درخواست ⟵ تماس (آذرِ ۱۴۰۵) — جدا از فهرستِ تأیید، با خواندنِ خودش */}
       <CoachFunnelCard />
+      {/* گفتگوهای مربی و شاگرد (فازِ ۲-۷) — بسته، برای اختلاف؛ پیش از مهاجرتِ ۱۲۰ پنهان */}
+      <CoachChatsCard />
 
         {/* شکست سرور باید دیده شود، وگرنه ادمین دکمه را می‌زند و
             فکر می‌کند انجام شد. */}

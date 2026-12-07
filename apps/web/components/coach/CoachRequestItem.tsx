@@ -8,12 +8,15 @@ import { Phone } from 'lucide-react'
 import { Button } from '../ui/Button'
 import { faDateTime, toFaDigits } from '../../lib/jalali'
 import { levelLabel, scheduleText } from '../../lib/coach/request-options'
+import { CoachChatToggle, type ChatFlag } from './CoachChatToggle'
 
 export interface CoachRequest {
   id: string; name: string; phone: string; title: string; level: string
   availability: string[]; message: string; status: string; createdAt: string
   /* پیشنهادِ روز و ساعت — ردیف‌های پیش از مهاجرتِ ۱۱۹ خالی‌اند */
   days?: string[]; hourFrom?: number | null; hourTo?: number | null
+  /* گفت‌وگو (مهاجرتِ ۱۲۰) — پیش از آن نیست و دکمه‌ای هم نیست */
+  chat?: ChatFlag
 }
 
 const STATUS: Record<string, { label: string; cls: string }> = {
@@ -60,6 +63,7 @@ export function CoachRequestItem({ r, busy, onAction }: {
           )}
         </span>
       </div>
+      {r.chat && <CoachChatToggle requestId={r.id} otherName={r.name} chat={r.chat} open={!done} />}
       <p className="mt-2 text-xs text-ink-3">{faDateTime(r.createdAt)}</p>
     </li>
   )

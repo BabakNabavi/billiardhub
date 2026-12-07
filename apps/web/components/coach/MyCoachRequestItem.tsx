@@ -14,6 +14,7 @@ import { buttonClasses } from '../ui/button-classes'
 import { faDateTime } from '../../lib/jalali'
 import { thumbUrl } from '../../lib/media/thumb'
 import { levelLabel, scheduleText } from '../../lib/coach/request-options'
+import { CoachChatToggle, type ChatFlag } from './CoachChatToggle'
 
 export interface MyCoachRequest {
   id: string; coachName: string; coachSlug: string; coachPhoto: string
@@ -21,6 +22,8 @@ export interface MyCoachRequest {
   days: string[]; hourFrom: number | null; hourTo: number | null
   status: string; createdAt: string; contactedAt: string | null
   reviewed: boolean; canReview: boolean
+  /* گفت‌وگو (مهاجرتِ ۱۲۰) — پیش از آن نیست و دکمه‌ای هم نیست */
+  chat?: ChatFlag
 }
 
 const STATUS: Record<string, { label: string; cls: string }> = {
@@ -71,6 +74,7 @@ export function MyCoachRequestItem({ r, busy, onCancel }: {
           )}
         </div>
       )}
+      {r.chat && <CoachChatToggle requestId={r.id} otherName={r.coachName} chat={r.chat} open={open} />}
     </li>
   )
 }

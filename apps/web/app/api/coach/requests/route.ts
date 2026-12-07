@@ -6,6 +6,7 @@ import { sb, audit, clientIp } from '@/lib/finance/db';
 import { accountStateOf } from '@/lib/enforcement/server';
 import { canSignIn } from '@/lib/enforcement/policy';
 import { notifyPattern } from '@/lib/sms-server';
+import { chatUnread } from '@/lib/coach/messages';
 import { sendServicePush } from '@/lib/push-server';
 import { DISCIPLINES, disciplineLabel } from '@/lib/coach-store';
 import {
@@ -74,7 +75,10 @@ const Cursor = z.string().datetime({ offset: true });
 
 /* ستون‌های مهاجرتِ ۱۱۹ هنوز نیستند؟ (PostgREST: PGRST204 در نوشتن، 42703 در خواندن) */
 const missingColumn = (e: { code?: string; message: string } | null) =>
-  !!e && (e.code === 'PGRST204' || e.code === '42703' || /preferred_days|hour_from|hour_to/.test(e.message));
+  !!e && (e.code === 'PGRST204' || e.code === '42703' || /preferred_days|hour_from|hour_to|last_msg_|_seen_at/.test(e.message));
+/* «پیامِ نخوانده» از ستون‌های مهاجرتِ ۱۲۰ (گفت‌وگو)؛ پیش از آن `chat` در پاسخ نیست و رابط گفت‌وگو پنهان */
+const CHAT_COLS = 'last_msg_at,last_msg_by,coach_seen_at,student_seen_at';
+type ChatCols = { last_msg_at?: string | null; last_msg_by?: string | null; coach_seen_at?: string | null; student_seen_at?: string | null };
 
 const PatchBody = z.object({
   id: z.string().uuid(),
@@ -138,14 +142,16 @@ async function studentList(userId: string, rawBefore: string | null) {
     return qq.order('created_at', { ascending: false }).limit(PAGE + 1);
   };
   const BASE = 'id,coach_id,kind,discipline,level,availability,status,created_at,contacted_at';
-  let res = await list(`${BASE},preferred_days,hour_from,hour_to`);
+  let chat = true;
+  let res = await list(`${BASE},preferred_days,hour_from,hour_to,${CHAT_COLS}`);
+  if (missingColumn(res.error)) { chat = false; res = await list(`${BASE},preferred_days,hour_from,hour_to`); }
   if (missingColumn(res.error)) res = await list(BASE);
   if (res.error) return fail('student list', res.error);
   type Row = {
     id: string; coach_id: string; kind: string; discipline: string | null; level: string; availability: string[] | null
     status: string; created_at: string; contacted_at: string | null
     preferred_days?: string[] | null; hour_from?: number | null; hour_to?: number | null
-  };
+  } & ChatCols;
   const all = (res.data ?? []) as unknown as Row[];
   const rows = all.slice(0, PAGE);
   const coachIds = [...new Set(rows.map(r => r.coach_id))];
@@ -187,6 +193,7 @@ async function studentList(userId: string, rawBefore: string | null) {
         contactedAt: r.contacted_at,
         reviewed: reviewed.has(r.coach_id),
         canReview: !!r.contacted_at && Date.parse(r.contacted_at) < reviewAfter && !reviewed.has(r.coach_id),
+        ...(chat ? { chat: { unread: chatUnread('student', r), has: !!r.last_msg_at } } : {}),
       };
     }),
   }, { headers: { 'Cache-Control': 'no-store' } });
@@ -239,14 +246,16 @@ export async function GET(req: NextRequest) {
       return qq.order('created_at', { ascending: false }).limit(PAGE + 1);
     };
     const BASE = 'id,user_id,kind,discipline,level,availability,message,status,created_at';
-    let res = await list(`${BASE},preferred_days,hour_from,hour_to`);
+    let chat = true;
+    let res = await list(`${BASE},preferred_days,hour_from,hour_to,${CHAT_COLS}`);
+    if (missingColumn(res.error)) { chat = false; res = await list(`${BASE},preferred_days,hour_from,hour_to`); }
     if (missingColumn(res.error)) res = await list(BASE);
     if (res.error) return fail('list', res.error);
     type Row = {
       id: string; user_id: string; kind: string; discipline: string | null; level: string; availability: string[]
       message: string | null; status: string; created_at: string
       preferred_days?: string[] | null; hour_from?: number | null; hour_to?: number | null
-    };
+    } & ChatCols;
     const all = (res.data ?? []) as unknown as Row[];
     const rows = all.slice(0, PAGE);
     const nextCursor = all.length > PAGE ? rows[rows.length - 1]!.created_at : null;
@@ -277,6 +286,7 @@ export async function GET(req: NextRequest) {
         message: r.message ?? '',
         status: r.status,
         createdAt: r.created_at,
+        ...(chat ? { chat: { unread: chatUnread('coach', r), has: !!r.last_msg_at } } : {}),
       })),
     }, noStore);
   }

@@ -90,6 +90,7 @@
     "test:coach-funnel": "node scripts/test-coach-funnel.mjs",
     "test:coach-completeness": "node scripts/test-coach-completeness.mjs",
     "test:coach-offerings": "node scripts/test-coach-offerings.mjs",
+    "test:coach-chat": "node scripts/test-coach-chat.mjs",
     "check:perf-budget": "node scripts/check-perf-budget.mjs",
     "test:identity": "npx --yes tsx scripts/test-identity-verify.mjs",
     "test:story-rights": "npx --yes tsx scripts/test-story-rights.mjs",
