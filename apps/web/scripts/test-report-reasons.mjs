@@ -21,8 +21,9 @@ function check(name, test) { test(); count++; console.log(`  ✓ ${name}`) }
 const COACH = M.COACH_REPORT_REASONS
 const CLUB = M.CLUB_REPORT_REASONS
 const DECLARED = new Map(M.REPORT_REASONS.map(r => [r.code, r.label]))
-/* ملی‌پیامک این واژه‌ها را حتی در مقدارِ متغیر رد می‌کند (docs/sms-patterns.md) */
-const FILTERED = ['کلاهبرداری', 'خلاف']
+/* ملی‌پیامک این واژه‌ها را حتی در مقدارِ متغیر رد می‌کند (docs/sms-patterns.md).
+   «تخلف»: آذرِ ۱۴۰۵ — اپراتور فیلترش کرده، متنِ ۵۱۳۱۷۷ به همین دلیل ارسال نمی‌شد. */
+const FILTERED = ['کلاهبرداری', 'خلاف', 'تخلف']
 
 check('مربی و باشگاه فهرستِ خودشان را می‌گیرند، بقیه فهرستِ آگهی', () => {
   assert.equal(M.reportReasonsFor('coach'), COACH)
@@ -95,6 +96,19 @@ check('پیامک فقط مقدارِ اعلام‌شده می‌گیرد — د
 check('دلیل‌های تازه‌ی مربی و باشگاه در سندِ تیکتِ ملی‌پیامک هستند', () => {
   const doc = readFileSync(join(ROOT, '../../docs/sms-patterns.md'), 'utf8')
   for (const r of [...COACH, ...CLUB]) if (!DECLARED.has(r.code)) assert.ok(doc.includes(r.label), `در docs/sms-patterns.md نیست: ${r.label}`)
+})
+
+check('متنِ تازه‌ی report_created: بی «تخلف» و فهرستِ کاملِ متغیرِ ۱ هر برچسب را دارد', () => {
+  /* autocrlf=true: سند ممکن است با CRLF روی دیسک باشد */
+  const doc = readFileSync(join(ROOT, '../../docs/sms-patterns.md'), 'utf8').replace(/\r\n/g, '\n')
+  const sec = doc.slice(doc.indexOf('## ۱۴)'), doc.indexOf('## ۱۵)'))
+  const body = /```\n([\s\S]*?)```/.exec(sec)?.[1] ?? ''
+  assert.ok(body.includes('{0}') && body.includes('{1}'), 'متنِ بخشِ ۱۴ پیدا نشد')
+  for (const w of FILTERED) assert.ok(!body.includes(w), `واژه‌ی فیلترشده در متنِ پیامک: ${w}`)
+  const full = doc.slice(doc.indexOf('### دلیلِ گزارش — فهرستِ کامل'))
+  const list = (/```\n([\s\S]*?)```/.exec(full)?.[1] ?? '').trim().split('\n')
+  const all = [...new Set([...M.REPORT_REASONS, ...COACH, ...CLUB].map(r => r.label))]
+  assert.deepEqual([...list].sort(), [...all].sort(), 'فهرستِ کامل با برچسب‌های کد یکی نیست')
 })
 
 check('سرور و دکمه از همان فهرستِ نوع می‌خوانند', () => {

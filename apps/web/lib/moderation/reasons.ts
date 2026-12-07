@@ -139,8 +139,10 @@ const REPORT_BY_CODE = new Map(REPORT_REASONS.map(r => [r.code, r.label]))
 const REPORT_LABELS = new Set(REPORT_REASONS.map(r => r.label))
 
 /* دلیل‌های تازه‌ی مربی ⟵ نزدیک‌ترین مقدارِ *اعلام‌شده* برای پیامکِ ادمین، تا
-   «رفتارِ ناامن با شاگرد» در پیامک با «موارد دیگر» یکی نشود. پس از تأییدِ تیکت
-   (docs/sms-patterns.md) برچسبِ خودشان جایگزینِ این‌ها می‌شود. */
+   «رفتارِ ناامن با شاگرد» در پیامک با «موارد دیگر» یکی نشود. پس از تأییدِ متنِ
+   تازه با فهرستِ کامل (docs/sms-patterns.md، بخشِ ۱۴): این نگاشت برداشته شود
+   **و** REPORT_BY_CODE/REPORT_LABELS بالا از هر سه فهرست ساخته شوند — فقط
+   برداشتنِ این، هر دلیلِ مربی و باشگاه را «موارد دیگر» می‌کرد. */
 const SMS_ALIAS: Record<string, string> = {
   coach_fake:    'fake',
   coach_cred:    'fake',

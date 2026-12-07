@@ -135,7 +135,11 @@ export async function notifyReportCreated(input: {
     const KIND: Record<string, string> = {
       product: 'آگهی', club: 'باشگاه', user: 'کاربر', media: 'ویدیو', ad: 'تبلیغ', coach: 'مربی',
     }
-    const what = `${KIND[input.targetType] ?? 'محتوا'}${input.targetTitle ? ` «${input.targetTitle.slice(0, 40)}»` : ''}`
+    /* ⚠️ عنوان از بدنه‌ی درخواست می‌آید و فیلترِ واژه‌ی اپراتور روی *مقدارِ*
+       متغیر هم اعمال می‌شود: عنوانی با «کلاهبرداری»/«خلاف»/«تخلف» کلِ هشدار را
+       بی‌صدا رد می‌کرد (docs/sms-patterns.md، فیلترِ واژه) */
+    const title = input.targetTitle?.slice(0, 40).replace(/کلاهبرداری|تخلف|خلاف/g, '…')
+    const what = `${KIND[input.targetType] ?? 'محتوا'}${title ? ` «${title}»` : ''}`
     notifyPattern(phone, 'report_created', [what, input.reasonLabel])
   } catch { /* اطلاع‌رسانی هرگز نباید ثبت گزارش را بشکند */ }
 }
