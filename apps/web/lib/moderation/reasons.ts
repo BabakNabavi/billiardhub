@@ -100,14 +100,40 @@ export const COACH_REPORT_REASONS: RejectReason[] = [
   { code: 'other',         label: 'موارد دیگر' },
 ]
 
-/** فهرستِ دلیل برای هر نوعِ گزارش — مربی فهرستِ خودش را دارد، بقیه فهرستِ آگهی */
+/* ─────────────────────────────────────────────────────────────
+   دلیلِ گزارشِ باشگاه (آذرِ ۱۴۰۵) — همان مشکلِ مربی: «کالا فروخته شده» و
+   «آگهی تکراری» برای یک باشگاه بی‌معناست. دلیل‌ها از چیزی می‌آیند که
+   بازیکن واقعاً سرِ میز می‌بیند: نشانی/ساعتِ غلط، باشگاهِ تعطیل، رزروی
+   که پذیرفته نشد، قیمتِ متفاوت با سایت.
+
+   همان قاعده‌ی مربی: سه کدِ مشترک با برچسبِ اعلام‌شده، بقیه تا تأییدِ
+   تیکت با `SMS_ALIAS` به نزدیک‌ترین اعلام‌شده می‌روند — docs/sms-patterns.md.
+   ⚠️ بی‌پرانتز و بی‌ویرگول: مقدارِ متغیرِ پیامک است.
+   ───────────────────────────────────────────────────────────── */
+export const CLUB_REPORT_REASONS: RejectReason[] = [
+  { code: 'club_info',    label: 'نشانی یا ساعت کاری نادرست' },
+  { code: 'club_closed',  label: 'باشگاه تعطیل شده یا وجود ندارد' },
+  { code: 'club_booking', label: 'رزرو پذیرفته نشد یا میز آماده نبود' },
+  { code: 'club_price',   label: 'قیمت متفاوت با سایت' },
+  { code: 'club_staff',   label: 'رفتار نامناسب کارکنان' },
+  { code: 'club_place',   label: 'محیط ناامن یا غیربهداشتی' },
+  { code: 'contact',      label: 'شماره تماس اشتباه یا پاسخگو نیست' },
+  { code: 'abuse',        label: 'محتوای توهین‌آمیز یا نامناسب' },
+  { code: 'other',        label: 'موارد دیگر' },
+]
+
+/** فهرستِ دلیل برای هر نوعِ گزارش — مربی و باشگاه فهرستِ خودشان را دارند، بقیه فهرستِ آگهی.
+    (شرطِ صریح، نه شیءِ نگاشت: `targetType` از بدنه‌ی درخواست می‌آید و `'toString'`
+    روی شیء، تابعِ prototype را برمی‌گرداند نه undefined.) */
 export const reportReasonsFor = (targetType: string): RejectReason[] =>
-  targetType === 'coach' ? COACH_REPORT_REASONS : REPORT_REASONS
+  targetType === 'coach' ? COACH_REPORT_REASONS
+    : targetType === 'club' ? CLUB_REPORT_REASONS
+      : REPORT_REASONS
 
 /** پیش از دیپلوی بازشده (زبانه‌ی باز، اپِ نصب‌شده) دلیلِ فهرستِ دیگر را می‌فرستد؟ */
 export const reportReasonOfOtherList = (targetType: string, code: string) =>
   !reportReasonsFor(targetType).some(r => r.code === code)
-  && [...REPORT_REASONS, ...COACH_REPORT_REASONS].some(r => r.code === code)
+  && [...REPORT_REASONS, ...COACH_REPORT_REASONS, ...CLUB_REPORT_REASONS].some(r => r.code === code)
 
 const REPORT_BY_CODE = new Map(REPORT_REASONS.map(r => [r.code, r.label]))
 const REPORT_LABELS = new Set(REPORT_REASONS.map(r => r.label))
@@ -120,10 +146,16 @@ const SMS_ALIAS: Record<string, string> = {
   coach_cred:    'fake',
   coach_conduct: 'abuse',
   coach_price:   'price',
+  /* باشگاه: نشانیِ غلط و باشگاهِ ناموجود هر دو «گمراه‌کننده»اند؛ رزرو و محیط
+     همتای اعلام‌شده ندارند ⇒ «موارد دیگر» (پیش‌فرضِ reportLabel) */
+  club_info:     'fake',
+  club_closed:   'fake',
+  club_price:    'price',
+  club_staff:    'abuse',
 }
 
 /** همتای `rejectLabel` برای گزارش تخلف — برچسبِ امن برای پیامک: فقط مقدارهای
-    اعلام‌شده به ملی‌پیامک (`REPORT_REASONS`)؛ دلیلِ تازه‌ی مربی ⇒ نزدیک‌ترینِ
+    اعلام‌شده به ملی‌پیامک (`REPORT_REASONS`)؛ دلیلِ تازه‌ی مربی و باشگاه ⇒ نزدیک‌ترینِ
     اعلام‌شده، و ناشناخته ⇒ «موارد دیگر». */
 export function reportLabel(input: unknown): string {
   const raw = String(input ?? '').trim()

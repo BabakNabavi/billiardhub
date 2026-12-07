@@ -41,6 +41,7 @@ import { ask } from '../../../lib/ui/dialogs'
 import { DISCIPLINES } from '../../../lib/coach-store'
 import VerifiedBadge from '../../../components/VerifiedBadge'
 import FavoriteButton from '../../../components/FavoriteButton';
+import ReportButton from '../../../components/ReportButton';
 import { iranTel } from '../../../lib/iran-geo'
 import { fetchLiveSessions, fetchLiveSession, type LiveSession } from '../../../lib/live/client'
 import GoLive from '../../../components/club/GoLive'
@@ -512,6 +513,8 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
      پاک باشد. هرکدام کافی است — اجازه‌ی واقعی را مسیر PUT می‌سنجد. */
   const isClubOwner = (club as { isMine?: boolean }).isMine === true
     || (!!user?.id && !!club.ownerId && user.id === club.ownerId);
+  /* باشگاهِ نمایشی (lib/clubs/demo) — علاقه‌مندی و گزارش برایش بی‌معناست */
+  const isDemoClub = (club as { is_demo?: boolean }).is_demo === true;
 
   /* ── تبِ پخش زنده ──
      برای باشگاه‌دار همیشه هست (از همین‌جا پخش را شروع می‌کند) و برای
@@ -1039,6 +1042,12 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
               {/* ⚠️ ستاره‌های هدر حذف شد. عدد «۴.۸» ثابت و ساختگی بود —
                   هیچ نظری پشتش نبود. امتیاز واقعی کارت خودش را پایین
                   صفحه دارد و از نظرهای ثبت‌شده می‌آید. */}
+              {/* علاقه‌مندی (آذرِ ۱۴۰۵) — بک‌اند و فهرستِ «علاقه‌مندی‌ها» نوعِ club را از
+                  مهاجرت ۰۳۳ داشتند و دکمه import شده بود، ولی هیچ‌جا رندر نمی‌شد.
+                  شناسه‌ی uuid، نه نامک: api/favorites فقط uuid می‌پذیرد. */}
+              {!isClubOwner && !isDemoClub && (
+                <FavoriteButton type="club" id={club.id} showLabel size={14} className="min-h-11" />
+              )}
             </div>
           </div>
         </div>
@@ -1294,6 +1303,15 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                 <div className="lqg lqg-hover" style={{ padding: 'clamp(16px,3vw,24px)' }}>
                   <ClubReviews clubId={id} />
                 </div>
+
+                {/* گزارشِ تخلف (آذرِ ۱۴۰۵) — مثلِ صفحه‌ی مربی، زیرِ نظرها؛ با فهرستِ
+                    دلیلِ ویژه‌ی باشگاه (lib/moderation/reasons) */}
+                {!isClubOwner && !isDemoClub && (
+                  <div className="flex justify-end">
+                    <ReportButton variant="link" targetType="club" targetId={club.id} targetTitle={club.name}
+                      stopPropagation={false} className="min-h-11" />
+                  </div>
+                )}
               </div>
 
               {/* Sidebar — desktop only */}
