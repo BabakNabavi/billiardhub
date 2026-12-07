@@ -30,10 +30,14 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
    ⚠️ نیمه‌ی دومش تا امروز نبود: فقط رزرو سنجیده می‌شد، پس عضوی که
    هیچ‌وقت از سایت رزرو نکرده بود نمی‌توانست نظر بدهد. */
+/* ⚠️ «رزرو قطعی» یعنی confirmed **یا** completed: پس از پایانِ سانس،
+   `bh_complete_booking` (مهاجرت ۰۴۱) وضعیت را completed می‌کند. پیش‌تر
+   فقط confirmed شمرده می‌شد، پس درست همان کسی که بازی کرده بود — یعنی
+   مناسب‌ترین نظردهنده — از روزِ بعد دیگر اجازه‌ی نظر نداشت. */
 async function canReviewClub(userId: string, clubId: string): Promise<boolean> {
   const [booked, member] = await Promise.all([
     sb().from('bookings').select('id', { count: 'exact', head: true })
-      .eq('userId', userId).eq('clubId', clubId).eq('status', 'confirmed'),
+      .eq('userId', userId).eq('clubId', clubId).in('status', ['confirmed', 'completed']),
     sb().from('club_members').select('id', { count: 'exact', head: true })
       .eq('user_id', userId).eq('club_id', clubId),
   ]);
@@ -104,7 +108,9 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ id: string 
       breakdown,
     },
     /* آیا کاربر فعلی می‌تواند نظر بدهد — تا UI دکمه‌ی بی‌فایده نشان ندهد */
-    canReview: actor ? (mine ? false : await canReviewClub(actor.id, id)) : false,
+    /* ⚠️ با `clubId`، نه `id`ِ نشانی: صفحه با نامک باز می‌شود و نامک در
+       ستونِ uuidِ `clubId` هیچ رزروی پیدا نمی‌کرد ⇒ دکمه‌ی نظر پنهان می‌ماند. */
+    canReview: actor ? (mine ? false : await canReviewClub(actor.id, clubId)) : false,
     myReview: mine ? { id: mine.id, rating: mine.rating, comment: mine.comment } : null,
   }, { headers: { 'Cache-Control': 'no-store' } });
 }
