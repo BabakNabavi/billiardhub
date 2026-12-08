@@ -109,7 +109,9 @@ const CUR_JYEAR = (() => { try { return parseInt(new Intl.DateTimeFormat('en-US-
    `coachInfo` نگه داشته می‌شود، نه در داده‌ی خود باشگاه. */
 interface CoachEntry { id: string; slug?: string; name: string; title: string; exp: string; bio: string; status?: 'pending' | 'accepted' | 'rejected'; }
 interface ClubAlbumItem { id: string; dataUrl: string; name: string; caption: string; }
-interface ClubAlbum { id: string; name: string; createdAt: string; items: ClubAlbumItem[]; }
+/* `tournamentId`: آلبومِ عکسِ یک مسابقه (lib/clubs/tournament-album) — در گالری مثلِ
+   بقیه است و صفحه‌ی همان مسابقه هم نشانش می‌دهد. ذخیره‌ی کلِ آرایه نگهش می‌دارد. */
+interface ClubAlbum { id: string; name: string; createdAt: string; items: ClubAlbumItem[]; tournamentId?: string; }
 /* آلبومِ «تصاویر باشگاه» در گالری — از همان عکس‌های پنلِ باشگاه (club.images)، پایین */
 const CLUB_PHOTOS_ALBUM = 'تصاویر باشگاه';
 const CLUB_PHOTOS_KEY = 'club-images';
@@ -522,16 +524,37 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [club.id, tab, liveSession?.id]);
 
+  /* ── نوشتنِ شرطی ──
+     آلبومِ مسابقه هم همین ستون را می‌نویسد. با `albumsIfUpdatedAt` سرور فقط
+     وقتی می‌پذیرد که ردیف از آخرین خواندنِ ما عوض نشده باشد؛ وگرنه ۴۰۹ و
+     این‌جا نسخه‌ی تازه خوانده می‌شود — نه اینکه عکس‌های دیگری بی‌صدا پاک شوند. */
   const saveAlbums = async (next: ClubAlbum[]) => {
     setAlbumBusy(true); setAlbumErr('');
     const before = clubAlbums;
     setClubAlbums(next);
+    const stamp = (club as { updatedAt?: unknown }).updatedAt;
     try {
       const r = await apiFetch(`/api/clubs/${club.id}`, {
         method: 'PUT', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ albums: next }),
+        body: JSON.stringify({ albums: next, ...(typeof stamp === 'string' ? { albumsIfUpdatedAt: stamp } : {}) }),
       });
-      if (!r.ok) { setClubAlbums(before); setAlbumErr('ذخیره روی سرور انجام نشد'); }
+      const j = await r.json().catch(() => null) as { message?: string; updatedAt?: unknown; albums?: unknown } | null;
+      if (r.status === 409) {
+        setAlbumErr(j?.message ?? 'آلبوم‌ها جای دیگری تغییر کرده‌اند؛ دوباره امتحان کنید');
+        try {
+          const fresh = await api.get(`/clubs/${club.id}`);
+          if (fresh.data?.id) setClub(fresh.data); else setClubAlbums(before);
+        } catch { setClubAlbums(before); }
+        return;
+      }
+      if (!r.ok) { setClubAlbums(before); setAlbumErr('ذخیره روی سرور انجام نشد'); return; }
+      /* نسخه‌ی تازه‌ی ردیف برای ذخیره‌ی بعدی. `albums` هم، چون افکتِ [club]
+         آلبوم‌ها را از club می‌خواند و وگرنه به نسخه‌ی پیش از ذخیره برمی‌گشت */
+      if (typeof j?.updatedAt === 'string') {
+        const updatedAt = j.updatedAt;
+        const albums = Array.isArray(j.albums) ? j.albums : next;
+        setClub(c => ({ ...c, updatedAt, albums }) as typeof c);
+      }
     } catch {
       setClubAlbums(before); setAlbumErr('ارتباط با سرور برقرار نشد');
     } finally { setAlbumBusy(false); }
@@ -634,7 +657,8 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
   const clubGalleryImages = [
     ...clubPhotoItems,
     ...clubAlbums.flatMap(a =>
-      a.items.map(it => ({ id: `${a.id}/${it.id}`, url: it.dataUrl, caption: it.caption ?? '', album: a.name }))),
+      /* عکسِ آلبومِ مسابقه نشانیِ Storage است (data:URL دست‌نخورده می‌ماند) */
+      a.items.map(it => ({ id: `${a.id}/${it.id}`, url: thumbUrl(it.dataUrl, 1280, 70), caption: it.caption ?? '', album: a.name }))),
   ];
   /* «تصاویر باشگاه» اول؛ ProfileGallery آلبوم‌های هم‌نام را یکی می‌کند و اولی را نگه می‌دارد */
   const clubAlbumNames = [...(clubPhotoItems.length ? [CLUB_PHOTOS_ALBUM] : []), ...clubAlbums.map(a => a.name)];

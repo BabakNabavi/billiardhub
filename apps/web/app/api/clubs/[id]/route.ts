@@ -10,6 +10,7 @@ import { checkProfileData } from '@/lib/profiles/validate';
 import { isUUID, isValidSlug } from '@/lib/slug';
 import { shapeClub } from '@/lib/clubs/public-club';
 import { revalidateHomeFeatured } from '@/lib/home-featured';
+import { revalidateClubAlbums } from '@/lib/clubs/tournament-album-server';
 import { lockState, LOCKED_MESSAGE } from '@/lib/roles/revoke';
 
 const CORS = {
@@ -345,8 +346,23 @@ export async function PUT(
       { status: 400, headers: CORS });
   }
 
-  const doUpdate = (payload: Record<string, unknown>) => getSupabaseServer()
-    .from('clubs').update(payload).eq('id', id).select().single();
+  /* ── آلبوم‌ها: نوشتنِ شرطی (آذرِ ۱۴۰۵) ──
+     گالری کلِ آرایه‌ی `albums` را می‌فرستد و آلبومِ مسابقه
+     (/api/tournaments/:id/album) هم همین ستون را می‌نویسد. بی‌شرط، هرکدام
+     دیرتر برسد تغییرِ دیگری را بی‌صدا پاک می‌کند. `"updatedAt"` نسخه‌ی ردیف
+     است: کلاینتی که `albumsIfUpdatedAt` می‌فرستد فقط وقتی می‌نویسد که ردیف
+     از دیدنش تا حالا عوض نشده باشد؛ وگرنه ۴۰۹ و نسخه‌ی تازه را می‌گیرد. */
+  const albumsGuard = (body as Record<string, unknown>).albumsIfUpdatedAt;
+  delete (body as Record<string, unknown>).albumsIfUpdatedAt;
+  const writesAlbums = Object.prototype.hasOwnProperty.call(body, 'albums');
+  const guardStamp = writesAlbums && typeof albumsGuard === 'string' && albumsGuard.length <= 40
+    ? albumsGuard : null;
+  if (writesAlbums) (body as Record<string, unknown>).updatedAt = new Date().toISOString();
+
+  const doUpdate = (payload: Record<string, unknown>) => {
+    const q = getSupabaseServer().from('clubs').update(payload).eq('id', id);
+    return (guardStamp ? q.eq('updatedAt', guardStamp) : q).select().single();
+  };
 
   let { data: updated, error } = await doUpdate(body);
 
@@ -376,10 +392,16 @@ export async function PUT(
     }
   }
 
+  if (error && guardStamp && error.code === 'PGRST116') {
+    return NextResponse.json(
+      { message: 'آلبوم‌ها هم‌زمان جای دیگری تغییر کرده‌اند؛ نسخه‌ی تازه را بارگذاری کردیم — دوباره امتحان کنید', code: 'ALBUMS_STALE' },
+      { status: 409, headers: CORS });
+  }
   if (error) {
     console.error('[clubs/:id] update error:', error.message);
     return NextResponse.json({ message: 'به‌روزرسانی باشگاه انجام نشد' }, { status: 500, headers: CORS });
   }
+  if (writesAlbums) revalidateClubAlbums(id);
 
   /* اعلان و رد ممیزی — بی‌صدا، چون شکست پیامک نباید تصمیم ادمین را
      برگرداند. تا امروز هیچ‌کدام از این دو وجود نداشت. */

@@ -13,11 +13,16 @@ import {
 import { fetchTournament } from '../../../lib/tournaments/client';
 import { fetchBracket, type Bracket } from '../../../lib/tournaments/bracket-client';
 import { formatLabel, formatIsLatin } from '../../../lib/tournaments/formats';
+import { TournamentAlbum } from '../../../components/tournaments/TournamentAlbum';
+import type { AlbumPhoto } from '../../../lib/clubs/tournament-album';
 
 /** `initial`: the public tournament rendered on the server, so the title, H1 and details
  *  are in the initial HTML for crawlers. null = not public / slow DB: the browser loads it,
- *  exactly as before. The browser still refreshes it on mount (live seats, owner view). */
-export function TournamentPublicClient({ initial }: { initial: Tournament | null }) {
+ *  exactly as before. The browser still refreshes it on mount (live seats, owner view).
+ *  `initialAlbum`: the tournament photo album from the server; null = the album loads it. */
+export function TournamentPublicClient({ initial, initialAlbum = null }: {
+  initial: Tournament | null; initialAlbum?: AlbumPhoto[] | null
+}) {
   const { id } = useParams() as { id: string };
   const router = useRouter();
 
@@ -412,6 +417,11 @@ export function TournamentPublicClient({ initial }: { initial: Tournament | null
             </div>
           </div>
         </div>
+      )}
+
+      {/* آلبوم عکس — پیش‌نویس هم برای برگزارکننده، تا پیش از انتشار عکس بگذارد */}
+      {t.clubId && (
+        <TournamentAlbum tournamentId={t.id} clubId={t.clubId} title={t.name} initial={initialAlbum} />
       )}
 
       <style>{`
