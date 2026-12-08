@@ -403,8 +403,9 @@ export function ProductDetailClient({ initialAd }: { initialAd: Record<string, u
             <span style={{ fontSize: 14, fontWeight: 800, color: TEXT }}>بیلیارد بازار</span>
           </Link>
           <Link href="/shop" className="lq-lift" style={{ marginInlineStart: 'auto', display: 'inline-flex', alignItems: 'center', gap: 5, padding: '8px 14px', borderRadius: 10, ...lqGold, fontSize: 12.5, textDecoration: 'none' }}>
-            <ChevronLeft size={15} strokeWidth={2.4} />
+            {/* فلش سمتِ چپِ کلمه (خواستِ مالک، آذرِ ۱۴۰۵) — در RTL یعنی بعد از متن */}
             بازگشت
+            <ChevronLeft size={15} strokeWidth={2.4} />
           </Link>
         </div>
       </header>

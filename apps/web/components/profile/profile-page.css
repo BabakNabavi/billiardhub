@@ -891,8 +891,9 @@ main.ch-col > section { max-width: 760px; }
 .ch-hero-cta:hover { background: rgb(var(--c-paper)); transform: translateY(-1px); }
 .ch-hero-cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 /* کنشِ اصلیِ صاحبِ صفحه (مثلاً «ثبت آگهی» در فروشگاه) — همان رنگِ تأکیدِ طلایی */
-.ch-hero-cta--gold { background: #C7A66A; color: #1C1B17; border-color: transparent; font-weight: 700; }
-.ch-hero-cta--gold:hover { background: #D4B67E; }
+/* «ثبت آگهی» — آبیِ شاد (خواستِ مالک، آذرِ ۱۴۰۵: کرمِ همه‌جایی سایت را بی‌روح می‌کرد). سفید روی #2563EB = ۵٫۲:۱ */
+.ch-hero-cta--blue { background: #2563EB; color: #fff; border-color: transparent; font-weight: 700; }
+.ch-hero-cta--blue:hover { background: #1D4ED8; }
 /* ⚠️ آیکونِ تنها باید هدفِ لمسیِ کامل داشته باشد */
 .ch-hero-ico {
   display: inline-grid; place-items: center;
@@ -997,6 +998,11 @@ main.ch-col > section { max-width: 760px; }
 .ch-hero-stats .ch-stats .ch-stat--amber span { color: rgb(252 211 77 / .82); }
 .ch-hero-stats .ch-stats .ch-stat--sky b      { color: #7DD3FC; }
 .ch-hero-stats .ch-stats .ch-stat--sky span   { color: rgb(125 211 252 / .82); }
+/* مربی (آذرِ ۱۴۰۵): درجه زرد، سالِ شروع صورتی، هزینه بنفش — هر دو بالای ۷:۱ روی #111 */
+.ch-hero-stats .ch-stats .ch-stat--pink b      { color: #F9A8D4; }
+.ch-hero-stats .ch-stats .ch-stat--pink span   { color: rgb(249 168 212 / .82); }
+.ch-hero-stats .ch-stats .ch-stat--violet b    { color: #C4B5FD; }
+.ch-hero-stats .ch-stats .ch-stat--violet span { color: rgb(196 181 253 / .82); }
 
 /* ── موبایل: همان یک سطر، با همان خط‌های جداکننده ──
    ⚠️ `flex-wrap` برداشته شد، وگرنه جداکننده‌ی اولین آیتمِ سطرِ دوم

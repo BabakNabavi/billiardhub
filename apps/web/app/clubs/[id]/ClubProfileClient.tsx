@@ -1033,7 +1033,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                   مهاجرت ۰۳۳ داشتند و دکمه import شده بود، ولی هیچ‌جا رندر نمی‌شد.
                   شناسه‌ی uuid، نه نامک: api/favorites فقط uuid می‌پذیرد. */}
               {!isClubOwner && !isDemoClub && (
-                <FavoriteButton type="club" id={club.id} showLabel size={14} className="min-h-11" />
+                <FavoriteButton type="club" id={club.id} size={18} className="min-h-11 min-w-11 justify-center" />
               )}
             </div>
           </div>

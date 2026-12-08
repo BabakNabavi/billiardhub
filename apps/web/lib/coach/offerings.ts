@@ -5,7 +5,9 @@
    `session_min`، مهاجرتِ ۰۹۱) و کارتِ فهرست و فیلترِ قیمت از آن می‌خوانند؛ این‌جا
    فقط انواعِ *دیگر* و بسته‌ها، داخلِ `profiles.data` (بی‌مهاجرت):
      • `offerings` — کلینیک گروهی، آنلاین/بازبینی ویدیو، مشاوره؛ از هر نوع یکی.
-     • `packages`  — بسته‌ی چندجلسه‌ای با مهلتِ استفاده.
+     • `packages`  — بسته‌ی آموزشیِ چندجلسه‌ای: تعدادِ جلسه، مبلغ، عنوانِ اختیاری و
+                     سرفصل‌هایی که در آن آموزش داده می‌شود. «مهلتِ استفاده» (آذرِ ۱۴۰۵)
+                     به خواستِ مالک برداشته شد؛ `validWeeks`ِ ردیف‌های قدیمی نادیده می‌ماند.
 
    پرداخت و ثبتِ مصرفِ بسته در سایت نیست (تصمیمِ مالک: نه درگاه، نه کمیسیون)؛
    شاگرد با همان فرمِ درخواست سراغِ مربی می‌رود و `requestOfferParam` پیامش را
@@ -42,15 +44,19 @@ export interface CoachPackage {
   sessions: number
   /** کلِ بسته، تومان؛ ۰ ⟵ توافقی */
   price: number
-  /** مهلتِ استفاده، هفته */
-  validWeeks: number
+  /** مثلاً «آموزش پایه‌ی اسنوکر» — نبودش ⟵ «بسته‌ی ۸ جلسه‌ای» */
+  title?: string
+  /** سرفصل‌هایی که در بسته آموزش داده می‌شود، هر کدام یک سطر */
+  topics?: string[]
 }
 
 export const PRICE_MAX = 500_000_000 // همان سقفِ ستونِ session_price (lib/profiles/server)
 export const MINUTES = { min: 15, max: 480 } as const // همان سقفِ ستونِ session_min
 export const GROUP_MAX = { min: 2, max: 20 } as const
 export const PACKAGE_SESSIONS = { min: 2, max: 30 } as const
-export const PACKAGE_WEEKS = { min: 1, max: 52 } as const
+export const PACKAGE_TITLE_MAX = 50
+export const PACKAGE_TOPICS_MAX = 8
+export const PACKAGE_TOPIC_MAX = 70
 export const PACKAGES_MAX = 3
 export const NOTE_MAX = 80
 
@@ -87,18 +93,32 @@ export function cleanOfferings(raw: unknown): CoachOffering[] {
   return OFFERING_KINDS.flatMap(k => byKind.get(k.key) ?? [])
 }
 
-/** بسته‌ی بی‌جلسه یا بی‌مهلتِ معتبر حذف می‌شود؛ ترتیب به تعدادِ جلسه */
+/** سرفصل‌ها از آرایه یا متنِ چندخطی ⟵ سطرهای کوتاه‌شده، بی‌خالی و بی‌تکرار */
+export function cleanTopics(raw: unknown): string[] {
+  const lines: unknown[] = Array.isArray(raw) ? raw : typeof raw === 'string' ? raw.split('\n') : []
+  const out: string[] = []
+  for (const l of lines) {
+    if (typeof l !== 'string') continue
+    const t = l.replace(/^[\s•\-–*·]+/, '').trim().slice(0, PACKAGE_TOPIC_MAX)
+    if (t && !out.includes(t)) out.push(t)
+    if (out.length === PACKAGE_TOPICS_MAX) break
+  }
+  return out
+}
+
+/** بسته‌ی بی‌جلسه‌ی معتبر حذف می‌شود؛ ترتیب به تعدادِ جلسه */
 export function cleanPackages(raw: unknown): CoachPackage[] {
   if (!Array.isArray(raw)) return []
   const out: CoachPackage[] = []
   for (const r of raw) {
     const o = obj(r)
     const sessions = o && inRange(o.sessions, PACKAGE_SESSIONS)
-    const validWeeks = o && inRange(o.validWeeks, PACKAGE_WEEKS)
-    if (!o || !sessions || !validWeeks) continue
-    const id = typeof o.id === 'string' && /^[a-z0-9]{1,24}$/i.test(o.id) ? o.id : `p${sessions}w${validWeeks}`
+    if (!o || !sessions) continue
+    const id = typeof o.id === 'string' && /^[a-z0-9]{1,24}$/i.test(o.id) ? o.id : `p${sessions}`
     if (out.some(p => p.id === id)) continue
-    out.push({ id, sessions, price: price(o.price), validWeeks })
+    const title = typeof o.title === 'string' ? o.title.trim().slice(0, PACKAGE_TITLE_MAX) : ''
+    const topics = cleanTopics(o.topics)
+    out.push({ id, sessions, price: price(o.price), ...(title ? { title } : {}), ...(topics.length ? { topics } : {}) })
     if (out.length === PACKAGES_MAX) break
   }
   return out.sort((a, b) => a.sessions - b.sessions)
@@ -116,7 +136,6 @@ export function offeringsProblems(offerings: readonly CoachOffering[], packages:
   }
   packages.forEach((p, i) => {
     if (!inRange(p.sessions, PACKAGE_SESSIONS)) out.push(`تعداد جلسه‌ی بسته‌ی ${toFaDigits(i + 1)} باید بین ${toFaDigits(PACKAGE_SESSIONS.min)} تا ${toFaDigits(PACKAGE_SESSIONS.max)} باشد`)
-    if (!inRange(p.validWeeks, PACKAGE_WEEKS)) out.push(`مهلت بسته‌ی ${toFaDigits(i + 1)} باید بین ${toFaDigits(PACKAGE_WEEKS.min)} تا ${toFaDigits(PACKAGE_WEEKS.max)} هفته باشد`)
     if (p.price > PRICE_MAX) out.push(`مبلغ بسته‌ی ${toFaDigits(i + 1)} بیش از سقف ${toFaDigits(PRICE_MAX / 1_000_000)} میلیون تومان است`)
     /* عنوان و پیوندِ بسته تعدادِ جلسه است — دو بسته‌ی هم‌جلسه روی پروفایل یکی دیده می‌شدند */
     if (inRange(p.sessions, PACKAGE_SESSIONS) && packages.findIndex(x => x.sessions === p.sessions) < i) out.push(`دو بسته با ${toFaDigits(p.sessions)} جلسه دارید؛ تعداد جلسه‌ی بسته‌ها باید فرق کند`)

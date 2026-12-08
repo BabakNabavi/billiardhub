@@ -7,8 +7,9 @@ import { useState, useMemo, useRef, useEffect } from 'react'
 import { csrfToken } from '@/lib/http'
 import Link from 'next/link'
 import { Plus } from 'lucide-react'
+import { readSavedAdIds, toggleSavedAd } from '../../../lib/market/saved-ads'
 import { useRouter, useParams } from 'next/navigation'
-import { toFa, faNum, MONO, toggleSet, Icon, LQ, LQ_NEUTRAL, LQ_FELT_ON } from './shared'
+import { toFa, faNum, MONO, Icon, LQ, LQ_NEUTRAL, LQ_FELT_ON } from './shared'
 import { smsLink } from '../../../lib/phone-wa'
 import { fetchProductsBySeller, type ShopProduct } from '../../shop/products'
 import ClubStoryModal from '../../../components/ClubStoryModal'
@@ -361,6 +362,8 @@ export default function FlatShop({ initial = null, initialProducts = null }: {
 
   /* wishlist + story */
   const [wish, setWish] = useState<Set<string>>(new Set())
+  /* نشانِ آگهی — همان فهرستِ «نشان‌ها»ی بیلیارد بازار (lib/market/saved-ads)، نه فقط همین بازدید */
+  useEffect(() => { setWish(readSavedAdIds()) }, [])
   const [storyOpen, setStoryOpen] = useState(false)
   const { open: openImage, viewer: imageViewer } = useProfileImageViewer()
   const { open: openVideo, viewer: videoViewer } = useProfileVideoViewer()
@@ -701,7 +704,7 @@ export default function FlatShop({ initial = null, initialProducts = null }: {
           phoneDig || edit.isOwner ? (
             <>
               {edit.isOwner && (
-                <Link className="ch-hero-cta ch-hero-cta--gold" href="/shop/new">
+                <Link className="ch-hero-cta ch-hero-cta--blue" href="/shop/new">
                   <Plus size={17} strokeWidth={2.4} aria-hidden /> ثبت آگهی
                 </Link>
               )}
@@ -798,8 +801,7 @@ export default function FlatShop({ initial = null, initialProducts = null }: {
                     src={p.img} alt={p.name} href={adPath(p.id, p)}
                     imgCount={p.imgCount}
                     saved={isWished}
-                    saveLabel={{ on: 'حذف از علاقه‌مندی', off: 'افزودن به علاقه‌مندی' }}
-                    onToggleSave={() => setWish(prev => toggleSet(prev, p.id))}
+                    onToggleSave={() => setWish(toggleSavedAd(p.id))}
                     imgClassName="group-hover:scale-[1.05]" />
 
                   <div className="pc-body-sec1 flex flex-1 flex-col gap-1.5">
@@ -828,7 +830,7 @@ export default function FlatShop({ initial = null, initialProducts = null }: {
           <div className="shop-head rounded-[22px] px-6 py-12 text-center">
             <p className="text-[13.5px] text-[#6F6A5C]">هنوز آگهی‌ای در فروشگاهتان نیست. اولین محصول را ثبت کنید تا این‌جا دیده شود.</p>
             <Link href="/shop/new"
-              className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#C7A66A] px-6 text-sm font-bold text-[#1C1B17] transition hover:bg-[#D4B67E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F6531] focus-visible:ring-offset-2">
+              className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#2563EB] px-6 text-sm font-bold text-white transition hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2">
               <Plus size={16} strokeWidth={2.4} aria-hidden /> ثبت آگهی
             </Link>
           </div>

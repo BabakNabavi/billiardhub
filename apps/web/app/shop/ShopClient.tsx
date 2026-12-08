@@ -346,7 +346,7 @@ function CityPicker({ value, onToggle, onClear }: {
         <button type="button" onClick={() => { onClear(); setQ('') }}
           className="mk-cityopt"
           style={{ width: '100%', textAlign: 'right', padding: '8px 12px', background: 'none', border: 'none', borderBottom: `1px solid ${LINE}`, cursor: 'pointer', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 800, color: GOLD_D, display: 'flex', alignItems: 'center', gap: 6 }}>
-          <MapPin size={12} /> کل ایران
+          <MapPin size={12} style={{ color: PIN_GREEN }} /> کل ایران
         </button>
         {matches.map(c => (
           <button key={c} type="button" onClick={() => { onToggle(c); setQ('') }}
@@ -790,10 +790,12 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
         /* دکمه‌ی LQ گرد — تینت طلایی، بوردر، هاور لیفت */
         .mk-lqbtn { display: inline-flex; align-items: center; gap: 7px; padding: 10px 22px;
           border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 800;
-          color: ${GOLD_D}; background: rgba(199,166,106,0.12); border: 1px solid rgba(199,166,106,0.34);
+          /* آبیِ شاد (آذرِ ۱۴۰۵) — کرم کمتر؛ سفید روی #2563EB = ۵٫۲:۱ */
+          color: #fff; background: #2563EB; border: 1px solid transparent;
           flex-shrink: 0; transition: transform .25s cubic-bezier(.22,1,.36,1), background .25s, box-shadow .25s; }
-        .mk-lqbtn:hover { transform: translateY(-1px); background: rgba(199,166,106,0.2);
-          box-shadow: 0 8px 20px rgba(199,166,106,0.25); }
+        .mk-lqbtn:hover { transform: translateY(-1px); background: #1D4ED8;
+          box-shadow: 0 8px 20px rgba(37,99,235,0.3); }
+        .mk-lqbtn:focus-visible { outline: 2px solid #1D4ED8; outline-offset: 2px; }
 
         /* ── تاپ‌بار دسکتاپ / سرچ موبایل ── */
         .mk-topbar { position: sticky; top: 0; z-index: 150; padding-top: env(safe-area-inset-top);
@@ -992,7 +994,7 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
           <div ref={cityRef} style={{ position: 'relative', flexShrink: 0 }}>
             <button type="button" onClick={() => setCityOpen(p => !p)}
               style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 13px', borderRadius: 11, border: `1px solid ${LINE}`, background: '#FAFAF7', cursor: 'pointer', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 800, color: cities.length ? GOLD_D : SEC }}>
-              <MapPin size={14} style={{ color: GOLD_D }} />
+              <MapPin size={14} style={{ color: PIN_GREEN }} />
               {cityBtnLabel}
               <ChevronDown size={12} style={{ color: MUT, transform: cityOpen ? 'rotate(180deg)' : 'none', transition: 'transform .3s' }} />
             </button>
@@ -1011,7 +1013,7 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
               style={{ width: '100%', boxSizing: 'border-box', padding: '10px 36px 10px 14px', borderRadius: 12, border: `1px solid ${LINE}`, background: '#FAFAF7', fontSize: 13, fontFamily: 'inherit', outline: 'none', color: TEXT }} />
             {!q && (
               <span aria-hidden className="mk-ph" style={{ position: 'absolute', right: 36, top: 0, bottom: 0, fontSize: 12.5, color: MUT, pointerEvents: 'none', whiteSpace: 'nowrap' }}>
-                جستجو در بیلیارد <span className="mk-rollwrap"><b className="mk-roll">بازار</b></span>
+                جستجو در <span style={{ color: '#DC2626' }}>بیلیارد</span> <span className="mk-rollwrap"><b className="mk-roll">بازار</b></span>
               </span>
             )}
           </div>
@@ -1043,14 +1045,14 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
               style={{ width: '100%', boxSizing: 'border-box', padding: '10px 0', background: 'none', border: 'none', outline: 'none', fontSize: 13.5, fontFamily: 'inherit', color: TEXT }} />
             {!q && (
               <span aria-hidden className="mk-ph" style={{ position: 'absolute', right: 0, top: 0, bottom: 0, fontSize: 12.5, color: MUT, pointerEvents: 'none', whiteSpace: 'nowrap' }}>
-                جستجو در بیلیارد <span className="mk-rollwrap"><b className="mk-roll">بازار</b></span>
+                جستجو در <span style={{ color: '#DC2626' }}>بیلیارد</span> <span className="mk-rollwrap"><b className="mk-roll">بازار</b></span>
               </span>
             )}
           </div>
           {/* لوکیشن — سمت چپ باکس */}
           <button type="button" onClick={() => setCityOpen(p => !p)}
             style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '8px 12px', margin: '4px 6px 4px 4px', borderRadius: 10, borderInlineStart: `1px solid ${LINE}`, background: 'none', borderTop: 'none', borderBottom: 'none', borderInlineEnd: 'none', cursor: 'pointer', fontFamily: 'inherit', fontSize: 12, fontWeight: 800, color: cities.length ? GOLD_D : SEC, flexShrink: 0 }}>
-            <MapPin size={13} style={{ color: GOLD_D }} />
+            <MapPin size={13} style={{ color: PIN_GREEN }} />
             {cityBtnLabel}
           </button>
           {cityOpen && (
@@ -1206,7 +1208,7 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
         <Link href="/shop/new" className="mk-bnav">
           {/* گرد + بوردر، طرح LQ — قطرش هم‌اندازه‌ی خانه‌ی آیکون است */}
           <span className="ic">
-            <span style={{ width: 24, height: 24, borderRadius: '50%', background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: GOLD_D, boxSizing: 'border-box' }}>
+            <span style={{ width: 24, height: 24, borderRadius: '50%', background: '#2563EB', border: '1px solid transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', boxSizing: 'border-box' }}>
               <Plus size={15} />
             </span>
           </span>

@@ -25,12 +25,13 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { readSavedAdIds, toggleSavedAd } from '../../lib/market/saved-ads'
 import { MARKET_CATEGORIES, normalizeCategory } from '../../lib/market/categories'
 import ProductTitle from './ProductTitle'
 import { CardMeta, CardPrice } from './CardFacts'
 import ProductMedia from './ProductMedia'
 import './product-media.css'
-import { toFa, faNum, MONO, Icon, toggleSet, LQ, LQ_NEUTRAL, LQ_FELT_ON } from '../../app/sellers/[id]/shared'
+import { toFa, faNum, MONO, Icon, LQ, LQ_NEUTRAL, LQ_FELT_ON } from '../../app/sellers/[id]/shared'
 import type { ShopProduct } from '../../app/shop/products'
 import { adPath } from '@/lib/market/ad-url'
 
@@ -61,9 +62,9 @@ export default function OwnerAdsSection({
   const [cat, setCat] = useState('all')
   const [query, setQuery] = useState('')
   const [page, setPage] = useState(1)
-  /* نشانِ علاقه‌مندی — مثل صفحه‌ی فروشگاه فقط در همین بازدید
-     می‌ماند؛ هنوز جایی ذخیره نمی‌شود. */
   const [wish, setWish] = useState<Set<string>>(new Set())
+  /* نشانِ آگهی — همان فهرستِ «نشان‌ها»ی بیلیارد بازار (lib/market/saved-ads)، نه فقط همین بازدید */
+  useEffect(() => { setWish(readSavedAdIds()) }, [])
 
   /* ⚠️ `normalizeCategory` اجباری است: ردیف‌های قدیمی هنوز کلیدهای
      منسوخ (`case-bag`، `case`، `bag`) را دارند و هیچ‌کدام با شناسه‌ی
@@ -292,8 +293,7 @@ export default function OwnerAdsSection({
                   src={p.img} alt={p.name} href={adPath(p.id, p)}
                   imgCount={p.imgCount}
                   saved={wish.has(String(p.id))}
-                  saveLabel={{ on: 'حذف از علاقه‌مندی', off: 'افزودن به علاقه‌مندی' }}
-                  onToggleSave={() => setWish(prev => toggleSet(prev, String(p.id)))}
+                  onToggleSave={() => setWish(toggleSavedAd(String(p.id)))}
                   imgClassName="group-hover:scale-[1.05]"
                 />
                 <div className="oa-body flex flex-1 flex-col gap-1.5">

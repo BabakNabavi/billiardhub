@@ -17,7 +17,7 @@ import {
   cleanOfferings, cleanPackages, offeringLabel, packageUnit, requestOfferParam,
 } from '@/lib/coach/offerings'
 
-interface Row { key: string; title: string; meta: string; price: number; note?: string; sub?: string; offer: string | null }
+interface Row { key: string; title: string; meta: string; price: number; note?: string; sub?: string; topics?: string[]; offer: string | null }
 
 const priceText = (n: number) => (n > 0 ? priceShort(n) : 'توافقی')
 
@@ -43,8 +43,10 @@ export function CoachOfferingsSection({ offerings, packages, singlePrice, single
       const unit = packageUnit(p, singlePrice)
       return {
         /* پیشوند: شناسه‌ی بسته را مربی می‌سازد و نباید با کلیدِ نوع‌ها یکی شود */
-        key: `pkg-${p.id}`, title: `بسته‌ی ${toFaDigits(p.sessions)} جلسه‌ای`, price: p.price, offer: requestOfferParam(p),
-        meta: `کلاس خصوصی · مهلت استفاده ${toFaDigits(p.validWeeks)} هفته`,
+        /* بسته‌ی آموزشی: عنوانِ مربی (یا تعدادِ جلسه) و سرفصل‌ها — «مهلتِ استفاده» برداشته شد */
+        key: `pkg-${p.id}`, title: p.title || `بسته‌ی ${toFaDigits(p.sessions)} جلسه‌ای`, price: p.price, offer: requestOfferParam(p),
+        meta: p.title ? `بسته‌ی ${toFaDigits(p.sessions)} جلسه‌ای · کلاس خصوصی` : 'کلاس خصوصی',
+        topics: p.topics,
         sub: unit ? `هر جلسه ${priceShort(unit.perSession)}${unit.savePct != null ? ` · ${toFaDigits(unit.savePct)}٪ کمتر از جلسه‌ی تکی` : ''}` : undefined,
       }
     }),
@@ -65,6 +67,17 @@ export function CoachOfferingsSection({ offerings, packages, singlePrice, single
                 <span className="block text-sm font-semibold text-ink">{r.title}</span>
                 <span className="mt-1 block text-xs text-ink-2">{r.meta}</span>
                 {r.note && <span className="mt-1 block text-xs text-ink-3">{r.note}</span>}
+                {r.topics && r.topics.length > 0 && (
+                  <span className="mt-2 block">
+                    <span className="sr-only">سرفصل‌ها: </span>
+                    {/* span نه ul: ردیف داخلِ Link است و فهرستِ تودرتو در لینک معتبر نیست */}
+                    {r.topics.map(t => (
+                      <span key={t} className="mt-1 flex items-start gap-2 text-xs leading-relaxed text-ink-2">
+                        <span aria-hidden className="mt-2 size-1 shrink-0 rounded-full bg-ink-3" />{t}
+                      </span>
+                    ))}
+                  </span>
+                )}
                 {r.sub && <span className="mt-1 block text-xs font-semibold text-gold-text">{r.sub}</span>}
               </span>
               <span className="shrink-0 text-sm font-semibold text-ink">{priceText(r.price)}</span>

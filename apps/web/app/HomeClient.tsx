@@ -401,15 +401,16 @@ function ClubCard({ club, h = '360px', featured = false }: { club: RealClub; h?:
                overflow:hidden می‌بریدش. */
             flex: '0 0 auto', background: '#fff',
             borderRadius: `0 0 ${rad} ${rad}`,
-            padding: '14px 15px 19px',
+            /* فاصله‌ها بیشتر (آذرِ ۱۴۰۵): نام، امتیاز، میزها و امکانات به هم چسبیده بودند */
+            padding: '16px 16px 20px',
             flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start',
-            overflow: 'hidden', gap: '3px', textAlign: 'center',
+            overflow: 'hidden', gap: '8px', textAlign: 'center',
           }}>
             <div style={{ fontSize: featured ? '17px' : '14px', fontWeight: 600, color: '#1a1a1a', letterSpacing: '-0.02em', lineHeight: 1.2 }}>
               {club.name}{club.verified && <VerifiedBadge title="باشگاه تأیید شده" />}
             </div>
             {/* ردیفِ امتیاز؛ بی امتیاز پنهان تا فاصله‌ی خالی نسازد (شهر به روی عکس رفت) */}
-            <div style={{ display: club.rating > 0 ? 'flex' : 'none', justifyContent: 'center', alignItems: 'center', gap: '10px', marginTop: '3px' }}>
+            <div style={{ display: club.rating > 0 ? 'flex' : 'none', justifyContent: 'center', alignItems: 'center', gap: '10px' }}>
               {/* امتیاز فقط وقتی واقعا داریمش — صفر یعنی «هنوز نظری نیست» */}
               {club.rating > 0 && (
                 <span style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
@@ -420,7 +421,7 @@ function ClubCard({ club, h = '360px', featured = false }: { club: RealClub; h?:
               )}
             </div>
             {snookerTables + pocketTables + hiballTables > 0 && (
-            <div style={{ display: 'flex', justifyContent: 'center', gap: '5px', flexWrap: 'wrap', marginTop: '4px' }}>
+            <div style={{ display: 'flex', justifyContent: 'center', gap: '6px', flexWrap: 'wrap' }}>
               {[
                 { label: 'اسنوکر', n: snookerTables, clr: '#1B7A38' },
                 { label: 'پاکت',   n: pocketTables,  clr: '#1D4ED8' },
@@ -432,9 +433,9 @@ function ClubCard({ club, h = '360px', featured = false }: { club: RealClub; h?:
               ))}
             </div>
             )}
-            {club.amenities && <div style={{ marginTop: '6px' }}><ClubAmenities values={club.amenities} /></div>}
+            {club.amenities && <div><ClubAmenities values={club.amenities} /></div>}
             <div style={{ flex: 1 }} />
-            <div style={{ alignSelf: 'stretch', height: '1px', background: 'linear-gradient(to left, transparent, var(--brand), transparent)', margin: '6px 0' }} />
+            <div style={{ alignSelf: 'stretch', height: '1px', background: 'linear-gradient(to left, transparent, var(--brand), transparent)', margin: '4px 0' }} />
             <div style={{ alignSelf: 'stretch', display: 'flex', justifyContent: 'center' }}>
               {/* هاور با CSS انجام می‌شود، نه با state `hov`.
                   دو سود: استایل تکراری از HTML بیرون می‌رود، و هر
@@ -447,6 +448,7 @@ function ClubCard({ club, h = '360px', featured = false }: { club: RealClub; h?:
 
           {/* ── Mobile info panel ── */}
           <div className="club-mob-panel" style={{
+            /* ⚠️ زیرِ ۶۰۰px قاعده‌ی `.club-mob-panel { flex:0 0 56% !important }` برنده است */
             flex: '0 0 40%', background: '#fff',
             borderRadius: `0 0 ${rad} ${rad}`,
             /* پدینگ پایین ۲۰px.
@@ -455,13 +457,13 @@ function ClubCard({ club, h = '360px', featured = false }: { club: RealClub; h?:
                می‌برد نه بالاتر. پدینگ ۲۴→۱۶→۱۰ کم شده بود و دکمه هر بار
                به کف نزدیک‌تر می‌شد. حالا زیادش می‌کنیم تا واقعا بالا
                بیاید و کف کارت نفس بکشد. */
-            padding: '19px 7px 12px',
+            padding: '16px 8px 16px',
             flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start',
             /* gap ۹ → ۶: اندازه‌گیری نشان داد مجموع محتوا دقیقا ۱۲px از
                پنل بلندتر بود، پس spacer `flex:1` صفر می‌شد و پدینگ
                پایین بلعیده می‌شد — دکمه فقط ۴px از کف فاصله داشت.
                چهار gap × ۳px همان ۱۲px را آزاد می‌کند. */
-            overflow: 'hidden', gap: '6px',
+            overflow: 'hidden', gap: '7px',
           }}>
             {/* ۱۳ → ۱۴٫۳ → ۱۵ → ۱۶٫۵ (۱۰٪ دیگر) */}
             <div style={{ fontSize: '16.5px', fontWeight: 600, color: '#1a1a1a',
@@ -471,7 +473,7 @@ function ClubCard({ club, h = '360px', featured = false }: { club: RealClub; h?:
             </div>
             {/* تعداد میزها به‌جای امتیاز — فقط وقتی باشگاه اعلامش کرده */}
             {snookerTables + pocketTables + hiballTables > 0 && (
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '3px', flexWrap: 'wrap', marginTop: '5px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', flexWrap: 'wrap' }}>
               {[
                 { label: 'اسنوکر', n: snookerTables, clr: '#1B7A38' },
                 { label: 'پاکت',   n: pocketTables,  clr: '#1D4ED8' },
@@ -1344,7 +1346,7 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
           padding:2px 2px 10px; overscroll-behavior-x:contain; cursor:grab; }
         .clubs-strip:active { cursor:grabbing; }
         .clubs-strip::-webkit-scrollbar { display:none; }
-        .club-desk-card { flex:0 0 261px; }
+        .club-desk-card { flex:0 0 274px; } /* ۲۶۱ ⟵ ۲۷۴: ۵٪ بزرگ‌تر (آذرِ ۱۴۰۵) */
         .clubs-dots { display:none !important; }
         .clubs-nav { position:absolute; top:44%; transform:translateY(-50%); z-index:3;
           width:36px; height:36px; border-radius:50%; cursor:pointer;
@@ -1384,8 +1386,8 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
              نمی‌شد؛ دکمه ۸px از کف پنل بیرون می‌زد و overflow:hidden
              پایینش را می‌برید، حالا پنل بلندتر است تا پدینگ ۲۰px واقعا
              دکمه را بالا بیاورد، نه اینکه از کادر بیرونش کند. */
-          .club-img-x      { flex:0 0 48% !important; }
-          .club-mob-panel  { flex:0 0 52% !important; }
+          .club-img-x      { flex:0 0 44% !important; } /* ۴۸ ⟵ ۴۴: فاصله‌های بیشتر (آذرِ ۱۴۰۵) جا می‌خواهد — محتوای پنل در ۳۶۰ حدود ۱۶۰px */
+          .club-mob-panel  { flex:0 0 56% !important; }
           .club-open-btn   { display:flex !important; }
           .clubs-desk      { display:none !important; }
           .clubs-nav       { display:none !important; }
@@ -1476,15 +1478,15 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
           <div ref={clubsDeskRef} className="clubs-desk clubs-strip">
             {HOME_CLUBS.map((c, i) => (
               <div key={c.id} className="club-desk-card">
-                <SR delay={Math.min(i, 4) * 60}><ClubCard club={c} h="clamp(372px,33vw,430px)" /></SR>
+                <SR delay={Math.min(i, 4) * 60}><ClubCard club={c} h="clamp(391px,34.65vw,452px)" /></SR>
               </div>
             ))}
           </div>
           {/* موبایل — ۱۰٪ بزرگ‌تر (۴۳.۰۵ ⇒ ۴۷.۳۶vw) و فاصله‌ی کمتر بین کارت‌ها */}
           <div ref={clubsSliderRef} className="clubs-mobile-slider">
             {HOME_CLUBS.map((c) => (
-              <div key={c.id} className="club-mob-card" style={{ width: '47.36vw', minWidth: '174px', flexShrink: 0, scrollSnapAlign: 'center' }}>
-                <ClubCard club={c} h="clamp(261px,75.77vw,352px)" />
+              <div key={c.id} className="club-mob-card" style={{ width: '49.73vw', minWidth: '183px', flexShrink: 0, scrollSnapAlign: 'center' }}>
+                <ClubCard club={c} h="clamp(274px,79.56vw,370px)" />
               </div>
             ))}
           </div>

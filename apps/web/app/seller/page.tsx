@@ -153,7 +153,7 @@ function SellerContent() {
             </button>
             <Link href="/shop/new" style={{
               display: 'flex', alignItems: 'center', gap: 7, minHeight: 44, padding: '0 18px',
-              borderRadius: 12, background: '#141413', color: '#fff', textDecoration: 'none',
+              borderRadius: 12, background: '#2563EB', color: '#fff', textDecoration: 'none',
               fontSize: 14, fontWeight: 700,
             }}>
               <Plus size={16} /> آگهی جدید
@@ -222,7 +222,7 @@ function SellerContent() {
               {all.length === 0 && (
                 <Link href="/shop/new" style={{
                   display: 'inline-flex', alignItems: 'center', gap: 7, minHeight: 44, padding: '0 20px',
-                  borderRadius: 12, background: '#141413', color: '#fff', textDecoration: 'none',
+                  borderRadius: 12, background: '#2563EB', color: '#fff', textDecoration: 'none',
                   fontSize: 14, fontWeight: 700,
                 }}><Plus size={16} /> ثبت آگهی</Link>
               )}

@@ -439,14 +439,14 @@ export function CoachProfileClient({ initial, clubs = [], stories = [] }: { init
             {(localP?.albums?.length ?? 0) > 0 && (
               <li><b>{toFaDigits(String(localP?.albums?.length ?? 0))}</b><span>آلبوم</span></li>
             )}
-            {grade && <li><b className="ch-stats-t">{grade.label}</b><span>بالاترین درجه</span></li>}
-            {sinceYear && <li><b>{toFaDigits(sinceYear)}</b><span>شروع مربیگری</span></li>}
+            {grade && <li className="ch-stat--amber"><b className="ch-stats-t">{grade.label}</b><span>بالاترین درجه</span></li>}
+            {sinceYear && <li className="ch-stat--pink"><b>{toFaDigits(sinceYear)}</b><span>شروع مربیگری</span></li>}
             {/* امتیازِ بی‌نظر نشان داده نمی‌شود — صفرِ ستاره ادعای بد است، نه «بی‌نظر» */}
             {rating.count > 0 && (
               <li><b>★ {rating.avg.toLocaleString('fa-IR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</b><span>{toFaDigits(rating.count)} نظر</span></li>
             )}
             {/* قیمتی که مربی گذاشته، وگرنه «توافقی» (تصمیمِ مالک) */}
-            {!isDemo && <li><b className="ch-stats-t">{sessionPrice > 0 ? priceShort(sessionPrice) : 'توافقی'}</b><span>هزینه هر جلسه</span></li>}
+            {!isDemo && <li className="ch-stat--violet"><b className="ch-stats-t">{sessionPrice > 0 ? priceShort(sessionPrice) : 'توافقی'}</b><span>هزینه هر جلسه</span></li>}
           </ul>
         }
         actions={
@@ -461,7 +461,7 @@ export function CoachProfileClient({ initial, clubs = [], stories = [] }: { init
             {/* علاقه‌مندی (آذرِ ۱۴۰۵) — بک‌اند نوعِ coach را با شناسه‌ی *کاربرِ* صاحب
                 می‌پذیرد (api/favorites)، نه شناسه‌ی پروفایل */}
             {!edit.isOwner && !isDemo && favOwner && (
-              <FavoriteButton type="coach" id={favOwner} showLabel size={16} style={{ minHeight: 44 }} />
+              <FavoriteButton type="coach" id={favOwner} size={19} style={{ minHeight: 44, minWidth: 44, justifyContent: 'center' }} />
             )}
           </>
         }
@@ -481,26 +481,6 @@ export function CoachProfileClient({ initial, clubs = [], stories = [] }: { init
 
       <div className="ch-body">
         <div className="ch-wrap">
-
-          {/* ── رسانه، تمام‌عرض ──
-              ⚠️ پیش‌تر داخلِ ستونِ باریکِ کناری بود و ویدیوها اندازه‌ی
-              تمبر دیده می‌شدند. محتوای اصلیِ یک مربی همین است. */}
-          <section id="media" tabIndex={-1} className="ch-sec ch-rv">
-            <ProfileGallery
-              images={coach.gallery}
-              videos={coach.videos}
-              onOpenImage={(urls, index, meta, ids) => openImage(urls, {
-                index, ...meta,
-                ...(edit.isOwner ? { onDelete: (i: number) => deleteImage(ids[i] ?? '') } : {}),
-              })}
-              onOpenVideo={v => openVideo(v, edit.isOwner ? { onDelete: () => deleteVideo(v.id), onEdit: () => editVideo(v) } : undefined)}
-              albumNames={localP?.albums ?? []}
-              canEdit={edit.isOwner} busy={edit.saving || vidBusy}
-              onAddImages={addImages} onAddVideos={addVideoFiles} beforeAddVideos={() => askChannel(String(coach?.name ?? ''))} onNewAlbum={newAlbum}
-                onEditImage={editImage}
-            />
-            {edit.error && <p className="ch-empty" role="alert">{edit.error}</p>}
-          </section>
 
           {/* ── دو ستون ──
               ⚠️ ستونِ اصلی سه بخش می‌گیرد و ریل یکی. پیش‌تر «معرفی»
@@ -576,6 +556,27 @@ export function CoachProfileClient({ initial, clubs = [], stories = [] }: { init
               <CoachClubsSection clubs={clubs} />
             </div>
           </div>
+
+          {/* ── رسانه، تمام‌عرض — بعد از «درباره» و «مسیر»، هم‌ترتیبِ تب‌ها (آذرِ ۱۴۰۵:
+              پیش‌تر اولِ صفحه بود و تبِ اول «درباره» بود ولی گالری دیده می‌شد) ──
+              ⚠️ پیش‌تر داخلِ ستونِ باریکِ کناری بود و ویدیوها اندازه‌ی
+              تمبر دیده می‌شدند. محتوای اصلیِ یک مربی همین است. */}
+          <section id="media" tabIndex={-1} className="ch-sec ch-rv">
+            <ProfileGallery
+              images={coach.gallery}
+              videos={coach.videos}
+              onOpenImage={(urls, index, meta, ids) => openImage(urls, {
+                index, ...meta,
+                ...(edit.isOwner ? { onDelete: (i: number) => deleteImage(ids[i] ?? '') } : {}),
+              })}
+              onOpenVideo={v => openVideo(v, edit.isOwner ? { onDelete: () => deleteVideo(v.id), onEdit: () => editVideo(v) } : undefined)}
+              albumNames={localP?.albums ?? []}
+              canEdit={edit.isOwner} busy={edit.saving || vidBusy}
+              onAddImages={addImages} onAddVideos={addVideoFiles} beforeAddVideos={() => askChannel(String(coach?.name ?? ''))} onNewAlbum={newAlbum}
+                onEditImage={editImage}
+            />
+            {edit.error && <p className="ch-empty" role="alert">{edit.error}</p>}
+          </section>
 
           {/* ── نظرها، پس از «مسیر مربیگری» ──
               پیش‌تر داخلِ ستونِ اصلی بود، یعنی در DOM **قبل از** مسیر
