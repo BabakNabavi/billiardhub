@@ -1956,6 +1956,9 @@ select:disabled { opacity: 0.55; cursor: not-allowed; }
   .club-grid .lc-foot { padding-bottom: 24px; }
 }
 .lc-list-img { width: 176px !important; }
+/* عکسِ ردیفِ فهرست قاب را پر می‌کند ولی قدِ کارت را تعیین نمی‌کند: با height:100%ِ بی‌مبنا
+   عکسِ عمودی (مثلِ سنچوری) کارت را بلندتر از بقیه می‌کرد (آذرِ ۱۴۰۵، خواستِ مالک). */
+.lc-list-img > img { position: absolute; inset: 0; }
 .lc-list-body { text-align: start; align-items: stretch !important; justify-content: center; }
 @media (max-width: 600px) {
   .lc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
