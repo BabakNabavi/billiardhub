@@ -17,6 +17,7 @@ import { Loader2, AlertCircle, FileText, ExternalLink, ShieldCheck, ShieldAlert,
 import { apiFetch } from '../../lib/http'
 import { toFaDigits, faBirthDate } from '../../lib/jalali'
 import { rejectLabel } from '../../lib/moderation/reasons'
+import { openAdminDoc } from '../../lib/admin/open-doc'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#EAE5DA'
 const GOLD_D = '#8F6531', FELT = '#0E7A38', RED = '#B23B2E'
@@ -172,7 +173,7 @@ interface Payload {
   owner: Record<string, unknown> | null
   fields?: Record<string, unknown>
   license?: { number?: string | null; url?: string | null; verified?: boolean; note?: string | null }
-  profile?: { slug?: string; status?: string; licenseUrl?: string | null; fields?: Record<string, unknown> } | null
+  profile?: { id?: string; slug?: string; status?: string; licenseUrl?: string | null; fields?: Record<string, unknown> } | null
   counts?: { tables?: number; members?: number }
   images?: string[]
   logo?: string | null
@@ -190,23 +191,19 @@ export default function ReviewDetails({ type, id }: { type: ReviewType; id: stri
   const [docErr, setDocErr] = useState('')
 
   /* ── بازکردن مدرک ──
-     مدرک باشگاه در باکت خصوصی است و لینک مستقیم ندارد؛ باید از
-     مسیر مجوزدار یک لینک امضاشده‌ی کوتاه‌عمر گرفت. پنجره **پیش از**
-     await باز می‌شود، وگرنه مرورگر آن را pop-up ناخواسته می‌شمارد و
-     می‌بندد. */
+     مدرکِ باشگاه، مدرکِ نقش (`documents/roles/…`) و PDFِ کارتِ پروفایل
+     (`documents/profiles/…`) در باکتِ خصوصی‌اند؛ lib/admin/open-doc لینکِ
+     امضاشده می‌گیرد. */
   const openDoc = async () => {
     setDocErr('')
-    const url = (data?.docUrl as string) || data?.license?.url || data?.profile?.licenseUrl || ''
-    if (type !== 'club') { if (url) window.open(String(url), '_blank', 'noopener'); return }
-
-    const w = window.open('', '_blank')
+    const url = String((data?.docUrl as string) || data?.license?.url || data?.profile?.licenseUrl || '')
+    /* درخواستِ نقش گاهی مدرکِ پروفایل را نشان می‌دهد (data.profile)، نه مدرکِ خودش */
+    const owner = type === 'role' && !data?.docUrl && data?.profile?.licenseUrl ? 'profile' : type
+    const ownerId = owner === 'profile' && type === 'role' ? String(data?.profile?.id ?? '') : id
     setDocBusy(true)
-    try {
-      const r = await apiFetch(`/api/clubs/${id}/license-doc`, { cache: 'no-store' })
-      const j = await r.json().catch(() => ({}))
-      if (!r.ok || !j?.url) { w?.close(); setDocErr(j?.message || 'مدرک باز نشد'); return }
-      if (w) w.location.href = j.url; else window.open(j.url, '_blank', 'noopener')
-    } catch { w?.close(); setDocErr('خطا در ارتباط با سرور') } finally { setDocBusy(false) }
+    const err = await openAdminDoc(owner, ownerId, url)
+    setDocBusy(false)
+    if (err) setDocErr(err)
   }
 
   const checkLicense = async () => {

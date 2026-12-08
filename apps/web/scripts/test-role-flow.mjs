@@ -32,7 +32,10 @@ try{
  t('درخواستِ تکراری ردیفِ دوم نمی‌سازد', dup.b?.duplicate===true, JSON.stringify(dup.b).slice(0,90))
  t('نقشِ ناشناخته رد می‌شود', (await call('/api/roles/request',{method:'POST',body:JSON.stringify({role:'چرت'})},userTok)).s===400,'')
  t('نمی‌شود از این مسیر ادمین شد', (await call('/api/roles/request',{method:'POST',body:JSON.stringify({role:'admin'})},userTok)).s===400,'')
- t('مدرکِ با نشانیِ بیرونی رد می‌شود', (await call('/api/roles/request',{method:'POST',body:JSON.stringify({role:'referee',docUrl:'http://evil.example/x.pdf'})},userTok)).s===400,'')
+ /* نشانیِ بیرونی دیگر کلِ نقش را نمی‌شکند (lib/roles/doc-ref) — فقط به میزِ ادمین نمی‌رسد */
+ const evil=await call('/api/roles/request',{method:'POST',body:JSON.stringify({role:'referee',docUrl:'http://evil.example/x.pdf'})},userTok)
+ if(evil.b?.request?.id) made.push(evil.b.request.id)
+ t('مدرکِ با نشانیِ بیرونی کنار گذاشته می‌شود', evil.s===201 && evil.b?.request?.doc_url==null, 'HTTP '+evil.s+' '+JSON.stringify(evil.b?.request?.doc_url))
 
  head('کاربر — دیدنِ درخواست‌های خودش')
  const mine=await call('/api/roles/my',null,userTok)

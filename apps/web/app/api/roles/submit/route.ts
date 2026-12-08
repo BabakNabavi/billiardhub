@@ -3,6 +3,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { sb, actorFromRequest, audit, clientIp } from '@/lib/finance/db';
 import { requeueAfterRegrant } from '@/lib/roles/revoke';
 import { publishesWithoutReview } from '@/lib/profiles/server';
+import { acceptDocRef } from '@/lib/roles/doc-ref';
+import { SUPABASE_URL } from '@/lib/supabase-config';
 
 /* ═══════════════════════════════════════════════════════════════
    «ثبت نهایی» — پروفایل تکمیل شد، حالا برود روی میز ادمین.
@@ -34,11 +36,11 @@ export async function POST(req: NextRequest) {
   /* مدرک باید از مسیر آپلود خودمان آمده باشد. پذیرفتن هر URLای یعنی
      می‌شد نشانی دلخواه — حتی یک سایت بیرونی — را به‌عنوان مدرک ثبت
      کرد و ادمین رویش کلیک می‌کرد. */
-  const rawDoc = String(b.docUrl ?? '').trim();
-  const docUrl = rawDoc && /^(\/|https?:\/\/[^/]*supabase)/i.test(rawDoc) ? rawDoc.slice(0, 500) : null;
-  if (rawDoc && !docUrl) {
-    return NextResponse.json({ message: 'نشانی مدرک معتبر نیست' }, { status: 400 });
-  }
+  /* ⚠️ پنلِ مربی مدرک را data:URL می‌فرستد و این مسیر تا آذرِ ۱۴۰۵ برایش
+     ۴۰۰ می‌داد — بی‌صدا، چون فراخوانی fire-and-forget است — پس درخواستِ
+     نقش در draft می‌ماند. ارجاعِ ناپذیرفته حالا فقط کنار می‌رود؛ مدرکِ
+     واقعی در خودِ پروفایل (license_url) است. (lib/roles/doc-ref) */
+  const docUrl = acceptDocRef(b.docUrl, actor.id, SUPABASE_URL);
 
   const { data: row } = await sb().from('role_requests')
     .select('id,status,doc_url').eq('user_id', actor.id).eq('role', role)

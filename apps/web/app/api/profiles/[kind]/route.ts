@@ -9,7 +9,7 @@ import { bustProfileCaches } from '@/lib/profiles/cache-bust';
 import { isValidSlug } from '@/lib/slug';
 import {
   PROFILE_KINDS, getProfileByOwner, getProfileBySlug, listProfiles, saveProfile, managerNameOf, initialStatus,
-  type ProfileKind,
+  MAX_DOC_BYTES, LicenseUploadError, type ProfileKind,
 } from '@/lib/profiles/server';
 
 /* پروفایل‌های نقش‌ها — فروشگاه، تولیدکننده و بقیه.
@@ -171,7 +171,15 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ kind: stri
 
   /* جواز کسب — عوض‌شدنش تأیید قبلی را باطل می‌کند (در PATCH ادمین دوباره بررسی می‌شود) */
   const licenseNumber = b?.licenseNumber !== undefined ? str(b.licenseNumber, 60) : undefined;
-  const licenseUrl = b?.licenseUrl !== undefined ? str(b.licenseUrl, 600) : undefined;
+  /* ⚠️ data:URL بریده نمی‌شود: ۶۰۰ نویسه‌ی اولِ عکسِ مدرک در ستون می‌نشست و ادمین
+     عکسِ شکسته می‌دید. saveProfile آن را به Storage می‌برد (offloadLicense). */
+  const rawLicense = typeof b?.licenseUrl === 'string' ? b.licenseUrl.trim() : '';
+  /* base64 یک‌سوم بزرگ‌تر است؛ ۶۴ برای سرآیندِ data: */
+  if (rawLicense.startsWith('data:') && rawLicense.length > Math.ceil(MAX_DOC_BYTES * 4 / 3) + 64) {
+    return NextResponse.json({ message: 'حجم فایل مدرک بیش از حد است' }, { status: 413 });
+  }
+  const licenseUrl = b?.licenseUrl === undefined ? undefined
+    : rawLicense.startsWith('data:') ? rawLicense : str(b.licenseUrl, 600);
 
   try {
     /* ⚠️ فقط برای مربی، و فقط وقتی واقعا عدد آمده باشد.
@@ -236,6 +244,9 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ kind: stri
 
     return NextResponse.json({ profile: saved }, { status: 201 });
   } catch (e) {
+    if (e instanceof LicenseUploadError) {
+      return NextResponse.json({ message: e.message }, { status: 503 });
+    }
     const msg = e instanceof Error ? e.message : '';
     if (/does not exist|schema cache/i.test(msg)) {
       return NextResponse.json({ message: 'جدول پروفایل‌ها هنوز ساخته نشده (مایگریشن ۰۰۸ اجرا نشده)' }, { status: 503 });

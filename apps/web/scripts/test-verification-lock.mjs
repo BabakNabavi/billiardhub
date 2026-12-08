@@ -299,7 +299,7 @@ const head = s => console.log(`\n■ ${s}`)
     'app/api/profiles/[kind]/route.ts', 'app/api/profiles/[kind]/[slug]/reviews/route.ts',
     'lib/auth/ownership.ts',
     /* کلید نوع پروفایل/نقش از PROFILE_KIND_KEY */
-    'app/api/admin/profiles/route.ts', 'app/api/admin/review/route.ts',
+    'app/api/admin/profiles/route.ts', 'app/api/admin/review/route.ts', 'app/api/admin/role-doc/route.ts',
   ])
   const bad = [], unparsed = []
   for (const p of [...walk('app'), ...walk('lib'), ...walk('components'), ...walk('hooks')]) {

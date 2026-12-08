@@ -14,6 +14,8 @@ import { cache } from 'react'
 import { autoSlug, AUTO_SLUG_PREFIX } from '../slug'
 import { coachCredentialChanged, formatValidUntil, parseValidUntil } from '../coach/credential'
 import { cleanOfferings, cleanPackages } from '../coach/offerings'
+import { PRIVATE_BUCKET, SUPABASE_URL } from '../supabase-config'
+import { PROFILE_DOC_PREFIX, profileDocDir, isOwnProfileDocPath, isOwnPublicUrl } from '../roles/doc-ref'
 
 export type ProfileKind = 'seller' | 'manufacturer' | 'coach' | 'referee' | 'technician' | 'player'
 export const PROFILE_KINDS: ProfileKind[] = ['seller', 'manufacturer', 'coach', 'referee', 'technician', 'player']
@@ -139,10 +141,71 @@ async function uploadDataUrl(value: string, prefix: string): Promise<string> {
   const { error } = await getSupabaseServer().storage
     .from(BUCKET)
     .upload(path, bytes, { contentType: mime, upsert: false, cacheControl: '31536000' })
-  if (error) return ''
+  if (error) {
+    console.error('[profiles] image upload failed:', error.message)
+    return ''
+  }
 
   const { data } = getSupabaseServer().storage.from(BUCKET).getPublicUrl(path)
   return data.publicUrl
+}
+
+const PDF_DATA_URL = /^data:application\/pdf;base64,([A-Za-z0-9+/=]+)$/i
+export const MAX_DOC_BYTES = 8 * 1024 * 1024
+
+/** مدرکی که پیش‌تر درست ذخیره شده — نه تکه‌ی بریده‌ی data:URLِ پیش از آذرِ ۱۴۰۵ */
+const isStoredLicense = (v: unknown): v is string =>
+  typeof v === 'string' && (/^https:\/\//.test(v) || v.startsWith(PROFILE_DOC_PREFIX))
+
+/* ── مدرکِ پروانه/کارت (ستونِ license_url) ──
+   ⚠️ تا آذرِ ۱۴۰۵ مسیرِ ذخیره این مقدار را به ۶۰۰ نویسه می‌برید و data:URLِ
+   مدرکِ مربی همان‌طور بریده در ستون می‌نشست: ادمین در صفِ تیک آبی عکسِ
+   شکسته می‌دید.
+
+   حالا:
+   - عکس مثلِ عکس‌های داخلِ data به باکتِ عمومی می‌رود (همان رفتارِ قبلی)؛
+   - PDF به باکتِ *خصوصی*، زیرِ `documents/profiles/<kind>/<owner>/` — کارتِ
+     مربیگری نام و کدِ ملی دارد؛ ادمین با لینکِ امضاشده‌ی کوتاه‌عمر می‌بیندش؛
+   - نشانیِ غیرِ data فقط اگر Storageِ خودمان یا پوشه‌ی خودِ همین پروفایل
+     باشد — ادمین رویش کلیک می‌کند؛
+   - data:URLِ ناآشنا null می‌شود، نه تکه‌ای از آن.
+   `{ ok: false }` یعنی آپلود نشد: مدرکِ قبلی سرِ جایش می‌ماند، نه null. */
+export type LicenseOffload = { ok: true; value: string | null } | { ok: false }
+
+/** مدرک آپلود نشد — مسیرِ ذخیره پیامِ قابلِ تکرار می‌دهد، نه «ذخیره شد» */
+export class LicenseUploadError extends Error {
+  constructor() { super('بارگذاری فایل مدرک انجام نشد؛ چند لحظه بعد دوباره ذخیره کنید') }
+}
+
+
+export async function offloadLicense(value: string, kind: string, ownerId: string): Promise<LicenseOffload> {
+  const v = value.trim()
+  if (!v) return { ok: true, value: null }
+  if (v.startsWith('data:image/')) {
+    const up = await uploadDataUrl(v, `profiles/${kind}/${ownerId}`)
+    /* uploadDataUrl ورودیِ ناجور را دست‌نخورده برمی‌گرداند — آن data: نباید بنشیند */
+    if (/^https:\/\//.test(up)) return { ok: true, value: up }
+    return up === '' ? { ok: false } : { ok: true, value: null }
+  }
+  const pdf = PDF_DATA_URL.exec(v)
+  if (pdf) {
+    const bytes = Buffer.from(pdf[1]!, 'base64')
+    if (bytes.byteLength > MAX_DOC_BYTES || bytes.subarray(0, 5).toString('latin1') !== '%PDF-') {
+      return { ok: true, value: null }
+    }
+    const path = `${profileDocDir(kind, ownerId)}${Date.now()}-${uploadSeq++}.pdf`
+    const { error } = await getSupabaseServer().storage
+      .from(PRIVATE_BUCKET).upload(path, bytes, { contentType: 'application/pdf', upsert: false })
+    if (error) {
+      console.error('[profiles] license pdf upload failed:', error.message)
+      return { ok: false }
+    }
+    return { ok: true, value: path }
+  }
+  if (v.startsWith('data:')) return { ok: true, value: null }
+  if (isOwnPublicUrl(v, `${SUPABASE_URL}/storage/v1/object/public/`)) return { ok: true, value: v }
+  if (isOwnProfileDocPath(v, kind, ownerId)) return { ok: true, value: v }
+  return { ok: true, value: null }
 }
 
 /** هر data:URL درون داده را (در هر عمقی) به Storage منتقل می‌کند */
@@ -349,7 +412,31 @@ export async function saveProfile(input: SaveInput): Promise<ProfileRow> {
   if (input.sessionPrice !== undefined) row.session_price = Math.max(0, Math.min(500_000_000, Math.round(input.sessionPrice)))
   if (input.sessionMin !== undefined) row.session_min = Math.max(15, Math.min(480, Math.round(input.sessionMin)))
   if (input.licenseNumber !== undefined) row.license_number = input.licenseNumber
-  if (input.licenseUrl !== undefined) row.license_url = input.licenseUrl
+  if (input.licenseUrl !== undefined) {
+    const lic = String(input.licenseUrl ?? '').trim()
+    /* مربی، داور و فروشنده مدرک را در `certificate` دارند، تولیدکننده در `licenseFile` */
+    const certUrl = (d: unknown) => {
+      const o = d as { certificate?: { url?: unknown }; licenseFile?: { url?: unknown } } | null
+      return o?.certificate?.url ?? o?.licenseFile?.url
+    }
+    const sent = certUrl(input.data), stored = certUrl(clean)
+    if (lic && existing && lic === certUrl(existing.data) && isStoredLicense(existing.licenseUrl)) {
+      /* همان مدرکِ ذخیره‌ی قبلی. PDF داخلِ data می‌ماند (offloadImages فقط عکس
+         می‌برد) و پنل هر بار همان data:URL را می‌فرستد؛ بی‌این، هر ذخیره‌ی
+         پروفایل یک فایلِ تازه می‌ساخت. */
+      row.license_url = existing.licenseUrl
+    } else if (lic.startsWith('data:') && lic === sent && typeof stored === 'string' && /^https:\/\//.test(stored)) {
+      /* پنلِ مربی همان data:URLِ `data.certificate` را این‌جا هم می‌فرستد؛ عکسش
+         همین بالا یک‌بار آپلود شد، پس همان نشانی — نه آپلودِ دوم */
+      row.license_url = stored
+    } else {
+      const r = await offloadLicense(lic, input.kind, input.ownerId)
+      /* آپلود نشد ⇒ هیچ‌چیز نوشته نمی‌شود. نوشتنِ data بی‌ستون یعنی مدرکِ تازه در
+         پروفایل و فایلِ قبلی در license_url — ادمین مدرکِ کهنه را تأیید می‌کرد. */
+      if (!r.ok) throw new LicenseUploadError()
+      row.license_url = r.value
+    }
+  }
   /* ── کارتِ مربیگری: هر تغییر یعنی بررسیِ دوباره (آذرِ ۱۴۰۵) ──
      «معتبر تا …» فقط با `license_verified` عمومی می‌شود (private-fields). اگر مربی
      پس از تأیید تاریخ، شماره یا تصویرِ کارت را عوض کند، روی صفحه همان تاریخِ

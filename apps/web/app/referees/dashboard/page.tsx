@@ -20,6 +20,7 @@ import {
 } from '../../../lib/referee-store'
 import { isValidSlug, autoSlug } from '../../../lib/slug'
 import { fetchMyProfileResult, saveProfileRemote } from '../../../lib/profiles/client'
+import { docTooBig, DOC_TOO_BIG } from '../../../lib/profiles/doc-limit'
 
 /* ─── Tokens ─── */
 const GOLD   = '#C7A66A'
@@ -313,6 +314,7 @@ function safeRemote(raw: unknown): Partial<FormState> {
 
   const addCertificate = async (file?: File) => {
     if (!file) return
+    if (docTooBig(file)) { setErrors(e => ({ ...e, certificate: DOC_TOO_BIG })); return }
     const url = file.type.startsWith('image/') ? await compressImage(file, 1500, 0.8) : await fileToDataUrl(file)
     set('certificate', { name: file.name, url })
     setErrors(e => { const n = { ...e }; delete n.certificate; return n })

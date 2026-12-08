@@ -5,6 +5,7 @@ import { notify } from '../../../lib/ui/dialogs'
 import { useRouter } from 'next/navigation'
 import { useAuthStore } from '../../../store/auth.store'
 import { csrfToken, apiFetch } from '../../../lib/http'
+import { compressPhoto } from '../../../lib/images/compress-photo'
 import PlayerDisciplines, { type PlayerDisciplinesValue } from '../../../components/player/PlayerDisciplines'
 import { emptyPlayerProfile, findPlayerByOwner, newPlayerSlug, savePlayerProfile } from '../../../lib/player-store'
 import Ti from '../../../components/ui/Ti'
@@ -56,7 +57,11 @@ function DocUploadStep({
       if (meta.requiresDoc && files[roleVal]) {
         setProgress(p => ({ ...p, [roleVal]: 'uploading' }))
         const formData = new FormData()
-        formData.append('file', files[roleVal]!)
+        /* عکسِ دوربین چند مگابایت است: سقفِ آپلود ۸ مگابایت است و روی شبکه‌ی کند
+           آپلودِ خام نیمه‌کاره قطع می‌شد. PDF همان‌طور می‌رود. */
+        const picked = files[roleVal]!
+        const toSend = picked.type.startsWith('image/') ? await compressPhoto(picked).catch(() => picked) : picked
+        formData.append('file', toSend)
         /* باکت مدارک خصوصی است و لینک عمومی ندارد؛ مسیر برمی‌گردد. */
         formData.append('path', `documents/roles/${me?.id ?? ''}/${roleVal}-${Date.now()}`)
 
@@ -79,6 +84,8 @@ function DocUploadStep({
                «تأیید بدون تیک آبی». مدرک را بعدا می‌شود از پروفایل
                اضافه کرد. */
             setProgress(p => ({ ...p, [roleVal]: 'error' }))
+            const why = ((await upRes.json().catch(() => ({}))) as { message?: string }).message
+            notify(`مدرک آپلود نشد${why ? `: ${why}` : ''} — نقش بدون مدرک ثبت می‌شود و مدرک را بعداً از پنل خود اضافه کنید`)
           }
         } catch {
           setProgress(p => ({ ...p, [roleVal]: 'error' }))

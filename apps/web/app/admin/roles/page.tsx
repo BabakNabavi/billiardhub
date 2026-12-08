@@ -9,6 +9,7 @@ import { Button } from '../../../components/ui/Button'
 import { AdminHeader } from '../../../components/admin/AdminHeader'
 import { REJECT_REASONS, rejectLabel } from '../../../lib/moderation/reasons'
 import ReviewDetails from '../../../components/admin/ReviewDetails'
+import { openAdminDoc } from '../../../lib/admin/open-doc'
 
 function authHeader(): Record<string,string> {
   /* نشست روی کوکی httpOnly است؛ فقط توکن CSRF لازم است */
@@ -52,6 +53,14 @@ function RequestRow({ req, onAction }: {
   /* بدون جزئیات، تأیید یعنی امضای نادیده: معلوم نیست طرف کیست، چه
      ثبت کرده، و اطلاعاتش با هویت حسابش می‌خواند یا نه. */
   const [showDetails, setShowDetails] = useState(false)
+  const [docErr, setDocErr] = useState('')
+  /* مدرک در باکتِ خصوصی است (`documents/roles/…`)؛ لینکِ مستقیم به
+     `/admin/documents/…` می‌رسید و ۴۰۴ می‌داد */
+  const openDoc = async () => {
+    setDocErr('')
+    const err = await openAdminDoc('role', req.id, String(req.doc_url ?? ''))
+    if (err) setDocErr(err)
+  }
 
   const act = async (action: 'approve' | 'reject', verified = false) => {
     setBusy(true)
@@ -75,10 +84,10 @@ function RequestRow({ req, onAction }: {
         </span>
 
         {req.doc_url ? (
-          <a href={req.doc_url} target="_blank" rel="noreferrer"
-            className="inline-flex min-h-11 items-center gap-1 text-xs text-gold-text no-underline hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep">
-            <Ti name="file" size={13} /> مدرک
-          </a>
+          <button type="button" onClick={() => void openDoc()} title={docErr || undefined}
+            className="inline-flex min-h-11 items-center gap-1 text-xs text-gold-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep">
+            <Ti name="file" size={13} /> {docErr ? <span className="text-red-600">{docErr}</span> : 'مدرک'}
+          </button>
         ) : missingDoc ? (
           <span className="inline-flex items-center gap-1 text-xs text-yellow-700">
             <Ti name="alert-triangle" size={12} /> بدون مدرک

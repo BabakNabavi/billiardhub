@@ -36,6 +36,7 @@ import {
   type CoachProfile, type CoachGrade, type CoachMedia, type CoachVideo,
 } from '../../../lib/coach-store'
 import VerificationPrompt from '../../../components/VerificationPrompt'
+import { docTooBig, DOC_TOO_BIG } from '../../../lib/profiles/doc-limit'
 
 /* ─── Tokens ─── */
 const GOLD   = '#C7A66A'
@@ -369,6 +370,11 @@ function safeRemote(raw: unknown): Partial<FormState> {
 
   const addCertificate = async (file?: File) => {
     if (!file) return
+    /* PDFِ بزرگ همین‌جا گفته می‌شود، نه موقعِ ثبت (lib/profiles/doc-limit) */
+    if (docTooBig(file)) {
+      setAlert({ title: 'حجم فایل مدرک زیاد است', lines: [DOC_TOO_BIG] })
+      return
+    }
     const url = file.type.startsWith('image/') ? await compressImage(file, 1500, 0.8) : await fileToDataUrl(file)
     set('certificate', { name: file.name, url })
   }

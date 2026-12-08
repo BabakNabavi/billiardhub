@@ -21,6 +21,7 @@ import ProfileSlugField from '../../../components/ProfileSlugField'
 import type { SlugStatus } from '../../../components/SiteAddressField'
 import VerificationPrompt from '../../../components/VerificationPrompt'
 import VerificationBadges from '../../../components/VerificationBadges'
+import { docTooBig, DOC_TOO_BIG } from '../../../lib/profiles/doc-limit'
 
 const toFa = (v: string | number) => String(v).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[+d] ?? d)
 
@@ -196,6 +197,7 @@ export default function SellerDashboard() {
   const pickCertificate = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (!file) return
+    if (docTooBig(file)) { setErr(DOC_TOO_BIG); e.target.value = ''; return }
     setBusy(true); setErr('')
     try {
       const url = file.type.startsWith('image/') ? await compressImage(file, 1400, 0.75) : await readAsDataUrl(file)

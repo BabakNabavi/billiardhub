@@ -24,6 +24,7 @@ import { ProfileLoadSpinner, ProfileLoadError } from '../../../components/profil
 import { fetchMyProfileResult, saveProfileRemote } from '../../../lib/profiles/client'
 import VerificationBadges from '../../../components/VerificationBadges'
 import { Plus, Trash2, Images, Factory, ArrowLeft, MapPin } from 'lucide-react'
+import { docTooBig, DOC_TOO_BIG } from '../../../lib/profiles/doc-limit'
 
 const CARD   = 'rounded-2xl border border-[#E7E2D6] bg-white p-5 shadow-[0_2px_10px_rgba(28,27,23,0.05)]'
 const LQ_BTN = 'inline-flex items-center gap-2 rounded-[10px] border border-[rgba(199,166,106,0.34)] bg-[rgba(199,166,106,0.12)] px-4 py-2.5 text-[13px] font-bold text-[#8F6531] transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C7A66A] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0'
@@ -146,6 +147,7 @@ export default function ManufacturerDashboard() {
   /* پروانه — عکس فشرده می‌شود، PDF همان‌طور خوانده می‌شود */
   const pickLicense = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0]; if (!f) return
+    if (docTooBig(f)) { void fail('حجم فایل مدرک زیاد است', DOC_TOO_BIG); e.target.value = ''; return }
     setBusy(true)
     try {
       const url = f.type.startsWith('image/')

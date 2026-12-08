@@ -2,6 +2,8 @@ export const dynamic = 'force-dynamic';
 import { NextRequest, NextResponse } from 'next/server';
 import { sb, actorFromRequest, audit, clientIp } from '@/lib/finance/db';
 import { lockState, LOCKED_MESSAGE, LOCK_UNKNOWN_MESSAGE } from '@/lib/roles/revoke';
+import { acceptDocRef } from '@/lib/roles/doc-ref';
+import { SUPABASE_URL } from '@/lib/supabase-config';
 
 /* درخواست نقش از سوی کاربر.
 
@@ -50,17 +52,25 @@ export async function POST(req: NextRequest) {
   /* مدرک باید از مسیر آپلود خودمان آمده باشد. پذیرفتن هر URLای یعنی
      می‌شد نشانی دلخواه — حتی یک سایت بیرونی — را به‌عنوان مدرک ثبت
      کرد و ادمین رویش کلیک می‌کرد. */
-  const rawDoc = String(b.docUrl ?? '').trim();
-  const docUrl = rawDoc && /^(\/|https?:\/\/[^/]*supabase)/i.test(rawDoc) ? rawDoc.slice(0, 500) : null;
-  if (rawDoc && !docUrl) {
-    return NextResponse.json({ message: 'نشانی مدرک معتبر نیست' }, { status: 400 });
-  }
+  /* ⚠️ تا آذرِ ۱۴۰۵ مسیرِ خصوصی‌ای که خودِ آپلود برمی‌گرداند رد می‌شد و
+     هر نقشِ مدرک‌دار با «نشانی مدرک معتبر نیست» شکست می‌خورد
+     (lib/roles/doc-ref). ارجاعِ ناپذیرفته حالا فقط کنار می‌رود. */
+  const docUrl = acceptDocRef(b.docUrl, actor.id, SUPABASE_URL);
+  if (b.docUrl && !docUrl) console.warn('[roles/request] doc ref ignored for', actor.id);
 
   /* ردیف باز همین نقش ⇒ همان را برگردان، ردیف تکراری نساز */
   const { data: open } = await sb().from('role_requests')
-    .select('id,role,status').eq('user_id', actor.id).eq('role', role)
+    .select('id,role,status,doc_url').eq('user_id', actor.id).eq('role', role)
     .in('status', ['draft', 'pending']).maybeSingle();
   if (open) {
+    /* مدرکی که تازه آپلود شده روی ردیفِ بی‌مدرک می‌نشیند — وگرنه بی‌صدا گم می‌شد */
+    const o = open as { id: string; doc_url: string | null };
+    if (docUrl && !o.doc_url) {
+      const { error: docErr } = await sb().from('role_requests')
+        .update({ doc_url: docUrl }).eq('id', o.id).is('doc_url', null);
+      if (docErr) console.error('[roles/request] attach doc:', docErr.message);
+      else o.doc_url = docUrl;
+    }
     return NextResponse.json({ ok: true, duplicate: true, request: open });
   }
 
