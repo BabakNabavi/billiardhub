@@ -99,18 +99,23 @@ const EDIT_FIELDS: { key: string; label: string; ltr?: boolean; hint?: string; a
   { key: 'bio', label: 'درباره', area: true },
 ]
 
-function EditRow({ f, value, onChange }: {
-  f: (typeof EDIT_FIELDS)[number]; value: string; onChange: (v: string) => void
+/* پس از احراز هویت ثابت‌اند — همان قفلِ سرور (IDENTITY_LOCKED در api/admin/users) */
+const IDENTITY_KEYS = new Set(['firstName', 'lastName', 'national_id', 'birth_date'])
+
+function EditRow({ f, value, onChange, locked }: {
+  f: (typeof EDIT_FIELDS)[number]; value: string; onChange: (v: string) => void; locked?: boolean
 }) {
   const id = `edit-${f.key}`
-  const box = `w-full rounded-field border border-line/20 bg-surface px-3 py-2 text-sm font-medium text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep ${f.ltr ? 'text-start' : ''}`
+  const box = `w-full rounded-field border border-line/20 bg-surface px-3 py-2 text-sm font-medium text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep disabled:cursor-not-allowed disabled:opacity-60 ${f.ltr ? 'text-start' : ''}`
   return (
     <div className="adm-field border-b border-line/10 py-2">
       <label htmlFor={id}>{f.label}</label>
       {f.area
         ? <textarea id={id} value={value} onChange={e => onChange(e.target.value)} rows={3} className={`${box} resize-y`} />
-        : <input id={id} value={value} onChange={e => onChange(e.target.value)} dir={f.ltr ? 'ltr' : 'rtl'} className={box} />}
-      {f.hint && <div className="text-xs text-ink-2">{f.hint}</div>}
+        : <input id={id} value={value} onChange={e => onChange(e.target.value)} dir={f.ltr ? 'ltr' : 'rtl'} className={box} disabled={locked} />}
+      {locked
+        ? <div className="text-xs text-ink-2">پس از احراز هویت ثابت است و تغییر نمی‌کند</div>
+        : f.hint && <div className="text-xs text-ink-2">{f.hint}</div>}
     </div>
   )
 }
@@ -275,6 +280,7 @@ export default function UserDetailDialog({ userId, onClose, onRolesChanged }: {
               </p>
               {EDIT_FIELDS.map(f => (
                 <EditRow key={f.key} f={f} value={form[f.key] ?? ''}
+                  locked={u.national_id_verified === true && IDENTITY_KEYS.has(f.key)}
                   onChange={v => setForm(s => ({ ...s, [f.key]: v }))} />
               ))}
               {saveErr && <div role="alert" className="py-3 text-sm font-semibold text-danger-ink">{saveErr}</div>}
