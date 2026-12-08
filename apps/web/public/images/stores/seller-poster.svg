@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 14 360 245" width="720" height="490">
+  <defs>
+    <linearGradient id="bg" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#145240"/>
+      <stop offset=".55" stop-color="#0B3127"/>
+      <stop offset="1" stop-color="#051510"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="220" cy="140" r="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E9D29A" stop-opacity=".22"/>
+      <stop offset=".45" stop-color="#E9D29A" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#E9D29A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF6DC" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#FFF6DC" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="vig" cx=".5" cy=".45" r=".75">
+      <stop offset=".55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".55"/>
+    </radialGradient>
+    <pattern id="felt" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <rect width="1" height="7" fill="#fff" opacity=".035"/>
+    </pattern>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F3DE9E"/>
+      <stop offset=".5" stop-color="#C9A44E"/>
+      <stop offset="1" stop-color="#8E6B24"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5A3520"/>
+      <stop offset=".35" stop-color="#3A2112"/>
+      <stop offset="1" stop-color="#170C05"/>
+    </linearGradient>
+    <linearGradient id="maple" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF0D6"/>
+      <stop offset=".4" stop-color="#E7D2A6"/>
+      <stop offset="1" stop-color="#A88C5C"/>
+    </linearGradient>
+    <radialGradient id="shine" cx=".34" cy=".3" r=".7">
+      <stop offset="0" stop-color="#fff" stop-opacity=".75"/>
+      <stop offset=".25" stop-color="#fff" stop-opacity=".18"/>
+      <stop offset=".6" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".38"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-200%" width="160%" height="500%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+
+    <!-- چوبِ بیلیارد، افقی؛ ته در x=0 و سر در x=400 -->
+    <g id="cue">
+      <polygon points="0,-5.6 150,-4.7 150,4.7 0,5.6" fill="url(#wood)"/>
+      <polygon points="150,-4.7 200,-4.1 200,4.1 150,4.7" fill="url(#maple)"/>
+      <polygon points="150,-4.7 186,-1.2 150,0" fill="#1B0F07"/>
+      <polygon points="150,4.7 186,1.2 150,0" fill="#1B0F07"/>
+      <rect x="0" y="-5.6" width="4" height="11.2" rx="1" fill="url(#gold)"/>
+      <rect x="40" y="-5.4" width="2" height="10.8" fill="url(#gold)" opacity=".85"/>
+      <rect x="198" y="-4.4" width="4" height="8.8" fill="url(#gold)"/>
+      <polygon points="202,-3.7 391,-2.3 391,2.3 202,3.7" fill="url(#maple)"/>
+      <rect x="391" y="-2.3" width="6" height="4.6" fill="#F7F3E8"/>
+      <rect x="397" y="-2.2" width="3.4" height="4.4" rx="1" fill="#2D5CA6"/>
+    </g>
+    <g id="ball">
+      <circle r="13"/>
+      <circle r="13" fill="url(#shine)"/>
+    </g>
+  </defs>
+
+  <rect width="440" height="300" fill="url(#bg)"/>
+  <rect width="440" height="300" fill="url(#felt)"/>
+  <polygon points="172,14 268,14 384,300 56,300" fill="url(#cone)"/>
+  <rect width="440" height="300" fill="url(#glow)"/>
+
+  <!-- چراغِ بالای میز -->
+  <rect x="166" y="9" width="108" height="9" rx="4.5" fill="url(#gold)" opacity=".9"/>
+  <rect x="180" y="18" width="80" height="2" rx="1" fill="#FFF3CF" opacity=".55"/>
+
+  <!-- سایه‌ی زیرِ نشان -->
+  <ellipse cx="220" cy="214" rx="118" ry="11" fill="#000" opacity=".45" filter="url(#soft)"/>
+
+  <!-- دو چوبِ ضربدری -->
+  <use href="#cue" transform="translate(52 272) rotate(-30)"/>
+  <g transform="translate(440 0) scale(-1 1)">
+    <use href="#cue" transform="translate(52 272) rotate(-30)"/>
+  </g>
+
+  <!-- مثلثِ چیدنِ توپ با شش توپ -->
+  <polygon points="220,92 164.6,190 275.4,190" fill="#06140F" fill-opacity=".55"
+    stroke="url(#gold)" stroke-width="3.2" stroke-linejoin="round"/>
+  <polygon points="220,101.5 172.8,185 267.2,185" fill="none"
+    stroke="#F3DE9E" stroke-opacity=".28" stroke-width="1" stroke-linejoin="round"/>
+  <use href="#ball" x="220" y="128" fill="#E3B22F"/>
+  <use href="#ball" x="207" y="150.5" fill="#1F4DB3"/>
+  <use href="#ball" x="233" y="150.5" fill="#B3232B"/>
+  <use href="#ball" x="194" y="173" fill="#5A2A85"/>
+  <use href="#ball" x="220" y="173" fill="#141414"/>
+  <use href="#ball" x="246" y="173" fill="#D2601D"/>
+  <g fill="#FBF6EA" opacity=".92">
+    <circle cx="220" cy="128" r="4.6"/>
+    <circle cx="207" cy="150.5" r="4.6"/>
+    <circle cx="233" cy="150.5" r="4.6"/>
+    <circle cx="194" cy="173" r="4.6"/>
+    <circle cx="220" cy="173" r="4.6"/>
+    <circle cx="246" cy="173" r="4.6"/>
+  </g>
+
+  <!-- توپِ سفید -->
+  <ellipse cx="334" cy="229" rx="14" ry="3" fill="#000" opacity=".4" filter="url(#soft)"/>
+  <use href="#ball" x="334" y="216" fill="#F4EFE2"/>
+  <circle cx="338" cy="219" r="2.2" fill="#B3232B" opacity=".85"/>
+
+  <!-- گچ -->
+  <ellipse cx="106" cy="231" rx="15" ry="3" fill="#000" opacity=".4" filter="url(#soft)"/>
+  <polygon points="106,200 120,207 106,214 92,207" fill="#4C86D9"/>
+  <polygon points="92,207 106,214 106,229 92,222" fill="#2B5CA8"/>
+  <polygon points="106,214 120,207 120,222 106,229" fill="#1D427E"/>
+  <ellipse cx="106" cy="207" rx="5.5" ry="2.6" fill="#6FA3EA" opacity=".9"/>
+
+  <!-- خطِ طلاییِ پایین -->
+  <rect x="150" y="248" width="140" height="1" fill="url(#gold)" opacity=".55"/>
+  <circle cx="220" cy="248.5" r="2.2" fill="url(#gold)"/>
+
+  <rect width="440" height="300" fill="url(#vig)"/>
+</svg>

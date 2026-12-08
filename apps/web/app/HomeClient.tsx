@@ -574,6 +574,9 @@ function BazaarCard({ p, className, style }: { p: RealProduct; className?: strin
 /* ═══════════════════════════════════════════════════════════════
    SELLER CARD
 ═══════════════════════════════════════════════════════════════ */
+/** پوسترِ پیش‌فرضِ کارتِ فروشگاهِ بی‌عکس (public/images/stores/seller-poster.svg) */
+const SELLER_POSTER = '/images/stores/seller-poster.svg';
+
 function SellerCard({ s }: { s: RealStore }) {
   const [hov, setHov] = useState(false);
   return (
@@ -596,49 +599,14 @@ function SellerCard({ s }: { s: RealStore }) {
           دور کارت دیده می‌شد. کارت سفید می‌ماند — فقط برش کم‌عمق‌تر
           شد تا آن دو لکه از بین برود. */}
       <div style={{ position: 'relative', height: '150px', overflow: 'hidden', borderRadius: '0 0 50% 50% / 0 0 26px 26px' }}>
-        {/* ── فروشگاه بی‌لوگو ⇒ پوستر پیش‌فرض، نه عکس عمومی ──
-            تا امروز یک عکس ثابت فروشگاه نشان داده می‌شد که ربطی به
-            این فروشگاه نداشت. جزئیاتِ پوستر پایین‌تر نوشته شده. */}
-        {s.img ? (
-          <img loading="lazy" decoding="async" src={s.img} alt={s.name}
-            style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s ease', transform: hov ? 'scale(1.07)' : 'scale(1)' }}
-            onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }} />
-        ) : (
-          /* ⚠️ پوسترِ پیش‌فرض — فروشگاهی که هنوز عکس نگذاشته.
-             همه با CSS ساخته می‌شود، بدونِ فایلِ تصویر: مخاطبِ اصلی
-             موبایلِ ایرانی با شبکه‌ی کند است و یک پوسترِ تصویری برای
-             هر کارتِ بی‌عکس، بارِ بی‌دلیل بود. */
-          <div style={{
-            position: 'absolute', inset: 0,
-            background: 'radial-gradient(120% 90% at 72% 8%, #1E6B52 0%, #14523E 42%, #0B3227 100%)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-          }}>
-            {/* بافتِ اریبِ نازک — نقش نیست، فقط سطح را از تخت‌بودن درمی‌آورد */}
-            <span aria-hidden style={{
-              position: 'absolute', inset: 0,
-              backgroundImage: 'repeating-linear-gradient(115deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 13px)',
-            }} />
-            {/* قوسِ نور از بالا-راست، مثلِ نورِ سردرِ میزِ بیلیارد */}
-            <span aria-hidden style={{
-              position: 'absolute', right: '-28%', top: '-52%',
-              width: '128%', aspectRatio: '1', borderRadius: '50%',
-              background: 'radial-gradient(circle, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.04) 38%, transparent 66%)',
-            }} />
-            {/* حرفِ اولِ نام — بزرگ و کم‌رنگ، پشتِ همه */}
-            <span aria-hidden style={{
-              position: 'absolute', fontSize: 96, fontWeight: 700, lineHeight: 1,
-              color: 'rgba(255,255,255,0.07)', userSelect: 'none',
-            }}>{s.name.trim().charAt(0) || 'ف'}</span>
-            {/* نشانِ کوچکِ روشن در مرکز */}
-            <span aria-hidden style={{
-              position: 'relative', display: 'grid', placeItems: 'center',
-              width: 46, height: 46, borderRadius: 14,
-              background: 'rgba(255,255,255,0.12)',
-              border: '1px solid rgba(255,255,255,0.22)',
-              fontSize: 20, fontWeight: 700, color: '#fff',
-            }}>{s.name.trim().charAt(0) || 'ف'}</span>
-          </div>
-        )}
+        {/* ── فروشگاهِ بی‌عکس ⇒ پوسترِ پیش‌فرض (آذرِ ۱۴۰۵، خواستِ مالک) ──
+            دو چوبِ ضربدری، مثلثِ چیده‌شده، توپِ سفید و گچ زیرِ نورِ چراغ —
+            وکتور و حدودِ ۶KB، یک‌بار دانلود و برای همه‌ی کارت‌ها کش می‌شود.
+            جای گرادیانِ سبز با حرفِ اولِ نام را گرفت که به فروشگاهِ تجهیزات ربطی نداشت.
+            عکسِ خراب هم به همین پوستر برمی‌گردد، نه کادرِ سفید. */}
+        <img loading="lazy" decoding="async" src={s.img || SELLER_POSTER} alt={s.img ? s.name : ''}
+          style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s ease', transform: hov ? 'scale(1.07)' : 'scale(1)' }}
+          onError={e => { const el = e.target as HTMLImageElement; el.onerror = null; el.src = SELLER_POSTER; }} />
         {/* gradient overlay */}
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.28) 100%)' }} />
         {s.badge && (
