@@ -34,7 +34,7 @@ export interface RankingsPayload {
 export const EMPTY_RANKINGS: RankingsPayload = { board: null, stages: {}, trendNotes: {}, updatedAt: null }
 
 /* «صادق حسینی» = «صادق  حسيني» = «صادق‌حسینی» — بی‌فاصله، بی‌نیم‌فاصله، ی/ک فارسی */
-const nameKey = (s: string) => s.replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[\s‌‏‎]+/g, '')
+export const nameKey = (s: string) => s.replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[\s‌‏‎]+/g, '')
 
 /* ── عکسِ پروفایلِ عضو روی آواتارِ رنکینگ (خواستِ مالک، ۱۲ آبانِ ۱۴۰۵) ──
    ردیفِ رنکینگ به حساب وصل نیست، پس تطبیق با نامِ کامل است — و فقط با

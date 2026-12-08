@@ -53,6 +53,11 @@ export interface Player {
   /** رنگ دوتون کارت — از پالت محدود برند */
   /** تیک آبی — ستون `profiles.verified`، فقط ادمین می‌دهد */
   verified?: boolean
+  /** دسته‌ی رسمی از جدولِ رنکینگ (lib/ranked-players) — فقط با نامِ تأییدشده‌ی
+   *  مالک، هرگز از فیلدِ خوداظهار. label: «دسته برتر»، full: با رشته و رتبه */
+  division?: { label: string; full: string }
+  /** پیوندِ کارت وقتی پروفایلِ بازیکن نیست (عضوِ رنکینگی ⟵ /ranking) */
+  href?: string
   tone: 'felt' | 'night' | 'bronze'
   /** عکس پروفایل (آواتار) — نبودنش یعنی اولین عکس گالری */
   photo?: string

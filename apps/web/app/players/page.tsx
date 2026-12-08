@@ -17,6 +17,7 @@ import {
 } from '../../lib/players-data'
 import { listApprovedPlayers, profileToPlayer, type PlayerProfile } from '../../lib/player-store'
 import { fetchProfilesResult } from '../../lib/profiles/client'
+import { fetchRankedMembers, rankedMemberToPlayer, withDivision, type RankedMember } from '../../lib/ranked-players'
 import VerifiedBadge from '../../components/VerifiedBadge'
 
 const GOLD   = '#C7A66A'
@@ -51,7 +52,7 @@ function PlayerCard({ p, i, size = 'std' }: { p: Player; i: number; size?: 'std'
   const t = TONES[p.tone]
   const d = DISCIPLINE_LABEL[p.discipline]
   return (
-    <Link href={`/players/${p.id}`} className={`pl-card pl-${size}`} style={{ animationDelay: `${Math.min(i, 8) * 65}ms` }}>
+    <Link href={p.href ?? `/players/${p.id}`} className={`pl-card pl-${size}`} style={{ animationDelay: `${Math.min(i, 8) * 65}ms` }}>
       {/* دوتون: صحنه‌ی محو زیر گرادیان تن */}
       <div className="pl-scene" style={{ backgroundImage: `url(${p.scene})` }} />
       <div className="pl-tone" style={{ background: `linear-gradient(165deg, ${t.from}E8 12%, ${t.to}F2 58%, ${t.from}FA 100%)` }} />
@@ -59,28 +60,28 @@ function PlayerCard({ p, i, size = 'std' }: { p: Player; i: number; size?: 'std'
       {/* قاب داخلی مویی */}
       <div className="pl-frame" />
 
-      {/* رنکینگ روی کارت نیست: عددش را خود بازیکن وارد می‌کرد.
-          رنکینگ رسمی صفحه‌ی /ranking را دارد. */}
+      {/* رنکینگِ خوداظهار روی کارت نیست (عددش را خود بازیکن وارد می‌کرد).
+          «دسته» از جدولِ رسمی می‌آید و فقط با نامِ تأییدشده — lib/ranked-players. */}
 
       {/* برچسب‌های بالای کارت */}
       <div className="pl-top">
+        {p.division && <span className="pl-nat" title={p.division.full}>{p.division.label}</span>}
         <span className="pl-dis">{d.en}</span>
       </div>
 
       {/* هویت — پایین کارت */}
       <div className="pl-body">
         <div className="pl-name">{p.name}{p.verified && <VerifiedBadge title="بازیکن تأیید شده" />}</div>
-        <div className="pl-name-en">{p.nameEn}</div>
+        {p.nameEn && <div className="pl-name-en">{p.nameEn}</div>}
         <div className="pl-meta">
-          <MapPin size={11} />
-          <span>{p.city}</span>
-          <span className="pl-dot" />
+          {/* شهرِ خالی («—») نه: جدولِ رنکینگ برای خیلی‌ها شهر ندارد */}
+          {p.city && p.city !== '—' && <><MapPin size={11} /><span>{p.city}</span><span className="pl-dot" /></>}
           <span>{d.fa}</span>
         </div>
         {/* ریویل hover */}
         <div className="pl-reveal">
           <p className="pl-intro">{p.intro}</p>
-          <span className="pl-cta">مشاهده پروفایل <ArrowLeft size={13} /></span>
+          <span className="pl-cta">{p.href ? 'جایگاه در رنکینگ' : 'مشاهده پروفایل'} <ArrowLeft size={13} /></span>
         </div>
       </div>
     </Link>
@@ -95,6 +96,11 @@ export default function PlayersPage() {
   /* بازیکنان ثبت‌نامی (پنل ⇒ localStorage) بعد از mount خوانده و اول لیست می‌نشینند */
   const [registered, setRegistered] = useState<Player[]>([])
   const [loadFailed, setLoadFailed] = useState(false)
+  /* فهرستِ سرور رسید (موفق یا ناموفق) — تا پیش از آن کارتِ رنکینگیِ کسی که
+     پروفایل دارد ساخته نمی‌شود، وگرنه یک لحظه دو کارت از یک نفر دیده می‌شد */
+  const [remoteDone, setRemoteDone] = useState(false)
+  /* اعضای رنکینگی (نامِ تأییدشده ↔ جدولِ رسمی) — خطا ⟵ همان فهرستِ قبلی، بی‌دسته */
+  const [ranked, setRanked] = useState<RankedMember[]>([])
 
   /* اول حافظه‌ی همین مرورگر (فوری)، بعد فهرست سرور — وگرنه بازیکنی
      که ثبت می‌شود فقط روی همان دستگاه دیده می‌شود. */
@@ -104,19 +110,36 @@ export default function PlayersPage() {
      می‌داد، پس قطعیِ شبکه روی صفحه «پیدا نشد» می‌گفت. */
     void (async () => {
       const res = await fetchProfilesResult<PlayerProfile>('player')
+      setRemoteDone(true)
       if (res.state === 'error') { setLoadFailed(true); return }
       const remote = res.profiles
         .filter(r => r.status === 'approved')
         .map(r => profileToPlayer({ ...r.data, slug: r.slug, verified: r.verified } as PlayerProfile))
       /* پاسخِ سرور، حتی خالی، حقیقت است — همان دلیلِ app/coaches */
       setRegistered(remote)
-    })().catch(err => { console.error('[profiles] list load failed', err); setLoadFailed(true) })
+    })().catch(err => { console.error('[profiles] list load failed', err); setRemoteDone(true); setLoadFailed(true) })
+    void (async () => {
+      const list = await fetchRankedMembers()
+      if (list) setRanked(list)
+    })()
   }, [])
 
   const ALL = useMemo(() => {
-    const staticOnly = PLAYERS.filter(p => !registered.some(r => r.id === p.id))
-    return [...registered, ...staticOnly]
-  }, [registered])
+    /* «دسته»ی رسمی روی کارتِ پروفایل‌هایی که مالکشان رنکینگی است */
+    const bySlug = new Map(ranked.filter(m => m.playerSlug).map(m => [m.playerSlug as string, m]))
+    const reg = registered.map(p => {
+      const m = bySlug.get(p.id)
+      return m ? withDivision(p, m) : p
+    })
+    /* عضوِ رنکینگی بی‌پروفایلِ بازیکن (یا پروفایلی که در فهرست نیامد) ⟵ کارتِ خودش */
+    const onPage = new Set(reg.map(p => p.id))
+    const rankedOnly = ranked
+      .filter(m => !m.playerSlug || (remoteDone && !onPage.has(m.playerSlug)))
+      .map(rankedMemberToPlayer)
+      .filter((p): p is Player => p !== null)
+    const staticOnly = PLAYERS.filter(p => !reg.some(r => r.id === p.id))
+    return [...reg, ...rankedOnly, ...staticOnly]
+  }, [registered, ranked, remoteDone])
 
   const filtered = useMemo(() => {
     return ALL.filter(p => {
@@ -175,11 +198,13 @@ export default function PlayersPage() {
         .pl-card:hover .pl-rank { -webkit-text-stroke-color: rgba(199,166,106,0.65); }
         .pl-rank-hash { font-size: .42em; vertical-align: 1.05em; -webkit-text-stroke: 1px rgba(255,255,255,0.2); }
 
-        .pl-top { position: absolute; top: 14px; inset-inline-end: 14px; display: flex; gap: 7px; align-items: center; }
+        .pl-top { position: absolute; top: 14px; inset-inline-end: 14px; display: flex; gap: 7px; align-items: center;
+          /* «دسته برتر پاکت بیلیارد» کنارِ برچسبِ رشته در کارتِ ۱۶۵پیکسلیِ موبایل جا نمی‌شود ⟵ خطِ دوم، نه بریدن */
+          flex-wrap: wrap; justify-content: flex-start; max-width: calc(100% - 20px); }
         .pl-dis { font-size: 9px; font-weight: 800; letter-spacing: .3em; color: rgba(255,255,255,0.75);
           border: 1px solid rgba(255,255,255,0.25); border-radius: 999px; padding: 4px 10px 3px; backdrop-filter: blur(6px); }
         .pl-nat { font-size: 10px; font-weight: 800; color: #241B08; background: linear-gradient(135deg, ${GOLD}, #A8853F);
-          border-radius: 999px; padding: 4px 10px; box-shadow: 0 2px 10px rgba(199,166,106,0.4); }
+          border-radius: 999px; padding: 4px 10px; box-shadow: 0 2px 10px rgba(199,166,106,0.4); white-space: nowrap; }
 
         .pl-body { position: relative; padding: 18px 18px 16px;
           background: linear-gradient(180deg, transparent 0%, rgba(10,9,7,0.55) 45%, rgba(10,9,7,0.82) 100%); }
@@ -227,6 +252,8 @@ export default function PlayersPage() {
           .pl-grid .pl-reveal { display: none; }
           .pl-grid .pl-top { top: 10px; inset-inline-end: 10px; }
           .pl-grid .pl-dis { font-size: 8px; letter-spacing: .18em; padding: 3px 8px 2px; }
+          .pl-grid .pl-top { gap: 4px; }
+          .pl-grid .pl-nat { font-size: 9px; padding: 3px 7px 2px; }
         }
         @media (max-width: 480px)  {
           .pl-fside { grid-template-columns: 1fr; }
@@ -338,6 +365,12 @@ export default function PlayersPage() {
             </div>
           ) : (
             <>
+              {/* فهرستِ پروفایل‌ها نیامد ولی کارتِ رنکینگی‌ها آمد — نباید وانمود شود فهرست کامل است */}
+              {loadFailed && (
+                <p role="status" style={{ fontSize: 12.5, color: GOLD_D, background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)', borderRadius: 12, padding: '8px 12px', margin: '0 0 16px' }}>
+                  فهرستِ کاملِ بازیکنان بارگذاری نشد؛ اتصال را بررسی کنید و صفحه را دوباره باز کنید.
+                </p>
+              )}
               <div className="pl-grid">
                 {gridItems.slice(0, shown).map((p, i) => <PlayerCard key={p.id} p={p} i={i % PAGE} />)}
               </div>
