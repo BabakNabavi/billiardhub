@@ -59,8 +59,18 @@ export interface VerifyPaymentResult {
   raw?: unknown
 }
 
-export interface RefundInput { paymentId: string; authority?: string; refId?: string; amount: number; reason?: string }
-export interface RefundResult { ok: boolean; providerRef?: string; message?: string; raw?: unknown }
+export interface RefundInput {
+  paymentId: string; authority?: string; refId?: string; amount: number; reason?: string
+  /** کلِ مبلغی که درگاه گرفته بود. درگاهی که فقط کلِ تراکنش را برمی‌گرداند
+   *  (پی‌پینگ) با این می‌فهمد بازپرداختِ جزئی است و نباید انجامش دهد. */
+  paidAmount?: number
+}
+export interface RefundResult {
+  ok: boolean; providerRef?: string; message?: string; raw?: unknown
+  /** `ok: false` و **قطعاً** برنگشت. نبودش یعنی «نمی‌دانیم» (قطعِ شبکه، ۵xx):
+   *  شاید درگاه پول را برگردانده باشد، پس بازپرداخت نباید به صفِ واریزِ دستی برود. */
+  definitive?: boolean
+}
 
 export interface PaymentProvider {
   readonly name: string

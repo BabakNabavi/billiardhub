@@ -158,9 +158,17 @@ export class PayPingProvider implements PaymentProvider {
   }
 
   async refundPayment(input: RefundInput): Promise<RefundResult> {
-    if (!this.isConfigured()) return { ok: false, message: 'توکن پی‌پینگ تنظیم نشده است' }
+    /* پیش از تماس با درگاه هر «نه» قطعی است: پولی جابه‌جا نشده */
+    if (!this.isConfigured()) return { ok: false, definitive: true, message: 'توکن پی‌پینگ تنظیم نشده است' }
     if (!input.authority || !input.refId) {
-      return { ok: false, message: 'برای بازگشت وجه، کد پرداخت و کد رهگیری لازم است' }
+      return { ok: false, definitive: true, message: 'برای بازگشت وجه، کد پرداخت و کد رهگیری لازم است' }
+    }
+    /* `pay/reverse` مبلغ نمی‌گیرد و کلِ تراکنش را برمی‌گرداند. لغوِ ۲ تا ۴
+       ساعت مانده به شروع فقط ۵۰ یا ۷۵ درصد بازپرداخت دارد؛ برگرداندنِ کل،
+       سهمِ جریمه را هم به کاربر پس می‌داد. پس فقط وقتی مبلغ دقیقاً همان
+       پرداخت است؛ بقیه دستی. */
+    if (input.paidAmount == null || input.amount !== input.paidAmount) {
+      return { ok: false, definitive: true, message: 'پی‌پینگ فقط کل تراکنش را برمی‌گرداند؛ بازپرداخت جزئی دستی انجام می‌شود' }
     }
     try {
       const r = await fetch(`${BASE}/v3/pay/reverse`, {
@@ -169,15 +177,20 @@ export class PayPingProvider implements PaymentProvider {
           paymentRefId: Number(String(input.refId).replace(/[^0-9]/g, '')),
           paymentCode: input.authority,
         }),
+        signal: AbortSignal.timeout(15_000),
       })
-      if (r.ok) return { ok: true, providerRef: String(input.refId) }
+      if (r.status === 200) return { ok: true, providerRef: String(input.refId) }
 
       const j = await r.json().catch(() => null) as PayPingError | null
+      /* فقط ۴xxِ خوانا یعنی «قطعاً برنگشت». ۵xx، ۲۰۲، پاسخِ ناخوانا یا قطعِ
+         اتصال یعنی «نمی‌دانیم» — شاید درگاه برگردانده باشد، و آن‌وقت واریزِ
+         دستیِ ادمین یعنی دوبار پرداخت. */
+      const definitive = r.status >= 400 && r.status < 500 && j !== null
       /* محدودیت ۳۰ دقیقه‌ی پی‌پینگ در عمل یعنی بازگشت خودکار فقط
          برای لغو بلافاصله کار می‌کند. پیام باید این را روشن بگوید،
          وگرنه ادمین فکر می‌کند خرابی است. */
-      return { ok: false, message: errText(j) || 'بازگشت وجه ناموفق بود — بازه‌ی ۳۰ دقیقه‌ای ممکن است گذشته باشد', raw: j }
-    } catch { return { ok: false, message: 'خطا در اتصال به پی‌پینگ' } }
+      return { ok: false, definitive, message: errText(j) || 'بازگشت وجه ناموفق بود — بازه‌ی ۳۰ دقیقه‌ای ممکن است گذشته باشد', raw: j }
+    } catch { return { ok: false, definitive: false, message: 'خطا در اتصال به پی‌پینگ' } }
   }
 }
 

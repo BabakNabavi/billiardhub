@@ -1632,9 +1632,11 @@ t('لغوِ باشگاه بازگشتِ کامل می‌دهد',
 t('مبلغِ بازگشتی پیش از تأیید نشان داده می‌شود',
   /computeRefund\(paid, bookingStartsAt/.test(clubPage));
 t('دلیلِ لغو ثبت می‌شود',
-  /لغو توسط باشگاه\$\{reason/.test(clubPage) && /reason, status: 'REQUESTED'/.test(cancelApi));
+  /لغو توسط باشگاه\$\{reason/.test(clubPage) && /p_reason: reason/.test(cancelApi));
+/* ردیف را `bh_cancel_booking` می‌سازد؛ مسیر فقط برش می‌دارد و اگر درگاه نشد پس می‌دهد */
 t('بازپرداخت به دستورِ پرداختِ ادمین می‌رود',
-  /from\('refunds'\)\.insert/.test(cancelApi)
+  /refundThroughGateway\(b\.id\)/.test(cancelApi)
+  && /update\(\{ status: 'REQUESTED' \}\)/.test(read('lib/finance/gateway-refund.ts'))
   && /kind: 'refund'/.test(read('components/admin/PayoutOrders.tsx')));
 t('مشتری پیامکِ لغو با مبلغ می‌گیرد',
   /notifyBookingCancelled\(b\.id, refund,/.test(cancelApi)

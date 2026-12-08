@@ -14,11 +14,13 @@ import { sb, actorFromRequest, isAdmin } from '@/lib/finance/db';
  *  متنی اصلا ممکن نبود. */
 async function countOf(
   table: string,
-  where?: { col: string; val: string | boolean },
+  where?: { col: string; val: string | boolean | string[] },
 ): Promise<number> {
   try {
     const q = sb().from(table).select('id', { count: 'exact', head: true });
-    const { count, error } = where ? await q.eq(where.col, where.val) : await q;
+    const { count, error } = !where ? await q
+      : Array.isArray(where.val) ? await q.in(where.col, where.val)
+        : await q.eq(where.col, where.val);
     if (error) return 0;
     return count ?? 0;
   } catch { return 0; }
@@ -77,7 +79,8 @@ export async function GET(req: NextRequest) {
     countOf('products', { col: 'status', val: 'pending' }),
     countOf('ad_requests', { col: 'status', val: 'pending' }),
     countOf('settlements', { col: 'status', val: 'REQUESTED' }),
-    countOf('refunds', { col: 'status', val: 'REQUESTED' }),
+    /* PROCESSING: درگاه جوابِ روشن نداده — هنوز کارِ ادمین است */
+    countOf('refunds', { col: 'status', val: ['REQUESTED', 'PROCESSING'] }),
   ]);
 
   /* ── تفکیک پروفایل‌های در انتظار به تفکیک نوع ──

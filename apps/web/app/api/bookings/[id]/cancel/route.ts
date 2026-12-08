@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { sb, rpc, actorFromRequest, ownsClub, audit, clientIp } from '@/lib/finance/db';
 import { can } from '@/lib/admin/permissions';
 import { computeRefund, bookingStartsAt, canCancelAt } from '@/lib/finance/cancellation';
-import { getPaymentProvider } from '@/lib/payments';
+import { refundThroughGateway } from '@/lib/finance/gateway-refund';
 import { notifyBookingCancelled } from '@/lib/notify';
 
 /* کنسلی رزرو — کاربر صاحب رزرو، مالک باشگاه یا ادمین.
@@ -81,29 +81,10 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ id: string
     return NextResponse.json({ message: 'خطا در کنسل رزرو' }, { status: 500 });
   }
 
-  /* ثبت درخواست بازپرداخت + تلاش برای بازگشت خودکار از طریق درگاه */
-  if (refund > 0) {
-    const { data: payRow } = await sb().from('payments')
-      .select('id,provider,provider_authority,provider_ref_id')
-      .eq('booking_id', b.id).eq('status', 'PAID').maybeSingle();
-
-    const { data: refRow } = await sb().from('refunds').insert({
-      booking_id: b.id, payment_id: (payRow as { id?: string } | null)?.id ?? null,
-      club_id: b.clubId, user_id: b.userId, amount: refund, reason, status: 'REQUESTED',
-    }).select('id').single();
-
-    if (payRow) {
-      const p = payRow as { id: string; provider: string; provider_authority: string | null; provider_ref_id: string | null };
-      const provider = getPaymentProvider(p.provider);
-      const r = await provider.refundPayment({ paymentId: p.id, authority: p.provider_authority ?? undefined, refId: p.provider_ref_id ?? undefined, amount: refund, reason });
-      if (r.ok && refRow) {
-        await sb().from('refunds').update({ status: 'COMPLETED', provider_ref: r.providerRef ?? null, completed_at: new Date().toISOString() }).eq('id', (refRow as { id: string }).id);
-        await sb().from('bookings').update({ refund_status: 'COMPLETED' }).eq('id', b.id);
-      }
-      /* اگر درگاه بازگشت خودکار ندارد، رکورد در وضعیت REQUESTED می‌ماند
-         تا ادمین دستی انجام دهد — هیچ چیزی گم نمی‌شود. */
-    }
-  }
+  /* بازگشتِ خودکار از درگاه. ردیفِ بازپرداخت را خودِ `bh_cancel_booking`
+     ساخته است؛ این‌جا فقط برداشته می‌شود — و در دو لغوِ هم‌زمان فقط یکی
+     برش می‌دارد. اگر درگاه نشد، REQUESTED می‌ماند تا ادمین دستی واریز کند. */
+  if (refund > 0) await refundThroughGateway(b.id);
 
   audit({ actorId: actor.id, actorRole: admin ? 'admin' : owner ? 'club_owner' : 'user',
           action: 'BOOKING_CANCELLED', entityType: 'booking', entityId: b.id,

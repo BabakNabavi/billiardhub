@@ -72,6 +72,6 @@ export class ZarinPalProvider implements PaymentProvider {
 
   async refundPayment(_input: RefundInput): Promise<RefundResult> {
     /* بازپرداخت خودکار زرین‌پال نیازمند توکن جداگانه است؛ فعلا دستی. */
-    return { ok: false, message: 'بازپرداخت خودکار فعال نیست — تسویه/بازگشت به‌صورت دستی انجام شود' }
+    return { ok: false, definitive: true, message: 'بازپرداخت خودکار فعال نیست — تسویه/بازگشت به‌صورت دستی انجام شود' }
   }
 }
