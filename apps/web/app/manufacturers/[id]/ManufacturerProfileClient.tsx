@@ -35,6 +35,7 @@ import { fetchProductsByOwner, type ShopProduct } from '../../shop/products'
 import { ChevronLeft, ChevronRight, Plus, Pencil, Trash2 } from 'lucide-react'
 import { useTabKeys } from '@/hooks/use-tab-keys'
 import { useCopyUrl } from '@/hooks/use-copy-url'
+import { DirectionsMenu } from '@/components/DirectionsMenu'
 
 const DEFAULT_ID = '1'
 
@@ -1012,11 +1013,12 @@ export function ManufacturerProfileClient({ initial, initialManager = '' }: {
                       با جست‌وجوی متنِ آدرس: «شهرک صنعتی ساوه، فاز ۲» را
                       گوگل جای دیگری می‌برد. */}
                   {mapQuery && (
-                    <a className="mfr-map" target="_blank" rel="noopener noreferrer"
-                      href={`https://maps.google.com/?q=${encodeURIComponent(mapQuery)}`}>
+                    /* انتخابِ اپ: گوگل، نشان، بلد، ویز (آذرِ ۱۴۰۵) */
+                    <DirectionsMenu className="mfr-map"
+                      target={{ lat: Number(mfr.latitude), lng: Number(mfr.longitude), address: mfr.address }}>
                       <span aria-hidden>{Icon.pin}</span>
                       {hasCoords ? 'مسیریابی' : 'مشاهده روی نقشه'}
-                    </a>
+                    </DirectionsMenu>
                   )}
                 </section>
               )}

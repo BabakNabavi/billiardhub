@@ -48,6 +48,7 @@ import { fetchLiveSessions, fetchLiveSession, type LiveSession } from '../../../
 import GoLive from '../../../components/club/GoLive'
 import { LiveChannelsGrid } from '../../../components/live/LiveChannelsGrid';
 import { LiveStudioLauncher } from '../../../components/live/studio/StudioLauncher';
+import { DirectionsMenu } from '../../../components/DirectionsMenu';
 /* ⚠️ تنبل، نه ایستا. `LivePlayer` ماژولِ webrtc و با آن
    `@supabase/supabase-js` را می‌کشد — ۲۰۴ کیلوبایتِ خام. ولی
    پخش‌کننده فقط داخلِ شرطِ `liveSession || watchedLive` رندر
@@ -1278,9 +1279,12 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                           می‌کند و ستون آزادانه کوچک می‌شود. */}
                       <span style={{ display: 'block', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{club.address}، {club.city}</span>
                     </div>
-                    <a href={`https://www.google.com/maps?q=${club.latitude},${club.longitude}`} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 14px', background: 'rgba(6,182,212,0.08)', border: '1px solid rgba(6,182,212,0.20)', borderRadius: 20, color: '#06b6d4', fontSize: 14, fontWeight: 600, textDecoration: 'none', flexShrink: 0 }}>
+                    {/* انتخابِ اپ: گوگل، نشان، بلد، ویز (آذرِ ۱۴۰۵) */}
+                    <DirectionsMenu target={{ lat: Number(club.latitude), lng: Number(club.longitude), address: [club.address, club.city].filter(Boolean).join('، ') }}
+                      wrapClassName="relative shrink-0"
+                      style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 14px', background: 'rgba(6,182,212,0.08)', border: '1px solid rgba(6,182,212,0.20)', borderRadius: 20, color: '#06b6d4', fontSize: 14, fontWeight: 600, cursor: 'pointer' }}>
                       <Navigation size={12} /> مسیریابی
-                    </a>
+                    </DirectionsMenu>
                   </div>
                 </div>
 

@@ -276,6 +276,40 @@
           ]
         },
         {
+          "id": "csnk__niche-chalk",
+          "name_en": "Niche",
+          "name_fa": "نیچه",
+          "country": "TH",
+          "tier": "premium",
+          "allow_free_model": true,
+          "models": [
+            {
+              "id": "nc-pro-chalk",
+              "name_en": "Niche Pro Chalk",
+              "name_fa": "نیچه پرو چاک (گرد)",
+              "note_fa": "گچِ گردِ رده‌بالای نیچه",
+              "colors": "سبز",
+              "tier": "premium"
+            },
+            {
+              "id": "nc-chalk-square",
+              "name_en": "Niche Chalk",
+              "name_fa": "گچ نیچه (چهارگوش)",
+              "note_fa": "گچِ چهارگوشِ معمولی",
+              "colors": "سبز",
+              "tier": "mid"
+            }
+          ],
+          "note_fa": "تایلند — همان سازنده‌ی چوب‌های نیچه (nichecues.com)",
+          "aliases": [
+            "Niche",
+            "Nichecues",
+            "نیچه",
+            "نیچ",
+            "نیش"
+          ]
+        },
+        {
           "id": "csnk__nir",
           "name_en": "NIR",
           "name_fa": "ان‌آی‌آر",

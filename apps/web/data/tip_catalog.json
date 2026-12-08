@@ -709,6 +709,48 @@
           ]
         },
         {
+          "id": "tsnk__niche-tip",
+          "name_en": "Niche",
+          "name_fa": "نیچه",
+          "country": "TH",
+          "tier": "premium",
+          "allow_free_model": true,
+          "models": [
+            {
+              "id": "nc-tip-super-pro",
+              "name_en": "Niche Super Pro",
+              "name_fa": "نیچه سوپر پرو",
+              "note_fa": "تیپِ رده‌بالای نیچه"
+            },
+            {
+              "id": "nc-tip-147-v2",
+              "name_en": "Niche 147 V.2",
+              "name_fa": "نیچه ۱۴۷ نسخه‌ی ۲",
+              "note_fa": "قطر ۱۱ میلی‌متر"
+            },
+            {
+              "id": "nc-tip-147-v1",
+              "name_en": "Niche 147 V1",
+              "name_fa": "نیچه ۱۴۷ نسخه‌ی ۱",
+              "note_fa": "قطر ۱۱ میلی‌متر"
+            },
+            {
+              "id": "nc-tip-pro-m",
+              "name_en": "Niche Pro M",
+              "name_fa": "نیچه پرو M",
+              "note_fa": "قطر ۱۱ میلی‌متر"
+            }
+          ],
+          "note_fa": "تایلند — همان سازنده‌ی چوب‌های نیچه (nichecues.com)",
+          "aliases": [
+            "Niche",
+            "Nichecues",
+            "نیچه",
+            "نیچ",
+            "نیش"
+          ]
+        },
+        {
           "id": "tsnk__omin-tip",
           "name_en": "O'Min",
           "name_fa": "اومین",

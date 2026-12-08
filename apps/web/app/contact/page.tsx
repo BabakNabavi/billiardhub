@@ -3,6 +3,7 @@ import { Mail, Phone, MapPin, ChevronDown, ArrowLeft } from 'lucide-react'
 import { ContactForm } from '@/components/contact/ContactForm'
 import { CopyEmailButton } from '@/components/contact/CopyEmailButton'
 import { ContactIntents } from '@/components/contact/ContactIntents'
+import { DirectionsMenu } from '@/components/DirectionsMenu'
 import '@/styles/company.css'
 import '@/styles/reveal.css'
 
@@ -20,7 +21,6 @@ const EMAIL = 'info@billiardhub.net'
 const PHONE = '۰۲۱-۲۲۸۵۹۵۵۱'
 const PHONE_DIAL = '02122859551'
 const ADDRESS = 'تهران، پاسداران، خیابان شهید محمود گل نبی، پلاک ۳۶'
-const MAP_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`
 
 const LINK = 'font-bold text-gold-text underline-offset-4 hover:underline'
 const FAQ = [
@@ -82,9 +82,10 @@ export default function ContactPage() {
             <div className="co-channel-body">
               <span className="co-text">دفتر مرکزی</span>
               <address className="co-channel-v not-italic">{ADDRESS}</address>
-              <a href={MAP_URL} target="_blank" rel="noopener noreferrer" className="co-link self-start">
-                مسیریابی در نقشه<span className="sr-only"> (در پنجره جدید)</span>
-              </a>
+              {/* انتخابِ اپ: گوگل، نشان، ویز (آذرِ ۱۴۰۵) */}
+              <DirectionsMenu target={{ address: ADDRESS }} wrapClassName="relative self-start" className="co-link">
+                مسیریابی در نقشه
+              </DirectionsMenu>
             </div>
           </li>
         </ul>

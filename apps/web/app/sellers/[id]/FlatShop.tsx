@@ -38,6 +38,7 @@ import '../../../components/market/product-media.css'
    «قفل» حس می‌شد. همان قلابی که کاروسل‌های صفحه‌ی اصلی دارند. */
 import { useHorizontalScroll } from '../../../lib/useHorizontalScroll'
 import { adPath } from '@/lib/market/ad-url'
+import { DirectionsMenu } from '@/components/DirectionsMenu'
 
 /*
   نسخه‌ی فلت — UX فروشگاه واقعی
@@ -980,11 +981,10 @@ export default function FlatShop({ initial = null, initialProducts = null }: {
                 <span className="mt-0.5 shrink-0 text-[#14532D]">{Icon.pin}</span>
                 {store.address}
               </p>
-              <a
-                href={`https://maps.google.com/?q=${encodeURIComponent(store.address)}`}
-                target="_blank" rel="noopener noreferrer"
-                className="group relative block h-28 overflow-hidden rounded-xl border border-[#E8E3D6] bg-[#F4F1EA]"
-                aria-label="مشاهده روی نقشه"
+              {/* انتخابِ اپ: گوگل، نشان، ویز — فروشگاه فقط نشانیِ متنی دارد (آذرِ ۱۴۰۵) */}
+              <DirectionsMenu target={{ address: store.address }} wrapClassName="relative block"
+                className="group relative block h-28 w-full overflow-hidden rounded-xl border border-[#E8E3D6] bg-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F6531]"
+                ariaLabel="مسیریابی تا فروشگاه"
               >
                 <svg viewBox="0 0 300 120" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
                   {[0,1,2,3].map(i => <line key={`h${i}`} x1="0" y1={i * 40} x2="300" y2={i * 40} stroke="#1C1B17" strokeWidth="0.5" opacity="0.07"/>)}
@@ -996,9 +996,9 @@ export default function FlatShop({ initial = null, initialProducts = null }: {
                   {Icon.pin}
                 </span>
                 <span className="absolute bottom-2 right-2 rounded-[10px] border border-[rgba(199,166,106,0.34)] bg-[rgba(199,166,106,0.12)] px-2.5 py-1 text-[11px] font-bold text-[#8F6531] shadow-sm transition hover:-translate-y-0.5">
-                  مشاهده روی نقشه
+                  مسیریابی
                 </span>
-              </a>
+              </DirectionsMenu>
             </div>
             )}
           </div>
