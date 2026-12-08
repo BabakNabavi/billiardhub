@@ -30,7 +30,7 @@ type View =
   | { v: 'open'; id: string; title: string; status: string; createdAt: string }
   | { v: 'form'; phone: string }
 
-/* «کلاس خصوصی» در فرم «کلاس» است: از «کلاس‌ها و هزینه‌ها»ی پروفایل کلینیکِ گروهی و بسته هم
+/* «کلاس خصوصی» در فرم «کلاس» است: از «کلاس‌ها و هزینه‌ها»ی پروفایل کلاسِ گروهی و بسته هم
    همین نوع را می‌گیرند (API فقط class|consult دارد). برچسبِ پیامک (kindLabel) دست نمی‌خورد —
    الگوهای ملی‌پیامک ثبت‌شده‌اند؛ نوعِ دقیق در آغازِ پیام می‌آید (offerPrefill). */
 const FORM_KINDS = REQUEST_KINDS.map(k => (k.key === 'class' ? { ...k, label: 'کلاس' } : k))

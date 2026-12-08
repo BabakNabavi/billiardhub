@@ -27,6 +27,7 @@ import { CoachCardFields, CoachCardReminder } from '../../../components/coach/Co
 import { CoachCompletenessCard } from '../../../components/coach/CoachCompletenessCard'
 import { CoachOfferingsEditor } from '../../../components/coach/CoachOfferingsEditor'
 import { CoachPackagesEditor } from '../../../components/coach/CoachPackagesEditor'
+import FaNumberInput from '../../../components/ui/FaNumberInput'
 import { cleanOfferings, cleanPackages, offeringsProblems, type CoachOffering, type CoachPackage } from '../../../lib/coach/offerings'
 import { parseValidUntil } from '../../../lib/coach/credential'
 import { priceShort } from '../../../lib/coach/list-card'
@@ -808,13 +809,13 @@ function safeRemote(raw: unknown): Partial<FormState> {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 14 }}>
               <div>
                 <label style={lbl}>مبلغ هر جلسه (تومان)</label>
-                <input value={sessionPrice} onChange={e => setSessionPrice(e.target.value.replace(/[^0-9]/g, ''))}
-                  inputMode="numeric" dir="ltr" placeholder="0" style={inp} />
+                <FaNumberInput value={sessionPrice} onChange={setSessionPrice} grouped maxLength={9}
+                  dir="ltr" placeholder="0" style={inp} ariaLabel="مبلغ هر جلسه (تومان)" />
               </div>
               <div>
                 <label style={lbl}>مدت جلسه (دقیقه)</label>
-                <input value={sessionMin} onChange={e => setSessionMin(e.target.value.replace(/[^0-9]/g, ''))}
-                  inputMode="numeric" dir="ltr" placeholder="60" style={inp} />
+                <FaNumberInput value={sessionMin} onChange={setSessionMin} maxLength={3}
+                  dir="ltr" placeholder="60" style={inp} ariaLabel="مدت جلسه (دقیقه)" />
               </div>
             </div>
             <p style={{ fontSize: 12, color: TEXT_S, lineHeight: 1.9, margin: '10px 0 0' }}>

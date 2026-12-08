@@ -4,7 +4,7 @@
    «جلسه‌ی خصوصی حضوری» همان مبلغ و مدتِ ستون‌های ردیف است (`session_price`،
    `session_min`، مهاجرتِ ۰۹۱) و کارتِ فهرست و فیلترِ قیمت از آن می‌خوانند؛ این‌جا
    فقط انواعِ *دیگر* و بسته‌ها، داخلِ `profiles.data` (بی‌مهاجرت):
-     • `offerings` — کلینیک گروهی، آنلاین/بازبینی ویدیو، مشاوره؛ از هر نوع یکی.
+     • `offerings` — کلاس گروهی، آنلاین/بازبینی ویدیو، مشاوره؛ از هر نوع یکی.
      • `packages`  — بسته‌ی آموزشیِ چندجلسه‌ای: تعدادِ جلسه، مبلغ، عنوانِ اختیاری و
                      سرفصل‌هایی که در آن آموزش داده می‌شود. «مهلتِ استفاده» (آذرِ ۱۴۰۵)
                      به خواستِ مالک برداشته شد؛ `validWeeks`ِ ردیف‌های قدیمی نادیده می‌ماند.
@@ -22,7 +22,7 @@
 import { toFaDigits } from '../jalali'
 
 export const OFFERING_KINDS = [
-  { key: 'group', label: 'کلینیک گروهی', hint: 'چند شاگرد با هم، معمولاً در باشگاه' },
+  { key: 'group', label: 'کلاس گروهی', hint: 'چند شاگرد با هم، معمولاً در باشگاه' },
   { key: 'online', label: 'آنلاین (تماس تصویری یا بازبینی ویدیو)', hint: 'تماس تصویری، یا شاگرد ویدیوی بازی‌اش را می‌فرستد و مربی بازبینی می‌کند' },
   { key: 'consult', label: 'مشاوره', hint: 'برنامه‌ی تمرین، انتخاب چوب، آمادگی مسابقه' },
 ] as const
@@ -34,7 +34,7 @@ export interface CoachOffering {
   minutes: number
   /** تومان؛ ۰ ⟵ توافقی */
   price: number
-  /** فقط کلینیک گروهی: سقفِ شاگرد */
+  /** فقط کلاس گروهی: سقفِ شاگرد */
   groupMax?: number
   note?: string
 }
@@ -131,7 +131,7 @@ export function offeringsProblems(offerings: readonly CoachOffering[], packages:
     if (o.price > PRICE_MAX) out.push(`مبلغ «${offeringLabel(o.kind)}» بیش از سقف ${toFaDigits(PRICE_MAX / 1_000_000)} میلیون تومان است`)
     if (!inRange(o.minutes, MINUTES)) out.push(`مدت «${offeringLabel(o.kind)}» باید بین ${toFaDigits(MINUTES.min)} تا ${toFaDigits(MINUTES.max)} دقیقه باشد`)
     if (o.kind === 'group' && o.groupMax != null && !inRange(o.groupMax, GROUP_MAX)) {
-      out.push(`حداکثر شاگرد کلینیک گروهی باید بین ${toFaDigits(GROUP_MAX.min)} تا ${toFaDigits(GROUP_MAX.max)} نفر باشد`)
+      out.push(`حداکثر شاگرد کلاس گروهی باید بین ${toFaDigits(GROUP_MAX.min)} تا ${toFaDigits(GROUP_MAX.max)} نفر باشد`)
     }
   }
   packages.forEach((p, i) => {

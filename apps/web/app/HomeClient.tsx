@@ -402,9 +402,10 @@ function ClubCard({ club, h = '360px', featured = false }: { club: RealClub; h?:
             flex: '0 0 auto', background: '#fff',
             borderRadius: `0 0 ${rad} ${rad}`,
             /* فاصله‌ها بیشتر (آذرِ ۱۴۰۵): نام، امتیاز، میزها و امکانات به هم چسبیده بودند */
-            padding: '16px 16px 20px',
+            padding: '18px 16px 22px',
             flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start',
-            overflow: 'hidden', gap: '8px', textAlign: 'center',
+            /* ۸ ⟵ ۱۲: باز هم فاصله‌ی بیشتر بینِ المان‌ها (آذرِ ۱۴۰۵، خواستِ مالک) */
+            overflow: 'hidden', gap: '12px', textAlign: 'center',
           }}>
             <div style={{ fontSize: featured ? '17px' : '14px', fontWeight: 600, color: '#1a1a1a', letterSpacing: '-0.02em', lineHeight: 1.2 }}>
               {club.name}{club.verified && <VerifiedBadge title="باشگاه تأیید شده" />}
@@ -463,7 +464,7 @@ function ClubCard({ club, h = '360px', featured = false }: { club: RealClub; h?:
                پنل بلندتر بود، پس spacer `flex:1` صفر می‌شد و پدینگ
                پایین بلعیده می‌شد — دکمه فقط ۴px از کف فاصله داشت.
                چهار gap × ۳px همان ۱۲px را آزاد می‌کند. */
-            overflow: 'hidden', gap: '7px',
+            overflow: 'hidden', gap: '10px', /* ۷ ⟵ ۱۰ (آذرِ ۱۴۰۵، خواستِ مالک) */
           }}>
             {/* ۱۳ → ۱۴٫۳ → ۱۵ → ۱۶٫۵ (۱۰٪ دیگر) */}
             <div style={{ fontSize: '16.5px', fontWeight: 600, color: '#1a1a1a',
@@ -1486,7 +1487,7 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
           <div ref={clubsSliderRef} className="clubs-mobile-slider">
             {HOME_CLUBS.map((c) => (
               <div key={c.id} className="club-mob-card" style={{ width: '49.73vw', minWidth: '183px', flexShrink: 0, scrollSnapAlign: 'center' }}>
-                <ClubCard club={c} h="clamp(274px,79.56vw,370px)" />
+                <ClubCard club={c} h="clamp(288px,83.5vw,388px)" />
               </div>
             ))}
           </div>

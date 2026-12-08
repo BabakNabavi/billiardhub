@@ -98,7 +98,7 @@ check('پیوند به فرمِ درخواست و پیش‌پرکردن', () => 
   assert.equal(O.requestOfferParam({ kind: 'group' }), 'group')
   assert.equal(O.requestOfferParam({ sessions: 8 }), 'pkg-8')
   assert.deepEqual(O.offerPrefill('consult'), { kind: 'consult', message: '' })
-  assert.deepEqual(O.offerPrefill('group'), { kind: 'class', message: 'درباره‌ی کلینیک گروهی: ' })
+  assert.deepEqual(O.offerPrefill('group'), { kind: 'class', message: 'درباره‌ی کلاس گروهی: ' })
   assert.deepEqual(O.offerPrefill('pkg-8'), { kind: 'class', message: 'درباره‌ی بسته‌ی ۸ جلسه‌ای: ' })
   assert.equal(O.offerPrefill('pkg-99'), null)
   assert.equal(O.offerPrefill('<script>'), null)
