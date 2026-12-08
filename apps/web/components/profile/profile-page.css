@@ -890,6 +890,9 @@ main.ch-col > section { max-width: 760px; }
 }
 .ch-hero-cta:hover { background: rgb(var(--c-paper)); transform: translateY(-1px); }
 .ch-hero-cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+/* کنشِ اصلیِ صاحبِ صفحه (مثلاً «ثبت آگهی» در فروشگاه) — همان رنگِ تأکیدِ طلایی */
+.ch-hero-cta--gold { background: #C7A66A; color: #1C1B17; border-color: transparent; font-weight: 700; }
+.ch-hero-cta--gold:hover { background: #D4B67E; }
 /* ⚠️ آیکونِ تنها باید هدفِ لمسیِ کامل داشته باشد */
 .ch-hero-ico {
   display: inline-grid; place-items: center;
