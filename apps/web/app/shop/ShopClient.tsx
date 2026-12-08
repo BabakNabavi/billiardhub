@@ -677,7 +677,8 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
         /* اورلی پلیس‌هولدر فلکس است ⇒ متن و کلمه‌ی رول‌شونده دقیقا هم‌مرکز */
         .mk-ph { display: flex; align-items: center; gap: 4px; }
         .mk-rollwrap { display: inline-flex; overflow: hidden; height: 1.5em; align-items: center; }
-        .mk-roll { display: inline-block; line-height: 1.5; color: ${GOLD_D}; font-weight: 800;
+        /* «بازار»ِ متحرک قرمز (خواستِ مالک، آذرِ ۱۴۰۵) — #DC2626 روی سفید ۴٫۸:۱ */
+        .mk-roll { display: inline-block; line-height: 1.5; color: #DC2626; font-weight: 800;
           animation: mkWord 3.8s cubic-bezier(.22,1,.36,1) infinite; }
         @media (prefers-reduced-motion: reduce) { .mk-roll { animation: none; } }
 
@@ -1013,7 +1014,7 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
               style={{ width: '100%', boxSizing: 'border-box', padding: '10px 36px 10px 14px', borderRadius: 12, border: `1px solid ${LINE}`, background: '#FAFAF7', fontSize: 13, fontFamily: 'inherit', outline: 'none', color: TEXT }} />
             {!q && (
               <span aria-hidden className="mk-ph" style={{ position: 'absolute', right: 36, top: 0, bottom: 0, fontSize: 12.5, color: MUT, pointerEvents: 'none', whiteSpace: 'nowrap' }}>
-                جستجو در <span style={{ color: '#DC2626' }}>بیلیارد</span> <span className="mk-rollwrap"><b className="mk-roll">بازار</b></span>
+                جستجو در بیلیارد <span className="mk-rollwrap"><b className="mk-roll">بازار</b></span>
               </span>
             )}
           </div>
@@ -1045,7 +1046,7 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
               style={{ width: '100%', boxSizing: 'border-box', padding: '10px 0', background: 'none', border: 'none', outline: 'none', fontSize: 13.5, fontFamily: 'inherit', color: TEXT }} />
             {!q && (
               <span aria-hidden className="mk-ph" style={{ position: 'absolute', right: 0, top: 0, bottom: 0, fontSize: 12.5, color: MUT, pointerEvents: 'none', whiteSpace: 'nowrap' }}>
-                جستجو در <span style={{ color: '#DC2626' }}>بیلیارد</span> <span className="mk-rollwrap"><b className="mk-roll">بازار</b></span>
+                جستجو در بیلیارد <span className="mk-rollwrap"><b className="mk-roll">بازار</b></span>
               </span>
             )}
           </div>
