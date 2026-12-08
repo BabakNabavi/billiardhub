@@ -4414,9 +4414,14 @@ console.log('\n― استوری: یک منبع، با انقضا ―');
     /* ⚠️ این ادعا اول رجکس بود و بک‌اسلش‌هایش سرِ راه گم شدند
        (sS شد sS) — خرابکاریِ کنترل‌شده نشان داد که اصلاً گاز
        نمی‌گیرد. `includes` نه escape می‌خواهد نه سکوت می‌کند. */
+    /* مرزِ روزها فقط روی عضویت است (lib/clubs/review-policy)، نه روی رزرو */
+    const bookingQ = rv.slice(rv.indexOf("from('bookings')"), rv.indexOf("from('club_members')"));
     t('رزروِ قدیمی هم برای نظر دادن کافی است',
-      !['.gte(', '.lte(', "'startsAt'", '.gt(', '.lt('].some(x => rv.includes(x)),
+      bookingQ.length > 0 && !['.gte(', '.lte(', "'startsAt'", '.gt(', '.lt('].some(x => bookingQ.includes(x)),
       'فیلترِ تاریخ یعنی رزروِ پارسال به حساب نمی‌آید');
+    t('عضویتِ تازه حقِ نظر نمی‌دهد',
+      rv.includes("order('joined_at', { ascending: false }).limit(1)") && rv.includes("<= Date.parse(memberReviewCutoff())") && rv.includes('last.club_id !== clubId'),
+      'وگرنه یک حساب پشتِ سرِ هم عضوِ همه‌ی باشگاه‌ها می‌شود و به همه امتیاز می‌دهد');
   }
 
   /* ── امتیازِ ساختگی و برچسبِ ثابت روی هدرِ باشگاه ── */

@@ -5,8 +5,9 @@
    مربی مشترک شد تا دو نسخه‌ی جدا از یک چیز نداشته باشیم. */
 
 import Reviews from '../reviews/Reviews'
+import { CLUB_REVIEW_RULE } from '@/lib/clubs/review-policy'
 
 export default function ClubReviews({ clubId }: { clubId: string }) {
   return <Reviews endpoint={`/api/clubs/${clubId}/reviews`} subject="این باشگاه"
-    cannotReviewNote="برای ثبت نظر باید حداقل یک رزرو قطعی در این باشگاه داشته باشید" />
+    cannotReviewNote={CLUB_REVIEW_RULE} />
 }

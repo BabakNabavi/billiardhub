@@ -5,6 +5,7 @@ import { sb, audit, clientIp } from '@/lib/finance/db';
 import { can } from '@/lib/admin/permissions';
 import { publicDisplayName } from '@/lib/public-name';
 import { isValidSlug } from '@/lib/slug';
+import { memberReviewCutoff, CLUB_REVIEW_RULE } from '@/lib/clubs/review-policy';
 
 /* امتیاز و نظر باشگاه.
 
@@ -34,14 +35,23 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
    `bh_complete_booking` (مهاجرت ۰۴۱) وضعیت را completed می‌کند. پیش‌تر
    فقط confirmed شمرده می‌شد، پس درست همان کسی که بازی کرده بود — یعنی
    مناسب‌ترین نظردهنده — از روزِ بعد دیگر اجازه‌ی نظر نداشت. */
+/* ⚠️ عضویت فقط پس از MEMBER_REVIEW_DAYS روز: عضویت را هر کسی بی‌واسطه
+   می‌گیرد، پس بی این مرز یک حساب پشتِ سرِ هم به همه‌ی باشگاه‌ها امتیاز
+   می‌داد. توضیحِ کامل در `lib/clubs/review-policy.ts`. */
 async function canReviewClub(userId: string, clubId: string): Promise<boolean> {
   const [booked, member] = await Promise.all([
     sb().from('bookings').select('id', { count: 'exact', head: true })
       .eq('userId', userId).eq('clubId', clubId).in('status', ['confirmed', 'completed']),
-    sb().from('club_members').select('id', { count: 'exact', head: true })
-      .eq('user_id', userId).eq('club_id', clubId),
+    /* فقط تازه‌ترین عضویت: اگر ردیفِ عضویتِ قبلی جایی پاک نشده باشد،
+       باشگاهِ قبلی با آن حقِ نظر نمی‌گیرد */
+    sb().from('club_members').select('club_id,joined_at')
+      .eq('user_id', userId).order('joined_at', { ascending: false }).limit(1),
   ]);
-  return (booked.count ?? 0) > 0 || (member.count ?? 0) > 0;
+  if ((booked.count ?? 0) > 0) return true;
+  if (member.error) console.error('[club_reviews] membership:', member.error.message);
+  const last = ((member.data ?? []) as { club_id: string; joined_at: string | null }[])[0];
+  if (!last || last.club_id !== clubId || !last.joined_at) return false;
+  return new Date(last.joined_at).getTime() <= Date.parse(memberReviewCutoff());
 }
 
 /* GET — نظرهای عمومی یک باشگاه */
@@ -133,10 +143,13 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ id: string
     return NextResponse.json({ message: 'به باشگاه خودتان نمی‌توانید امتیاز بدهید' }, { status: 403 });
   }
 
-  /* لایه‌ی ۲ */
-  if (!(await canReviewClub(actor.id, clubId))) {
+  /* لایه‌ی ۲ — ویرایشِ نظرِ ثبت‌شده آزاد است، حتی اگر عضویت تمام شده باشد */
+  const { data: had } = await sb().from('club_reviews')
+    .select('id').eq('club_id', clubId).eq('user_id', actor.id).maybeSingle();
+  if (!had && !(await canReviewClub(actor.id, clubId))) {
+
     return NextResponse.json({
-      message: 'برای ثبت نظر باید در این باشگاه میزی رزرو کرده باشید یا عضو آن باشید',
+      message: CLUB_REVIEW_RULE,
       code: 'no_booking',
     }, { status: 403 });
   }
