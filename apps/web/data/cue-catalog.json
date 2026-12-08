@@ -1833,6 +1833,123 @@
           ]
         },
         {
+          "id": "snk__niche",
+          "name_en": "Niche Cues",
+          "name_fa": "نیچه",
+          "country": "TH",
+          "tier": "premium",
+          "allow_free_model": true,
+          "models": [
+            {
+              "id": "nc-ultimate",
+              "name_en": "Ultimate",
+              "name_fa": "اولتیمیت",
+              "group": "Ultimate"
+            },
+            {
+              "id": "nc-ultimate-black",
+              "name_en": "Ultimate Black",
+              "name_fa": "اولتیمیت بلک",
+              "group": "Ultimate"
+            },
+            {
+              "id": "nc-ultimate-gravity",
+              "name_en": "Ultimate Gravity",
+              "name_fa": "اولتیمیت گراویتی",
+              "group": "Ultimate"
+            },
+            {
+              "id": "nc-ultimate-5-splices",
+              "name_en": "Ultimate 5 Splices",
+              "name_fa": "اولتیمیت ۵ اسپلایس",
+              "group": "Ultimate"
+            },
+            {
+              "id": "nc-ultimate-12-splices",
+              "name_en": "Ultimate 12 Splices",
+              "name_fa": "اولتیمیت ۱۲ اسپلایس",
+              "group": "Ultimate"
+            },
+            {
+              "id": "nc-ultimate-chiangmai",
+              "name_en": "Ultimate Chiangmai",
+              "name_fa": "اولتیمیت چیانگ‌مای",
+              "group": "Ultimate"
+            },
+            {
+              "id": "nc-ultimate-fully-shaft",
+              "name_en": "Ultimate Fully Shaft",
+              "name_fa": "اولتیمیت فولی شفت",
+              "group": "Ultimate"
+            },
+            {
+              "id": "nc-ultimate-fully-shaft-5-splices",
+              "name_en": "Ultimate Fully Shaft 5 Splices",
+              "name_fa": "اولتیمیت فولی شفت ۵ اسپلایس",
+              "group": "Ultimate"
+            },
+            {
+              "id": "nc-arrow-limited",
+              "name_en": "Arrow Limited",
+              "name_fa": "ارو لیمیتد",
+              "group": "Arrow"
+            },
+            {
+              "id": "nc-arrow",
+              "name_en": "Arrow",
+              "name_fa": "ارو",
+              "group": "Arrow"
+            },
+            {
+              "id": "nc-premium",
+              "name_en": "Premium",
+              "name_fa": "پریمیوم"
+            },
+            {
+              "id": "nc-master",
+              "name_en": "Master",
+              "name_fa": "مستر"
+            },
+            {
+              "id": "nc-classic",
+              "name_en": "Classic",
+              "name_fa": "کلاسیک"
+            },
+            {
+              "id": "nc-series-155",
+              "name_en": "Series 155",
+              "name_fa": "سری ۱۵۵"
+            },
+            {
+              "id": "nc-series-147",
+              "name_en": "Series 147",
+              "name_fa": "سری ۱۴۷"
+            },
+            {
+              "id": "nc-amateur",
+              "name_en": "Amateur",
+              "name_fa": "آماتور"
+            },
+            {
+              "id": "nc-beginner",
+              "name_en": "Beginner",
+              "name_fa": "بیگینر"
+            },
+            {
+              "id": "nc-basic",
+              "name_en": "Basic",
+              "name_fa": "بیسیک"
+            }
+          ],
+          "aliases": [
+            "Niche",
+            "Nichecues",
+            "نیش",
+            "نیچ",
+            "نیچه کیوز"
+          ]
+        },
+        {
           "id": "snk__omin",
           "name_en": "O'Min",
           "name_fa": "اومین",
