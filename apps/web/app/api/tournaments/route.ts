@@ -53,7 +53,20 @@ const isoOrNull = (v: unknown): string | null => {
   return Number.isFinite(t) ? new Date(t).toISOString() : null;
 };
 
+/** شناسه یا نامکِ باشگاه ⟵ شناسه؛ undefined یعنی چنین باشگاهی نیست.
+ *  خطای دیتابیس throw می‌شود — «هنوز مسابقه‌ای نیست» نباید جای «خواندن نشد» بنشیند. */
+async function resolveClubId(raw: string): Promise<string | undefined> {
+  const v = raw.trim();
+  if (UUID.test(v)) return v;
+  const slug = v.toLowerCase();
+  if (!/^[0-9a-z-]{1,64}$/.test(slug)) return undefined;
+  const { data, error } = await sb().from('clubs').select('id').eq('slug', slug).maybeSingle();
+  if (error) throw new Error(`[tournaments] club slug lookup: ${error.message}`);
+  return (data as { id?: string } | null)?.id ?? undefined;
+}
+
 export async function GET(req: NextRequest) {
+
   const clubId = req.nextUrl.searchParams.get('clubId') ?? undefined;
   const mine = req.nextUrl.searchParams.get('mine') === '1';
 
@@ -70,7 +83,17 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ tournaments: withSeats }, { headers: { 'Cache-Control': 'no-store' } });
   }
 
-  const rows = await listPublicTournaments(clubId && UUID.test(clubId) ? clubId : undefined);
+  /* ── فیلترِ باشگاه هرگز بی‌صدا کنار نمی‌رود (آذرِ ۱۴۰۵) ──
+     صفحه‌ی باشگاه نامکِ نشانی (`/clubs/<slug>`) را به‌جای UUID می‌فرستاد و
+     این‌جا هر چیزِ غیرِ UUID یعنی «بی‌فیلتر» — پس باشگاهِ تازه با نشانیِ
+     اختصاصی، در تبِ مسابقاتش مسابقه‌های همه‌ی باشگاه‌ها را نشان می‌داد.
+     حالا نامک به شناسه برمی‌گردد و نامکِ ناشناس فهرستِ خالی می‌گیرد. */
+  let filterId: string | undefined;
+  if (clubId !== undefined) {
+    filterId = await resolveClubId(clubId);
+    if (!filterId) return NextResponse.json({ tournaments: [] }, { headers: { 'Cache-Control': 'no-store' } });
+  }
+  const rows = await listPublicTournaments(filterId);
   const withSeats = await Promise.all(rows.map(async t => ({
     ...t, seatsLeft: await seatsLeft(t.id),
   })));

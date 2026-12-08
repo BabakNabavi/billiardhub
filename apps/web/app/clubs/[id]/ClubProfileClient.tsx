@@ -11,6 +11,7 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import api from '../../../lib/api';
+import { isUUID } from '../../../lib/slug';
 import { useAuthStore } from '../../../store/auth.store';
 import {
   MapPin, Phone, Globe, Clock, Star, Navigation, Copy,
@@ -225,15 +226,21 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
 
   /* مسابقات این باشگاه — `null` یعنی هنوز نیامده، `[]` یعنی واقعا هیچ */
   const [clubTournaments, setClubTournaments] = useState<Tournament[] | null>(null);
+  /* ⚠️ با `club.id` (UUID)، نه `id`ِ نشانی که ممکن است نامک باشد: مسیر
+     پیش‌تر نامک را «بی‌فیلتر» می‌خواند و مسابقه‌های همه‌ی باشگاه‌ها این‌جا
+     می‌نشست. تا club نیامده (شناسه‌ی خالیِ نمونه) چیزی خوانده نمی‌شود. */
+  const clubUuid = isUUID(String(club.id ?? '')) ? String(club.id) : '';
   useEffect(() => {
-    if (!id) return;
+    if (!clubUuid) return;
     /* تازه‌ترین اول (خواستِ مالک): مسابقه‌ی در جریان و پیشِ‌رو بالا، تمام‌شده‌های
        قدیمی پایین — پیش‌تر به ترتیبِ سرور بود و مسابقه‌ی جاری ته فهرست می‌رفت */
+    let alive = true;
     void (async () => {
-      const list = await fetchTournaments(id);
-      setClubTournaments([...list].sort((a, b) => (b.startsAtMs ?? 0) - (a.startsAtMs ?? 0)));
+      const list = await fetchTournaments(clubUuid);
+      if (alive) setClubTournaments([...list].sort((a, b) => (b.startsAtMs ?? 0) - (a.startsAtMs ?? 0)));
     })();
-  }, [id]);
+    return () => { alive = false; };
+  }, [clubUuid]);
 
   /* ── مربیان، آمار دستی و آلبوم‌ها از خود رکورد باشگاه می‌آیند ──
      تا امروز این سه از `localStorage` **بازدیدکننده** خوانده می‌شدند —
