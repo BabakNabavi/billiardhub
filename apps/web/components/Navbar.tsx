@@ -2,13 +2,13 @@
 
 import { WORDMARK_GREEN, WORDMARK_GREEN_ON_DARK } from '@/lib/brand'
 import Link from 'next/link';
-import { useState, useRef, useEffect } from 'react';
+import { Fragment, useState, useRef, useEffect } from 'react';
 import { useAuthStore } from '../store/auth.store';
 import {
   Search, Bell, ChevronDown, User, X, Trophy,
   Users, BookOpen, ShoppingBag, Building2, Radio, Star, Wrench,
   Newspaper, Calendar, Menu, ArrowLeft, LogOut, Settings,
-  Zap, Crown, LayoutDashboard, Factory, GraduationCap, Home, Store, Clapperboard, Send, LifeBuoy, BadgeCheck, Heart, Pencil,
+  Zap, Crown, LayoutDashboard, Factory, GraduationCap, Home, Store, Clapperboard, Send, LifeBuoy, BadgeCheck, Heart,
 } from 'lucide-react';
 import { useRouter, usePathname } from 'next/navigation';
 import { fetchConversations, fetchNotifs, markNotifsRead, type Notif } from '../lib/social';
@@ -20,6 +20,8 @@ import Avatar from './ui/Avatar';
 import { SearchSuggest } from './search/SearchSuggest';
 import { isClosedSection, CLOSED_STYLE, closedLinkProps, blockClick } from '../lib/nav-gates';
 import { profileEditLinks, ROLE_LABEL } from '../lib/profile-edit-links';
+import { EditProfileMenu, MENU_ROW } from './nav/EditProfileMenu';
+import { useMenuFlags } from '../hooks/use-menu-flags';
 
 /* ⚠️ طلاییِ نشانِ متنی از lib/brand می‌آید و با فوتر یکی است.
    دلیلِ عددش همان‌جا نوشته شده — مخصوصا اینکه همین کلمه در نوار
@@ -157,6 +159,8 @@ export default function Navbar() {
   const [profileOpen, setProfileOpen] = useState(false);
   const [exploreOpen, setExploreOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  /* «درخواست‌های کلاس» و «علاقه‌مندی‌ها» فقط وقتی چیزی هست (hooks/use-menu-flags) */
+  const menuFlags = useMenuFlags(user?.id, profileOpen || mobileOpen);
   const [search, setSearch] = useState('');
   /* ⚠️ تا مهرِ ۱۴۰۵ این کادر تایپ می‌گرفت و هیچ کاری نمی‌کرد. حالا Enter به
      صفحه‌ی نتیجه می‌رود. فرم خودش هم `action="/search"` دارد، پس پیش از
@@ -338,6 +342,10 @@ export default function Navbar() {
 
   /* منوی کاربر — یک فهرست برای منوی دسکتاپ و منوی موبایل (آذرِ ۱۴۰۵).
      ⚠️ موبایل تا امروز هیچ پیوندی جز «خروج» نداشت. */
+  /* null ⟵ ادمین (منوی مینیمالِ خودش)؛ وگرنه پیوندهای ویرایشِ نقش‌ها */
+  const menuEdits = user && user.primaryRole !== 'admin'
+    ? profileEditLinks([user.primaryRole, ...(user.secondaryRoles ?? [])])
+    : null;
   const userMenu = (): { href: string; label: string; icon: React.ReactNode }[] => {
     if (!user) return [];
       if (user.primaryRole === 'admin') {
@@ -362,9 +370,9 @@ export default function Navbar() {
       const roles = [user.primaryRole, ...(user.secondaryRoles ?? [])];
       return [
         { href: '/dashboard', label: 'داشبورد', icon: <LayoutDashboard size={13} /> },
-        /* ویرایشِ پروفایلِ هر نقش، مستقیم (آذرِ ۱۴۰۵): مربی «ویرایش پروفایل» را
-           می‌زد و به حسابِ کاربری می‌رسید، نه پروفایلِ مربیگری‌اش */
-        ...profileEditLinks(roles).map(l => ({ href: l.href, label: l.label, icon: <Pencil size={13} /> })),
+        /* ویرایشِ پروفایلِ نقش‌ها و حسابِ کاربری این‌جا نیست: یک گزینه‌ی «ویرایش پروفایل»
+           (EditProfileMenu) پس از «داشبورد» همه را در خودش دارد — هر نقش یک ردیفِ
+           جدا بود و منوی کاربرِ چندنقشی روی گوشی از صفحه بیرون می‌زد (آذرِ ۱۴۰۵). */
         /* ── چرا این گزینه نقش‌محور نیست ──
            ثبت آگهی در بیلیارد بازار برای هر کاربر
            واردشده باز است — فروشنده بودن شرط نیست. ولی
@@ -379,10 +387,9 @@ export default function Navbar() {
         { href: '/dashboard/shop', icon: <ShoppingBag size={13} />,
           label: roles.includes('seller') ? 'فروشگاه من' : 'آگهی‌های من' },
         /* شاگرد بعد از ارسالِ درخواست به مربی و زدنِ قلب جایی برای
-           دیدنِ آن‌ها نداشت (آذرِ ۱۴۰۵) */
-        { href: '/dashboard/coach-requests', label: 'درخواست‌های کلاس', icon: <GraduationCap size={13} /> },
-        { href: '/dashboard/favorites', label: 'علاقه‌مندی‌ها', icon: <Heart size={13} /> },
-        { href: '/profile/me', label: 'حساب کاربری (نام و شماره)', icon: <Settings size={13} /> },
+           دیدنِ آن‌ها نداشت (آذرِ ۱۴۰۵). فقط وقتی چیزی هست — گزینه‌ی خالی منو را شلوغ می‌کرد */
+        ...(menuFlags.coachRequests ? [{ href: '/dashboard/coach-requests', label: 'درخواست‌های کلاس', icon: <GraduationCap size={13} /> }] : []),
+        ...(menuFlags.favorites ? [{ href: '/dashboard/favorites', label: 'علاقه‌مندی‌ها', icon: <Heart size={13} /> }] : []),
         /* بدون این، پاسخ پشتیبانی جایی برای دیده‌شدن ندارد
            و تیکت همان صندوق یک‌طرفه می‌ماند. */
         { href: '/support', label: 'تیکت‌های من', icon: <LifeBuoy size={13} /> },
@@ -756,7 +763,7 @@ export default function Navbar() {
                 </button>
 
                 {profileOpen && (
-                  <div style={{ position: 'absolute', top: 'calc(100% + 10px)', left: 0, width: '200px', background: 'rgba(247,247,245,0.97)', border: '1px solid rgba(28,28,26,0.08)', borderRadius: '18px', boxShadow: '0 24px 60px rgba(28,28,26,0.14)', backdropFilter: 'blur(40px)', padding: '8px', zIndex: 300, animation: 'fadeDown 0.2s ease both' }}>
+                  <div style={{ position: 'absolute', top: 'calc(100% + 10px)', left: 0, width: '232px', maxWidth: 'calc(100vw - 24px)', maxHeight: 'calc(100dvh - 96px - env(safe-area-inset-top))', overflowY: 'auto', overscrollBehavior: 'contain', background: 'rgba(247,247,245,0.97)', border: '1px solid rgba(28,28,26,0.08)', borderRadius: '18px', boxShadow: '0 24px 60px rgba(28,28,26,0.14)', backdropFilter: 'blur(40px)', padding: '8px', zIndex: 300, animation: 'fadeDown 0.2s ease both' }}>
                     <div style={{ padding: '10px 12px', borderBottom: '1px solid rgba(28,28,26,0.06)', marginBottom: '6px' }}>
                       <div style={{ fontSize: '15px', fontWeight: 700, color: '#1C1C1A' }}>{user.firstName} {user.lastName}</div>
                       <div style={{ fontSize: '12px', color: 'rgba(28,28,26,0.35)', marginTop: '2px' }}>
@@ -765,13 +772,13 @@ export default function Navbar() {
                     </div>
                     {/* ادمین ⇒ منوی مینیمال؛ بقیه ⇒ نقش‌محور (فقط پنل‌های مربوط به خودشان) */}
                     {userMenu().map((item, i) => (
-                      <Link prefetch={false} key={i} href={item.href} onClick={() => setProfileOpen(false)}
-                        style={{ display: 'flex', alignItems: 'center', gap: '9px', padding: '9px 12px', borderRadius: '10px', fontSize: '15px', color: 'rgba(28,28,26,0.55)', fontWeight: 500, textDecoration: 'none', transition: 'all 0.2s' }}
-                        onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(28,28,26,0.05)'; (e.currentTarget as HTMLElement).style.color = '#1C1C1A' }}
-                        onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'transparent'; (e.currentTarget as HTMLElement).style.color = 'rgba(28,28,26,0.55)' }}>
-                        <span style={{ color: GOLD }}>{item.icon}</span>
-                        {item.label}
-                      </Link>
+                      <Fragment key={item.href}>
+                        <Link prefetch={false} href={item.href} onClick={() => setProfileOpen(false)} className={MENU_ROW}>
+                          <span aria-hidden className="flex shrink-0" style={{ color: GOLD }}>{item.icon}</span>
+                          {item.label}
+                        </Link>
+                        {i === 0 && menuEdits && <EditProfileMenu variant="list" edits={menuEdits} onNavigate={() => setProfileOpen(false)} />}
+                      </Fragment>
                     ))}
                     <div style={{ height: '1px', background: 'rgba(28,28,26,0.06)', margin: '6px 0' }} />
                     <button onClick={() => { void doLogout(); setProfileOpen(false); }}
@@ -903,14 +910,17 @@ export default function Navbar() {
                 علاقه‌مندی‌ها و حساب کاربری؛ همان فهرستِ منوی دسکتاپ (userMenu) */}
             {user && (
               <ul className="m-0 mt-3 grid list-none grid-cols-2 gap-2 p-0">
-                {userMenu().map(item => (
-                  <li key={item.href + item.label}>
+                {userMenu().map((item, i) => (
+                  <Fragment key={item.href}>
+                  <li>
                     <Link prefetch={false} href={item.href} onClick={() => setMobileOpen(false)}
                       className="flex min-h-11 items-center gap-2 rounded-xl border border-line/[.08] bg-white/70 px-3 text-sm font-semibold text-ink no-underline transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep">
                       <span aria-hidden className="shrink-0" style={{ color: GOLD }}>{item.icon}</span>
                       <span className="min-w-0 leading-tight">{item.label}</span>
                     </Link>
                   </li>
+                  {i === 0 && menuEdits && <EditProfileMenu variant="tile" edits={menuEdits} onNavigate={() => setMobileOpen(false)} />}
+                  </Fragment>
                 ))}
               </ul>
             )}

@@ -6,17 +6,18 @@
    مربی آن را می‌زد و پروفایلِ مربیگری‌اش را پیدا نمی‌کرد.
    ───────────────────────────────────────────────────────────── */
 
-export type ProfileEditLink = { role: string; href: string; label: string }
+/** `short` = برچسب داخلِ زیرمنوی «ویرایش پروفایل» (عنوانِ گروه «ویرایش» را تکرار نمی‌کند) */
+export type ProfileEditLink = { role: string; href: string; label: string; short: string }
 
 /** ترتیب همان ترتیبِ کارت‌های نقشِ داشبورد است */
 export const PROFILE_EDIT_LINKS: readonly ProfileEditLink[] = [
-  { role: 'club_owner', href: '/dashboard/club', label: 'مدیریت باشگاه' },
-  { role: 'player', href: '/dashboard/player', label: 'ویرایش پروفایل بازیکن' },
-  { role: 'coach', href: '/dashboard/coach', label: 'ویرایش پروفایل مربی' },
-  { role: 'referee', href: '/referees/dashboard', label: 'ویرایش پروفایل داور' },
-  { role: 'seller', href: '/dashboard/seller', label: 'ویرایش فروشگاه' },
-  { role: 'technician', href: '/dashboard/technician', label: 'ویرایش پروفایل خدمات فنی' },
-  { role: 'manufacturer', href: '/dashboard/manufacturer', label: 'ویرایش پروفایل تولیدکننده' },
+  { role: 'club_owner', href: '/dashboard/club', label: 'مدیریت باشگاه', short: 'باشگاه' },
+  { role: 'player', href: '/dashboard/player', label: 'ویرایش پروفایل بازیکن', short: 'پروفایل بازیکن' },
+  { role: 'coach', href: '/dashboard/coach', label: 'ویرایش پروفایل مربی', short: 'پروفایل مربی' },
+  { role: 'referee', href: '/referees/dashboard', label: 'ویرایش پروفایل داور', short: 'پروفایل داور' },
+  { role: 'seller', href: '/dashboard/seller', label: 'ویرایش فروشگاه', short: 'فروشگاه' },
+  { role: 'technician', href: '/dashboard/technician', label: 'ویرایش پروفایل خدمات فنی', short: 'پروفایل خدمات فنی' },
+  { role: 'manufacturer', href: '/dashboard/manufacturer', label: 'ویرایش پروفایل تولیدکننده', short: 'پروفایل تولیدکننده' },
 ]
 
 /** پیوندهای ویرایشِ نقش‌های کاربر */
