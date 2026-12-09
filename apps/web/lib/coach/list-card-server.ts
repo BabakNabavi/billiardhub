@@ -21,7 +21,12 @@ import type { RemoteProfile } from '../profiles/client'
 import type { CoachProfile } from '../coach-store'
 
 export function withProvince(cards: CoachCardData[]): CoachCardData[] {
-  return cards.map(c => (c.province || !c.city ? c : { ...c, province: provinceOfCity(c.city) }))
+  return cards.map(c => {
+    const province = c.province || (c.city ? provinceOfCity(c.city) : '')
+    /* استانِ شهرهای دیگرِ تدریس هم (چند شهری، آذرِ ۱۴۰۵) */
+    const provinces = c.cities.map((city, i) => c.provinces[i] || (i === 0 ? province : provinceOfCity(city)))
+    return { ...c, province, provinces }
+  })
 }
 
 /** نامک‌هایی که صاحبشان الان استوری دارد — خطا یا دیرکرد ⟵ هیچ */

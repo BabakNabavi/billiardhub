@@ -14,6 +14,7 @@ import { cache } from 'react'
 import { autoSlug, AUTO_SLUG_PREFIX } from '../slug'
 import { coachCredentialChanged, formatValidUntil, parseValidUntil } from '../coach/credential'
 import { cleanOfferings, cleanPackages } from '../coach/offerings'
+import { cleanExtraCities } from '../coach/cities'
 import { PRIVATE_BUCKET, SUPABASE_URL } from '../supabase-config'
 import { PROFILE_DOC_PREFIX, profileDocDir, isOwnProfileDocPath, isOwnPublicUrl } from '../roles/doc-ref'
 
@@ -318,6 +319,8 @@ export function sanitizeProfileData(kind: ProfileKind, clean: Record<string, unk
   /* انواعِ کلاس و بسته‌ها (فازِ ۲-۱) — شکلِ سخت‌گیرانه؛ عضوِ خراب حذف می‌شود (lib/coach/offerings) */
   if (kind === 'coach' && 'offerings' in clean) clean.offerings = cleanOfferings(clean.offerings)
   if (kind === 'coach' && 'packages' in clean) clean.packages = cleanPackages(clean.packages)
+  /* شهرهای دیگرِ تدریس (آذرِ ۱۴۰۵) — شکلِ امن، بی‌تکرار و بی‌شهرِ اصلی */
+  if (kind === 'coach' && 'extraCities' in clean) clean.extraCities = cleanExtraCities(clean.extraCities, typeof clean.city === 'string' ? clean.city : '')
   /* ⚠️ فقط مربی و داور: «آلبوم» در پروفایل بازیکن و خدمات فنی یک
      آرایه از *شیء* است (`{id, title, photos[]}`) و `cleanAlbums` —
      که هر عضو غیررشته را می‌اندازد — همه‌ی آلبوم‌ها و عکس‌هایشان را

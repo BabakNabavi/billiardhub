@@ -240,16 +240,18 @@ const coachCityEntries = (root: string) => guarded('coach-cities', async () => {
   const { sb } = await import('@/lib/finance/db')
   const { coachCityPath } = await import('@/lib/coach/city-pages')
   const { data, error } = await sb().from('profiles')
-    .select('city:data->>city,updated_at')
+    .select('city:data->>city,extra:data->extraCities,updated_at')
     .eq('kind', 'coach').eq('status', 'approved').not('is_demo', 'is', true)
     .limit(SITEMAP_LIMIT)
   if (error) throw new Error(error.message)
   const newestBy = new Map<string, string | null>()
-  for (const r of (data ?? []) as { city?: string | null; updated_at?: string | null }[]) {
-    const city = (r.city ?? '').trim()
-    if (!city) continue
-    const prev = newestBy.get(city)
-    if (prev === undefined || (r.updated_at && (!prev || r.updated_at > prev))) newestBy.set(city, r.updated_at ?? null)
+  const { allCities } = await import('@/lib/coach/cities')
+  for (const r of (data ?? []) as { city?: string | null; extra?: unknown; updated_at?: string | null }[]) {
+    /* همه‌ی شهرهای تدریس (چند شهری، آذرِ ۱۴۰۵) */
+    for (const city of allCities(r.city ?? '', r.extra)) {
+      const prev = newestBy.get(city)
+      if (prev === undefined || (r.updated_at && (!prev || r.updated_at > prev))) newestBy.set(city, r.updated_at ?? null)
+    }
   }
   return [...newestBy.entries()].map(([city, at]) => ({
     url: `${root}${coachCityPath(city)}`,

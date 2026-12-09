@@ -6,6 +6,7 @@
 import { provinceOfCity } from './iran-geo'
 import type { CoachGrade } from './coach/meta'
 import type { CoachOffering, CoachPackage } from './coach/offerings'
+import type { CityRef } from './coach/cities'
 
 /* ثابت‌ها و توابعِ خالص در lib/coach/meta‌اند (بی لودرِ استان/شهر)؛ این‌جا فقط
    دوباره صادر می‌شوند تا واردکننده‌های قدیمی دست نخورند. */
@@ -32,6 +33,8 @@ export interface CoachProfile {
   firstNameEn: string; lastNameEn: string
   province: string
   city: string
+  /** شهرهای دیگرِ محلِ تدریس، جز `city` (lib/coach/cities) */
+  extraCities?: CityRef[]
   disciplines: string[]                 // discipline keys (snooker/pocket/highball/carom)
   /* ── برای فیلترهای فهرست (آذرِ ۱۴۰۵) ── همه اختیاری: پروفایل‌های قدیمی ندارندشان */
   gender?: 'male' | 'female' | ''

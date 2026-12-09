@@ -59,10 +59,13 @@ export function CoachesClient({ initialCards, generatedAt }: { initialCards: Coa
       /* استانِ ردیف‌های قدیمیِ فقط‌شهر و حلقه‌ی استوری را سرور پر کرده بود
          (lib/coach/list-card-server)؛ نگاشتِ خامِ مرورگر آن‌ها را ندارد — از نسخه‌ی سرور */
       const prov = new Map((initialCards ?? []).filter(c => c.province && c.city).map(c => [c.city, c.province]))
+      /* استانِ شهرهای دیگرِ تدریس را هم سرور پر کرده بود */
+      const provs = new Map((initialCards ?? []).map(c => [c.slug, c.provinces]))
       const story = new Set((initialCards ?? []).filter(c => c.hasStory).map(c => c.slug))
       setCards(toCoachCards(res.profiles).map(c => ({
         ...c,
         province: c.province || prov.get(c.city) || '',
+        provinces: c.provinces.map((p, i) => p || provs.get(c.slug)?.[i] || ''),
         hasStory: story.has(c.slug),
       })))
       setLoading(false)
@@ -74,7 +77,7 @@ export function CoachesClient({ initialCards, generatedAt }: { initialCards: Coa
      رشته‌ی اول را می‌سنجید — matchesFilters همه‌ی رشته‌ها را می‌سنجد. */
   const filtered = useMemo(() => {
     const hit = makeMatcher(search)
-    return cards.filter(c => matchesFilters(c, filters) && hit(c.name, c.city, c.province))
+    return cards.filter(c => matchesFilters(c, filters) && hit(c.name, c.province, ...c.cities))
   }, [cards, filters, search])
   const visible = filtered.slice(0, shown)
   const more = filtered.length - visible.length

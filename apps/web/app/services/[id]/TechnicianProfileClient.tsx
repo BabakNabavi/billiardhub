@@ -62,6 +62,8 @@ import { fetchProfileResult, type PublicProfile } from '../../../lib/profiles/cl
 import VerifiedBadge from '../../../components/VerifiedBadge'
 import PendingNotice from '../../../components/profile/PendingNotice'
 import type { Technician } from '../../../lib/technicians-data'
+import { OwnerEditLink } from '@/components/profile/OwnerEditLink'
+import { editHrefOf } from '@/lib/profile-edit-links'
 
 /* آیکونِ پیامک — جای گلیفِ واتساپ (در ایران فیلتر است؛ خواستِ مالک، آبانِ ۱۴۰۵) */
 function SmsGlyph({ size = 16 }: { size?: number }) {
@@ -566,6 +568,8 @@ export function TechnicianProfileClient({ initial }: { initial: PublicProfile<Te
             </div>
 
             <div className="tmp-head-act" ref={heroActsRef}>
+              {/* صاحبِ صفحه ⟵ پنلِ ویرایش (آذرِ ۱۴۰۵) */}
+              {edit.isOwner && <OwnerEditLink href={editHrefOf('technician')} className="tm-btn tm-btn--outline" />}
               {phone && (
                 <a className="tm-btn tm-btn--gold" href={`tel:${phone}`}>
                   <Phone size={16} aria-hidden />تماس

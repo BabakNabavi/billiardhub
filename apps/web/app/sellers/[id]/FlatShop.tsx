@@ -39,6 +39,8 @@ import '../../../components/market/product-media.css'
 import { useHorizontalScroll } from '../../../lib/useHorizontalScroll'
 import { adPath } from '@/lib/market/ad-url'
 import { DirectionsMenu } from '@/components/DirectionsMenu'
+import { OwnerEditLink } from '@/components/profile/OwnerEditLink'
+import { editHrefOf } from '@/lib/profile-edit-links'
 
 /*
   نسخه‌ی فلت — UX فروشگاه واقعی
@@ -709,6 +711,8 @@ export default function FlatShop({ initial = null, initialProducts = null }: {
                   <Plus size={17} strokeWidth={2.4} aria-hidden /> ثبت آگهی
                 </Link>
               )}
+              {/* صاحبِ فروشگاه ⟵ پنلِ تنظیماتِ فروشگاه (آذرِ ۱۴۰۵) */}
+              {edit.isOwner && <OwnerEditLink href={editHrefOf('seller')} label="ویرایش فروشگاه" />}
               {phoneDig && (
                 <a className="ch-hero-cta" href={`tel:${phoneHref}`}>
                   {Icon.phone}<span className={MONO}>{toFa(phoneText)}</span>

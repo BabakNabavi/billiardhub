@@ -27,7 +27,12 @@ import Link from 'next/link'
 import { useProfileImageViewer } from '@/components/ProfileImageViewer'
 import { useProfileVideoViewer } from '@/components/profile/ProfileVideoViewer'
 import { toFaDigits } from '@/lib/jalali'
-import { MessageSquarePlus, ShieldCheck } from 'lucide-react'
+import { MapPin, MessageSquarePlus, ShieldCheck } from 'lucide-react'
+import { PIN_GREEN } from '@/lib/profile-cards'
+import { allCities, cardCitiesLabel } from '@/lib/coach/cities'
+import { coachCityPath } from '@/lib/coach/city-pages'
+import { OwnerEditLink } from '@/components/profile/OwnerEditLink'
+import { editHrefOf } from '@/lib/profile-edit-links'
 import { credentialState, validUntilLabel } from '../../../lib/coach/credential'
 import { getCoachProfile, badgeFromGrades, disciplineLabel, GRADES, type CoachProfile } from '@/lib/coach-store'
 import { priceShort } from '@/lib/coach/list-card'
@@ -58,6 +63,8 @@ interface VItem { id:string; url?:string; thumbnail:string; title:string; durati
    افتخارات، استوری) با حذف داده‌ی نمایشی رفتند. */
 interface CoachView {
   id:string; name:string; city:string; verified:boolean
+  /** همه‌ی شهرهای تدریس، اصلی اول — سربرگ سه‌تای اول، «معرفی» همه (lib/coach/cities) */
+  cities:string[]
   photo?:string; coverImage?:string
   bio:string; fullBio:string
   disciplines:string[]
@@ -70,6 +77,7 @@ function mapLocalToView(p: CoachProfile): CoachView {
     id: p.slug,
     name: `${p.firstNameFa} ${p.lastNameFa}`.trim(),
     city: p.city,
+    cities: allCities(p.city ?? '', p.extraCities),
     verified: p.verified,
     photo: p.photo || undefined,
     coverImage: p.coverImage || undefined,
@@ -417,7 +425,7 @@ export function CoachProfileClient({ initial, clubs = [], stories = [] }: { init
       <ProfileHero
         name={coach.name}
         nameLatin={latin || undefined}
-        city={coach.city}
+        city={cardCitiesLabel(coach.cities) || coach.city}
         photo={coach.photo}
         cover={coach.coverImage}
         verified={coach.verified}
@@ -451,6 +459,8 @@ export function CoachProfileClient({ initial, clubs = [], stories = [] }: { init
         }
         actions={
           <>
+            {/* صاحبِ صفحه ⟵ راهِ مستقیم به پنلِ ویرایش (آذرِ ۱۴۰۵) */}
+            {edit.isOwner && <OwnerEditLink href={editHrefOf('coach')} />}
             {/* درخواستِ کلاس صفحه‌ی خودش را دارد (آذرِ ۱۴۰۵): شاگرد زمان تعیین
                 نمی‌کند، درخواست می‌فرستد و مربی با پیامک خبردار می‌شود */}
             {!edit.isOwner && !isDemo && (
@@ -499,6 +509,23 @@ export function CoachProfileClient({ initial, clubs = [], stories = [] }: { init
                 {paragraphs.length === 0
                   ? <p className="ch-empty">این مربی هنوز معرفی‌ای ننوشته است</p>
                   : paragraphs.map((t, i) => <p key={i} className="ch-prose">{t}</p>)}
+
+                {/* شهرهای محلِ تدریس — سربرگ فقط سه‌تای اول را دارد، این‌جا همه (آذرِ ۱۴۰۵) */}
+                {coach.cities.length > 1 && (
+                  <div className="mt-4">
+                    <h3 className="mb-2 text-sm font-bold text-ink">شهرهای محل تدریس</h3>
+                    <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+                      {coach.cities.map(c => (
+                        <li key={c}>
+                          <Link href={coachCityPath(c)} prefetch={false}
+                            className="inline-flex min-h-9 items-center gap-1 rounded-full border border-line/[.12] bg-surface px-3 text-xs font-semibold text-ink-2 no-underline transition-colors hover:border-gold-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep">
+                            <MapPin size={12} aria-hidden style={{ color: PIN_GREEN }} />{c}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
 
                 <ProfileContactLinks
                   phone={coach.phone} whatsapp={coach.whatsapp}

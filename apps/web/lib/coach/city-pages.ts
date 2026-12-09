@@ -14,13 +14,17 @@ import type { CoachCardData } from './list-card'
 
 export const coachCityPath = (city: string) => `/coaches/city/${encodeURIComponent(city)}`
 
+/** مربی‌ای که در صفحه‌ی شهریِ این شهر می‌آید */
+export const teachesIn = (c: CoachCardData, city: string) => c.cities.includes(city)
+
 /** مربی‌ای که در صفحه‌ی شهری می‌آید — پروفایلِ نمایشی نه (نقشه‌ی سایت هم `not is_demo` است) */
 export const cityPageCard = (c: CoachCardData) => !c.isDemo && !!c.city
 
 /** شهرهایی که مربیِ واقعی دارند، با شمار — پرمربی‌ها اول */
 export function citiesWithCoaches(cards: readonly CoachCardData[]): { city: string; count: number }[] {
   const m = new Map<string, number>()
-  for (const c of cards) if (cityPageCard(c)) m.set(c.city, (m.get(c.city) ?? 0) + 1)
+  /* هر شهرِ تدریسِ مربی (چند شهری، آذرِ ۱۴۰۵) */
+  for (const c of cards) if (cityPageCard(c)) for (const city of new Set(c.cities)) m.set(city, (m.get(city) ?? 0) + 1)
   return [...m.entries()]
     .map(([city, count]) => ({ city, count }))
     .sort((a, b) => b.count - a.count || a.city.localeCompare(b.city, 'fa'))

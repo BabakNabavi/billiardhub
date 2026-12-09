@@ -42,8 +42,9 @@ export function activeFilterCount(f: CoachFilters): number {
 
 export function matchesFilters(c: CoachCardData, f: CoachFilters): boolean {
   if (f.discipline !== 'all' && !c.disciplines.includes(f.discipline)) return false
-  if (f.province && c.province !== f.province) return false
-  if (f.city && c.city !== f.city) return false
+  /* چند شهری (آذرِ ۱۴۰۵): مربی در هر کدام از شهرها/استان‌هایش پیدا می‌شود */
+  if (f.province && c.province !== f.province && !c.provinces.includes(f.province)) return false
+  if (f.city && !c.cities.includes(f.city)) return false
   /* امتیاز بی‌نظر صفر است؛ فیلترِ امتیاز یعنی «دست‌کم یک نظر و میانگینِ بالا» */
   if (f.minRating > 0 && (c.ratingCount === 0 || c.ratingAvg < f.minRating)) return false
   if (f.verifiedOnly && !c.verified) return false
@@ -58,10 +59,14 @@ const faSort = (a: string, b: string) => a.localeCompare(b, 'fa')
 
 /** استان‌هایی که مربی دارند */
 export function provinceOptions(cards: readonly CoachCardData[]): string[] {
-  return [...new Set(cards.map(c => c.province).filter(Boolean))].sort(faSort)
+  return [...new Set(cards.flatMap(c => [c.province, ...c.provinces]).filter(Boolean))].sort(faSort)
 }
 
 /** شهرهای (استانِ انتخاب‌شده‌ی) مربی‌ها — یکتا، چون نامِ شهر بینِ استان‌ها تکرار می‌شود */
 export function cityOptions(cards: readonly CoachCardData[], province: string): string[] {
-  return [...new Set(cards.filter(c => !province || c.province === province).map(c => c.city).filter(Boolean))].sort(faSort)
+  const out = new Set<string>()
+  for (const c of cards) c.cities.forEach((city, i) => {
+    if (city && (!province || (c.provinces[i] || (i === 0 ? c.province : '')) === province)) out.add(city)
+  })
+  return [...out].sort(faSort)
 }

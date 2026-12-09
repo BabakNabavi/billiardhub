@@ -49,6 +49,8 @@ import GoLive from '../../../components/club/GoLive'
 import { LiveChannelsGrid } from '../../../components/live/LiveChannelsGrid';
 import { LiveStudioLauncher } from '../../../components/live/studio/StudioLauncher';
 import { DirectionsMenu } from '../../../components/DirectionsMenu';
+import { OwnerEditLink } from '@/components/profile/OwnerEditLink'
+import { editHrefOf } from '@/lib/profile-edit-links'
 /* ⚠️ تنبل، نه ایستا. `LivePlayer` ماژولِ webrtc و با آن
    `@supabase/supabase-js` را می‌کشد — ۲۰۴ کیلوبایتِ خام. ولی
    پخش‌کننده فقط داخلِ شرطِ `liveSession || watchedLive` رندر
@@ -1035,6 +1037,11 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                   شناسه‌ی uuid، نه نامک: api/favorites فقط uuid می‌پذیرد. */}
               {!isClubOwner && !isDemoClub && (
                 <FavoriteButton type="club" id={club.id} size={18} className="min-h-11 min-w-11 justify-center" />
+              )}
+              {/* صاحبِ باشگاه ⟵ پنلِ مدیریت (آذرِ ۱۴۰۵) */}
+              {isClubOwner && (
+                <OwnerEditLink href={editHrefOf('club_owner')} label="مدیریت و ویرایش باشگاه"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-ink no-underline transition-colors hover:bg-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" />
               )}
             </div>
           </div>

@@ -8,7 +8,7 @@ import {
   Search, Bell, ChevronDown, User, X, Trophy,
   Users, BookOpen, ShoppingBag, Building2, Radio, Star, Wrench,
   Newspaper, Calendar, Menu, ArrowLeft, LogOut, Settings,
-  Zap, Crown, LayoutDashboard, Factory, GraduationCap, Home, Store, Clapperboard, Send, LifeBuoy, BadgeCheck, Heart,
+  Zap, Crown, LayoutDashboard, Factory, GraduationCap, Home, Store, Clapperboard, Send, LifeBuoy, BadgeCheck, Heart, Pencil,
 } from 'lucide-react';
 import { useRouter, usePathname } from 'next/navigation';
 import { fetchConversations, fetchNotifs, markNotifsRead, type Notif } from '../lib/social';
@@ -19,6 +19,7 @@ import Stories from './Stories';
 import Avatar from './ui/Avatar';
 import { SearchSuggest } from './search/SearchSuggest';
 import { isClosedSection, CLOSED_STYLE, closedLinkProps, blockClick } from '../lib/nav-gates';
+import { profileEditLinks, ROLE_LABEL } from '../lib/profile-edit-links';
 
 /* ⚠️ طلاییِ نشانِ متنی از lib/brand می‌آید و با فوتر یکی است.
    دلیلِ عددش همان‌جا نوشته شده — مخصوصا اینکه همین کلمه در نوار
@@ -334,6 +335,60 @@ export default function Navbar() {
      نوار بالا نه، پس روی پروژکتور یک منوی سایت بالای جدول می‌ماند.
      این صفحه چیزی برای کلیک‌کردن ندارد. */
   if (/^\/tournaments\/[^/]+\/(stage|control)$/.test(pathname)) return null;
+
+  /* منوی کاربر — یک فهرست برای منوی دسکتاپ و منوی موبایل (آذرِ ۱۴۰۵).
+     ⚠️ موبایل تا امروز هیچ پیوندی جز «خروج» نداشت. */
+  const userMenu = (): { href: string; label: string; icon: React.ReactNode }[] => {
+    if (!user) return [];
+      if (user.primaryRole === 'admin') {
+        /* «داشبورد» برای ادمین حذف شد — /dashboard خودش ادمین را به /admin
+           می‌فرستاد و دو گزینه عملا یک کار می‌کردند */
+        return [
+          { href: '/admin', label: 'پنل ادمین', icon: <Crown size={13} /> },
+          /* ادمین هم می‌تواند آگهی ثبت کند — و تا امروز هیچ
+             راهی به آگهی‌های خودش نداشت، چون منوی ادمین
+             عمدا مینیمال است و فقط دو گزینه داشت. */
+          { href: '/dashboard/shop', label: 'آگهی‌های من', icon: <ShoppingBag size={13} /> },
+          /* ── چرا این‌جا ──
+           صفحه‌ی نقش‌ها تنها جایی است که «نقش اصلی»
+           انتخاب می‌شود — همان نشانی که روی آگهی و
+           استوری کاربر می‌نشیند. ولی فقط از چند کارت
+           داشبورد به آن لینک بود، پس کاربر چندنقشی
+           دنبالش می‌گشت و پیدا نمی‌کرد. */
+        { href: '/profile/role', label: 'نقش‌های من', icon: <BadgeCheck size={13} /> },
+        { href: '/profile/me', label: 'حساب کاربری (نام و شماره)', icon: <Settings size={13} /> },
+        ];
+      }
+      const roles = [user.primaryRole, ...(user.secondaryRoles ?? [])];
+      return [
+        { href: '/dashboard', label: 'داشبورد', icon: <LayoutDashboard size={13} /> },
+        /* ویرایشِ پروفایلِ هر نقش، مستقیم (آذرِ ۱۴۰۵): مربی «ویرایش پروفایل» را
+           می‌زد و به حسابِ کاربری می‌رسید، نه پروفایلِ مربیگری‌اش */
+        ...profileEditLinks(roles).map(l => ({ href: l.href, label: l.label, icon: <Pencil size={13} /> })),
+        /* ── چرا این گزینه نقش‌محور نیست ──
+           ثبت آگهی در بیلیارد بازار برای هر کاربر
+           واردشده باز است — فروشنده بودن شرط نیست. ولی
+           این لینک فقط به `seller` نشان داده می‌شد،
+           یعنی کاربر عادی و باشگاه‌داری که آگهی ثبت
+           کرده بود **هیچ راهی** به آگهی‌های خودش
+           نداشت: نه دیدن، نه ویرایش، نه حذف، نه ارتقا.
+           صفحه وجود داشت و هیچ‌چیز به آن نمی‌رسید.
+
+           برچسب نقش‌محور می‌ماند: «فروشگاه من» برای
+           فروشنده معنا دارد، برای بقیه نه. */
+        { href: '/dashboard/shop', icon: <ShoppingBag size={13} />,
+          label: roles.includes('seller') ? 'فروشگاه من' : 'آگهی‌های من' },
+        /* شاگرد بعد از ارسالِ درخواست به مربی و زدنِ قلب جایی برای
+           دیدنِ آن‌ها نداشت (آذرِ ۱۴۰۵) */
+        { href: '/dashboard/coach-requests', label: 'درخواست‌های کلاس', icon: <GraduationCap size={13} /> },
+        { href: '/dashboard/favorites', label: 'علاقه‌مندی‌ها', icon: <Heart size={13} /> },
+        { href: '/profile/me', label: 'حساب کاربری (نام و شماره)', icon: <Settings size={13} /> },
+        /* بدون این، پاسخ پشتیبانی جایی برای دیده‌شدن ندارد
+           و تیکت همان صندوق یک‌طرفه می‌ماند. */
+        { href: '/support', label: 'تیکت‌های من', icon: <LifeBuoy size={13} /> },
+      ];
+  };
+
 
   return (
     <>
@@ -709,53 +764,7 @@ export default function Navbar() {
                       </div>
                     </div>
                     {/* ادمین ⇒ منوی مینیمال؛ بقیه ⇒ نقش‌محور (فقط پنل‌های مربوط به خودشان) */}
-                    {(() => {
-                      if (user.primaryRole === 'admin') {
-                        /* «داشبورد» برای ادمین حذف شد — /dashboard خودش ادمین را به /admin
-                           می‌فرستاد و دو گزینه عملا یک کار می‌کردند */
-                        return [
-                          { href: '/admin', label: 'پنل ادمین', icon: <Crown size={13} /> },
-                          /* ادمین هم می‌تواند آگهی ثبت کند — و تا امروز هیچ
-                             راهی به آگهی‌های خودش نداشت، چون منوی ادمین
-                             عمدا مینیمال است و فقط دو گزینه داشت. */
-                          { href: '/dashboard/shop', label: 'آگهی‌های من', icon: <ShoppingBag size={13} /> },
-                          /* ── چرا این‌جا ──
-                           صفحه‌ی نقش‌ها تنها جایی است که «نقش اصلی»
-                           انتخاب می‌شود — همان نشانی که روی آگهی و
-                           استوری کاربر می‌نشیند. ولی فقط از چند کارت
-                           داشبورد به آن لینک بود، پس کاربر چندنقشی
-                           دنبالش می‌گشت و پیدا نمی‌کرد. */
-                        { href: '/profile/role', label: 'نقش‌های من', icon: <BadgeCheck size={13} /> },
-                        { href: '/profile/me', label: 'ویرایش پروفایل', icon: <Settings size={13} /> },
-                        ];
-                      }
-                      const roles = [user.primaryRole, ...(user.secondaryRoles ?? [])];
-                      return [
-                        { href: '/dashboard', label: 'داشبورد', icon: <LayoutDashboard size={13} /> },
-                        /* ── چرا این گزینه نقش‌محور نیست ──
-                           ثبت آگهی در بیلیارد بازار برای هر کاربر
-                           واردشده باز است — فروشنده بودن شرط نیست. ولی
-                           این لینک فقط به `seller` نشان داده می‌شد،
-                           یعنی کاربر عادی و باشگاه‌داری که آگهی ثبت
-                           کرده بود **هیچ راهی** به آگهی‌های خودش
-                           نداشت: نه دیدن، نه ویرایش، نه حذف، نه ارتقا.
-                           صفحه وجود داشت و هیچ‌چیز به آن نمی‌رسید.
-
-                           برچسب نقش‌محور می‌ماند: «فروشگاه من» برای
-                           فروشنده معنا دارد، برای بقیه نه. */
-                        { href: '/dashboard/shop', icon: <ShoppingBag size={13} />,
-                          label: roles.includes('seller') ? 'فروشگاه من' : 'آگهی‌های من' },
-                        ...(roles.includes('club_owner') ? [{ href: '/dashboard/club', label: 'مدیریت باشگاه', icon: <Building2 size={13} /> }] : []),
-                        /* شاگرد بعد از ارسالِ درخواست به مربی و زدنِ قلب جایی برای
-                           دیدنِ آن‌ها نداشت (آذرِ ۱۴۰۵) */
-                        { href: '/dashboard/coach-requests', label: 'درخواست‌های کلاس', icon: <GraduationCap size={13} /> },
-                        { href: '/dashboard/favorites', label: 'علاقه‌مندی‌ها', icon: <Heart size={13} /> },
-                        { href: '/profile/me', label: 'ویرایش پروفایل', icon: <Settings size={13} /> },
-                        /* بدون این، پاسخ پشتیبانی جایی برای دیده‌شدن ندارد
-                           و تیکت همان صندوق یک‌طرفه می‌ماند. */
-                        { href: '/support', label: 'تیکت‌های من', icon: <LifeBuoy size={13} /> },
-                      ];
-                    })().map((item, i) => (
+                    {userMenu().map((item, i) => (
                       <Link prefetch={false} key={i} href={item.href} onClick={() => setProfileOpen(false)}
                         style={{ display: 'flex', alignItems: 'center', gap: '9px', padding: '9px 12px', borderRadius: '10px', fontSize: '15px', color: 'rgba(28,28,26,0.55)', fontWeight: 500, textDecoration: 'none', transition: 'all 0.2s' }}
                         onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(28,28,26,0.05)'; (e.currentTarget as HTMLElement).style.color = '#1C1C1A' }}
@@ -882,13 +891,28 @@ export default function Navbar() {
 
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ color: '#1C1B17', fontWeight: 700, fontSize: '16px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user.firstName} {user.lastName}</div>
-                  <div style={{ color: 'rgba(28,28,26,0.42)', fontSize: '13px', marginTop: '2px' }}>{user.primaryRole}</div>
+                  <div style={{ color: 'rgba(28,28,26,0.42)', fontSize: '13px', marginTop: '2px' }}>{ROLE_LABEL[user.primaryRole] ?? user.primaryRole}</div>
                 </div>
                 <button onClick={() => { void doLogout(); setMobileOpen(false); }}
                   style={{ padding: '7px 12px', borderRadius: '10px', background: 'rgba(239,68,68,0.12)', border: '1px solid rgba(239,68,68,0.22)', color: '#ef4444', fontSize: '14px', fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit', display: 'flex', alignItems: 'center', gap: '5px' }}>
                   <LogOut size={12} /> خروج
                 </button>
               </div>
+            )}
+            {/* پیوندهای حساب در موبایل (آذرِ ۱۴۰۵) — داشبورد، ویرایشِ پروفایلِ هر نقش، آگهی‌ها،
+                علاقه‌مندی‌ها و حساب کاربری؛ همان فهرستِ منوی دسکتاپ (userMenu) */}
+            {user && (
+              <ul className="m-0 mt-3 grid list-none grid-cols-2 gap-2 p-0">
+                {userMenu().map(item => (
+                  <li key={item.href + item.label}>
+                    <Link prefetch={false} href={item.href} onClick={() => setMobileOpen(false)}
+                      className="flex min-h-11 items-center gap-2 rounded-xl border border-line/[.08] bg-white/70 px-3 text-sm font-semibold text-ink no-underline transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep">
+                      <span aria-hidden className="shrink-0" style={{ color: GOLD }}>{item.icon}</span>
+                      <span className="min-w-0 leading-tight">{item.label}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             )}
           </div>
 

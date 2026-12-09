@@ -15,6 +15,7 @@
    ───────────────────────────────────────────────────────────── */
 
 import { coachingSinceYear, DISCIPLINES } from './meta'
+import { cleanExtraCities } from './cities'
 import type { RemoteProfile } from '../profiles/client'
 import type { CoachProfile } from '../coach-store'
 
@@ -22,7 +23,12 @@ export interface CoachCardData {
   slug: string
   name: string
   province: string
+  /** شهرِ اصلی */
   city: string
+  /** همه‌ی شهرهای تدریس، اصلی اول (lib/coach/cities) — کارت فقط سه‌تای اول را نشان می‌دهد */
+  cities: string[]
+  /** استانِ هر شهرِ `cities`، هم‌ردیف؛ خالی ⟵ نامعلوم (سرور پر می‌کند) */
+  provinces: string[]
   photo: string
   disciplines: string[]
   verified: boolean
@@ -58,12 +64,17 @@ const strs = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => ty
 export function toCoachCard(p: Pick<RemoteProfile<CoachProfile>, 'slug' | 'data' | 'verified' | 'ratingAvg' | 'ratingCount' | 'sessionPrice' | 'isDemo'>): CoachCardData {
   const d = (p.data ?? {}) as Partial<CoachProfile>
   const g = str(d.gender)
+  const city = str(d.city).trim()
+  const province = str(d.province).trim()
+  const extra = cleanExtraCities(d.extraCities, city)
   return {
     slug: p.slug,
     name: `${str(d.firstNameFa)} ${str(d.lastNameFa)}`.trim() || p.slug,
-    province: str(d.province).trim(),
+    province,
     /* trim: نقشه‌ی سایت و پارامترِ صفحه‌ی شهری هم trim می‌کنند — فاصله‌ی اضافه یعنی لینکِ ۴۰۴ */
-    city: str(d.city).trim(),
+    city,
+    cities: [...(city ? [city] : []), ...extra.map(c => c.city)],
+    provinces: [...(city ? [province] : []), ...extra.map(c => c.province)],
     photo: cardPhoto(d.photo),
     disciplines: strs(d.disciplines).filter(k => DISC_KEYS.has(k)),
     verified: p.verified === true,

@@ -19,6 +19,7 @@ import { SPEC_SEP, PIN_GREEN } from '@/lib/profile-cards'
 import { disciplineLabel } from '@/lib/coach/meta'
 import { priceShort, type CoachCardData } from '@/lib/coach/list-card'
 import { toFaDigits } from '@/lib/jalali'
+import { cardCitiesLabel } from '@/lib/coach/cities'
 
 const GOLD = '#C7A66A'
 const TEXT = '#111110'
@@ -95,7 +96,7 @@ export function CoachCard({ coach, view, idx }: { coach: CoachCardData; view: 'g
           <p style={{ fontSize:12, color:TEXT_S, marginBottom:5 }}>{specText}</p>
           <div style={{ display:'flex', alignItems:'center', gap:5, color:TEXT_M }}>
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke={PIN_GREEN} strokeWidth="2" aria-hidden><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span style={{ fontSize:11.5, color:TEXT_S }}>{coach.city}</span>
+            <span style={{ fontSize:11.5, color:TEXT_S, minWidth:0, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{cardCitiesLabel(coach.cities)}</span>
           </div>
           <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
             <MetaRow c={coach} />
@@ -142,7 +143,7 @@ export function CoachCard({ coach, view, idx }: { coach: CoachCardData; view: 'g
         <p style={{ fontSize:12.5, color:TEXT_S, lineHeight:1.35, marginBottom:9, minHeight:'2.7em', display:'-webkit-box', WebkitLineClamp:2, WebkitBoxOrient:'vertical', overflow:'hidden' }}>{specText}</p>
         <div style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:5, marginBottom:8, color:TEXT_M }}>
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={PIN_GREEN} strokeWidth="2" aria-hidden><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <span style={{ fontSize:11.5, color:TEXT_S }}>{coach.city}</span>
+          <span style={{ fontSize:11.5, color:TEXT_S, minWidth:0, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{cardCitiesLabel(coach.cities)}</span>
         </div>
         <div className="mb-3 flex flex-col items-center gap-1">
           <MetaRow c={coach} center />

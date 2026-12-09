@@ -36,6 +36,8 @@ import { ChevronLeft, ChevronRight, Plus, Pencil, Trash2 } from 'lucide-react'
 import { useTabKeys } from '@/hooks/use-tab-keys'
 import { useCopyUrl } from '@/hooks/use-copy-url'
 import { DirectionsMenu } from '@/components/DirectionsMenu'
+import { OwnerEditLink } from '@/components/profile/OwnerEditLink'
+import { editHrefOf } from '@/lib/profile-edit-links'
 
 const DEFAULT_ID = '1'
 
@@ -871,6 +873,8 @@ export function ManufacturerProfileClient({ initial, initialManager = '' }: {
         onRemovePhoto={edit.isOwner ? () => removeHeroImage('logo') : undefined}
         onRemoveCover={edit.isOwner ? () => removeHeroImage('bannerImage') : undefined}
         mediaBusy={mediaBusy || edit.saving}
+        /* صاحبِ صفحه ⟵ پنلِ ویرایش (آذرِ ۱۴۰۵) */
+        actions={edit.isOwner ? <OwnerEditLink href={editHrefOf('manufacturer')} /> : undefined}
         role="manufacturer"
         backHref="/manufacturers" backLabel="تولیدکنندگان"
         publicUrl={`billiardhub.net/manufacturers/${mfrId}`}

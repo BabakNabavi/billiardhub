@@ -14,6 +14,8 @@
    ───────────────────────────────────────────────────────────── */
 
 import { applyImagePatch } from '@/lib/profiles/edit-image'
+import { OwnerEditLink } from '@/components/profile/OwnerEditLink'
+import { editHrefOf } from '@/lib/profile-edit-links'
 import { useChannelPublish, type PublishVideo } from '@/components/media/useChannelPublish'
 import { useVideoEdit } from '@/components/media/useVideoEdit'
 import { detailTitle, type VideoDetail } from '@/lib/media/video-details'
@@ -381,6 +383,8 @@ export function RefereeProfileClient({ initial }: { initial: PublicProfile<Refer
         grade={grade}
         disciplines={disciplines}
         onOpenPhoto={u => openImage(u, { title: referee.name, alt: `عکس ${referee.name}` })}
+        /* صاحبِ صفحه ⟵ پنلِ ویرایش (آذرِ ۱۴۰۵) */
+        actions={edit.isOwner ? <OwnerEditLink href={editHrefOf('referee')} /> : undefined}
         role="referee" backHref="/referees" backLabel="داوران"
         publicUrl={publicUrl}
         posterBase="referee"

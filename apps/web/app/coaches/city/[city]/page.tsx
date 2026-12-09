@@ -7,7 +7,7 @@ import { CoachCityLinks } from '@/components/coach/list/CoachCityLinks'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { loadCoachCards } from '@/lib/coach/list-card-server'
 import type { CoachCardData } from '@/lib/coach/list-card'
-import { cityPageCard, coachCityPath, decodeCityParam } from '@/lib/coach/city-pages'
+import { cityPageCard, coachCityPath, decodeCityParam, teachesIn } from '@/lib/coach/city-pages'
 import { DISCIPLINES } from '@/lib/coach/meta'
 import { toFaDigits } from '@/lib/jalali'
 import { base } from '@/app/robots'
@@ -31,7 +31,7 @@ async function load(raw: string): Promise<{ city: string; cards: CoachCardData[]
   if (!city) return null
   const all = await loadCoachCards()
   if (!all) return null
-  const cards = all.filter(c => cityPageCard(c) && c.city === city)
+  const cards = all.filter(c => cityPageCard(c) && teachesIn(c, city))
   return cards.length ? { city, cards, all } : null
 }
 

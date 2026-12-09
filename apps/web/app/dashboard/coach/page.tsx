@@ -27,6 +27,8 @@ import { CoachCardFields, CoachCardReminder } from '../../../components/coach/Co
 import { CoachCompletenessCard } from '../../../components/coach/CoachCompletenessCard'
 import { CoachOfferingsEditor } from '../../../components/coach/CoachOfferingsEditor'
 import { CoachPackagesEditor } from '../../../components/coach/CoachPackagesEditor'
+import { CoachCitiesEditor } from '../../../components/coach/CoachCitiesEditor'
+import { allCities, cardCitiesLabel, cleanExtraCities, type CityRef } from '../../../lib/coach/cities'
 import FaNumberInput from '../../../components/ui/FaNumberInput'
 import { cleanOfferings, cleanPackages, offeringsProblems, type CoachOffering, type CoachPackage } from '../../../lib/coach/offerings'
 import { parseValidUntil } from '../../../lib/coach/credential'
@@ -106,6 +108,8 @@ const compressDataUrl = (dataUrl: string, maxDim: number, quality = 0.72): Promi
 const emptyForm = {
   slug: '', firstNameFa: '', lastNameFa: '', firstNameEn: '', lastNameEn: '',
   province: '', city: '', disciplines: [] as string[], shortBio: '', fullBio: '',
+  /* شهرهای دیگرِ تدریس (آذرِ ۱۴۰۵) — lib/coach/cities */
+  extraCities: [] as CityRef[],
   /* برای فیلترهای فهرستِ مربیان (آذرِ ۱۴۰۵) */
   gender: '' as '' | 'male' | 'female', teachesWomen: false, studentLevels: [] as string[], coachingSince: '',
   /* «معتبر تا»ِ کارتِ مربیگری، `YYYY/MM` شمسی (lib/coach/credential) */
@@ -234,6 +238,7 @@ function CoachDashboardInner() {
         studentLevels: mine.studentLevels ?? [], coachingSince: mine.coachingSince ?? '',
         credentialValidUntil: mine.credentialValidUntil ?? '',
         offerings: cleanOfferings(mine.offerings), packages: cleanPackages(mine.packages),
+        extraCities: cleanExtraCities(mine.extraCities, mine.city),
       })
     } else if (user) {
       setForm(f => ({ ...f, firstNameFa: user.firstName || '', lastNameFa: user.lastName || '', city: user.city || '', province: provinceOfCity(user.city || ''), phone: user.phone || '' }))
@@ -276,6 +281,7 @@ function CoachDashboardInner() {
         ...safeRemote(remote.data),
         /* safeRemote هر آرایه‌ای را می‌پذیرد؛ ویرایشگر شکلِ درست می‌خواهد */
         offerings: cleanOfferings(remote.data?.offerings), packages: cleanPackages(remote.data?.packages),
+        extraCities: cleanExtraCities(remote.data?.extraCities, typeof remote.data?.city === 'string' ? remote.data.city : ''),
         ...(user?.firstName ? { firstNameFa: user.firstName } : {}),
         ...(user?.lastName ? { lastNameFa: user.lastName } : {}),
         slug: remote.slug,
@@ -600,7 +606,7 @@ function safeRemote(raw: unknown): Partial<FormState> {
               photo: form.photo,
               disciplines: form.disciplines.map(disciplineLabel),
               grade: badgeFromGrades(form.grades)?.label ?? '',
-              city: form.city,
+              city: cardCitiesLabel(allCities(form.city, form.extraCities)),
               since: coachingSinceYear(form),
               priceText: Number(sessionPrice) > 0 ? `هر جلسه ${priceShort(Number(sessionPrice))}` : 'هزینه: توافقی',
             }} />
@@ -656,6 +662,12 @@ function safeRemote(raw: unknown): Partial<FormState> {
                   required cityError={errors.city} provinceError={errors.province}
                 />
                 </div>
+              </div>
+              {/* شهرهای دیگرِ محلِ تدریس — هر تعداد (آذرِ ۱۴۰۵، خواستِ مالک) */}
+              <div style={{ gridColumn: '1 / -1' }}>
+                <CoachCitiesEditor primaryCity={form.city}
+                  value={form.extraCities.filter(c => c.city !== form.city)}
+                  onChange={v => set('extraCities', v)} />
               </div>
               <div style={{ gridColumn: '1 / -1' }}>
                 {/* عضویت (club_members) — یک باشگاه برای هر حساب، برای شمارِ اعضا. با
