@@ -110,10 +110,28 @@ export async function POST(req: NextRequest) {
      (مسیر `/api/roles/submit`). تا آن موقع نگهبان ۷۲ ساعت مراقبش
      است: نقش رهاشده پس گرفته می‌شود و کاربر می‌تواند دوباره انتخابش
      کند. */
-  const { data, error } = await sb().from('role_requests').insert({
+  const requestedAt = new Date().toISOString();
+  let { data, error } = await sb().from('role_requests').insert({
     user_id: actor.id, role, status: 'draft',
-    doc_url: docUrl, requested_at: new Date().toISOString(),
+    doc_url: docUrl, requested_at: requestedAt,
   }).select().single();
+
+  /* ── قیدِ قدیمیِ UNIQUE (user_id, role) ──
+     جدولِ پروداکشن هنوز برای هر نقشِ هر کاربر فقط یک ردیف در کلِ عمر می‌پذیرد
+     (مهاجرتِ ۱۲۱ آن را به «فقط درخواستِ باز» تبدیل می‌کند). تا آن اجرا نشده،
+     کسی که یک‌بار نقشی را گرفته و از دست داده بود با «duplicate key» پاسخِ ۵۰۰
+     می‌گرفت و دیگر هرگز نمی‌توانست همان نقش را انتخاب کند (مربیِ پاک‌شده، آذرِ
+     ۱۴۰۵). ردیفِ بسته‌ی قبلی همین‌جا دوباره به پیش‌نویس برمی‌گردد. قفلِ
+     مدیریت بالاتر رد شده، پس ردیفِ «برداشته‌ی مدیریت» به این‌جا نمی‌رسد. */
+  if (error?.code === '23505') {
+    const reopened = await sb().from('role_requests').update({
+      status: 'draft', doc_url: docUrl, requested_at: requestedAt,
+      submitted_at: null, reviewed_at: null, reviewed_by: null, rejection_note: null,
+    }).eq('user_id', actor.id).eq('role', role).in('status', ['approved', 'rejected'])
+      .select().maybeSingle();
+    data = reopened.data;
+    error = reopened.error ?? (reopened.data ? null : error);
+  }
 
   if (error) {
     console.error('[roles/request]', error.message);
