@@ -27,6 +27,26 @@ const REQUESTABLE = new Set([
 ]);
 
 
+/** نقش را به ستون‌های کاربر می‌دهد. `primaryRole` فقط وقتی جابه‌جا می‌شود که
+ *  کاربر هنوز نقش معناداری ندارد (شرحِ پایین). شکستِ خواندن/نوشتن ⟵ false */
+async function grantRoleColumns(userId: string, role: string): Promise<boolean> {
+  const { data: u, error: readErr } = await sb().from('users')
+    .select('"primaryRole","secondaryRoles"').eq('id', userId).maybeSingle();
+  if (readErr || !u) { console.error('[roles/request] read roles', readErr?.message ?? 'no user'); return false; }
+  const cur = u as { primaryRole?: string; secondaryRoles?: string[] };
+  const has = cur.primaryRole === role || (cur.secondaryRoles ?? []).includes(role);
+  if (has) return true;
+  const roles = [...new Set([...(cur.secondaryRoles ?? []), role])].filter(Boolean);
+  const promote = !cur.primaryRole || cur.primaryRole === 'user';
+  const { error } = await sb().from('users').update({
+    secondaryRoles: roles,
+    ...(promote ? { primaryRole: role } : {}),
+    updatedAt: new Date().toISOString(),
+  }).eq('id', userId);
+  if (error) { console.error('[roles/request] grant', error.message); return false; }
+  return true;
+}
+
 export async function POST(req: NextRequest) {
   const actor = actorFromRequest(req);
   if (!actor) return NextResponse.json({ message: 'ابتدا وارد شوید' }, { status: 401 });
@@ -71,6 +91,13 @@ export async function POST(req: NextRequest) {
       if (docErr) console.error('[roles/request] attach doc:', docErr.message);
       else o.doc_url = docUrl;
     }
+    /* ⚠️ تا آذرِ ۱۴۰۵ این شاخه فقط ردیفِ باز را برمی‌گرداند و نقش را به ستون‌ها
+       نمی‌داد. اگر نقش از ستون افتاده بود ولی درخواستِ بازِ قدیمی مانده بود
+       (پیش‌نویس/در انتظار)، صفحه «نقش‌های شما فعال شد» نشان می‌داد و بعد از
+       همگام‌سازی نقش دوباره غیب می‌شد: کاربر هرگز نمی‌توانست دوباره مربی شود.
+       قفلِ مدیریت بالاتر بررسی شده، پس دادنِ دوباره‌ی نقش این‌جا امن است. */
+    const ok = await grantRoleColumns(actor.id, role);
+    if (!ok) return NextResponse.json({ message: 'ثبت نقش انجام نشد' }, { status: 500 });
     return NextResponse.json({ ok: true, duplicate: true, request: open });
   }
 
@@ -107,16 +134,9 @@ export async function POST(req: NextRequest) {
   if (await lockState(actor.id, role) !== 'free') {
     return NextResponse.json({ message: LOCKED_MESSAGE }, { status: 403 });
   }
-  const { data: u } = await sb().from('users')
-    .select('"primaryRole","secondaryRoles"').eq('id', actor.id).maybeSingle();
-  const cur = (u ?? {}) as { primaryRole?: string; secondaryRoles?: string[] };
-  const roles = [...new Set([...(cur.secondaryRoles ?? []), role])].filter(Boolean);
-  const promote = !cur.primaryRole || cur.primaryRole === 'user';
-  await sb().from('users').update({
-    secondaryRoles: roles,
-    ...(promote ? { primaryRole: role } : {}),
-    updatedAt: new Date().toISOString(),
-  }).eq('id', actor.id);
+  if (!(await grantRoleColumns(actor.id, role))) {
+    return NextResponse.json({ message: 'ثبت نقش انجام نشد' }, { status: 500 });
+  }
   /* پروفایلِ پنهان‌شده با «ثبت نهایی» (/api/roles/submit) به صفِ بررسی برمی‌گردد، نه
      همین‌جا: پیش‌نویسِ رهاشده را نگهبانِ ۷۲ساعته پس می‌گیرد و پروفایل نباید برای
      کسی که دیگر نقش ندارد در صف بماند */
