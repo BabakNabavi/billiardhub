@@ -84,6 +84,8 @@ async function guarded(name: string, load: () => Promise<MetadataRoute.Sitemap>)
    Search Console آن‌ها را «Crawled/Discovered – not indexed» گزارش کرد.
    بخش هر خبر همان `normalizeSection` است که فیلتر صفحه‌ی بخش هم با آن کار می‌کند. */
 const newsEntries = (root: string) => guarded('news', async () => {
+  /* بخشِ بسته (lib/nav-gates) در نقشه نمی‌آید — همان رفتارِ بازیکنان */
+  if (isClosedSection('/news')) return []
   const { listPublished } = await import('@/lib/news/server')
   const rows = await listPublished(200)
   const withNews = new Set(rows.map(a => a.section).filter(Boolean))

@@ -27,6 +27,7 @@
 
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
+import { isClosedSection } from '@/lib/nav-gates'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { X } from 'lucide-react'
 import {
@@ -529,7 +530,7 @@ function Empty({ canUpload, onUpload }: { canUpload: boolean; onUpload?: () => v
           </button>
         )}
         <Link className="mx-iconbtn" href="/tournaments"><span>مسابقات</span></Link>
-        <Link className="mx-iconbtn" href="/news"><span>اخبار</span></Link>
+        {!isClosedSection('/news') && <Link className="mx-iconbtn" href="/news"><span>اخبار</span></Link>}
       </div>
     </div>
   )

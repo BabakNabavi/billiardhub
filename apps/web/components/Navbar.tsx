@@ -160,7 +160,7 @@ export default function Navbar() {
   const [exploreOpen, setExploreOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   /* «درخواست‌های کلاس» و «علاقه‌مندی‌ها» فقط وقتی چیزی هست (hooks/use-menu-flags) */
-  const menuFlags = useMenuFlags(user?.id, profileOpen || mobileOpen);
+  const menuFlags = useMenuFlags(user?.id, profileOpen);
   const [search, setSearch] = useState('');
   /* ⚠️ تا مهرِ ۱۴۰۵ این کادر تایپ می‌گرفت و هیچ کاری نمی‌کرد. حالا Enter به
      صفحه‌ی نتیجه می‌رود. فرم خودش هم `action="/search"` دارد، پس پیش از
@@ -340,8 +340,8 @@ export default function Navbar() {
      این صفحه چیزی برای کلیک‌کردن ندارد. */
   if (/^\/tournaments\/[^/]+\/(stage|control)$/.test(pathname)) return null;
 
-  /* منوی کاربر — یک فهرست برای منوی دسکتاپ و منوی موبایل (آذرِ ۱۴۰۵).
-     ⚠️ موبایل تا امروز هیچ پیوندی جز «خروج» نداشت. */
+  /* منوی کاربر (آدمک) — روی موبایل هم همین منو باز می‌شود. منوی همبرگری فقط بخش‌های
+     سایت را دارد؛ تکرارِ این فهرست در آن‌جا به خواستِ مالک برداشته شد (آذرِ ۱۴۰۵). */
   /* null ⟵ ادمین (منوی مینیمالِ خودش)؛ وگرنه پیوندهای ویرایشِ نقش‌ها */
   const menuEdits = user && user.primaryRole !== 'admin'
     ? profileEditLinks([user.primaryRole, ...(user.secondaryRoles ?? [])])
@@ -777,7 +777,7 @@ export default function Navbar() {
                           <span aria-hidden className="flex shrink-0" style={{ color: GOLD }}>{item.icon}</span>
                           {item.label}
                         </Link>
-                        {i === 0 && menuEdits && <EditProfileMenu variant="list" edits={menuEdits} onNavigate={() => setProfileOpen(false)} />}
+                        {i === 0 && menuEdits && <EditProfileMenu edits={menuEdits} onNavigate={() => setProfileOpen(false)} />}
                       </Fragment>
                     ))}
                     <div style={{ height: '1px', background: 'rgba(28,28,26,0.06)', margin: '6px 0' }} />
@@ -905,24 +905,6 @@ export default function Navbar() {
                   <LogOut size={12} /> خروج
                 </button>
               </div>
-            )}
-            {/* پیوندهای حساب در موبایل (آذرِ ۱۴۰۵) — داشبورد، ویرایشِ پروفایلِ هر نقش، آگهی‌ها،
-                علاقه‌مندی‌ها و حساب کاربری؛ همان فهرستِ منوی دسکتاپ (userMenu) */}
-            {user && (
-              <ul className="m-0 mt-3 grid list-none grid-cols-2 gap-2 p-0">
-                {userMenu().map((item, i) => (
-                  <Fragment key={item.href}>
-                  <li>
-                    <Link prefetch={false} href={item.href} onClick={() => setMobileOpen(false)}
-                      className="flex min-h-11 items-center gap-2 rounded-xl border border-line/[.08] bg-white/70 px-3 text-sm font-semibold text-ink no-underline transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep">
-                      <span aria-hidden className="shrink-0" style={{ color: GOLD }}>{item.icon}</span>
-                      <span className="min-w-0 leading-tight">{item.label}</span>
-                    </Link>
-                  </li>
-                  {i === 0 && menuEdits && <EditProfileMenu variant="tile" edits={menuEdits} onNavigate={() => setMobileOpen(false)} />}
-                  </Fragment>
-                ))}
-              </ul>
             )}
           </div>
 

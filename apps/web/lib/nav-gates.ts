@@ -8,7 +8,8 @@
    یک خط باشد: برداشتنِ مسیر از این مجموعه.
    ───────────────────────────────────────────────────────────── */
 
-const CLOSED: ReadonlySet<string> = new Set(['/players'])
+/* «اخبار» هم موقتاً بسته است (خواستِ مالک، ۱۹ آذرِ ۱۴۰۵) */
+const CLOSED: ReadonlySet<string> = new Set(['/players', '/news'])
 
 export const isClosedSection = (href: string): boolean => CLOSED.has(href)
 

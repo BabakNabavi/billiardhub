@@ -16,6 +16,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { isClosedSection } from '@/lib/nav-gates'
 import { usePathname } from 'next/navigation'
 import {
   Menu, Home, Clapperboard, Users2, Trophy, Newspaper, UploadCloud, User, History,
@@ -131,7 +132,7 @@ export function Rail({ tab }: { tab?: string }) {
       <div className="mx-rail-g">
         <p className="mx-rail-t">بیلیارد هاب</p>
         <Link href="/tournaments"><Trophy size={19} /><span>مسابقات</span></Link>
-        <Link href="/news"><Newspaper size={19} /><span>اخبار</span></Link>
+        {!isClosedSection('/news') && <Link href="/news"><Newspaper size={19} /><span>اخبار</span></Link>}
       </div>
     </nav>
   )
