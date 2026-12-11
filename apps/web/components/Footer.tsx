@@ -375,7 +375,7 @@ export default function Footer() {
                   {s.svg}
                 </a>
               ))}
-              <BusinessCardButton card="brand" fileBase="بیلیارد-هاب" className="ft-card" label="کارت ویزیت بیلیارد هاب" />
+              <BusinessCardButton card="brand" fileBase="بیلیارد-هاب" className="ft-card" label="کد QR بیلیارد هاب" />
             </div>
 
             {/* کافه‌بازار، دانلودِ مستقیمِ APK، وب‌اپ آیفون (خواستِ مالک، آبانِ ۱۴۰۵) */}
