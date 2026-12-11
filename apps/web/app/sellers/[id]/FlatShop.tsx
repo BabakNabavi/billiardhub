@@ -40,6 +40,8 @@ import { useHorizontalScroll } from '../../../lib/useHorizontalScroll'
 import { adPath } from '@/lib/market/ad-url'
 import { DirectionsMenu } from '@/components/DirectionsMenu'
 import { OwnerEditLink } from '@/components/profile/OwnerEditLink'
+import { BusinessCardButton } from '@/components/business-card/BusinessCardButton'
+import { SITE_URL } from '@/lib/site-url'
 import { editHrefOf } from '@/lib/profile-edit-links'
 
 /*
@@ -704,8 +706,7 @@ export default function FlatShop({ initial = null, initialProducts = null }: {
            بیلیارد بازار (خواستِ مالک، آذرِ ۱۴۰۵). فرمِ /shop/new خودش فروشگاه را
            پیدا می‌کند و آگهی به‌نامِ فروشگاه ثبت می‌شود. */
         actions={
-          phoneDig || edit.isOwner ? (
-            <>
+          <>
               {edit.isOwner && (
                 <Link className="ch-hero-cta ch-hero-cta--blue" href="/shop/new">
                   <Plus size={17} strokeWidth={2.4} aria-hidden /> ثبت آگهی
@@ -718,8 +719,16 @@ export default function FlatShop({ initial = null, initialProducts = null }: {
                   {Icon.phone}<span className={MONO}>{toFa(phoneText)}</span>
                 </a>
               )}
-            </>
-          ) : undefined
+              {/* کارتِ ویزیتِ QR — برای چاپ روی پیشخوان و ارسال (آذرِ ۱۴۰۵) */}
+              <BusinessCardButton fileBase={store.title || sellerId} card={{
+                kind: 'seller', name: store.title,
+                image: store.logo || undefined,
+                subtitle: store.brands.length ? store.brands.slice(0, 3).map(b => `نمایندگی ${b}`).join(' · ') : undefined,
+                location: [store.city, store.province].filter((v, i, a) => v && a.indexOf(v) === i).join('، ') || undefined,
+                phone: phoneDig ? phoneText : undefined,
+                url: `${SITE_URL}/sellers/${sellerId}`,
+              }} />
+          </>
         }
       />
       <div className="mx-auto mt-4 max-w-[1240px] px-4 sm:px-6">

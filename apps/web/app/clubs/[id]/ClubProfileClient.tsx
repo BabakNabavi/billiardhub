@@ -50,6 +50,8 @@ import { LiveChannelsGrid } from '../../../components/live/LiveChannelsGrid';
 import { LiveStudioLauncher } from '../../../components/live/studio/StudioLauncher';
 import { DirectionsMenu } from '../../../components/DirectionsMenu';
 import { OwnerEditLink } from '@/components/profile/OwnerEditLink'
+import { BusinessCardButton } from '@/components/business-card/BusinessCardButton'
+import { SITE_URL } from '@/lib/site-url'
 import { editHrefOf } from '@/lib/profile-edit-links'
 /* ⚠️ تنبل، نه ایستا. `LivePlayer` ماژولِ webrtc و با آن
    `@supabase/supabase-js` را می‌کشد — ۲۰۴ کیلوبایتِ خام. ولی
@@ -1042,6 +1044,17 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
               {isClubOwner && (
                 <OwnerEditLink href={editHrefOf('club_owner')} label="مدیریت و ویرایش باشگاه"
                   className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-ink no-underline transition-colors hover:bg-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" />
+              )}
+              {/* کارتِ ویزیتِ QR — صاحبِ باشگاه چاپش می‌کند و روی میزِ پذیرش می‌گذارد (آذرِ ۱۴۰۵) */}
+              {!isDemoClub && (
+                <BusinessCardButton fileBase={club.name || club.slug || club.id} card={{
+                  kind: 'club', name: club.name ?? '', image: club.logo || undefined,
+                  subtitle: club.address || undefined,
+                  location: [club.city, club.province].filter((v, i, a) => v && a.indexOf(v) === i).join('، ') || undefined,
+                  phone: club.phone || undefined,
+                  url: `${SITE_URL}/clubs/${club.slug || club.id}`,
+                }}
+                  className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 font-[inherit] text-sm font-semibold text-white backdrop-blur transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" />
               )}
             </div>
           </div>

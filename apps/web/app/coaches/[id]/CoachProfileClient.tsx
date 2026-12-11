@@ -30,6 +30,8 @@ import { toFaDigits } from '@/lib/jalali'
 import { MapPin, MessageSquarePlus, ShieldCheck } from 'lucide-react'
 import { PIN_GREEN } from '@/lib/profile-cards'
 import { allCities, cardCitiesLabel } from '@/lib/coach/cities'
+import { BusinessCardButton } from '@/components/business-card/BusinessCardButton'
+import { SITE_URL } from '@/lib/site-url'
 import { coachCityPath } from '@/lib/coach/city-pages'
 import { OwnerEditLink } from '@/components/profile/OwnerEditLink'
 import { editHrefOf } from '@/lib/profile-edit-links'
@@ -467,6 +469,15 @@ export function CoachProfileClient({ initial, clubs = [], stories = [] }: { init
               <Link className="ch-hero-cta" href={`/coaches/${encodeURIComponent(coach.id)}/request`}>
                 <MessageSquarePlus size={17} aria-hidden />درخواست کلاس یا مشاوره
               </Link>
+            )}
+            {/* کارتِ ویزیتِ QR — برای چاپ روی میز و ارسال (آذرِ ۱۴۰۵) */}
+            {!isDemo && (
+              <BusinessCardButton fileBase={coach.name || coach.id} card={{
+                kind: 'coach', name: coach.name, image: coach.photo,
+                subtitle: disciplines.map(d => d.label).join(' · '),
+                location: cardCitiesLabel(coach.cities) || coach.city,
+                url: `${SITE_URL}/coaches/${coach.id}`,
+              }} />
             )}
             {/* علاقه‌مندی (آذرِ ۱۴۰۵) — بک‌اند نوعِ coach را با شناسه‌ی *کاربرِ* صاحب
                 می‌پذیرد (api/favorites)، نه شناسه‌ی پروفایل */}

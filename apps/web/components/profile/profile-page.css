@@ -890,6 +890,11 @@ main.ch-col > section { max-width: 760px; }
 }
 .ch-hero-cta:hover { background: rgb(var(--c-paper)); transform: translateY(-1px); }
 .ch-hero-cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+/* <button> با همین ظاهر (کارت ویزیت QR) */
+button.ch-hero-cta { cursor: pointer; font-family: inherit; }
+/* کنشِ فرعی روی هدرِ تیره — شیشه‌ای، تا با CTAِ اصلی رقابت نکند (کارت ویزیت QR، آذرِ ۱۴۰۵) */
+.ch-hero-cta--glass { background: rgb(255 255 255 / .12); color: #fff; border-color: rgb(255 255 255 / .28); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.ch-hero-cta--glass:hover { background: rgb(255 255 255 / .2); }
 /* کنشِ اصلیِ صاحبِ صفحه (مثلاً «ثبت آگهی» در فروشگاه) — همان رنگِ تأکیدِ طلایی */
 /* «ثبت آگهی» — آبیِ شاد (خواستِ مالک، آذرِ ۱۴۰۵: کرمِ همه‌جایی سایت را بی‌روح می‌کرد). سفید روی #2563EB = ۵٫۲:۱ */
 .ch-hero-cta--blue { background: #2563EB; color: #fff; border-color: transparent; font-weight: 700; }
