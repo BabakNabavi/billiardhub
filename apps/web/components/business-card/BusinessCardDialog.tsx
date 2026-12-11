@@ -45,14 +45,16 @@ const PRINT_CSS = `
   }
 }`
 
+/** `'brand'` ⟵ کارتِ خودِ بیلیارد هاب (lib/brand-card)؛ وگرنه کارتِ باشگاه/مربی/فروشگاه */
 export default function BusinessCardDialog({ input, fileName, onClose }: {
-  input: BusinessCardInput
+  input: BusinessCardInput | 'brand'
   fileName: string
   onClose: () => void
 }) {
   /* داده‌ی کارت همان لحظه‌ی بازشدن ثابت می‌شود: صفحه‌ی پشت با هر رندر شیءِ تازه می‌سازد
      و بی‌این، کارت بارها از نو کشیده می‌شد */
   const [card] = useState(input)
+  const label = card === 'brand' ? 'بیلیارد هاب' : card.name
   const [png, setPng] = useState<Png | null>(null)
   const [err, setErr] = useState(false)
   const [printing, setPrinting] = useState(false)
@@ -64,8 +66,9 @@ export default function BusinessCardDialog({ input, fileName, onClose }: {
     let alive = true
     void (async () => {
       try {
-        const { renderBusinessCard } = await import('../../lib/business-card')
-        const blob = await renderBusinessCard(card)
+        const blob = card === 'brand'
+          ? await (await import('../../lib/brand-card')).renderBrandCard()
+          : await (await import('../../lib/business-card')).renderBusinessCard(card)
         if (!alive) return
         const file = new File([blob], fileName, { type: 'image/png' })
         setPng({ blob, src: URL.createObjectURL(blob), shareable: !!navigator.canShare?.({ files: [file] }) })
@@ -115,7 +118,7 @@ export default function BusinessCardDialog({ input, fileName, onClose }: {
   const share = async () => {
     if (!png) return
     try {
-      await navigator.share({ files: [new File([png.blob], fileName, { type: 'image/png' })], title: card.name })
+      await navigator.share({ files: [new File([png.blob], fileName, { type: 'image/png' })], title: label })
     } catch (e) {
       /* بستنِ برگه‌ی اشتراک خطا نیست؛ ردِ مرورگر ⟵ دانلود */
       if (!(e instanceof DOMException && e.name === 'AbortError')) download()
@@ -146,7 +149,7 @@ export default function BusinessCardDialog({ input, fileName, onClose }: {
             <div className="mt-4 overflow-hidden rounded-2xl bg-paper shadow-sm ring-1 ring-line/[.08]">
               {png ? (
                 // eslint-disable-next-line @next/next/no-img-element -- تصویرِ ساخته‌شده در مرورگر (blob:)، نه فایلِ سرور
-                <img src={png.src} alt={`کارت ویزیت ${card.name} با کد QR`} className="block aspect-[2008/1300] w-full" />
+                <img src={png.src} alt={`کارت ویزیت ${label} با کد QR`} className="block aspect-[2008/1300] w-full" />
               ) : err ? (
                 <p role="alert" className="m-0 grid aspect-[2008/1300] place-items-center p-6 text-center text-sm text-ink-2">
                   ساخت کارت انجام نشد؛ صفحه را دوباره باز کنید

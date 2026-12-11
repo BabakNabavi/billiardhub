@@ -40,7 +40,7 @@ export const CARD_H = 1300
 /** ابعادِ چاپ — میلی‌متر */
 export const CARD_MM = { w: 85, h: 55 } as const
 
-const FONT = 'Dana, Vazirmatn, Tahoma, sans-serif'
+export const FONT = 'Dana, Vazirmatn, Tahoma, sans-serif'
 const GOLD = '#C7A66A'
 const GOLD_L = '#E8D3A6'
 const PAPER = '#FBFAF6'
@@ -54,7 +54,7 @@ export const KIND_LABEL: Record<BusinessCardKind, string> = {
 
 const toFa = (s: string) => s.replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[Number(d)] ?? d)
 
-function loadImage(src: string, cors: boolean): Promise<HTMLImageElement | null> {
+export function loadImage(src: string, cors: boolean): Promise<HTMLImageElement | null> {
   return new Promise(resolve => {
     const im = new Image()
     if (cors) im.crossOrigin = 'anonymous'
@@ -92,7 +92,7 @@ function clip(ctx: CanvasRenderingContext2D, text: string, maxW: number): string
   return `${t.trim()}…`
 }
 
-function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+export function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
   ctx.beginPath()
   ctx.moveTo(x + r, y)
   ctx.arcTo(x + w, y, x + w, y + h, r)
@@ -102,7 +102,7 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
   ctx.closePath()
 }
 
-function setSpacing(ctx: CanvasRenderingContext2D, px: number) {
+export function setSpacing(ctx: CanvasRenderingContext2D, px: number) {
   /* letterSpacing در مرورگرهای قدیمی نیست؛ بی‌آن هم متن درست است */
   if ('letterSpacing' in ctx) (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = `${px}px`
 }

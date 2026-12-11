@@ -18,7 +18,8 @@ import type { BusinessCardInput } from '../../lib/business-card'
 const BusinessCardDialog = dynamic(() => import('./BusinessCardDialog'), { ssr: false })
 
 type Props = {
-  card: BusinessCardInput
+  /** 'brand' ⟵ کارتِ خودِ بیلیارد هاب */
+  card: BusinessCardInput | 'brand'
   /** نامِ فایلِ ذخیره‌شده، بی‌پسوند */
   fileBase: string
   className?: string

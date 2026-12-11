@@ -459,6 +459,13 @@ export function CoachProfileClient({ initial, clubs = [], stories = [] }: { init
             {!isDemo && <li className="ch-stat--violet"><b className="ch-stats-t">{sessionPrice > 0 ? priceShort(sessionPrice) : 'توافقی'}</b><span>هزینه هر جلسه</span></li>}
           </ul>
         }
+        /* علاقه‌مندی (آذرِ ۱۴۰۵) — بک‌اند نوعِ coach را با شناسه‌ی *کاربرِ* صاحب
+           می‌پذیرد (api/favorites)، نه شناسه‌ی پروفایل. روی گوشه‌ی عکس، نه یک ردیفِ
+           جدا در کنش‌ها (خواستِ مالک) */
+        avatarAction={!edit.isOwner && !isDemo && favOwner ? (
+          <FavoriteButton type="coach" id={favOwner} size={15} className="ch-fav--avatar"
+            style={{ position: 'absolute', insetBlockStart: -4, insetInlineEnd: -4, width: 44, height: 44, padding: 0, justifyContent: 'center', background: 'transparent', border: 'none' }} />
+        ) : undefined}
         actions={
           <>
             {/* صاحبِ صفحه ⟵ راهِ مستقیم به پنلِ ویرایش (آذرِ ۱۴۰۵) */}
@@ -478,11 +485,6 @@ export function CoachProfileClient({ initial, clubs = [], stories = [] }: { init
                 location: cardCitiesLabel(coach.cities) || coach.city,
                 url: `${SITE_URL}/coaches/${coach.id}`,
               }} />
-            )}
-            {/* علاقه‌مندی (آذرِ ۱۴۰۵) — بک‌اند نوعِ coach را با شناسه‌ی *کاربرِ* صاحب
-                می‌پذیرد (api/favorites)، نه شناسه‌ی پروفایل */}
-            {!edit.isOwner && !isDemo && favOwner && (
-              <FavoriteButton type="coach" id={favOwner} size={19} style={{ minHeight: 44, minWidth: 44, justifyContent: 'center' }} />
             )}
           </>
         }
