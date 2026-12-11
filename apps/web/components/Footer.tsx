@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { MapPin, Phone, Mail, ChevronLeft } from 'lucide-react';
 import EnamadSeal from './EnamadSeal';
 import PayPingSeal from './PayPingSeal';
+import { BusinessCardButton } from './business-card/BusinessCardButton';
 import { AppDownload } from './footer/AppDownload';
 
 const GOLD    = 'var(--brand)';
@@ -168,6 +169,20 @@ export default function Footer() {
           transition: all 0.25s ease;
           cursor: pointer; text-decoration: none;
         }
+        /* کارتِ QRِ سایت — همان جنسِ دکمه‌های شبکه‌ی اجتماعی، با متن تا بی‌نیاز از حدس باشد */
+        .ft-card {
+          height: 34px; padding: 0 12px; gap: 7px;
+          border-radius: 10px;
+          display: inline-flex; align-items: center;
+          background: rgba(26,25,23,0.06);
+          border: 1px solid ${BORDER};
+          color: ${DIM};
+          font: inherit; font-size: 12.5px; font-weight: 600;
+          cursor: pointer;
+          transition: background .25s ease, border-color .25s ease, color .25s ease;
+        }
+        .ft-card:hover { background: var(--brand-tint); border-color: var(--brand-line); color: ${GOLD}; }
+        .ft-card:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 2px; }
         .ft-social:hover {
           background: var(--brand-tint);
           border-color: var(--brand-line);
@@ -351,16 +366,17 @@ export default function Footer() {
               ))}
             </div>
 
-            {/* Socials — فقط آن‌هایی که نشانیِ واقعی دارند */}
-            {LIVE_SOCIALS.length > 0 && (
-              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                {LIVE_SOCIALS.map(s => (
-                  <a key={s.title} href={s.href} target="_blank" rel="noopener noreferrer" className="ft-social" title={s.title} aria-label={s.title}>
-                    {s.svg}
-                  </a>
-                ))}
-              </div>
-            )}
+            {/* Socials — فقط آن‌هایی که نشانیِ واقعی دارند. کنارشان کارتِ QRِ خودِ
+                بیلیارد هاب (آذرِ ۱۴۰۵): همان جایی که آدم دنبالِ «معرفیِ سایت» می‌گردد، نه
+                کنارِ نمادهای اعتماد. پنجره و سازنده‌ی کارت فقط با زدن بارگذاری می‌شوند. */}
+            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+              {LIVE_SOCIALS.map(s => (
+                <a key={s.title} href={s.href} target="_blank" rel="noopener noreferrer" className="ft-social" title={s.title} aria-label={s.title}>
+                  {s.svg}
+                </a>
+              ))}
+              <BusinessCardButton card="brand" fileBase="بیلیارد-هاب" className="ft-card" label="کارت ویزیت بیلیارد هاب" />
+            </div>
 
             {/* کافه‌بازار، دانلودِ مستقیمِ APK، وب‌اپ آیفون (خواستِ مالک، آبانِ ۱۴۰۵) */}
             <AppDownload />
