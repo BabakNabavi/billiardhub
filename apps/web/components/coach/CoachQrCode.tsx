@@ -89,7 +89,7 @@ export function CoachQrCode({ url, fileName }: { url: string; fileName: string }
   return (
     <div className="mt-6 border-t border-line/[.08] pt-6">
       <p className="text-sm font-semibold text-ink">کد QR</p>
-      <p className="mt-1 text-xs text-ink-3">برای چاپ روی کارت ویزیت یا دیوار باشگاه؛ با دوربین گوشی اسکن می‌شود و صفحه شما را باز می‌کند</p>
+      <p className="mt-1 text-xs text-ink-3">برای چاپ روی کارت ویزیت یا دیوار باشگاه</p>
       <div className="mt-3 flex flex-wrap items-end gap-4">
         {qr ? (
           <svg viewBox={`0 0 ${qr.n} ${qr.n}`} role="img" aria-label="کد QR لینک پروفایل" shapeRendering="crispEdges"

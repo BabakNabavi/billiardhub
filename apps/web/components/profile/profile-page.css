@@ -1248,19 +1248,26 @@ button.ch-hero-cta { cursor: pointer; font-family: inherit; }
   transition: background .18s ease, border-color .18s ease;
 }
 .ch-cam--avatar > svg { position: relative; }
-/* قلبِ علاقه‌مندی روی گوشه‌ی بالا-چپِ عکس (آذرِ ۱۴۰۵) — همان الگو: لمسِ ۴۴px، دیسکِ ۳۲px.
-   جای‌گذاری و شفافیتِ خودِ دکمه با style روی FavoriteButton است (استایلِ درون‌خطیِ خودش را می‌پوشاند). */
-.ch-fav--avatar::before {
-  content: ''; position: absolute; inset: 6px;
+/* قلبِ علاقه‌مندی در گوشه‌ی بالا-چپِ هدر، روی عکسِ پس‌زمینه (آذرِ ۱۴۰۵) — لمسِ ۴۴px، دیسکِ ۳۴px.
+   همان جای دکمه‌ی دوربینِ کاور؛ آن فقط برای صاحب است و این فقط برای دیگران، پس هم‌پوشانی ندارند.
+   اندازه و شفافیتِ خودِ دکمه با style روی FavoriteButton است (استایلِ درون‌خطیِ خودش را می‌پوشاند). */
+.ch-hero-corner {
+  position: absolute; z-index: 4;
+  inset-block-start: clamp(8px, 2vw, 20px);
+  inset-inline-end: clamp(8px, 3vw, 24px);
+}
+.ch-fav--corner { position: relative; }
+.ch-fav--corner::before {
+  content: ''; position: absolute; inset: 5px;
   border-radius: 999px;
   background: rgb(255 255 255 / .94);
   box-shadow: 0 4px 12px rgb(0 0 0 / .28);
   transition: transform .15s ease;
 }
-.ch-fav--avatar > svg { position: relative; }
-.ch-fav--avatar:hover::before { transform: scale(1.06); }
-.ch-fav--avatar:focus-visible { outline: 2px solid #fff; outline-offset: 0; border-radius: 999px; }
-@media (prefers-reduced-motion: reduce) { .ch-fav--avatar::before { transition: none; } }
+.ch-fav--corner > svg { position: relative; }
+.ch-fav--corner:hover::before { transform: scale(1.06); }
+.ch-fav--corner:focus-visible { outline: 2px solid #fff; outline-offset: 0; border-radius: 999px; }
+@media (prefers-reduced-motion: reduce) { .ch-fav--corner::before { transition: none; } }
 .ch-cam--avatar:hover:not(:disabled) { background: transparent; }
 .ch-cam--avatar:hover:not(:disabled)::before {
   background: rgb(10 12 14 / .82);

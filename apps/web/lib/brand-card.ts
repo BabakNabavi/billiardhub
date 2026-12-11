@@ -3,8 +3,7 @@
 
    همان قالبِ ۸۵×۵۵ میلی‌متر و ۶۰۰dpiِ کارت‌های باشگاه/مربی/فروشگاه
    (lib/business-card)، ولی طرحِ خودش: کاغذِ کرم و ماهوتِ سبز که با یک برشِ
-   مورب و خطِ طلایی به هم می‌رسند، و توپ‌های بیلیارد روی همان برش. QR روی
-   کاغذ است (تیره روی روشن، حاشیه‌ی آرامِ چهار ماژولی) و به صفحه‌ی اول می‌رود.
+   مورب و خطِ طلایی به هم می‌رسند. QR روی کاغذ است (تیره روی روشن، حاشیه‌ی آرامِ چهار ماژولی) و به صفحه‌ی اول می‌رود.
    ───────────────────────────────────────────────────────────── */
 
 import { encodeQr, qrSvgPath } from './qr'
@@ -16,23 +15,6 @@ const GOLD_L = '#E8D3A6'
 const GOLD_D = '#8F6531'
 const CREAM = '#F7F1E5'
 const INK_GREEN = '#04301F'
-
-/** توپ با سایه‌روشنِ کروی؛ `num` ⟵ دایره‌ی سفیدِ شماره */
-function ball(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, base: string, dark: string, num?: string) {
-  ctx.save()
-  ctx.beginPath(); ctx.ellipse(x + r * 0.18, y + r * 0.95, r * 0.9, r * 0.22, 0, 0, Math.PI * 2)
-  ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.fill()
-  const g = ctx.createRadialGradient(x - r * 0.38, y - r * 0.42, r * 0.08, x, y, r)
-  g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.16, base); g.addColorStop(1, dark)
-  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill()
-  if (num) {
-    ctx.beginPath(); ctx.arc(x, y, r * 0.46, 0, Math.PI * 2); ctx.fillStyle = '#FBFAF6'; ctx.fill()
-    ctx.fillStyle = '#111'; ctx.font = `800 ${Math.round(r * 0.56)}px ${FONT}`
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'ltr'
-    ctx.fillText(num, x, y + r * 0.04)
-  }
-  ctx.restore()
-}
 
 export async function renderBrandCard(): Promise<Blob> {
   try {
@@ -101,13 +83,8 @@ export async function renderBrandCard(): Promise<Blob> {
   ctx.font = `500 34px ${FONT}`
   ctx.fillText('و وارد دنیای بیلیارد شوید', qcx, qy + qrPx + 168)
 
-  /* ── توپ‌ها روی برش ── */
-  ball(ctx, 958, 1118, 62, '#F4F1E8', '#A9A496')            // سفید
-  ball(ctx, 1060, 1168, 54, '#E23B2E', '#7A120B', '3')     // قرمز
-  ball(ctx, 860, 1190, 46, '#F2C230', '#8A6200', '1')      // زرد
-
   /* ── نام و معرفی (ماهوت) ── */
-  const cx = 1495, colW = 760
+  const cx = 1495
   if (mark) {
     const mh = 150, mw = (mark.naturalWidth / mark.naturalHeight) * mh
     ctx.drawImage(mark, cx - mw / 2, 150, mw, mh)
@@ -134,10 +111,8 @@ export async function renderBrandCard(): Promise<Blob> {
 
   ctx.fillStyle = 'rgba(255,255,255,0.72)'
   ctx.font = `500 36px ${FONT}`
-  const services = 'باشگاه‌ها · مربیان · مسابقات · رنکینگ · بیلیارد بازار'
-  let size = 36
-  while (ctx.measureText(services).width > colW && size > 26) { size -= 2; ctx.font = `500 ${size}px ${FONT}` }
-  ctx.fillText(services, cx, 800)
+  ctx.fillText('باشگاه‌ها · مربیان · فروشگاه‌ها', cx, 790)
+  ctx.fillText('مسابقات · رنکینگ · بیلیارد بازار', cx, 846)
 
   /* نشانیِ سایت در قرصِ طلایی */
   const site = 'www.billiardhub.net'

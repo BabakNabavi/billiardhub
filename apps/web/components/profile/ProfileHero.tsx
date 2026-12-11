@@ -91,9 +91,9 @@ export interface ProfileHeroProps {
   /* ⚠️ کنشِ اصلیِ صفحه داخلِ خودِ هدر. اختیاری است چون صفحه‌ی داور
      کنشی ندارد و نباید جای خالی بگیرد. */
   actions?: React.ReactNode
-  /** دکمه‌ی کوچکِ گوشه‌ی بالا-چپِ عکس (قلبِ علاقه‌مندی) — جای یک ردیفِ کامل را
-   *  در کنش‌ها نمی‌گیرد (خواستِ مالک، آذرِ ۱۴۰۵) */
-  avatarAction?: React.ReactNode
+  /** دکمه‌ی کوچکِ گوشه‌ی بالا-چپِ هدر، روی عکسِ پس‌زمینه (قلبِ علاقه‌مندی) — جای یک
+   *  ردیفِ کامل را در کنش‌ها نمی‌گیرد (خواستِ مالک، آذرِ ۱۴۰۵) */
+  cornerAction?: React.ReactNode
   /* ⚠️ آمار داخلِ خودِ هدر می‌نشیند — همان کاری که پروفایلِ راننده در
      F1 و پروفایلِ بازیکن در WST می‌کنند. نوارِ جدا زیرِ هدر، صفحه را
      دو تکه می‌کرد و هیچ‌کدام قوی نبود. */
@@ -161,7 +161,7 @@ function cssUrl(u: string): string {
 export default function ProfileHero({
   name, nameLatin, city, sinceYear, photo, cover, coverSlides, story, verified,
   grade, disciplines, certs, onOpenPhoto,
-  role, backHref, backLabel, publicUrl, actions, avatarAction, stats, posterBase, posterNode,
+  role, backHref, backLabel, publicUrl, actions, cornerAction, stats, posterBase, posterNode,
   managerName, onPickPhoto, onPickCover, onRemovePhoto, onRemoveCover, mediaBusy,
 }: ProfileHeroProps) {
   const sizes = posterBase ? POSTER_SIZES[posterBase] : POSTER_SIZES.coach
@@ -306,6 +306,7 @@ export default function ProfileHero({
         </div>
       )}
       {nameLatin && <div className="ch-hero-ghost" aria-hidden>{nameLatin}</div>}
+      {cornerAction && <div className="ch-hero-corner">{cornerAction}</div>}
 
       {onPickCover && (
         <HeroMediaButton
@@ -358,7 +359,6 @@ export default function ProfileHero({
                 onRemove={onRemovePhoto}
               />
             )}
-            {avatarAction}
           </span>
 
           <div className="ch-hero-id">

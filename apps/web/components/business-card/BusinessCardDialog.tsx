@@ -135,11 +135,8 @@ export default function BusinessCardDialog({ input, fileName, onClose }: {
           <div role="dialog" aria-modal="true" aria-labelledby="bc-title" dir="rtl"
             onClick={e => e.stopPropagation()}
             className="max-h-[92dvh] w-full max-w-xl overflow-y-auto rounded-t-3xl bg-white p-4 pb-[max(16px,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-3xl sm:p-6">
-            <div className="flex items-start gap-3">
-              <div className="min-w-0 flex-1">
-                <h2 id="bc-title" className="m-0 text-xl font-semibold text-ink">کارت ویزیت و کد QR</h2>
-                <p className="mt-1 text-xs text-ink-3">با دوربین گوشی اسکن می‌شود و مستقیم این صفحه را باز می‌کند</p>
-              </div>
+            <div className="flex items-center gap-3">
+              <h2 id="bc-title" className="m-0 min-w-0 flex-1 text-xl font-semibold text-ink">کارت ویزیت و کد QR</h2>
               <button ref={closeRef} type="button" onClick={onClose} aria-label="بستن"
                 className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-xl border-0 bg-paper text-ink-2 transition-colors hover:bg-line/[.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep">
                 <X size={18} aria-hidden />

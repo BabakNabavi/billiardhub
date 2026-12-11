@@ -460,11 +460,11 @@ export function CoachProfileClient({ initial, clubs = [], stories = [] }: { init
           </ul>
         }
         /* علاقه‌مندی (آذرِ ۱۴۰۵) — بک‌اند نوعِ coach را با شناسه‌ی *کاربرِ* صاحب
-           می‌پذیرد (api/favorites)، نه شناسه‌ی پروفایل. روی گوشه‌ی عکس، نه یک ردیفِ
-           جدا در کنش‌ها (خواستِ مالک) */
-        avatarAction={!edit.isOwner && !isDemo && favOwner ? (
-          <FavoriteButton type="coach" id={favOwner} size={15} className="ch-fav--avatar"
-            style={{ position: 'absolute', insetBlockStart: -4, insetInlineEnd: -4, width: 44, height: 44, padding: 0, justifyContent: 'center', background: 'transparent', border: 'none' }} />
+           می‌پذیرد (api/favorites)، نه شناسه‌ی پروفایل. گوشه‌ی بالا-چپِ هدر روی عکسِ
+           پس‌زمینه، نه یک ردیفِ جدا در کنش‌ها (خواستِ مالک) */
+        cornerAction={!edit.isOwner && !isDemo && favOwner ? (
+          <FavoriteButton type="coach" id={favOwner} size={15} className="ch-fav--corner"
+            style={{ width: 44, height: 44, padding: 0, justifyContent: 'center', background: 'transparent', border: 'none' }} />
         ) : undefined}
         actions={
           <>
