@@ -72,7 +72,8 @@ export default function ServicesSection() {
       </div>
 
       <div style={{ maxWidth: '1340px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
-        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', marginBottom: 'clamp(20px,2.2vw,30px)' }}>
+        {/* home-sec-hd/svc-hd: تیترِ وسط‌چین، قاعده‌ها در HomeClient */}
+        <div className="home-sec-hd svc-hd" style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', marginBottom: 'clamp(20px,2.2vw,30px)' }}>
           <div>
             <h2 className="sec-title" style={{ color: '#fff', fontSize: 'clamp(20px,2.84vw,37px)' }}>خدمات تخصصی</h2>
             <p style={{ color: 'rgba(255,255,255,0.46)', fontSize: 'clamp(12px,1vw,14px)', margin: 0 }}>

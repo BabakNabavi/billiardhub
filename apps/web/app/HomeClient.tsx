@@ -1,6 +1,6 @@
 ﻿'use client';
 
-import { useEffect, useLayoutEffect, useRef, useState, useCallback, useMemo } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, useMemo } from 'react';
 import { prefersReducedMotion } from '@/lib/ui/reduced-motion';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
@@ -146,20 +146,6 @@ const CTA_INK  = 'var(--brand)';
 const GOLD_DIM = 'var(--brand)';
 const GOLD_BOR = 'var(--border)';
 
-/* لرزش کوتاه هنگام تعویض کارت.
-
-   مرورگر `navigator.vibrate` را پیش از اولین لمس کاربر مسدود می‌کند و
-   هر بار یک خطا در کنسول می‌گذارد — همان چیزی که نمره‌ی Best Practices
-   را پایین نگه داشته بود. این کمکی تا وقتی کاربر واقعا چیزی لمس نکرده
-   اصلا صدایش نمی‌زند. */
-let userTapped = false;
-if (typeof window !== 'undefined') {
-  window.addEventListener('pointerdown', () => { userTapped = true; }, { once: true, passive: true });
-}
-function vibrate(ms = 8) {
-  if (!userTapped) return;
-  try { navigator.vibrate?.(ms); } catch { /* دستگاهی که پشتیبانی نمی‌کند */ }
-}
 const TEXT     = 'rgb(var(--c-ink))';
 const TEXT_M   = 'rgb(var(--c-ink-2))';
 const BORDER   = 'var(--border)';
@@ -634,7 +620,8 @@ function SellerCard({ s }: { s: RealStore }) {
             <span style={{ fontSize: '10px', color: TEXT_M }}>({s.reviews})</span>
           </div>
         )}
-        <div style={{ marginTop: '12px', padding: '8px 0', borderRadius: '10px', background: 'var(--brand-tint)', border: `1px solid ${GOLD_BOR}`, color: CTA_INK, fontSize: '12px', fontWeight: 700 }}>
+        {/* قرصِ آبیِ لینکدینی، هم‌جنسِ دکمه‌ی کارتِ باشگاه و مربی (آذرِ ۱۴۰۵) */}
+        <div style={{ marginTop: '12px', padding: '8px 0', borderRadius: '999px', background: hov ? 'rgb(10 102 194 / .08)' : '#fff', border: '1.5px solid #0A66C2', boxShadow: hov ? 'inset 0 0 0 1px #0A66C2' : 'none', color: '#0A66C2', fontSize: '12px', fontWeight: 700, transition: 'background .2s ease, box-shadow .2s ease' }}>
           مشاهده فروشگاه
         </div>
       </div>
@@ -960,9 +947,6 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
   const MKT_LOOP = HOME_PRODUCTS.length >= 6 ? [...HOME_PRODUCTS, ...HOME_PRODUCTS] : HOME_PRODUCTS;
   const SELLERS_LOOP = HOME_SELLERS.length >= 6 ? [...HOME_SELLERS, ...HOME_SELLERS] : HOME_SELLERS;
 
-  const mktSliderRef  = useRef<HTMLDivElement>(null);
-  const [activeMkt, setActiveMkt] = useState(0);
-  const activeMktRef  = useRef(0);
 
   const mktDeskRef   = useRef<HTMLDivElement>(null);
   const mktPausedRef = useRef(false);
@@ -1023,44 +1007,6 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
 
 
 
-  const mktRafRef = useRef<number>(0);
-  const handleMktScroll = useCallback(() => {
-    cancelAnimationFrame(mktRafRef.current);
-    mktRafRef.current = requestAnimationFrame(() => {
-      const slider = mktSliderRef.current;
-      if (!slider) return;
-      const sliderCenter = slider.scrollLeft + slider.offsetWidth / 2;
-      const cards = Array.from(slider.querySelectorAll<HTMLElement>('.mkt-mob-card'));
-      let minDist = Infinity, newActive = 0;
-      cards.forEach((card, i) => {
-        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-        const dist = Math.abs(cardCenter - sliderCenter);
-        const t = Math.max(0, 1 - dist / (slider.offsetWidth * 0.50));
-        /* ⚠️ این‌جا `scaleX` بود — یعنی کارت تا ۵٪ *فقط افقی* له
-           می‌شد. عکسِ محصول کج و باریک‌تر می‌شد و همان محصول در
-           کارتِ کناری اندازه‌ی دیگری داشت (اندازه‌گیری شده:
-           ۱۴۸ / ۱۵۰ / ۱۵۳ پیکسل در یک ردیف). نشانه‌ی تمرکز با سایه
-           می‌ماند، ولی هیچ عکسی دیگر تغییر شکل نمی‌دهد. */
-        card.style.filter = t > 0.3
-          ? `drop-shadow(0 ${(t * 5).toFixed(1)}px ${(t * 12).toFixed(1)}px rgba(0,0,0,${(t * 0.13).toFixed(2)}))`
-          : 'none';
-        if (dist < minDist) { minDist = dist; newActive = i; }
-      });
-      if (newActive !== activeMktRef.current) {
-        activeMktRef.current = newActive;
-        setActiveMkt(newActive);
-        vibrate();
-      }
-    });
-  }, []);
-
-  useEffect(() => {
-    const slider = mktSliderRef.current;
-    if (!slider) return;
-    slider.addEventListener('scroll', handleMktScroll, { passive: true });
-    handleMktScroll();
-    return () => slider.removeEventListener('scroll', handleMktScroll);
-  }, [handleMktScroll]);
 
 
   return (
@@ -1147,6 +1093,10 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
         .see-all-lq:hover { background:var(--brand-tint-2); transform:translateY(-2px); box-shadow:0 8px 20px rgb(var(--c-ink) / 0.076); }
         @media(max-width:640px){ .see-all-lq { padding:6px 12px; font-size:11.5px; gap:4px; border-radius:8px; } }
         /* روی سکشن‌های تیره متن طلایی روشن‌تر تا خوانا بماند */
+        /* تیترِ سکشن‌های صفحه‌ی اصلی وسط‌چین (خواستِ مالک، آذرِ ۱۴۰۵)؛ «مشاهده همه» در دسکتاپ
+           کنارِ لبه می‌ماند و در موبایل جایش را «نمایش همه»ِ زیرِ کارت‌ها می‌گیرد */
+        .home-sec-hd { position:relative; justify-content:center !important; text-align:center; }
+        .home-sec-hd > .see-all-lq { position:absolute; inset-inline-end:0; bottom:0; }
         .see-all-lq.on-dark { color:${GOLD}; border-color:var(--brand-line); }
 
 
@@ -1290,12 +1240,10 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
           color:#5B564B; box-shadow:0 4px 16px rgba(28,27,23,0.12);
           transition:transform .2s, color .2s; }
         .clubs-nav:hover { transform:translateY(-50%) scale(1.06); color:var(--brand); }
-        .mkt-mobile-slider { display:none; gap:10px; overflow-x:auto; scrollbar-width:none; padding:2px 18px 16px; scroll-snap-type:x proximity; }
-        .mkt-mobile-slider::-webkit-scrollbar { display:none; }
+        .mkt-mobile-grid { display:none; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding:2px 14px 0; }
         .mkt-split::-webkit-scrollbar { display:none; }
         .mkt-banners { margin-bottom:8px; }
         .mkt-mob-card { transform-origin:center; position:relative; }
-        .mkt-dots { display:none !important; }
         .club-desk-panel { display:flex; }
         .club-mob-panel  { display:none; }
         /* لمس (بدون هاور واقعی): سایه‌ی هاور اینلاین خنثی — سایه‌ی سبک ثابت */
@@ -1327,7 +1275,7 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
           .clubs-desk      { display:none !important; }
           .clubs-nav       { display:none !important; }
           .clubs-mobile-grid { display:grid !important; }
-          .clubs-hd-link { display:none !important; }
+          .home-hd-link { display:none !important; }
           /* padding-bottom در موبایل از clamp دسکتاپ ۵۶px می‌گرفت و با ۱۶px پدینگ خود اسلایدر
              ⇒ ۷۲px فضای خالی ته سکشن، حالا ۱۶+۲۴ = ۴۰px. */
           .clubs-section { padding-top:36px !important; padding-bottom:24px !important; padding-left:0 !important; padding-right:0 !important; }
@@ -1340,7 +1288,7 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
              سکشن در موبایل پدینگ کناری ندارد */
           .mkt-empty { margin:0 14px !important; }
           .mkt-desk-btns { display:none !important; }
-          .mkt-mobile-slider { display:flex !important; }
+          .mkt-mobile-grid { display:grid !important; }
         }
 
         /* ── Sellers ── */
@@ -1363,8 +1311,7 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
         }
         .sellers-desk { display:flex; flex-wrap:nowrap; gap:14px; overflow-x:auto; scrollbar-width:none; padding:4px 2px 16px; cursor:grab; user-select:none; }
         .sellers-desk::-webkit-scrollbar { display:none; }
-        .sellers-mob  { display:none; gap:18px; overflow-x:auto; scrollbar-width:none; padding:2px 18px 16px; scroll-snap-type:x proximity; }
-        .sellers-mob::-webkit-scrollbar  { display:none; }
+        .sellers-mob  { display:none; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding:2px 14px 0; }
         /* ── Services ── */
         .services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
         /* ── Responsive ── */
@@ -1373,11 +1320,14 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
         }
         @media(max-width:600px){
           .sellers-desk { display:none !important; }
-          .sellers-mob  { display:flex !important; }
+          .sellers-mob  { display:grid !important; }
           .services-grid { grid-template-columns:repeat(3,1fr) !important; gap:10px !important; }
           .sellers-section { padding-left:0 !important; padding-right:0 !important; }
           .sellers-hd { padding-left:14px !important; padding-right:14px !important; margin-bottom:22px !important; }
           .svc-section { padding-left:14px !important; padding-right:14px !important; }
+          /* زیرعنوانِ خدمات تمامِ عرض را می‌گیرد؛ «مشاهده همه» زیرِ تیتر می‌آید نه روی آن */
+          .svc-hd { flex-direction:column; align-items:center !important; gap:12px !important; }
+          .svc-hd > .see-all-lq { position:static; }
           .banner-slider { height:200px !important; margin-top:0 !important; margin-bottom:0 !important; }
           .banner-cta-btn { font-size:11px !important; padding:7px 16px !important; gap:4px !important; }
           .stats-grid { grid-template-columns:repeat(3,1fr) !important; gap:8px !important; }
@@ -1401,11 +1351,11 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
         <div aria-hidden style={{ position: 'absolute', top: '-18%', right: '-6%', width: 'min(520px,50vw)', height: 420, borderRadius: '50%', background: 'radial-gradient(circle, rgba(20,83,45,0.10) 0%, transparent 62%)', filter: 'blur(52px)', pointerEvents: 'none' }} />
         <div style={{ maxWidth: '1340px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
           <SR>
-            <div className="clubs-hd" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '44px', flexWrap: 'wrap', gap: '20px' }}>
+            <div className="clubs-hd home-sec-hd" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '44px', flexWrap: 'wrap', gap: '20px' }}>
               <div>
                 <h2 className="sec-title" style={{ color: TEXT, fontSize: 'clamp(20px,2.84vw,37px)' }}>باشگاه‌های پیشنهادی</h2>
               </div>
-              <Link prefetch={false} href="/clubs" className="see-all-lq clubs-hd-link">
+              <Link prefetch={false} href="/clubs" className="see-all-lq home-hd-link">
                 مشاهده همه <ArrowLeft size={12} />
               </Link>
             </div>
@@ -1443,11 +1393,11 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
         <div aria-hidden style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(rgba(28,27,23,0.035) 1px, transparent 1px)', backgroundSize: '20px 20px', WebkitMaskImage: 'linear-gradient(100deg, transparent 55%, black 90%)', maskImage: 'linear-gradient(100deg, transparent 55%, black 90%)', pointerEvents: 'none' }} />
         <div style={{ maxWidth: '1340px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
           <SR>
-            <div className="marketplace-hd" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '44px', flexWrap: 'wrap', gap: '20px' }}>
+            <div className="marketplace-hd home-sec-hd" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '44px', flexWrap: 'wrap', gap: '20px' }}>
               <div>
                 <h2 className="sec-title" style={{ color: TEXT, fontSize: 'clamp(20px,2.84vw,37px)' }}>بیلیارد بازار</h2>
               </div>
-              <Link prefetch={false} href="/shop" className="see-all-lq">
+              <Link prefetch={false} href="/shop" className="see-all-lq home-hd-link">
                 مشاهده همه <ArrowLeft size={12} />
               </Link>
             </div>
@@ -1470,12 +1420,17 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
             </div>
           )}
           {/* موبایل — همان BazaarCard (فرمت یکسان با دسکتاپ) */}
-          {(!mktMounted || isMobile) && (
-            <div ref={mktSliderRef} className="mkt-mobile-slider">
-              {HOME_PRODUCTS.map((p) => (
-                <BazaarCard key={p.id} p={p} className="mkt-mob-card" style={{ width: '39.7vw', minWidth: 146, scrollSnapAlign: 'center', height: 'clamp(246px,65.5vw,272px)' }} />
-              ))}
-            </div>
+          {/* موبایل — چهار آگهیِ تازه، دوتایی‌دوتایی و بی اسکرولِ افقی، «نمایش همه» زیرش
+              (به سبکِ کارت‌های پیشنهادِ لینکدین، خواستِ مالک آذرِ ۱۴۰۵). حالتِ رایگانِ جایگاه تازه‌ترین‌ها را می‌دهد (lib/ads/free). */}
+          {(!mktMounted || isMobile) && HOME_PRODUCTS.length > 0 && (
+            <>
+              <div className="mkt-mobile-grid">
+                {HOME_PRODUCTS.slice(0, 4).map((p) => (
+                  <BazaarCard key={p.id} p={p} className="mkt-mob-card" />
+                ))}
+              </div>
+              <Link prefetch={false} href="/shop" className="home-show-all">نمایش همه</Link>
+            </>
           )}
           {/* ── بازارِ خالی ──
               وقتی هیچ آگهیِ زنده‌ای نیست (مثلاً همه منقضی شده‌اند) ردیفِ کارت
@@ -1513,11 +1468,6 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
               initialIdx={1}
             />
           </div>
-          <div className="mkt-dots">
-            {HOME_PRODUCTS.map((_, i) => (
-              <div key={i} style={{ height: '5px', width: i === activeMkt ? '18px' : '5px', borderRadius: '3px', background: i === activeMkt ? GOLD : 'rgba(26,25,23,0.22)', transition: 'all 0.3s ease' }} />
-            ))}
-          </div>
 
           {/* ── دو جایگاه تبلیغ زیر بیلیارد بازار ──
 
@@ -1553,11 +1503,11 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
               خاموش باشد و فقط بنر کناری بماند، تیتر بی‌محتوا نمی‌آید */}
           {showStores && (
           <SR>
-            <div className="sellers-hd" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '44px', flexWrap: 'wrap', gap: '20px' }}>
+            <div className="sellers-hd home-sec-hd" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '44px', flexWrap: 'wrap', gap: '20px' }}>
               <div>
                 <h2 className="sec-title" style={{ color: TEXT, fontSize: 'clamp(20px,2.84vw,37px)' }}>فروشندگان تجهیزات</h2>
               </div>
-              <Link prefetch={false} href="/sellers" className="see-all-lq">
+              <Link prefetch={false} href="/sellers" className="see-all-lq home-hd-link">
                 مشاهده همه <ArrowLeft size={12} />
               </Link>
             </div>
@@ -1589,14 +1539,15 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
                   ))}
                 </div>
 
-                {/* Mobile slider */}
+                {/* موبایل — چهار فروشگاهِ تازه، دوتایی‌دوتایی، «نمایش همه» زیرش (به سبکِ کارت‌های پیشنهادِ لینکدین، خواستِ مالک آذرِ ۱۴۰۵) */}
                 <div className="sellers-mob">
-                  {HOME_SELLERS.map((s) => (
-                    <Link prefetch={false} key={s.id} href={`/sellers/${s.id}`} style={{ width: '53vw', minWidth: '176px', flexShrink: 0, scrollSnapAlign: 'center', textDecoration: 'none', display: 'block' }}>
+                  {HOME_SELLERS.slice(0, 4).map((s) => (
+                    <Link prefetch={false} key={s.id} href={`/sellers/${s.id}`} style={{ textDecoration: 'none', display: 'flex' }}>
                       <SellerCard s={s} />
                     </Link>
                   ))}
                 </div>
+                <Link prefetch={false} href="/sellers" className="home-show-all">نمایش همه</Link>
               </>}
             </div>
 

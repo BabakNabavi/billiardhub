@@ -43,9 +43,9 @@ export function HomeCoaches({ coaches }: { coaches: HomeCoach[] }) {
   return (
     <section className="hco-section" aria-labelledby="hco-title">
       <div className="hco-in">
-        <div className="hco-hd">
+        <div className="hco-hd home-sec-hd">
           <h2 id="hco-title" className="sec-title" style={{ fontSize: 'clamp(20px,2.84vw,37px)' }}>مربیان</h2>
-          <Link prefetch={false} href="/coaches" className="see-all-lq hco-hd-link">
+          <Link prefetch={false} href="/coaches" className="see-all-lq home-hd-link">
             مشاهده همه <ArrowLeft size={12} aria-hidden />
           </Link>
         </div>

@@ -33,13 +33,14 @@
 }
 .hco-card:focus-visible { outline: 2px solid #0A66C2; outline-offset: 2px; }
 
-/* کاور ⟵ عکسِ پس‌زمینه‌ی مربی؛ نبود ⟵ ماهوتِ سبز */
+/* کاور ⟵ عکسِ پس‌زمینه‌ی مربی؛ نبود ⟵ همان پوستری که صفحه‌ی مربی بی‌کاور نشان می‌دهد
+   (ProfileHero، posterBase="coach") — نه سبزِ ساده */
 .hco-cover {
   align-self: stretch;
   margin: 0 -14px;
   height: 92px;
   background-color: #03492F;
-  background-image: linear-gradient(135deg, #06573D 0%, #03492F 55%, #00271A 100%);
+  background-image: url(/images/coaches/coach-wide-768.webp);
   background-size: cover; background-position: center;
 }
 
@@ -115,7 +116,6 @@
 @media (max-width: 600px) {
   .hco-section { padding: 36px 14px 16px; }
   .hco-hd { margin-bottom: 22px; }
-  .hco-hd-link { display: none !important; }
   .hco-grid { gap: 10px; }
   .hco-card { padding: 0 10px 12px; }
   .hco-cover { margin: 0 -10px; height: 64px; }

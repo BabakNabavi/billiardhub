@@ -28,6 +28,13 @@ export interface HomeCoach {
 
 export const HOME_COACHES_COUNT = 4
 
+/* ── انتخابِ دستیِ مالک (آذرِ ۱۴۰۵) ──
+   PINNED همیشه در چهارتا هست (به‌جای قدیمی‌ترینِ بقیه)، HIDDEN هیچ‌وقت در صفحه‌ی
+   اصلی نمی‌آید (در /coaches می‌ماند). نامک‌ها همان نشانیِ صفحه‌ی مربی‌اند.
+   اگر روزی جایگاهِ تبلیغاتیِ مربیان ساخته شد، این دو فهرست به پنلِ ادمین بروند. */
+const PINNED = ['siyavoshmozayanicoach']
+const HIDDEN = ['raficoach']
+
 const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '')
 
 /* نشانیِ واقعی ⟵ بندانگشتی؛ data URLِ کوچکِ پروفایل‌های قدیمی می‌ماند، بزرگش نه
@@ -42,10 +49,13 @@ export async function loadHomeCoaches(): Promise<HomeCoach[]> {
   try {
     const rows = await withTimeout(listProfiles('coach', { status: 'approved' }), 2500)
     if (rows === TIMED_OUT) { console.error('[home-coaches] timed out'); return [] }
-    return rows
-      .filter(r => !r.isDemo)
-      .sort((a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0))
-      .slice(0, HOME_COACHES_COUNT)
+    const newest = (a: { createdAt: string }, b: { createdAt: string }) =>
+      a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0
+    const pool = rows.filter(r => !r.isDemo && !HIDDEN.includes(r.slug)).sort(newest)
+    const pinned = pool.filter(r => PINNED.includes(r.slug)).slice(0, HOME_COACHES_COUNT)
+    const rest = pool.filter(r => !PINNED.includes(r.slug)).slice(0, HOME_COACHES_COUNT - pinned.length)
+    return [...rest, ...pinned]
+      .sort(newest)
       .map(r => {
         const d = r.data
         const disc = Array.isArray(d.disciplines) ? d.disciplines.filter((k): k is string => typeof k === 'string') : []
