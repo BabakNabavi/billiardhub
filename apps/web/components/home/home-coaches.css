@@ -1,0 +1,128 @@
+/* سکشنِ مربیانِ صفحه‌ی اصلی (components/home/HomeCoaches) و «نمایش همه»ِ
+   مشترک با باشگاه‌ها — آذرِ ۱۴۰۵. آبیِ قرص همان آبیِ دکمه‌ی «مشاهده و رزرو»ِ
+   کارتِ باشگاه است (HomeClient، .cta-lq). */
+
+.hco-section {
+  position: relative;
+  background: rgb(var(--c-surface));
+  padding: clamp(36px, 3.5vw, 52px) clamp(16px, 5%, 80px) clamp(40px, 4vw, 64px);
+}
+.hco-in { max-width: 1340px; margin: 0 auto; }
+.hco-hd {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 20px; margin-bottom: 32px;
+}
+.hco-hd .sec-title { color: #1a1a1a; }
+
+.hco-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
+}
+.hco-grid > li { display: flex; }
+
+.hco-card {
+  position: relative; flex: 1;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 0 14px 16px;
+  background: #fff;
+  border: 1px solid rgb(0 0 0 / .09);
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: center; text-decoration: none; color: inherit;
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+.hco-card:focus-visible { outline: 2px solid #0A66C2; outline-offset: 2px; }
+
+/* کاور ⟵ عکسِ پس‌زمینه‌ی مربی؛ نبود ⟵ ماهوتِ سبز */
+.hco-cover {
+  align-self: stretch;
+  margin: 0 -14px;
+  height: 92px;
+  background-color: #03492F;
+  background-image: linear-gradient(135deg, #06573D 0%, #03492F 55%, #00271A 100%);
+  background-size: cover; background-position: center;
+}
+
+.hco-av {
+  position: relative;
+  width: 108px; height: 108px; margin-top: -58px;
+  border-radius: 999px;
+  border: 3px solid #fff;
+  background: #E8EFEA;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgb(0 0 0 / .12);
+  flex-shrink: 0;
+}
+.hco-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hco-av-glyph {
+  width: 100%; height: 100%;
+  display: grid; place-items: center;
+  background: linear-gradient(135deg, #1B6236, #03492F);
+  color: #fff; font-size: 38px; font-weight: 700;
+}
+
+.hco-name {
+  margin-top: 12px;
+  font-size: 16px; font-weight: 700; color: #1a1a1a;
+  line-height: 1.35; letter-spacing: -0.01em;
+}
+.hco-sub {
+  margin-top: 4px;
+  font-size: 13px; color: rgb(0 0 0 / .6); line-height: 1.6;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.hco-city {
+  margin-top: 6px;
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12px; color: rgb(0 0 0 / .5);
+}
+.hco-fill { flex: 1; min-height: 14px; }
+
+/* قرصِ آبیِ دورخط‌دار، به سبکِ Connectِ لینکدین. پررنگ‌شدنِ دورخط با inset، نه border */
+.hco-cta {
+  align-self: stretch;
+  padding: 8px 0;
+  border: 1.5px solid #0A66C2; border-radius: 999px;
+  background: #fff; color: #0A66C2;
+  font-size: 14px; font-weight: 700;
+  transition: background .2s ease, box-shadow .2s ease;
+}
+@media (hover: hover) {
+  .hco-card:hover { box-shadow: 0 10px 28px rgb(0 0 0 / .08); transform: translateY(-2px); }
+  .hco-card:hover .hco-cta { background: rgb(10 102 194 / .08); box-shadow: inset 0 0 0 1px #0A66C2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hco-card, .hco-cta { transition: none; }
+  .hco-card:hover { transform: none; }
+}
+
+/* «نمایش همه» زیرِ شبکه‌ی دوتایی — فقط موبایل (دسکتاپ پیوندِ سرِ سکشن را دارد) */
+.home-show-all {
+  display: none;
+  margin-top: 6px;
+  min-height: 48px;
+  align-items: center; justify-content: center;
+  font-size: 15px; font-weight: 700;
+  color: rgb(0 0 0 / .72);
+  text-decoration: none;
+}
+.home-show-all:hover { text-decoration: underline; }
+.home-show-all:focus-visible { outline: 2px solid #0A66C2; outline-offset: 2px; border-radius: 8px; }
+
+@media (max-width: 1100px) {
+  .hco-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .hco-section { padding: 36px 14px 16px; }
+  .hco-hd { margin-bottom: 22px; }
+  .hco-hd-link { display: none !important; }
+  .hco-grid { gap: 10px; }
+  .hco-card { padding: 0 10px 12px; }
+  .hco-cover { margin: 0 -10px; height: 64px; }
+  .hco-av { width: 84px; height: 84px; margin-top: -44px; }
+  .hco-av-glyph { font-size: 30px; }
+  .hco-name { margin-top: 10px; font-size: 15px; }
+  .hco-sub { font-size: 12.5px; }
+  .hco-cta { padding: 7px 0; font-size: 13px; }
+  .home-show-all { display: flex; }
+}

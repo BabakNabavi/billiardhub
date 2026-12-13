@@ -408,7 +408,7 @@ function ClubCard({ club, h = '360px', featured = false }: { club: RealClub; h?:
             overflow: 'hidden', gap: '12px', textAlign: 'center',
           }}>
             {/* marginBottom: میزها و امکانات از نام فاصله بگیرند (آذرِ ۱۴۰۵، خواستِ مالک) */}
-            <div style={{ fontSize: featured ? '17px' : '14px', fontWeight: 600, color: '#1a1a1a', letterSpacing: '-0.02em', lineHeight: 1.2, marginBottom: '8px' }}>
+            <div style={{ fontSize: featured ? '17px' : '14px', fontWeight: 600, color: '#1a1a1a', letterSpacing: '-0.02em', lineHeight: 1.2, marginBottom: '12px' }}>
               {club.name}{club.verified && <VerifiedBadge title="باشگاه تأیید شده" />}
             </div>
             {/* ردیفِ امتیاز؛ بی امتیاز پنهان تا فاصله‌ی خالی نسازد (شهر به روی عکس رفت) */}
@@ -470,7 +470,7 @@ function ClubCard({ club, h = '360px', featured = false }: { club: RealClub; h?:
             {/* ۱۳ → ۱۴٫۳ → ۱۵ → ۱۶٫۵ (۱۰٪ دیگر) */}
             {/* marginBottom: میزها و امکانات از نام فاصله بگیرند (آذرِ ۱۴۰۵، خواستِ مالک) */}
             <div style={{ fontSize: '16.5px', fontWeight: 600, color: '#1a1a1a',
-              letterSpacing: '-0.02em', textAlign: 'center', lineHeight: 1.2, marginBottom: '8px' }}>
+              letterSpacing: '-0.02em', textAlign: 'center', lineHeight: 1.2, marginBottom: '12px' }}>
               {club.name.replace(/^باشگاه\s+/, '')}
               {club.verified && <VerifiedBadge title="باشگاه تأیید شده" />}
             </div>
@@ -716,7 +716,7 @@ const MEDIA_MINIS = MEDIA_FEAT
    PAGE
 ═══════════════════════════════════════════════════════════════ */
 
-export default function HomeClient({ initialPlacements, initialFeatured, servicesSlot, exploreSlot, heroSlot }: {
+export default function HomeClient({ initialPlacements, initialFeatured, servicesSlot, exploreSlot, heroSlot, coachesSlot }: {
   initialPlacements?: Partial<Record<PlacementKey, PlacementState>>
   /* باشگاه/محصول/فروشگاه واقعی، خوانده‌شده روی سرور — تا کارت‌ها در
      HTML اولیه باشند و صفحه هنگام لود نپرد. */
@@ -726,6 +726,8 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
   exploreSlot?: React.ReactNode
   /* هیرو — Server Component (components/home/hero)، بی‌جاوااسکریپت جز کجیِ کارت‌ها */
   heroSlot?: React.ReactNode
+  /* سکشنِ «مربیان» — Server Component (components/home/HomeCoaches)، بینِ بازار و فروشندگان */
+  coachesSlot?: React.ReactNode
 }) {
   /* `scrollY` دیگر state نیست — دیدن آن در state یعنی هر فریم
      اسکرول یک رندر کامل. */
@@ -743,7 +745,6 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
   const spin = useDeferredStart();
 
 
-  const clubsSliderRef = useRef<HTMLDivElement>(null);
   const clubsDeskRef = useRef<HTMLDivElement>(null);
   /* چرخ ماوس و درگ روی نوار باشگاه‌ها */
   useHorizontalScroll(clubsDeskRef);
@@ -958,8 +959,6 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
      کوتاه کمپینی، همان کارت دو بار پشت هم زشت می‌شد */
   const MKT_LOOP = HOME_PRODUCTS.length >= 6 ? [...HOME_PRODUCTS, ...HOME_PRODUCTS] : HOME_PRODUCTS;
   const SELLERS_LOOP = HOME_SELLERS.length >= 6 ? [...HOME_SELLERS, ...HOME_SELLERS] : HOME_SELLERS;
-  const [activeClub, setActiveClub] = useState(0);
-  const activeClubRef  = useRef(0);
 
   const mktSliderRef  = useRef<HTMLDivElement>(null);
   const [activeMkt, setActiveMkt] = useState(0);
@@ -1023,45 +1022,6 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
      نه تایمری هست نه رندری. */
 
 
-
-  const clubsRafRef = useRef<number>(0);
-  const handleClubsScroll = useCallback(() => {
-    cancelAnimationFrame(clubsRafRef.current);
-    clubsRafRef.current = requestAnimationFrame(() => {
-      const slider = clubsSliderRef.current;
-      if (!slider) return;
-      const sliderCenter = slider.scrollLeft + slider.offsetWidth / 2;
-      const cards = Array.from(slider.querySelectorAll<HTMLElement>('.club-mob-card'));
-      let minDist = Infinity, newActive = 0;
-      cards.forEach((card, i) => {
-        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-        const dist = Math.abs(cardCenter - sliderCenter);
-        const t = Math.max(0, 1 - dist / (slider.offsetWidth * 0.50));
-        /* ⚠️ این‌جا `scaleX` بود — یعنی کارت تا ۵٪ *فقط افقی* له
-           می‌شد. عکسِ محصول کج و باریک‌تر می‌شد و همان محصول در
-           کارتِ کناری اندازه‌ی دیگری داشت (اندازه‌گیری شده:
-           ۱۴۸ / ۱۵۰ / ۱۵۳ پیکسل در یک ردیف). نشانه‌ی تمرکز با سایه
-           می‌ماند، ولی هیچ عکسی دیگر تغییر شکل نمی‌دهد. */
-        card.style.filter = t > 0.3
-          ? `drop-shadow(0 ${(t * 5).toFixed(1)}px ${(t * 12).toFixed(1)}px rgba(0,0,0,${(t * 0.13).toFixed(2)}))`
-          : 'none';
-        if (dist < minDist) { minDist = dist; newActive = i; }
-      });
-      if (newActive !== activeClubRef.current) {
-        activeClubRef.current = newActive;
-        setActiveClub(newActive);
-        vibrate();
-      }
-    });
-  }, []);
-
-  useEffect(() => {
-    const slider = clubsSliderRef.current;
-    if (!slider) return;
-    slider.addEventListener('scroll', handleClubsScroll, { passive: true });
-    handleClubsScroll();
-    return () => slider.removeEventListener('scroll', handleClubsScroll);
-  }, [handleClubsScroll]);
 
   const mktRafRef = useRef<number>(0);
   const handleMktScroll = useCallback(() => {
@@ -1307,8 +1267,14 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
         @media(max-width:400px){
           .comm-grid { grid-template-columns:1fr !important; }
         }
-        .clubs-mobile-slider { display:none; gap:10px; overflow-x:auto; scrollbar-width:none; padding:2px 18px 16px; scroll-snap-type:x proximity; }
-        .clubs-mobile-slider::-webkit-scrollbar { display:none; }
+        .clubs-mobile-grid { display:none; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding:2px 14px 0; }
+        /* هر ردیف هم‌قدِ بلندترین کارتش؛ زنجیره‌ی flex تا خودِ کارت می‌رسد تا دکمه‌ها هم‌تراز بمانند */
+        .clubs-mobile-grid > .club-mob-card { display:flex; }
+        .clubs-mobile-grid > .club-mob-card > div { flex:1; display:flex; }
+        .clubs-mobile-grid > .club-mob-card > div > a { flex:1; display:flex !important; }
+        .clubs-mobile-grid .club-card-x { flex:1; }
+        .clubs-mobile-grid .club-img-x { flex:0 0 auto !important; height:clamp(132px,38vw,180px); }
+        .clubs-mobile-grid .club-mob-panel { flex:1 1 auto !important; overflow:visible !important; }
         .club-mob-card { transform-origin:center; position:relative; }
         /* نوار اسکرولی دسکتاپ باشگاه‌ها — مثل بازار/فروشندگان */
         /* بدون scroll-snap: با چرخ ماوس، اسنپ حرکت را تکه‌تکه می‌کرد */
@@ -1317,7 +1283,6 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
         .clubs-strip:active { cursor:grabbing; }
         .clubs-strip::-webkit-scrollbar { display:none; }
         .club-desk-card { flex:0 0 274px; } /* ۲۶۱ ⟵ ۲۷۴: ۵٪ بزرگ‌تر (آذرِ ۱۴۰۵) */
-        .clubs-dots { display:none !important; }
         .clubs-nav { position:absolute; top:44%; transform:translateY(-50%); z-index:3;
           width:36px; height:36px; border-radius:50%; cursor:pointer;
           display:flex; align-items:center; justify-content:center;
@@ -1361,7 +1326,8 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
           .club-open-btn   { display:flex !important; }
           .clubs-desk      { display:none !important; }
           .clubs-nav       { display:none !important; }
-          .clubs-mobile-slider { display:flex !important; }
+          .clubs-mobile-grid { display:grid !important; }
+          .clubs-hd-link { display:none !important; }
           /* padding-bottom در موبایل از clamp دسکتاپ ۵۶px می‌گرفت و با ۱۶px پدینگ خود اسلایدر
              ⇒ ۷۲px فضای خالی ته سکشن، حالا ۱۶+۲۴ = ۴۰px. */
           .clubs-section { padding-top:36px !important; padding-bottom:24px !important; padding-left:0 !important; padding-right:0 !important; }
@@ -1439,7 +1405,7 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
               <div>
                 <h2 className="sec-title" style={{ color: TEXT, fontSize: 'clamp(20px,2.84vw,37px)' }}>باشگاه‌های پیشنهادی</h2>
               </div>
-              <Link prefetch={false} href="/clubs" className="see-all-lq">
+              <Link prefetch={false} href="/clubs" className="see-all-lq clubs-hd-link">
                 مشاهده همه <ArrowLeft size={12} />
               </Link>
             </div>
@@ -1452,25 +1418,19 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
               </div>
             ))}
           </div>
-          {/* موبایل — ۱۰٪ بزرگ‌تر (۴۳.۰۵ ⇒ ۴۷.۳۶vw) و فاصله‌ی کمتر بین کارت‌ها */}
-          <div ref={clubsSliderRef} className="clubs-mobile-slider">
-            {HOME_CLUBS.map((c) => (
-              <div key={c.id} className="club-mob-card" style={{ width: '49.73vw', minWidth: '183px', flexShrink: 0, scrollSnapAlign: 'center' }}>
-                <ClubCard club={c} h="clamp(288px,83.5vw,388px)" />
+          {/* موبایل — چهار باشگاهِ تازه‌ثبت‌نام، دوتایی‌دوتایی و بی اسکرولِ افقی، «نمایش همه» زیرش
+              (به سبکِ کارت‌های پیشنهادِ لینکدین، خواستِ مالک آذرِ ۱۴۰۵). حالتِ رایگانِ جایگاه
+              باشگاه‌ها را به ترتیبِ ثبت‌نام می‌دهد (lib/ads/free)؛ جایگاهِ دستی/پولی ترتیبِ ادمین را. */}
+          <div className="clubs-mobile-grid">
+            {HOME_CLUBS.slice(0, 4).map((c) => (
+              <div key={c.id} className="club-mob-card">
+                {/* ارتفاع از محتوا (قاعده‌های .clubs-mobile-grid): ستونِ دوتایی باریک است و نام و
+                    میزها گاهی دو خط می‌شوند — ارتفاعِ ثابت دکمه را از کارت بیرون می‌انداخت */}
+                <ClubCard club={c} h="auto" />
               </div>
             ))}
           </div>
-          <div className="clubs-dots">
-            {HOME_CLUBS.map((_, i) => (
-              <div key={i} style={{
-                height: '5px',
-                width: i === activeClub ? '18px' : '5px',
-                borderRadius: '3px',
-                background: i === activeClub ? GOLD : 'rgba(26,25,23,0.22)',
-                transition: 'all 0.3s ease',
-              }} />
-            ))}
-          </div>
+          <Link prefetch={false} href="/clubs" className="home-show-all">نمایش همه</Link>
         </div>
       </section>
       )}
@@ -1579,6 +1539,8 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
           تا آرام‌شدن مرورگر اصلا سوار نمی‌شود؛ زیر خط اول است و
           کاربر پیش از اسکرول نمی‌بیندش. */}
       {spin && <HomeMediaBand />}
+
+      {coachesSlot}
 
       {/* §4 SELLERS ═════════════════════════════════════════════
           سکشن تا وقتی «فهرست فروشگاه‌ها» یا یکی از دو بنر کناری

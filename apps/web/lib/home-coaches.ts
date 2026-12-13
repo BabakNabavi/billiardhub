@@ -1,0 +1,66 @@
+/* ─────────────────────────────────────────────────────────────
+   چهار مربیِ تازه‌ثبت‌نامِ صفحه‌ی اصلی (آذرِ ۱۴۰۵).
+
+   همان قاعده‌ی فهرستِ عمومیِ /coaches (فقط تأییدشده، lib/profiles/server)،
+   بی پروفایلِ نمایشی، به ترتیبِ تاریخِ *ساختِ* پروفایل — «آخرین مربیانی که
+   ثبت‌نام کردند»، نه آن‌که تازه پروفایلش را ویرایش کرده.
+
+   شکلِ باریک: این داده در HTMLِ صفحه‌ی اصلی برای هر بازدیدکننده می‌نشیند.
+   خطا یا دیرکرد ⟵ فهرستِ خالی و سکشن پنهان؛ صفحه‌ی اصلی منتظرش نمی‌ماند.
+   ───────────────────────────────────────────────────────────── */
+
+import 'server-only'
+import { listProfiles } from './profiles/server'
+import { disciplineLabel } from './coach/meta'
+import { thumbUrl } from './media/thumb'
+import { TIMED_OUT, withTimeout } from './seo/timeout'
+
+export interface HomeCoach {
+  slug: string
+  name: string
+  photo: string
+  cover: string
+  city: string
+  /** برچسبِ فارسیِ رشته‌ها، به ترتیبِ خودِ پروفایل */
+  disciplines: string[]
+  verified: boolean
+}
+
+export const HOME_COACHES_COUNT = 4
+
+const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '')
+
+/* نشانیِ واقعی ⟵ بندانگشتی؛ data URLِ کوچکِ پروفایل‌های قدیمی می‌ماند، بزرگش نه
+   (همان قاعده‌ی کارتِ فهرست، lib/coach/list-card) */
+function image(src: unknown, width: number): string {
+  const s = str(src)
+  if (/^https?:|^\//.test(s)) return thumbUrl(s, width)
+  return s.startsWith('data:') && s.length < 40_000 ? s : ''
+}
+
+export async function loadHomeCoaches(): Promise<HomeCoach[]> {
+  try {
+    const rows = await withTimeout(listProfiles('coach', { status: 'approved' }), 2500)
+    if (rows === TIMED_OUT) { console.error('[home-coaches] timed out'); return [] }
+    return rows
+      .filter(r => !r.isDemo)
+      .sort((a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0))
+      .slice(0, HOME_COACHES_COUNT)
+      .map(r => {
+        const d = r.data
+        const disc = Array.isArray(d.disciplines) ? d.disciplines.filter((k): k is string => typeof k === 'string') : []
+        return {
+          slug: r.slug,
+          name: `${str(d.firstNameFa)} ${str(d.lastNameFa)}`.trim() || r.slug,
+          photo: image(d.photo, 240),
+          cover: image(d.coverImage, 640),
+          city: str(d.city),
+          disciplines: disc.map(disciplineLabel),
+          verified: r.verified === true,
+        }
+      })
+  } catch (e) {
+    console.error('[home-coaches]', e instanceof Error ? e.message : e)
+    return []
+  }
+}

@@ -5,6 +5,8 @@ import { loadHomeFeatured } from '../lib/home-featured'
 import { EMPTY_FEATURED } from '../lib/home-types'
 import ServicesSection from '../components/home/ServicesSection'
 import ExploreStrip from '../components/home/ExploreStrip'
+import { HomeCoaches } from '../components/home/HomeCoaches'
+import { loadHomeCoaches } from '../lib/home-coaches'
 import { HomeHero } from '../components/home/hero/HomeHero'
 import { loadHeroData, EMPTY_HERO } from '../lib/home-hero'
 import { loadStoryFeed } from '../lib/story-feed'
@@ -98,12 +100,14 @@ export default async function HomePage() {
      وقتی این داده را با useEffect گرفتم، کارت‌ها از HTML اولیه بیرون
      افتادند و همان مشکلی که این لایه حل کرده بود برگشت — خزنده چیزی
      نمی‌دید و کاربر یک پرش چیدمان داشت. */
-  const [placements, featured, hero, storyFeed, socialStories] = await Promise.allSettled([
+  const [placements, featured, hero, storyFeed, socialStories, coaches] = await Promise.allSettled([
     buildLivePlacements(),
     loadHomeFeatured(),
     loadHeroData(),
     loadStoryFeed(),
     listPublicSocialStories({ purge: false }),
+    /* خطا/دیرکرد ⟵ [] و سکشنِ مربیان پنهان (lib/home-coaches) */
+    loadHomeCoaches(),
   ])
   /* JSON داخلِ <script>: «<» فرار داده می‌شود تا «</script>» در متنِ کاربر تگ را نبندد */
   const embedJson = (v: unknown) => JSON.stringify(v).replace(/</g, '\\u003c')
@@ -201,6 +205,7 @@ export default async function HomePage() {
         heroSlot={<HomeHero data={hero.status === 'fulfilled' ? hero.value : EMPTY_HERO} newestClubs={featuredData.clubs} newestProducts={featuredData.products} stores={featuredData.stores} />}
         servicesSlot={<ServicesSection />}
         exploreSlot={<ExploreStrip />}
+        coachesSlot={<HomeCoaches coaches={coaches.status === 'fulfilled' ? coaches.value : []} />}
       />
     </>
   )
