@@ -441,7 +441,7 @@ function ClubCard({ club, h = '360px', featured = false }: { club: RealClub; h?:
               {/* هاور با CSS انجام می‌شود، نه با state `hov`.
                   دو سود: استایل تکراری از HTML بیرون می‌رود، و هر
                   ورود/خروج ماوس دیگر یک رندر React راه نمی‌اندازد. */}
-              <div className="cta-lq" style={{ borderRadius: rad }}>
+              <div className="cta-lq">
                 مشاهده و رزرو
               </div>
             </div>
@@ -491,7 +491,7 @@ function ClubCard({ club, h = '360px', featured = false }: { club: RealClub; h?:
             {/* شهر به روی عکس رفت؛ این‌جا آیکون‌های امکانات (خواستِ مالک، آذرِ ۱۴۰۵) */}
             {club.amenities && <ClubAmenities values={club.amenities} />}
             <div style={{ flex: 1 }} />
-            <div className="cta-lq cta-lq-sm" style={{ borderRadius: rad }}>
+            <div className="cta-lq cta-lq-sm">
               مشاهده و رزرو
             </div>
           </div>
@@ -1220,24 +1220,23 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
         ${BAZAAR_CSS}
         /* دکمه‌ی «مشاهده و رزرو» — هشت بار روی صفحه تکرار می‌شد و هر بار
            رشته‌ی کامل استایل در HTML می‌آمد، هاورش از کارت والد می‌آید. */
+        /* قرصِ آبیِ دورخط‌دار، به سبکِ دکمه‌ی Connectِ لینکدین (خواستِ مالک، آذرِ ۱۴۰۵).
+           ⚠️ پررنگ‌ترشدنِ دورخط در هاور با box-shadowِ inset است، نه border — جا نمی‌پرد. */
         .cta-lq {
           /* ۴۱ → ۳۴: بزرگ‌ترین تک‌آیتم پنل بود. */
           width:90%; text-align:center; padding:7px 0;
-          background:var(--brand-tint);
-          border:1px solid ${GOLD_BOR};
-          color:${CTA_INK}; font-size:13px; font-weight:700;
+          background:#fff;
+          border:1.5px solid #0A66C2; border-radius:999px;
+          color:#0A66C2; font-size:13px; font-weight:700;
           font-family:var(--font-base);
-          transition:box-shadow .3s ease, background .3s ease, transform .3s ease;
-          box-shadow:0 0 0 rgb(var(--c-ink) / 0);
+          transition:box-shadow .2s ease, background .2s ease;
         }
         .cta-lq-sm { padding:6px 0; font-size:12px; }
         @media (hover:hover) {
           .club-card-x:hover .cta-lq {
-            background:var(--brand-tint);
-            transform:translateY(-1px);
-            box-shadow:0 8px 20px rgb(var(--c-ink) / 0.129);
+            background:rgb(10 102 194 / .08);
+            box-shadow:inset 0 0 0 1px #0A66C2;
           }
-          .club-card-x:hover .cta-lq-sm { box-shadow:0 6px 16px rgb(var(--c-ink) / 0.122); }
         }
         .sec-title{font-size:clamp(24px,3.2vw,40px);font-weight:700;letter-spacing:-0.022em;line-height:1.16;margin:0 0 8px;}
         /* وردمارک outline پس‌زمینه‌ی هر سکشن — امضای هویت جدید */
