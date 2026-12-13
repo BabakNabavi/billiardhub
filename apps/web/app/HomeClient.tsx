@@ -562,8 +562,9 @@ function BazaarCard({ p, className, style }: { p: RealProduct; className?: strin
 /* ═══════════════════════════════════════════════════════════════
    SELLER CARD
 ═══════════════════════════════════════════════════════════════ */
-/** پوسترِ پیش‌فرضِ کارتِ فروشگاهِ بی‌عکس (public/images/stores/seller-poster.svg) */
-const SELLER_POSTER = '/images/stores/seller-poster.svg';
+/** پوسترِ پیش‌فرضِ کارتِ فروشگاهِ بی‌عکس — هم‌خانواده‌ی پوسترِ کارتِ مربیان (سرمه‌ای، نقطه‌ها، هاله و
+    خطِ طلایی، نشانِ بیلیارد هاب) با طرحِ خطیِ طلاییِ چوب، مثلث و گچ؛ جای نسخه‌ی کارتونیِ قبلی (آذرِ ۱۴۰۵) */
+const SELLER_POSTER = '/images/stores/seller-poster-v2.svg';
 
 function SellerCard({ s }: { s: RealStore }) {
   const [hov, setHov] = useState(false);

@@ -33,15 +33,39 @@
 }
 .hco-card:focus-visible { outline: 2px solid #0A66C2; outline-offset: 2px; }
 
-/* کاور ⟵ عکسِ پس‌زمینه‌ی مربی؛ نبود ⟵ همان پوستری که صفحه‌ی مربی بی‌کاور نشان می‌دهد
-   (ProfileHero، posterBase="coach") — نه سبزِ ساده */
+/* کاور ⟵ عکسِ پس‌زمینه‌ی مربی؛ نبود ⟵ .hco-poster */
 .hco-cover {
+  position: relative;
   align-self: stretch;
   margin: 0 -14px;
   height: 92px;
-  background-color: #03492F;
-  background-image: url(/images/coaches/coach-wide-768.webp);
+  background-color: #E9AE16;
   background-size: cover; background-position: center;
+  overflow: hidden;
+}
+/* پوسترِ کارتِ /coaches (CoachCard: گرادیان، نقطه‌ها، هاله‌ی کنار، خطِ مورب، نشانِ برند،
+   خطِ پایین) — همان ساختار، این‌جا زرد به خواستِ مالک */
+.hco-poster {
+  background-image:
+    radial-gradient(circle, rgb(90 55 0 / .10) 1px, transparent 1px),
+    radial-gradient(ellipse 52% 90% at 12% 50%, rgb(255 255 255 / .38), transparent 64%),
+    linear-gradient(115deg, #F7CE45 0%, #EDB322 55%, #DC9D0E 100%);
+  background-size: 14px 14px, auto, auto;
+  background-position: 0 0, center, center;
+}
+.hco-poster::after {
+  content: ''; position: absolute; inset-inline: 0; bottom: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, #8F6531, transparent); opacity: .55;
+}
+.hco-poster-hair {
+  position: absolute; top: -20%; bottom: -20%; left: 56%; width: 1px;
+  background: linear-gradient(180deg, transparent, rgb(120 78 20 / .5), transparent);
+  transform: rotate(-12deg);
+}
+.hco-poster-mark {
+  position: absolute; top: 9px; inset-inline-end: 10px;
+  height: 22%; width: auto; opacity: .95;
+  filter: drop-shadow(0 1px 2px rgb(90 55 0 / .35));
 }
 
 .hco-av {

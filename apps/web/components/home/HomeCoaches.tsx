@@ -17,8 +17,15 @@ import './home-coaches.css'
 function CoachCard({ c }: { c: HomeCoach }) {
   return (
     <Link prefetch={false} href={`/coaches/${encodeURIComponent(c.slug)}`} className="hco-card">
-      <span className="hco-cover" aria-hidden
-        style={c.cover ? { backgroundImage: `url("${c.cover.replace(/"/g, '%22')}")` } : undefined} />
+      {c.cover
+        ? <span className="hco-cover" aria-hidden style={{ backgroundImage: `url("${c.cover.replace(/"/g, '%22')}")` }} />
+        : (
+          /* بی‌کاور ⟵ همان پوسترِ کارتِ /coaches (components/coach/list/CoachCard) به رنگِ زرد */
+          <span className="hco-cover hco-poster" aria-hidden>
+            <span className="hco-poster-hair" />
+            <img className="hco-poster-mark" src="/images/Logo/bh-mark-white-v13.webp" alt="" loading="lazy" decoding="async" />
+          </span>
+        )}
       <span className="hco-av">
         {c.photo
           ? <img src={c.photo} alt="" loading="lazy" decoding="async" />
