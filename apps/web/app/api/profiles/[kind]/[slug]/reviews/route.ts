@@ -4,6 +4,7 @@ import { actorOf, UNAUTHENTICATED } from '@/lib/auth/ownership';
 import { sb, audit, clientIp } from '@/lib/finance/db';
 import { can, PROFILE_KIND_KEY } from '@/lib/admin/permissions';
 import { publicDisplayName } from '@/lib/public-name';
+import { underDailyReviewLimit, DAILY_REVIEW_LIMIT_MSG } from '@/lib/reviews/limit';
 
 /* امتیاز و نظر پروفایل — فعلا مربی.
 
@@ -13,9 +14,13 @@ import { publicDisplayName } from '@/lib/public-name';
 
    ── ضد تقلب، سه لایه ──
    ۱) هر کاربر فقط یک نظر برای هر پروفایل (UNIQUE در دیتابیس)
-   ۲) نظر‌دهنده باید در باشگاهی که این مربی در آن ثبت شده، رزرو قطعی
-      داشته باشد — یعنی پولی پرداخت کرده باشد
+   ۲) سقفِ روزانه‌ی نظرِ تازه برای هر حساب (`lib/reviews/limit.ts`)
    ۳) صاحب پروفایل به خودش امتیاز نمی‌دهد
+
+   ⚠️ تا آذرِ ۱۴۰۵ لایه‌ی دوم «نسبتِ واقعی» بود (جلسه‌ی گذشته، تماسِ
+   ثبت‌شده‌ی مربی یا رزرو در باشگاهِ او). به خواستِ مالکِ سایت باز شد:
+   هر کاربرِ واردشده نظر می‌دهد و نظرِ نامناسب را ادمین برمی‌دارد.
+   دو بندِ پایین مربوط به همان قاعده‌ی قدیم است و برای سابقه مانده.
 
    ⚠️ دو چیزی که این تضمین *نمی‌کند* و باید صریح نوشته شود:
 
@@ -36,74 +41,6 @@ import { publicDisplayName } from '@/lib/public-name';
    گارد «مربی این باشگاه» رد می‌شد و امتیاز روی پروفایل داور
    می‌نشست. هر نقش تازه باید قاعده‌ی نسبت خودش را داشته باشد. */
 const KINDS = new Set(['coach']);
-
-interface ClubCoachRow { id: string; coaches: unknown }
-
-/** باشگاه‌هایی که این مربی در آن‌ها ثبت شده */
-async function clubsOfCoach(profileId: string, slug: string): Promise<string[]> {
-  /* ⚠️ فیلتر سمت دیتابیس روی jsonb با PostgREST این‌جا شکننده است
-     (ساختار `coaches` دو شکل قدیمی و تازه دارد: بعضی ردیف‌ها فقط
-     `id` دارند و بعضی `slug`). تعداد باشگاه‌ها کوچک است، پس همان‌جا
-     در حافظه فیلتر می‌شود — و اگر روزی بزرگ شد، این‌جا جای ایندکس
-     GIN است. */
-  const { data, error } = await sb().from('clubs').select('id,coaches');
-  if (error) { console.error('[profile_reviews] clubs:', error.message); return [] }
-  const rows = (data ?? []) as ClubCoachRow[];
-  const out: string[] = [];
-  for (const r of rows) {
-    const list = Array.isArray(r.coaches) ? r.coaches as { id?: unknown; slug?: unknown; status?: unknown }[] : [];
-    /* ⚠️ فقط دعوت پذیرفته‌شده. وگرنه باشگاه‌دار می‌توانست نام مربی
-       دیگری را اضافه کند و مشتری‌هایش را در دسترس امتیازدادن به او
-       بگذارد — همان سوراخی که بازبینی گرفت. نبود `status` یعنی
-       ردیف قدیمی ⇒ پذیرفته. */
-    const ok = (c: { status?: unknown }) => (typeof c.status === 'string' ? c.status : 'accepted') === 'accepted';
-    if (list.some(c => c && ok(c) && (String(c.slug ?? '') === slug || String(c.id ?? '') === profileId))) out.push(r.id);
-  }
-  return out;
-}
-
-/** آیا این کاربر با این مربی نسبت واقعی دارد؟ */
-async function canReview(userId: string, profileId: string, slug: string): Promise<boolean> {
-  /* ── نشانه‌ی درجه‌یک: جلسه‌ی واقعی ──
-     جلسه‌ای که خود مربی تأیید کرده و زمانش گذشته. دقیق‌ترین چیزی که
-     سیستم می‌داند.
-
-     ⚠️ چرا «تأییدشده + گذشته» و نه «مربی گفت برگزار شد»: اگر
-     پایان جلسه دست مربی باشد، جلسه‌ی شاگرد ناراضی را نیمه‌کاره نگه
-     می‌دارد و امتیازش را می‌بندد. تأیید در ابتدا لازم است و بعدش
-     گذر زمان کار خودش را می‌کند. */
-  /* ⚠️ «شروع شده» کافی نیست، «تمام شده» لازم است: نظر پیش از پایان
-     جلسه معنایی ندارد. سقف چهار ساعت هم گذاشته می‌شود تا محاسبه به
-     `duration_min` وابسته نباشد. */
-  const past = await sb().from('coach_sessions').select('id', { count: 'exact', head: true })
-    .eq('coach_id', profileId).eq('user_id', userId).eq('status', 'confirmed')
-    .lt('starts_at', new Date(Date.now() - 4 * 60 * 60 * 1000).toISOString());
-  if (past.error) console.error('[profile_reviews] sessions:', past.error.message);
-  if ((past.count ?? 0) > 0) return true;
-
-  /* ── همان نشانه در سازوکارِ تازه (آذرِ ۱۴۰۵) ──
-     از وقتی شاگرد زمان تعیین نمی‌کند و درخواست می‌فرستد، جای «جلسه‌ی
-     تأییدشده» را «مربی ثبت کرد که تماس گرفت» گرفته (coach_requests، مهاجرتِ
-     ۱۱۸). همان منطق: تأیید با مربی است، ولی پس‌گرفتنی نیست (تماسِ ثبت‌شده
-     برنمی‌گردد) و بعدش گذرِ زمان — یک روز، تا کلاسی هماهنگ و برگزار شود. */
-  const contacted = await sb().from('coach_requests').select('id', { count: 'exact', head: true })
-    .eq('coach_id', profileId).eq('user_id', userId).not('contacted_at', 'is', null)
-    .lt('contacted_at', new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString());
-  if (contacted.error) console.error('[profile_reviews] requests:', contacted.error.message);
-  if ((contacted.count ?? 0) > 0) return true;
-
-  /* ── نشانه‌ی درجه‌دو: رزرو میز در باشگاهی که مربی *پذیرفته* ──
-     تا وقتی جلسه‌ی مربی تازه است و کسی سابقه‌ای ندارد، این تنها راه
-     موجود است. عضویت باشگاه عمدا حساب نمی‌شود: خودسرویس است و هر
-     حساب تازه می‌تواند عضو شود، پس هزینه‌ی نظر جعلی صفر می‌شد.
-     رزرو دست‌کم پشتش پرداخت دارد. */
-  const clubIds = await clubsOfCoach(profileId, slug);
-  if (!clubIds.length) return false;
-  const booked = await sb().from('bookings').select('id', { count: 'exact', head: true })
-    .eq('userId', userId).in('clubId', clubIds).eq('status', 'confirmed');
-  if (booked.error) { console.error('[profile_reviews] bookings:', booked.error.message); return false }
-  return (booked.count ?? 0) > 0;
-}
 
 async function profileOf(kind: string, slug: string) {
   const { data, error } = await sb().from('profiles')
@@ -167,7 +104,8 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ kind: strin
       breakdown,
     },
     /* اجازه‌ی نظر دادن، تا رابط دکمه‌ی بی‌فایده نشان ندهد */
-    canReview: actor && !mine && actor.id !== p.owner_id ? await canReview(actor.id, p.id, slug) : false,
+    canReview: !!actor && !mine && actor.id !== p.owner_id,
+    signedIn: !!actor,
     isOwner: !!actor && actor.id === p.owner_id,
     myReview: mine ? { id: mine.id, rating: mine.rating, comment: mine.comment } : null,
     reviews: rows.map(r => ({
@@ -200,12 +138,11 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ kind: stri
     return NextResponse.json({ message: 'به پروفایل خودتان نمی‌توانید امتیاز بدهید' }, { status: 403 });
   }
 
-  /* لایه‌ی ۲ */
-  if (!(await canReview(actor.id, p.id, slug))) {
-    return NextResponse.json({
-      message: 'برای ثبت نظر باید دست‌کم یک روز از تماس مربی با شما گذشته باشد، یا در باشگاه او رزرو قطعی داشته باشید',
-      code: 'no_relation',
-    }, { status: 403 });
+  /* لایه‌ی ۲ — فقط نظرِ تازه سقف دارد؛ ویرایشِ نظرِ ثبت‌شده آزاد است */
+  const { data: had } = await sb().from('profile_reviews')
+    .select('id').eq('profile_id', p.id).eq('user_id', actor.id).maybeSingle();
+  if (!had && !(await underDailyReviewLimit(actor.id))) {
+    return NextResponse.json({ message: DAILY_REVIEW_LIMIT_MSG, code: 'daily_limit' }, { status: 429 });
   }
 
   const b = await req.json().catch(() => ({}));

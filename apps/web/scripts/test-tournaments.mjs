@@ -4403,25 +4403,18 @@ console.log('\n― استوری: یک منبع، با انقضا ―');
     }
   }
 
-  /* ── نظرِ باشگاه: رزرو یا عضویت ── */
+  /* ── نظرِ باشگاه: هر کاربرِ واردشده (آذرِ ۱۴۰۵، خواستِ مالک) ── */
   {
     const rv = strip(read('app/api/clubs/[id]/reviews/route.ts'));
-    t('عضوِ باشگاه هم می‌تواند نظر بدهد، نه فقط رزروکننده',
-      rv.includes("from('club_members')") && rv.includes('canReviewClub')
-      && !rv.includes('hasStayed'),
-      'عضوی که از سایت رزرو نکرده بود اجازه‌ی نظر نداشت');
-    /* «در هر زمانی» یعنی هیچ فیلترِ تاریخی روی رزرو نباشد */
-    /* ⚠️ این ادعا اول رجکس بود و بک‌اسلش‌هایش سرِ راه گم شدند
-       (sS شد sS) — خرابکاریِ کنترل‌شده نشان داد که اصلاً گاز
-       نمی‌گیرد. `includes` نه escape می‌خواهد نه سکوت می‌کند. */
-    /* مرزِ روزها فقط روی عضویت است (lib/clubs/review-policy)، نه روی رزرو */
-    const bookingQ = rv.slice(rv.indexOf("from('bookings')"), rv.indexOf("from('club_members')"));
-    t('رزروِ قدیمی هم برای نظر دادن کافی است',
-      bookingQ.length > 0 && !['.gte(', '.lte(', "'startsAt'", '.gt(', '.lt('].some(x => bookingQ.includes(x)),
-      'فیلترِ تاریخ یعنی رزروِ پارسال به حساب نمی‌آید');
-    t('عضویتِ تازه حقِ نظر نمی‌دهد',
-      rv.includes("order('joined_at', { ascending: false }).limit(1)") && rv.includes("<= Date.parse(memberReviewCutoff())") && rv.includes('last.club_id !== clubId'),
-      'وگرنه یک حساب پشتِ سرِ هم عضوِ همه‌ی باشگاه‌ها می‌شود و به همه امتیاز می‌دهد');
+    t('نظرِ باشگاه دیگر رزرو یا عضویت نمی‌خواهد',
+      !rv.includes('canReviewClub') && !rv.includes("from('club_members')") && !rv.includes("from('bookings')"),
+      'مالک خواست هر کسی بتواند به باشگاه امتیاز بدهد');
+    t('نظرِ باشگاه: یک نظر برای هر کاربر، مالک نه، سقفِ روزانه',
+      rv.includes("onConflict: 'club_id,user_id'")
+      && rv.includes('به باشگاه خودتان نمی‌توانید امتیاز بدهید')
+      && rv.includes('canReview: !!actor && !mine && !isOwner')
+      && rv.includes('!had && !(await underDailyReviewLimit(actor.id))'),
+      'بی این سه، یک حساب می‌تواند به رقیب پشتِ سرِ هم یک ستاره بدهد');
   }
 
   /* ── امتیازِ ساختگی و برچسبِ ثابت روی هدرِ باشگاه ── */
@@ -4786,12 +4779,10 @@ console.log('\n― جلسه‌ی مربی ―');
 
   /* ── قاعده‌ی امتیاز، حالا دقیق ── */
   const rev = strip(read('app/api/profiles/[kind]/[slug]/reviews/route.ts'));
-  t('امتیاز با جلسه‌ی گذشته‌ی تأییدشده باز می‌شود',
-    rev.includes("eq('status', 'confirmed')") && rev.includes("lt('starts_at'"),
-    'نزدیک‌ترین نشانه به «واقعاً سرِ کلاس رفته»');
-  t('پایانِ جلسه دستِ مربی نیست',
-    !rev.includes("'completed'"),
-    'وگرنه مربی جلسه‌ی شاگردِ ناراضی را نیمه‌کاره نگه می‌دارد و امتیازش را می‌بندد');
+  /* آذرِ ۱۴۰۵: امتیازِ مربی به خواستِ مالک برای هر کاربرِ واردشده باز شد */
+  t('امتیازِ مربی دیگر به جلسه یا رزرو وابسته نیست',
+    !rev.includes("from('coach_sessions')") && !rev.includes("from('bookings')") && !rev.includes('clubsOfCoach'),
+    'مالک خواست هر کسی بتواند به مربی امتیاز بدهد');
   /* ایرادهایی که بازبینی گرفت — هر کدام یک راهِ دورزدنِ واقعی بود */
   t('جلسه‌ی شروع‌شده دیگر عوض نمی‌شود',
     api.includes('زمان این جلسه گذشته و دیگر قابل تغییر نیست'),
@@ -4842,9 +4833,6 @@ console.log('\n― تأییدِ مربی برای فهرستِ باشگاه ―'
   t('افزودنِ مربی از پنل «دعوت» است نه انتشار',
     strip(read('app/dashboard/club/page.tsx')).includes("status: 'pending'"),
     'باشگاه‌دار نباید بتواند نامِ مربی را یک‌طرفه منتشر کند');
-  t('امتیاز فقط از باشگاهی که مربی پذیرفته',
-    strip(read('app/api/profiles/[kind]/[slug]/reviews/route.ts')).includes('ok(c)'),
-    'وگرنه باشگاه‌دار مشتری‌هایش را در دسترسِ امتیازدادن به هر مربی می‌گذاشت');
   t('ردیفِ قدیمی پذیرفته حساب می‌شود',
     inv.includes("typeof mine.status === 'string' ? mine.status : 'accepted'"),
     'وگرنه مربیانی که امروز روی صفحه‌اند یک‌شبه ناپدید می‌شدند');
@@ -4867,14 +4855,17 @@ console.log('\n― امتیازِ واقعیِ مربی ―');
   const api = strip(read('app/api/profiles/[kind]/[slug]/reviews/route.ts'));
   t('سه لایه‌ی ضدِ تقلب سرِ جایشان‌اند',
     api.includes('به پروفایل خودتان نمی‌توانید امتیاز بدهید')
-    && api.includes('canReview(actor.id, p.id, slug)')
+    && api.includes('!had && !(await underDailyReviewLimit(actor.id))')
     && api.includes("onConflict: 'profile_id,user_id'"),
-    'بدونِ نسبتِ واقعی، هر حسابِ تازه می‌تواند به رقیب یک ستاره بدهد');
-  /* ⚠️ عضویت عمداً کنار گذاشته شد؛ فقط رزروِ پرداخت‌شده. چرایی‌اش
-     در خودِ مسیر نوشته شده و ادعای بعدی هم همان را قفل می‌کند. */
-  t('نسبت با رزروِ قطعی سنجیده می‌شود',
-    api.includes("eq('status', 'confirmed')") && api.includes('clubsOfCoach'),
-    'بدونِ نشانه‌ی پرداخت، هر حسابِ تازه می‌تواند به رقیب یک ستاره بدهد');
+    'مالک نه، سقفِ روزانه‌ی نظرِ تازه، یک نظر برای هر کاربر');
+  const lim = strip(read('lib/reviews/limit.ts'));
+  t('سقفِ روزانه هر دو جدول را با هم می‌شمارد',
+    lim.includes("from('club_reviews')") && lim.includes("from('profile_reviews')") && lim.includes("gt('created_at', since)"),
+    'وگرنه یک حساب سقف را با جابه‌جاشدن بینِ باشگاه و مربی دور می‌زد');
+  const ui = strip(read('components/reviews/Reviews.tsx'));
+  t('مهمان به ورود فرستاده می‌شود و برمی‌گردد',
+    ui.includes('/login?next=') && ui.includes('d.signedIn === false'),
+    'وگرنه بازدیدکننده نمی‌فهمد چرا دکمه‌ی ثبت نظر نیست');
 
   /* یک کامپوننت برای هر دو، نه دو نسخه از یک چیز */
   t('کامپوننتِ نظرها مشترک است',

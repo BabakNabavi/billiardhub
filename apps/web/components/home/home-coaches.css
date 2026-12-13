@@ -103,6 +103,14 @@
 }
 .hco-fill { flex: 1; min-height: 14px; }
 
+/* امتیازِ کاربران — مشترکِ کارتِ مربی و کارتِ باشگاهِ صفحه‌ی اصلی */
+.home-rate {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  font-size: 12.5px; line-height: 1; color: rgb(0 0 0 / .45);
+}
+.home-rate b { font-size: 13px; font-weight: 700; color: #1a1a1a; }
+.hco-rate { margin-top: 6px; }
+
 /* قرصِ آبیِ دورخط‌دار، به سبکِ Connectِ لینکدین. پررنگ‌شدنِ دورخط با inset، نه border */
 .hco-cta {
   align-self: stretch;

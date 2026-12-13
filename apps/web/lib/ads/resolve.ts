@@ -43,6 +43,8 @@ export interface EntitySnapshot {
   amenities?: Record<string, boolean | number | null | undefined>
   /** آمار واقعی موجودیت — نبودنش یعنی «نداریم»، نه صفر */
   stats?: { tables?: number; snooker?: number; pocket?: number; highball?: number }
+  /** امتیازِ واقعیِ کاربران (تریگرِ club_reviews)؛ نبودنش یا count صفر یعنی «هنوز نظری نیست» */
+  rating?: { avg: number; count: number }
 }
 
 const s = (v: unknown, d = '') => (typeof v === 'string' ? v : d)
@@ -104,7 +106,7 @@ async function resolveClubs(rawRefs: string[]): Promise<Map<string, EntitySnapsh
   const refs = rawRefs.filter(x => UUID.test(x))
   if (!refs.length) return out
   const { data } = await sb().from('clubs')
-    .select('id,name,city,images,logo,"isActive","verificationStatus","workingHours","hasCafe","hasParking","hasWifi","hasProfessionalCoach","playstations"')
+    .select('id,name,city,images,logo,"isActive","verificationStatus","workingHours","hasCafe","hasParking","hasWifi","hasProfessionalCoach","playstations","ratingAvg","ratingCount"')
     .in('id', refs)
   for (const r of (data as Record<string, unknown>[] ?? [])) {
     if (r.isActive === false) continue
@@ -120,6 +122,7 @@ async function resolveClubs(rawRefs: string[]): Promise<Map<string, EntitySnapsh
       workingHours: r.workingHours,
       amenities: { hasCafe: r.hasCafe as boolean | null, hasParking: r.hasParking as boolean | null, hasWifi: r.hasWifi as boolean | null, hasProfessionalCoach: r.hasProfessionalCoach as boolean | null, playstations: r.playstations as number | null },
       verified: s(r.verificationStatus) === 'verified',
+      rating: { avg: n(r.ratingAvg), count: n(r.ratingCount) },
     })
   }
   return out

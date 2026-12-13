@@ -66,6 +66,8 @@ export interface EntitySnapshot {
   amenities?: Record<string, boolean | number | null | undefined>
   /** آمار واقعی موجودیت (مثلا تعداد میز باشگاه)؛ نبودنش = نداریم */
   stats?: { tables?: number; snooker?: number; pocket?: number; highball?: number }
+  /** امتیازِ واقعیِ کاربران (تریگرِ club_reviews)؛ نبودنش یا count صفر یعنی «هنوز نظری نیست» */
+  rating?: { avg: number; count: number }
 }
 
 export interface LiveCampaign {

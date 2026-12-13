@@ -100,10 +100,10 @@ check('مربیِ مسدود پیامک نمی‌گیرد و محدودیتِ ا
   assert.ok(social.includes("'/api/coach/requests'"), 'پیشوند در قابلیتِ «تعامل اجتماعی»')
 })
 
-check('نظر دادن: تماسِ ثبت‌شده‌ی مربی پس از یک روز', () => {
+check('نظر دادن: برای هر کاربرِ واردشده باز است (آذرِ ۱۴۰۵)', () => {
   const rev = read('app/api/profiles/[kind]/[slug]/reviews/route.ts')
-  assert.ok(rev.includes("from('coach_requests')") && rev.includes("not('contacted_at', 'is', null)"))
-  assert.ok(rev.includes("lt('contacted_at'"), 'گذرِ زمان، نه لحظه‌ی تماس')
+  assert.ok(!rev.includes("from('coach_requests')"), 'دیگر تماسِ مربی شرط نیست')
+  assert.ok(rev.includes('underDailyReviewLimit'), 'به‌جایش سقفِ روزانه‌ی نظرِ تازه')
 })
 
 check('صفحه‌ی مربی فرمِ زمان‌دار ندارد و به صفحه‌ی درخواست می‌رود', () => {

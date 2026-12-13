@@ -8,12 +8,13 @@
    این پروژه بارها به دو رفتار متفاوت برای یک چیز رسیده. به‌جایش
    فقط *نشانی مسیر* پراپ شد؛ سرور هم برای هر دو یک شکل برمی‌گرداند.
 
-   قاعده‌ی صریح: نظر فقط از کسی که نسبت واقعی دارد (رزرو قطعی یا
-   عضویت). سرور اجبارش می‌کند؛ این‌جا هم علتش نوشته می‌شود تا کاربر
-   دکمه‌ی غیرفعال ببیند و بداند چرا.
+   قاعده (آذرِ ۱۴۰۵): هر کاربرِ واردشده نظر می‌دهد، یک نظر برای هر
+   صفحه، و صاحبِ صفحه نه. مهمان به ورود فرستاده می‌شود و برمی‌گردد.
    ───────────────────────────────────────────────────────────── */
 
 import { useCallback, useEffect, useState } from 'react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { faDec } from '@/lib/jalali'
 import { ask } from '../../lib/ui/dialogs'
 import { Star, Loader2, Trash2, Pencil } from 'lucide-react'
@@ -32,19 +33,18 @@ interface Payload {
   reviews: Review[]
   summary: { avg: number; count: number; breakdown: Record<string, number> }
   canReview: boolean
+  signedIn?: boolean
+  isOwner?: boolean
   myReview: { id: string; rating: number; comment: string | null } | null
 }
 
-/* ⚠️ هر دو پراپ اجباری‌اند. با پیش‌فرض باشگاهی، هر مصرف‌کننده‌ی تازه‌ای
-   که فراموششان کند به بازدیدکننده‌ی مربی می‌گفت «رزرو قطعی در این
-   باشگاه لازم است». */
-export default function Reviews({ endpoint, subject, cannotReviewNote }: {
+export default function Reviews({ endpoint, subject }: {
   /* مسیر REST — همان شکل پاسخ برای هر دو سمت */
   endpoint: string
   /* در متن جعبه‌ی نظر می‌نشیند: «تجربه‌تان از این مربی» */
   subject: string
-  cannotReviewNote: string
 }) {
+  const pathname = usePathname()
   const [d, setD] = useState<Payload | null>(null)
   /* ⚠️ نسخه‌ی اول روی هر خطا فقط `null` می‌ماند و کاربر یک کارت خالی
      همیشگی می‌دید — نه پیامی، نه تلاش دوباره. */
@@ -179,11 +179,15 @@ export default function Reviews({ endpoint, subject, cannotReviewNote }: {
             </div>
           </div>
         )
-      ) : (
+      ) : d.signedIn === false ? (
+        <Link href={`/login?next=${encodeURIComponent(pathname ?? '/')}`} style={{ ...btn, textDecoration: 'none' }}>
+          <Star size={13} /> برای ثبت نظر و امتیاز وارد شوید
+        </Link>
+      ) : d.isOwner ? (
         <p style={{ fontSize: 12.5, color: MUT, lineHeight: 2, margin: '0 0 14px' }}>
-          {cannotReviewNote ?? 'برای ثبت نظر باید حداقل یک رزرو قطعی در این باشگاه داشته باشید'}
+          به صفحه‌ی خودتان نمی‌توانید امتیاز بدهید
         </p>
-      )}
+      ) : null}
 
       {/* فهرست نظرها */}
       {d.reviews.length === 0 ? (

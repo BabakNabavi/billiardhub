@@ -87,7 +87,7 @@ async function loadHomeFeaturedUncached(): Promise<HomeFeatured> {
          NULL. یعنی حلقه‌ی استوری روی کارت باشگاه صفحه‌ی اصلی هرگز
          روشن نمی‌شد. مثل `app/api/clubs/route.ts` از تاریخ انقضا
          مشتق می‌شود تا با گذشتن ۲۴ ساعت خودش خاموش شود. */
-      .select('id,name,city,images,storyExpiresAt,"workingHours","verificationStatus",snookerTables,pocketTables,highballTables,vipSnookerTables,vipPocketTables,"hasCafe","hasParking","hasWifi","hasProfessionalCoach","playstations"')
+      .select('id,name,city,images,storyExpiresAt,"workingHours","verificationStatus",snookerTables,pocketTables,highballTables,vipSnookerTables,vipPocketTables,"hasCafe","hasParking","hasWifi","hasProfessionalCoach","playstations","ratingAvg","ratingCount"')
       .eq('isActive', true).order('createdAt', { ascending: false }).limit(FEATURED_CLUBS_MAX),
     sb.from('products')
       .select('id,title,brand,model,category,images,price,negotiable,discountPrice,discountPercent,city,condition')
@@ -108,6 +108,7 @@ async function loadHomeFeaturedUncached(): Promise<HomeFeatured> {
     vipSnookerTables?: number | null; vipPocketTables?: number | null
   hasCafe?: boolean | null; hasParking?: boolean | null; hasWifi?: boolean | null
   hasProfessionalCoach?: boolean | null; playstations?: number | null
+    ratingAvg?: number | string | null; ratingCount?: number | null
   }
   type P = {
     id: string; title: string; brand?: string | null; model?: string | null
@@ -118,8 +119,7 @@ async function loadHomeFeaturedUncached(): Promise<HomeFeatured> {
   }
   const n = (v: number | null | undefined) => v ?? 0
 
-  /* امتیاز و تعداد نظر صفر می‌ماند تا سیستم نظر واقعا وجود داشته باشد؛
-     کارت خودش صفر را نمایش نمی‌دهد. */
+  /* امتیاز از تریگرِ club_reviews؛ بی نظر صفر است و کارت صفر را نمایش نمی‌دهد. */
   const clubs: RealClub[] = rows<C>(clubsRes).map((c, i) => ({
     id: c.id,
     name: c.name,
@@ -127,7 +127,7 @@ async function loadHomeFeaturedUncached(): Promise<HomeFeatured> {
     dist: '',
     tables: tableSummary(c).total,
     breakdown: tableSummary(c),
-    rating: 0, reviews: 0, type: 'اسنوکر',
+    rating: Number(c.ratingAvg) || 0, reviews: c.ratingCount ?? 0, type: 'اسنوکر',
     img: c.images?.[0] || CLUB_IMG[i % CLUB_IMG.length]!,
     img2: c.images?.[1] || CLUB_IMG[(i + 1) % CLUB_IMG.length]!,
     price: 0, badge: null, tags: [],

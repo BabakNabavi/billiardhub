@@ -641,8 +641,7 @@ export function CoachProfileClient({ initial, clubs = [], stories = [] }: { init
               <span className="en">REVIEWS</span>
               <span className="rule" aria-hidden />
             </div>
-            <Reviews endpoint={`/api/profiles/coach/${encodeURIComponent(id)}/reviews`} subject="این مربی"
-              cannotReviewNote="برای ثبت نظر باید دست‌کم یک روز از تماس مربی با شما گذشته باشد، یا در باشگاهی که این مربی در آن ثبت شده رزرو قطعی داشته باشید" />
+            <Reviews endpoint={`/api/profiles/coach/${encodeURIComponent(id)}/reviews`} subject="این مربی" />
           </section>
 
           {/* گزارشِ تخلف (آذرِ ۱۴۰۵) — کلاس‌ها گاهی شاگردِ نوجوان دارند */}

@@ -24,6 +24,9 @@ export interface HomeCoach {
   /** برچسبِ فارسیِ رشته‌ها، به ترتیبِ خودِ پروفایل */
   disciplines: string[]
   verified: boolean
+  /** امتیازِ کاربران (تریگرِ profile_reviews)؛ count صفر یعنی «هنوز نظری نیست» */
+  ratingAvg: number
+  ratingCount: number
 }
 
 export const HOME_COACHES_COUNT = 4
@@ -67,6 +70,8 @@ export async function loadHomeCoaches(): Promise<HomeCoach[]> {
           city: str(d.city),
           disciplines: disc.map(disciplineLabel),
           verified: r.verified === true,
+          ratingAvg: Number(r.ratingAvg) || 0,
+          ratingCount: Number(r.ratingCount) || 0,
         }
       })
   } catch (e) {

@@ -9,7 +9,8 @@
    ───────────────────────────────────────────────────────────── */
 
 import Link from 'next/link'
-import { ArrowLeft, MapPin } from 'lucide-react'
+import { ArrowLeft, MapPin, Star } from 'lucide-react'
+import { faDec, toFaDigits } from '../../lib/jalali'
 import VerifiedBadge from '../VerifiedBadge'
 import type { HomeCoach } from '../../lib/home-coaches'
 import './home-coaches.css'
@@ -35,6 +36,13 @@ function CoachCard({ c }: { c: HomeCoach }) {
         {c.name}
         {c.verified && <VerifiedBadge title="مربی تأیید شده" />}
       </span>
+      {c.ratingCount > 0 && c.ratingAvg > 0 && (
+        <span className="home-rate hco-rate" aria-label={`امتیاز ${faDec(c.ratingAvg, 1)} از ۵، از ${toFaDigits(c.ratingCount)} نظر`}>
+          <Star size={12} style={{ color: '#F5A623', fill: '#F5A623' }} aria-hidden />
+          <b aria-hidden>{faDec(c.ratingAvg, 1)}</b>
+          <span aria-hidden>({toFaDigits(c.ratingCount)} نظر)</span>
+        </span>
+      )}
       {c.disciplines.length > 0 && <span className="hco-sub">{c.disciplines.join(' · ')}</span>}
       {c.city && (
         <span className="hco-city"><MapPin size={12} aria-hidden />{c.city}</span>

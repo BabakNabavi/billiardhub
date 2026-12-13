@@ -5,54 +5,23 @@ import { sb, audit, clientIp } from '@/lib/finance/db';
 import { can } from '@/lib/admin/permissions';
 import { publicDisplayName } from '@/lib/public-name';
 import { isValidSlug } from '@/lib/slug';
-import { memberReviewCutoff, CLUB_REVIEW_RULE } from '@/lib/clubs/review-policy';
+import { underDailyReviewLimit, DAILY_REVIEW_LIMIT_MSG } from '@/lib/reviews/limit';
 
 /* امتیاز و نظر باشگاه.
 
    ── ضد تقلب، سه لایه ──
    ۱) هر کاربر فقط یک نظر برای هر باشگاه (UNIQUE در دیتابیس)
-   ۲) فقط کسی که واقعا در آن باشگاه رزرو قطعی داشته
+   ۲) سقفِ روزانه‌ی نظرِ تازه برای هر حساب (`lib/reviews/limit.ts`)
    ۳) مالک باشگاه به باشگاه خودش امتیاز نمی‌دهد
 
-   لایه‌ی دوم مهم‌ترین است: بدون آن هر حساب تازه‌ساخته می‌تواند به
-   رقیب یک‌ستاره بدهد. با آن، هر نظر جعلی به یک رزرو پرداخت‌شده نیاز
-   دارد — که هزینه‌ی تقلب را از صفر به مبلغ واقعی رزرو می‌برد.
+   ⚠️ تا آذرِ ۱۴۰۵ لایه‌ی دوم «رزروِ قطعی یا ۱۴ روز عضویت» بود. به
+   خواستِ مالکِ سایت باز شد: هر کاربرِ واردشده نظر می‌دهد. نظرِ
+   نامناسب را ادمین با DELETE ?reviewId برمی‌دارد.
 
    میانگین در `clubs.ratingAvg` با تریگر نگه داشته می‌شود، پس این مسیر
    خودش چیزی محاسبه نمی‌کند. */
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-/** آیا این کاربر واقعا در این باشگاه رزرو قطعی داشته؟ */
-/* ── چه کسی حق نظر دادن دارد ──
-   سیاست: یا از طریق سایت میزی در همان باشگاه رزرو کرده باشد — در
-   *هر زمانی*، پس هیچ فیلتر تاریخی این‌جا نیست — یا عضو همان باشگاه
-   باشد.
-
-   ⚠️ نیمه‌ی دومش تا امروز نبود: فقط رزرو سنجیده می‌شد، پس عضوی که
-   هیچ‌وقت از سایت رزرو نکرده بود نمی‌توانست نظر بدهد. */
-/* ⚠️ «رزرو قطعی» یعنی confirmed **یا** completed: پس از پایانِ سانس،
-   `bh_complete_booking` (مهاجرت ۰۴۱) وضعیت را completed می‌کند. پیش‌تر
-   فقط confirmed شمرده می‌شد، پس درست همان کسی که بازی کرده بود — یعنی
-   مناسب‌ترین نظردهنده — از روزِ بعد دیگر اجازه‌ی نظر نداشت. */
-/* ⚠️ عضویت فقط پس از MEMBER_REVIEW_DAYS روز: عضویت را هر کسی بی‌واسطه
-   می‌گیرد، پس بی این مرز یک حساب پشتِ سرِ هم به همه‌ی باشگاه‌ها امتیاز
-   می‌داد. توضیحِ کامل در `lib/clubs/review-policy.ts`. */
-async function canReviewClub(userId: string, clubId: string): Promise<boolean> {
-  const [booked, member] = await Promise.all([
-    sb().from('bookings').select('id', { count: 'exact', head: true })
-      .eq('userId', userId).eq('clubId', clubId).in('status', ['confirmed', 'completed']),
-    /* فقط تازه‌ترین عضویت: اگر ردیفِ عضویتِ قبلی جایی پاک نشده باشد،
-       باشگاهِ قبلی با آن حقِ نظر نمی‌گیرد */
-    sb().from('club_members').select('club_id,joined_at')
-      .eq('user_id', userId).order('joined_at', { ascending: false }).limit(1),
-  ]);
-  if ((booked.count ?? 0) > 0) return true;
-  if (member.error) console.error('[club_reviews] membership:', member.error.message);
-  const last = ((member.data ?? []) as { club_id: string; joined_at: string | null }[])[0];
-  if (!last || last.club_id !== clubId || !last.joined_at) return false;
-  return new Date(last.joined_at).getTime() <= Date.parse(memberReviewCutoff());
-}
 
 /* GET — نظرهای عمومی یک باشگاه */
 /* نامک یا شناسه ⟶ شناسه. `null` یعنی چنین باشگاهی نیست.
@@ -101,6 +70,11 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ id: string 
 
   const actor = await actorOf(req);
   const mine = actor ? rows.find(r => r.user_id === actor.id) ?? null : null;
+  let isOwner = false;
+  if (actor) {
+    const { data: own } = await sb().from('clubs').select('"ownerId"').eq('id', clubId).maybeSingle();
+    isOwner = (own as { ownerId?: string } | null)?.ownerId === actor.id;
+  }
 
   return NextResponse.json({
     reviews: rows.map(r => ({
@@ -118,9 +92,9 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ id: string 
       breakdown,
     },
     /* آیا کاربر فعلی می‌تواند نظر بدهد — تا UI دکمه‌ی بی‌فایده نشان ندهد */
-    /* ⚠️ با `clubId`، نه `id`ِ نشانی: صفحه با نامک باز می‌شود و نامک در
-       ستونِ uuidِ `clubId` هیچ رزروی پیدا نمی‌کرد ⇒ دکمه‌ی نظر پنهان می‌ماند. */
-    canReview: actor ? (mine ? false : await canReviewClub(actor.id, clubId)) : false,
+    canReview: !!actor && !mine && !isOwner,
+    signedIn: !!actor,
+    isOwner,
     myReview: mine ? { id: mine.id, rating: mine.rating, comment: mine.comment } : null,
   }, { headers: { 'Cache-Control': 'no-store' } });
 }
@@ -143,15 +117,11 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ id: string
     return NextResponse.json({ message: 'به باشگاه خودتان نمی‌توانید امتیاز بدهید' }, { status: 403 });
   }
 
-  /* لایه‌ی ۲ — ویرایشِ نظرِ ثبت‌شده آزاد است، حتی اگر عضویت تمام شده باشد */
+  /* لایه‌ی ۲ — فقط نظرِ تازه سقف دارد؛ ویرایشِ نظرِ ثبت‌شده آزاد است */
   const { data: had } = await sb().from('club_reviews')
     .select('id').eq('club_id', clubId).eq('user_id', actor.id).maybeSingle();
-  if (!had && !(await canReviewClub(actor.id, clubId))) {
-
-    return NextResponse.json({
-      message: CLUB_REVIEW_RULE,
-      code: 'no_booking',
-    }, { status: 403 });
+  if (!had && !(await underDailyReviewLimit(actor.id))) {
+    return NextResponse.json({ message: DAILY_REVIEW_LIMIT_MSG, code: 'daily_limit' }, { status: 429 });
   }
 
   const b = await req.json().catch(() => ({}));

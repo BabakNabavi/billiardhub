@@ -49,6 +49,7 @@ import { PIN_GREEN } from '../lib/profile-cards';
 import '../components/market/product-media.css';
 import { thumbUrl } from '../lib/media/thumb';
 import VerifiedBadge from '../components/VerifiedBadge';
+import { faDec, toFaDigits } from '../lib/jalali';
 
 /* ── عرض واقعی کادرها ──
    عددها از اندازه‌ی نمایش همین کارت‌ها می‌آیند و دو برابر شده‌اند
@@ -271,6 +272,7 @@ interface ApiClub {
   snookerTables?: number; pocketTables?: number; highballTables?: number
   vipSnookerTables?: number; vipPocketTables?: number
   hasCafe?: boolean; hasParking?: boolean; hasWifi?: boolean; hasProfessionalCoach?: boolean; playstations?: number
+  ratingAvg?: number | string | null; ratingCount?: number | null
 }
 interface ApiProduct {
   id: string; title: string; brand?: string | null; model?: string | null
@@ -403,8 +405,8 @@ function ClubCard({ club, h = '360px', featured = false }: { club: RealClub; h?:
               {club.rating > 0 && (
                 <span style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
                   <Star size={10} style={{ color: '#F5A623', fill: '#F5A623' }} />
-                  <span style={{ color: '#1a1a1a', fontSize: '13px', fontWeight: 500 }}>{club.rating}</span>
-                  <span style={{ color: 'rgba(0,0,0,0.26)', fontSize: '11px' }}>({club.reviews})</span>
+                  <span style={{ color: '#1a1a1a', fontSize: '13px', fontWeight: 500 }}>{faDec(club.rating, 1)}</span>
+                  <span style={{ color: 'rgba(0,0,0,0.26)', fontSize: '11px' }}>({toFaDigits(club.reviews)} نظر)</span>
                 </span>
               )}
             </div>
@@ -460,7 +462,15 @@ function ClubCard({ club, h = '360px', featured = false }: { club: RealClub; h?:
               {club.name.replace(/^باشگاه\s+/, '')}
               {club.verified && <VerifiedBadge title="باشگاه تأیید شده" />}
             </div>
-            {/* تعداد میزها به‌جای امتیاز — فقط وقتی باشگاه اعلامش کرده */}
+            {/* امتیازِ کاربران — فقط وقتی دست‌کم یک نظر هست */}
+            {club.rating > 0 && club.reviews > 0 && (
+              <div className="home-rate" aria-label={`امتیاز ${faDec(club.rating, 1)} از ۵، از ${toFaDigits(club.reviews)} نظر`}>
+                <Star size={12} style={{ color: '#F5A623', fill: '#F5A623' }} aria-hidden />
+                <b aria-hidden>{faDec(club.rating, 1)}</b>
+                <span aria-hidden>({toFaDigits(club.reviews)} نظر)</span>
+              </div>
+            )}
+            {/* تعداد میزها — فقط وقتی باشگاه اعلامش کرده */}
             {snookerTables + pocketTables + hiballTables > 0 && (
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', flexWrap: 'wrap' }}>
               {[
@@ -824,7 +834,7 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
         id: c.id, name: c.name, city: c.city ?? '', dist: '',
         tables: tableSummary(c).total,
         breakdown: tableSummary(c),
-        rating: 0, reviews: 0, type: 'اسنوکر',
+        rating: Number(c.ratingAvg) || 0, reviews: c.ratingCount ?? 0, type: 'اسنوکر',
         img: thumbUrl(c.images?.[0], CLUB_W) || CLUB_IMG_FALLBACK[i % CLUB_IMG_FALLBACK.length]!,
         img2: thumbUrl(c.images?.[1], CLUB_W) || CLUB_IMG_FALLBACK[(i + 1) % CLUB_IMG_FALLBACK.length]!,
         price: 0, badge: null as string | null, tags: [] as string[],
@@ -919,7 +929,7 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
       ...(e.stats?.tables
         ? { breakdown: { snooker: e.stats.snooker ?? 0, pocket: e.stats.pocket ?? 0, highball: e.stats.highball ?? 0 } }
         : {}),
-      rating: 0, reviews: 0, type: 'اسنوکر', img: thumbUrl(e.image, CLUB_W), img2: thumbUrl(e.image, CLUB_W),
+      rating: e.rating?.avg ?? 0, reviews: e.rating?.count ?? 0, type: 'اسنوکر', img: thumbUrl(e.image, CLUB_W), img2: thumbUrl(e.image, CLUB_W),
       price: 0, badge: e.badge ?? null as string | null, tags: [] as string[], hasStory: false,
       workingHours: e.workingHours,
       amenities: e.amenities,

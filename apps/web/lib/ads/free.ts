@@ -74,7 +74,7 @@ async function freeClubs(limit: number): Promise<EntitySnapshot[]> {
   const { data, error } = await sb().from('clubs')
     .select('id,name,city,images,logo,"isActive","verificationStatus","createdAt","workingHours",' +
       '"snookerTables","pocketTables","highballTables","vipSnookerTables","vipPocketTables",' +
-      '"hasCafe","hasParking","hasWifi","hasProfessionalCoach","playstations"')
+      '"hasCafe","hasParking","hasWifi","hasProfessionalCoach","playstations","ratingAvg","ratingCount"')
     .eq('isActive', true)
     .order('createdAt', { ascending: false })
     .order('id', { ascending: true })          // ترتیب پایدار در تساوی زمان
@@ -103,6 +103,7 @@ async function freeClubs(limit: number): Promise<EntitySnapshot[]> {
       workingHours: r.workingHours,
       amenities: { hasCafe: r.hasCafe as boolean | null, hasParking: r.hasParking as boolean | null, hasWifi: r.hasWifi as boolean | null, hasProfessionalCoach: r.hasProfessionalCoach as boolean | null, playstations: r.playstations as number | null },
       verified: s(r.verificationStatus) === 'verified',
+      rating: { avg: Number(r.ratingAvg) || 0, count: Number(r.ratingCount) || 0 },
       ...(tables > 0 ? { stats: { tables, snooker, pocket, highball } } : {}),
     }
   })
