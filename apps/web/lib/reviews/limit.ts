@@ -13,7 +13,7 @@
 
 import { sb } from '@/lib/finance/db'
 
-export const DAILY_NEW_REVIEWS = 10
+export const DAILY_NEW_REVIEWS = 5
 
 export const DAILY_REVIEW_LIMIT_MSG =
   'امروز به سقفِ ثبتِ نظر رسیده‌اید؛ لطفاً فردا دوباره تلاش کنید'
