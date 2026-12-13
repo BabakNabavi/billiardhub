@@ -407,7 +407,8 @@ function ClubCard({ club, h = '360px', featured = false }: { club: RealClub; h?:
             /* ۸ ⟵ ۱۲: باز هم فاصله‌ی بیشتر بینِ المان‌ها (آذرِ ۱۴۰۵، خواستِ مالک) */
             overflow: 'hidden', gap: '12px', textAlign: 'center',
           }}>
-            <div style={{ fontSize: featured ? '17px' : '14px', fontWeight: 600, color: '#1a1a1a', letterSpacing: '-0.02em', lineHeight: 1.2 }}>
+            {/* marginBottom: میزها و امکانات از نام فاصله بگیرند (آذرِ ۱۴۰۵، خواستِ مالک) */}
+            <div style={{ fontSize: featured ? '17px' : '14px', fontWeight: 600, color: '#1a1a1a', letterSpacing: '-0.02em', lineHeight: 1.2, marginBottom: '8px' }}>
               {club.name}{club.verified && <VerifiedBadge title="باشگاه تأیید شده" />}
             </div>
             {/* ردیفِ امتیاز؛ بی امتیاز پنهان تا فاصله‌ی خالی نسازد (شهر به روی عکس رفت) */}
@@ -467,8 +468,9 @@ function ClubCard({ club, h = '360px', featured = false }: { club: RealClub; h?:
             overflow: 'hidden', gap: '10px', /* ۷ ⟵ ۱۰ (آذرِ ۱۴۰۵، خواستِ مالک) */
           }}>
             {/* ۱۳ → ۱۴٫۳ → ۱۵ → ۱۶٫۵ (۱۰٪ دیگر) */}
+            {/* marginBottom: میزها و امکانات از نام فاصله بگیرند (آذرِ ۱۴۰۵، خواستِ مالک) */}
             <div style={{ fontSize: '16.5px', fontWeight: 600, color: '#1a1a1a',
-              letterSpacing: '-0.02em', textAlign: 'center', lineHeight: 1.2 }}>
+              letterSpacing: '-0.02em', textAlign: 'center', lineHeight: 1.2, marginBottom: '8px' }}>
               {club.name.replace(/^باشگاه\s+/, '')}
               {club.verified && <VerifiedBadge title="باشگاه تأیید شده" />}
             </div>
