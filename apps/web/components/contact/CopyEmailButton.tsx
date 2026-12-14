@@ -30,7 +30,7 @@ export function CopyEmailButton({ email }: { email: string }) {
 
   return (
     <button type="button" onClick={copy}
-      className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-body font-bold text-gold-text transition-colors duration-base hover:bg-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep">
+      className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-body font-semibold text-gold-text transition-colors duration-base hover:bg-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep">
       {state === 'ok' ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />}
       <span aria-live="polite">{state === 'ok' ? 'کپی شد' : state === 'fail' ? 'کپی نشد، ایمیل را دستی بردارید' : 'کپی ایمیل'}</span>
     </button>

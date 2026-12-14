@@ -74,11 +74,11 @@ export function TournamentPublicClient({ initial, initialAlbum = null }: {
 
   if (!t) return (
     <div dir="rtl" style={{ minHeight: '60vh', background: '#F7F7F5', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14, fontFamily: 'Vazirmatn, sans-serif', padding: 20, textAlign: 'center' }}>
-      <h1 style={{ fontSize: 19, fontWeight: 900, color: '#1C1B17', margin: 0 }}>این مسابقه پیدا نشد</h1>
+      <h1 style={{ fontSize: 19, fontWeight: 700, color: '#1C1B17', margin: 0 }}>این مسابقه پیدا نشد</h1>
       <p style={{ fontSize: 13.5, color: '#6F6A5C', margin: 0, lineHeight: 2 }}>
         ممکن است برگزار شده باشد یا برگزارکننده آن را برداشته باشد
       </p>
-      <Link href="/tournaments" style={{ padding: '11px 22px', borderRadius: 12, textDecoration: 'none', fontSize: 13.5, fontWeight: 800, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: '#0A66C2' }}>
+      <Link href="/tournaments" style={{ padding: '11px 22px', borderRadius: 12, textDecoration: 'none', fontSize: 13.5, fontWeight: 600, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: '#0A66C2' }}>
         همه‌ی مسابقات
       </Link>
     </div>
@@ -123,7 +123,7 @@ export function TournamentPublicClient({ initial, initialAlbum = null }: {
           </button>
           <span style={{ color: 'rgba(0,0,0,0.15)' }}>›</span>
           {/* SEO: the page's single H1 (was a span); same look, margin reset explicitly */}
-          <h1 style={{ fontSize: 15, fontWeight: 700, color: '#111', margin: 0,
+          <h1 style={{ fontSize: 15, fontWeight: 600, color: '#111', margin: 0,
             overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
             {t.name}
           </h1>
@@ -140,7 +140,7 @@ export function TournamentPublicClient({ initial, initialAlbum = null }: {
             {/* Description */}
             <div style={{ background: '#fff', borderRadius: 20, padding: '22px 24px',
               border: '1px solid rgba(0,0,0,0.06)' }}>
-              <h2 style={{ fontSize: 16, fontWeight: 800, color: '#111', margin: '0 0 12px' }}>
+              <h2 style={{ fontSize: 16, fontWeight: 600, color: '#111', margin: '0 0 12px' }}>
                 درباره مسابقه
               </h2>
               <p style={{ fontSize: 15, color: '#555', margin: 0, lineHeight: 1.85 }}>
@@ -151,7 +151,7 @@ export function TournamentPublicClient({ initial, initialAlbum = null }: {
             {/* Prize */}
             <div style={{ background: '#fff', borderRadius: 20, padding: '22px 24px',
               border: '1px solid rgba(0,0,0,0.06)' }}>
-              <h2 style={{ fontSize: 16, fontWeight: 800, color: '#111', margin: '0 0 14px' }}>
+              <h2 style={{ fontSize: 16, fontWeight: 600, color: '#111', margin: '0 0 14px' }}>
                 🏆 جوایز
               </h2>
               <p style={{ fontSize: 15, color: '#555', margin: 0, lineHeight: 2.2,
@@ -167,14 +167,14 @@ export function TournamentPublicClient({ initial, initialAlbum = null }: {
             {rules.length > 0 && (
               <div style={{ background: '#fff', borderRadius: 20, padding: '22px 24px',
                 border: '1px solid rgba(0,0,0,0.06)' }}>
-                <h2 style={{ fontSize: 16, fontWeight: 800, color: '#111', margin: '0 0 14px' }}>
+                <h2 style={{ fontSize: 16, fontWeight: 600, color: '#111', margin: '0 0 14px' }}>
                   قوانین مسابقه
                 </h2>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                   {rules.map((rule, i) => (
                     <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 10,
                       fontSize: 15, color: '#555', lineHeight: 1.6 }}>
-                      <span style={{ color: '#0A66C2', fontWeight: 800, flexShrink: 0 }}>•</span>
+                      <span style={{ color: '#0A66C2', fontWeight: 600, flexShrink: 0 }}>•</span>
                       <span>{rule}</span>
                     </div>
                   ))}
@@ -193,7 +193,7 @@ export function TournamentPublicClient({ initial, initialAlbum = null }: {
             }}>
               {/* Fee */}
               <div style={{ textAlign: 'center', marginBottom: 20 }}>
-                <div style={{ fontSize: 28, fontWeight: 900, color: '#0A66C2' }}>
+                <div style={{ fontSize: 28, fontWeight: 700, color: '#0A66C2' }}>
                   {formatFee(t.entryFee)}
                 </div>
                 <div style={{ fontSize: 14, color: '#aaa', marginTop: 4 }}>مبلغ ورودی</div>
@@ -204,7 +204,7 @@ export function TournamentPublicClient({ initial, initialAlbum = null }: {
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14,
                   marginBottom: 8 }}>
                   <span style={{ color: '#777' }}>تعداد ثبت‌نام‌شده</span>
-                  <span style={{ fontWeight: 800, color: full ? '#ef4444' : '#111' }}>
+                  <span style={{ fontWeight: 600, color: full ? '#ef4444' : '#111' }}>
                     {toFa(t.registeredCount)} از {toFa(t.maxPlayers)} نفر
                   </span>
                 </div>
@@ -217,7 +217,7 @@ export function TournamentPublicClient({ initial, initialAlbum = null }: {
                 </div>
                 {full && (
                   <p style={{ fontSize: 13, color: '#ef4444', margin: '6px 0 0',
-                    textAlign: 'center', fontWeight: 700 }}>
+                    textAlign: 'center', fontWeight: 600 }}>
                     ظرفیت تکمیل شد
                   </p>
                 )}
@@ -236,7 +236,7 @@ export function TournamentPublicClient({ initial, initialAlbum = null }: {
                     fontSize: 14, paddingBottom: 10, borderBottom: '1px solid rgba(0,0,0,0.05)',
                   }}>
                     <span style={{ color: '#aaa' }}>{row.label}</span>
-                    <span style={{ fontWeight: 700, color: '#111' }}>{row.value}</span>
+                    <span style={{ fontWeight: 600, color: '#111' }}>{row.value}</span>
                   </div>
                 ))}
                 <div style={{
@@ -265,7 +265,7 @@ export function TournamentPublicClient({ initial, initialAlbum = null }: {
                   <button style={{
                     width: '100%', padding: '14px', borderRadius: 14, border: 'none',
                     background: 'rgba(10,102,194,0.10)', color: '#0A66C2',
-                    fontSize: 16, fontWeight: 800, cursor: 'pointer', fontFamily: 'inherit',
+                    fontSize: 16, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit',
                   }}>
                     مشاهده نتایج 🏆
                   </button>
@@ -275,7 +275,7 @@ export function TournamentPublicClient({ initial, initialAlbum = null }: {
                   <button style={{
                     width: '100%', padding: '14px', borderRadius: 14, border: 'none',
                     background: 'linear-gradient(135deg,#ef4444,#dc2626)',
-                    color: '#fff', fontSize: 16, fontWeight: 800,
+                    color: '#fff', fontSize: 16, fontWeight: 600,
                     cursor: 'pointer', fontFamily: 'inherit',
                     boxShadow: '0 4px 16px rgba(239,68,68,0.28)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
@@ -293,7 +293,7 @@ export function TournamentPublicClient({ initial, initialAlbum = null }: {
                     background: canRegister ? 'rgba(10,102,194,0.10)' : 'rgba(0,0,0,0.05)',
                     border: `1px solid ${canRegister ? 'rgba(10,102,194,0.40)' : 'rgba(0,0,0,0.10)'}`,
                     color: canRegister ? '#0A66C2' : '#bbb',
-                    fontSize: 16, fontWeight: 800,
+                    fontSize: 16, fontWeight: 600,
                     cursor: canRegister ? 'pointer' : 'not-allowed',
                     fontFamily: 'inherit',
                   }}>
@@ -349,10 +349,10 @@ export function TournamentPublicClient({ initial, initialAlbum = null }: {
             }} />
 
             <div style={{ position: 'relative', textAlign: 'center', marginBottom: 22 }}>
-              <div style={{ fontSize: 9, fontWeight: 800, letterSpacing: '0.26em', color: '#0A66C2' }}>
+              <div style={{ fontSize: 9, fontWeight: 600, letterSpacing: '0.26em', color: '#0A66C2' }}>
                 FINAL STANDINGS
               </div>
-              <h2 style={{ margin: '8px 0 0', fontSize: 19, fontWeight: 900, color: '#fff' }}>
+              <h2 style={{ margin: '8px 0 0', fontSize: 19, fontWeight: 700, color: '#fff' }}>
                 نفرات برتر
               </h2>
             </div>
@@ -370,8 +370,8 @@ export function TournamentPublicClient({ initial, initialAlbum = null }: {
               }}>
                 <span style={{ fontSize: 26, lineHeight: 1 }}>🏆</span>
                 <div style={{ textAlign: 'center' }}>
-                  <div style={{ fontSize: 10.5, fontWeight: 800, letterSpacing: '0.14em', color: '#0A66C2' }}>قهرمان</div>
-                  <div style={{ fontSize: 'clamp(19px,3vw,25px)', fontWeight: 900, color: '#fff', marginTop: 4 }}>
+                  <div style={{ fontSize: 10.5, fontWeight: 600, letterSpacing: '0.14em', color: '#0A66C2' }}>قهرمان</div>
+                  <div style={{ fontSize: 'clamp(19px,3vw,25px)', fontWeight: 700, color: '#fff', marginTop: 4 }}>
                     {podium.champion.name}
                   </div>
                 </div>
@@ -382,10 +382,10 @@ export function TournamentPublicClient({ initial, initialAlbum = null }: {
                   background: 'rgba(255,255,255,0.045)', border: '1px solid rgba(255,255,255,0.10)',
                   borderRadius: 14, padding: '14px 16px', textAlign: 'center',
                 }}>
-                  <div style={{ fontSize: 10.5, fontWeight: 800, letterSpacing: '0.12em', color: '#C9C3B4' }}>
+                  <div style={{ fontSize: 10.5, fontWeight: 600, letterSpacing: '0.12em', color: '#C9C3B4' }}>
                     🥈 نایب‌قهرمان
                   </div>
-                  <div style={{ fontSize: 15.5, fontWeight: 800, color: '#fff', marginTop: 6 }}>
+                  <div style={{ fontSize: 15.5, fontWeight: 600, color: '#fff', marginTop: 6 }}>
                     {podium.runnerUp.name}
                   </div>
                 </div>
@@ -396,10 +396,10 @@ export function TournamentPublicClient({ initial, initialAlbum = null }: {
                   background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)',
                   borderRadius: 14, padding: '14px 16px', textAlign: 'center',
                 }}>
-                  <div style={{ fontSize: 10.5, fontWeight: 800, letterSpacing: '0.12em', color: '#B99A6E' }}>
+                  <div style={{ fontSize: 10.5, fontWeight: 600, letterSpacing: '0.12em', color: '#B99A6E' }}>
                     🥉 سوم مشترک
                   </div>
-                  <div style={{ fontSize: 15.5, fontWeight: 800, color: '#fff', marginTop: 6 }}>{name}</div>
+                  <div style={{ fontSize: 15.5, fontWeight: 600, color: '#fff', marginTop: 6 }}>{name}</div>
                 </div>
               ))}
             </div>
@@ -407,7 +407,7 @@ export function TournamentPublicClient({ initial, initialAlbum = null }: {
             <div style={{ position: 'relative', textAlign: 'center', marginTop: 18 }}>
               <Link href={`/tournaments/${t.id}/bracket`} style={{
                 display: 'inline-flex', alignItems: 'center', gap: 7,
-                fontSize: 12.5, fontWeight: 800, textDecoration: 'none',
+                fontSize: 12.5, fontWeight: 600, textDecoration: 'none',
                 color: '#378FE9', background: 'rgba(10,102,194,0.12)',
                 border: '1px solid rgba(10,102,194,0.34)', borderRadius: 10,
                 padding: '9px 18px',

@@ -14,11 +14,11 @@ export const INPUT: CSSProperties = {
   width: '100%', border: `1px solid ${LINE}`, borderRadius: 11, padding: '9px 13px',
   fontSize: 13, fontFamily: 'inherit', color: INK, background: '#FAFAF7', outline: 'none',
 }
-export const LABEL: CSSProperties = { display: 'block', fontSize: 12, fontWeight: 800, color: SEC, marginBottom: 6 }
+export const LABEL: CSSProperties = { display: 'block', fontSize: 12, fontWeight: 600, color: SEC, marginBottom: 6 }
 export const BTN: CSSProperties = {
   display: 'inline-flex', alignItems: 'center', gap: 7, borderRadius: 10, cursor: 'pointer',
   border: '1px solid rgba(10,102,194,0.34)', background: 'rgba(10,102,194,0.12)', color: GOLD_D,
-  fontSize: 13, fontWeight: 800, fontFamily: 'inherit', padding: '9px 15px',
+  fontSize: 13, fontWeight: 600, fontFamily: 'inherit', padding: '9px 15px',
 }
 
 export type Mode = 'free' | 'manual' | 'paid'

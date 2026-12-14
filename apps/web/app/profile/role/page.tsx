@@ -209,7 +209,7 @@ function DocUploadStep({
           width: '100%', padding: '14px', borderRadius: 12, border: 'none',
           background: uploading ? 'rgba(0,0,0,0.04)' : '#0A66C2',
           color: uploading ? 'rgba(0,0,0,0.35)' : '#FFFFFF',
-          fontSize: 16, fontWeight: 700, fontFamily: 'inherit',
+          fontSize: 16, fontWeight: 600, fontFamily: 'inherit',
           cursor: uploading ? 'not-allowed' : 'pointer', transition: 'all 0.2s',
           display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
         }}
@@ -404,7 +404,7 @@ export default function RolePage() {
                   <Ti name="shield-check" size={15} />
                   هویت حرفه‌ای شما
                 </div>
-                <h1 style={{ fontSize: 24, fontWeight: 700, color: '#111111', marginBottom: 8, lineHeight: 1.5 }}>
+                <h1 style={{ fontSize: 24, fontWeight: 600, color: '#111111', marginBottom: 8, lineHeight: 1.5 }}>
                   {loading || states.some(st => st.held || st.status === 'pending') ? 'مدیریت نقش‌ها' : 'نقش‌های خود را انتخاب کنید'}
                 </h1>
                 <p style={{ fontSize: 15, color: 'rgba(0,0,0,0.45)', lineHeight: 1.7 }}>
@@ -468,7 +468,7 @@ export default function RolePage() {
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 4 }}>
                     <Ti name="chart-bar" size={17} color={'#0A66C2'} />
-                    <span style={{ fontSize: 14, fontWeight: 700, color: '#111111' }}>مشخصات بازیکن</span>
+                    <span style={{ fontSize: 14, fontWeight: 600, color: '#111111' }}>مشخصات بازیکن</span>
                   </div>
                   <p style={{ fontSize: 12.5, color: 'rgba(0,0,0,0.45)', lineHeight: 1.7, marginBottom: 14 }}>
                     این‌ها تعیین می‌کنند در کدام جدول رنکینگ قرار بگیرید
@@ -493,7 +493,7 @@ export default function RolePage() {
                     border: `1px solid ${queued.size === 0 ? 'transparent' : 'rgba(10,102,194,0.34)'}`,
                     background: queued.size === 0 ? 'rgba(0,0,0,0.04)' : 'rgba(10,102,194,0.12)',
                     color: queued.size === 0 ? 'rgba(0,0,0,0.35)' : '#0A66C2',
-                    fontSize: 16, fontWeight: 700, fontFamily: 'inherit',
+                    fontSize: 16, fontWeight: 600, fontFamily: 'inherit',
                     cursor: queued.size === 0 ? 'not-allowed' : 'pointer',
                     transition: 'transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease',
                     display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, transform: 'translateY(0)',
@@ -531,7 +531,7 @@ export default function RolePage() {
         {toast && (
           <div style={{
             position: 'fixed', bottom: `calc(32px + env(safe-area-inset-bottom))`, left: '50%', transform: 'translateX(-50%)',
-            background: '#0A66C2', color: '#FFFFFF', fontSize: 14, fontWeight: 700,
+            background: '#0A66C2', color: '#FFFFFF', fontSize: 14, fontWeight: 600,
             fontFamily: 'Vazirmatn, Tahoma, sans-serif', padding: '10px 24px',
             borderRadius: 24, boxShadow: '0 4px 24px rgba(10,102,194,0.35)',
             zIndex: 100, whiteSpace: 'nowrap', maxWidth: '90vw', textAlign: 'center',

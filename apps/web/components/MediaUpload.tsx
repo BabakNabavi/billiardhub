@@ -23,7 +23,7 @@ import { INK, SEC, MUT, LINE, GOLD, GOLD_D, Field, inp, SPIN_CSS } from './media
    صفحه نوشته بود و کاربر بعد از انتخاب فایل ۱۰۰ مگابایتی خطا
    می‌گرفت. بالا بردن سقف یعنی اول سطل و کانتینر و nginx باید عوض
    شوند، نه این عدد. */
-const MAX_MB = 25
+const MAX_MB = 250   /* آذرِ ۱۴۰۵: همان MAX_VIDEOِ lib/upload/policy */
 
 /* ── چرا randomUUID مستقیم صدا زده نمی‌شود ──
    فقط در secure context و روی موتورهای تازه هست؛ وب‌ویوهای قدیمی
@@ -264,7 +264,7 @@ export default function MediaUpload({ open, onClose, onUploaded }: { open: boole
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '16px 20px', borderBottom: `1px solid ${LINE}` }}>
           <span style={{ display: 'inline-flex', width: 34, height: 34, borderRadius: 10, background: 'rgba(10,102,194,0.14)', color: GOLD_D, alignItems: 'center', justifyContent: 'center' }}><UploadCloud size={18} /></span>
           <div style={{ flex: 1 }}>
-            <div style={{ fontSize: 15.5, fontWeight: 900, color: INK }}>{creating ? 'ساخت کانال' : 'آپلود ویدیو'}</div>
+            <div style={{ fontSize: 15.5, fontWeight: 700, color: INK }}>{creating ? 'ساخت کانال' : 'آپلود ویدیو'}</div>
             <div style={{ fontSize: 11.5, color: MUT }}>
               {creating
                 ? (channels.length ? 'کانال تازه‌ای برای انتشار بسازید' : 'برای انتشار ویدیو ابتدا کانال خود را بسازید')
@@ -298,7 +298,7 @@ export default function MediaUpload({ open, onClose, onUploaded }: { open: boole
           {!videoUrl ? (
             <label style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, padding: '30px 18px', border: `2px dashed ${LINE}`, borderRadius: 16, cursor: 'pointer', background: '#FAF8F3', textAlign: 'center' }}>
               <span style={{ display: 'inline-flex', width: 46, height: 46, borderRadius: 14, background: 'rgba(10,102,194,0.12)', color: GOLD_D, alignItems: 'center', justifyContent: 'center' }}><Film size={22} /></span>
-              <span style={{ fontSize: 14, fontWeight: 800, color: INK }}>انتخاب فایل ویدیو</span>
+              <span style={{ fontSize: 14, fontWeight: 600, color: INK }}>انتخاب فایل ویدیو</span>
               <span style={{ fontSize: 11.5, color: MUT }}>MP4/MOV/WebM — حداکثر {faDigits(MAX_MB)} مگابایت</span>
               <input type="file" accept="video/*" style={{ display: 'none' }} onChange={e => pickVideo(e.target.files?.[0])} />
             </label>
@@ -306,7 +306,7 @@ export default function MediaUpload({ open, onClose, onUploaded }: { open: boole
             <div style={{ position: 'relative', borderRadius: 14, overflow: 'hidden', background: '#000' }}>
               <video ref={vref} src={videoUrl} onLoadedMetadata={onMeta} onSeeked={onSeeked} muted playsInline controls
                 style={{ width: '100%', maxHeight: 240, display: 'block', background: '#000' }} />
-              {duration && <span style={{ position: 'absolute', bottom: 8, insetInlineStart: 8, fontSize: 11, fontWeight: 800, color: '#fff', background: 'rgba(20,18,14,0.7)', borderRadius: 7, padding: '2px 8px' }}>{duration}</span>}
+              {duration && <span style={{ position: 'absolute', bottom: 8, insetInlineStart: 8, fontSize: 11, fontWeight: 600, color: '#fff', background: 'rgba(20,18,14,0.7)', borderRadius: 7, padding: '2px 8px' }}>{duration}</span>}
               <button aria-label="حذف فایل" onClick={() => { if (videoUrl) URL.revokeObjectURL(videoUrl); setFile(null); setVideoUrl(''); setThumbFile(null); setThumbPrev('') }}
                 style={{ position: 'absolute', top: 8, insetInlineEnd: 8, background: 'rgba(20,18,14,0.6)', border: 'none', borderRadius: 8, padding: 6, cursor: 'pointer', color: '#fff', display: 'flex' }}><X size={15} /></button>
             </div>
@@ -339,10 +339,10 @@ export default function MediaUpload({ open, onClose, onUploaded }: { open: boole
             </>
           )}
 
-          {err && <div style={{ fontSize: 12.5, fontWeight: 700, color: '#B23B2E', background: 'rgba(178,59,46,0.08)', border: '1px solid rgba(178,59,46,0.2)', borderRadius: 10, padding: '9px 12px' }}>{err}</div>}
+          {err && <div style={{ fontSize: 12.5, fontWeight: 600, color: '#B23B2E', background: 'rgba(178,59,46,0.08)', border: '1px solid rgba(178,59,46,0.2)', borderRadius: 10, padding: '9px 12px' }}>{err}</div>}
 
           <button onClick={submit} disabled={busy || !videoUrl}
-            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '13px', borderRadius: 12, border: 'none', cursor: busy || !videoUrl ? 'not-allowed' : 'pointer', fontFamily: 'inherit', fontSize: 14, fontWeight: 800, background: videoUrl ? GOLD : '#EDE9E1', color: videoUrl ? '#FFFFFF' : MUT, transition: 'background .2s' }}>
+            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '13px', borderRadius: 12, border: 'none', cursor: busy || !videoUrl ? 'not-allowed' : 'pointer', fontFamily: 'inherit', fontSize: 14, fontWeight: 600, background: videoUrl ? GOLD : '#EDE9E1', color: videoUrl ? '#FFFFFF' : MUT, transition: 'background .2s' }}>
             {busy ? <><Loader2 size={17} className="bm-spin" /> {phase || 'در حال آپلود…'}</> : <><Check size={17} /> انتشار ویدیو</>}
           </button>
           <style>{SPIN_CSS}</style>

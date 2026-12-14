@@ -85,7 +85,7 @@ function CategoryDropdown({
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[rgba(10,102,194,0.14)] text-[#0A66C2]">{Icon.funnel}</span>
         <span className="flex-1">
           <span className="block text-[10.5px] text-[#6F6A5C]">دسته‌بندی</span>
-          <span className="block text-[14px] font-bold text-[#1C1B17]">{label}</span>
+          <span className="block text-[14px] font-semibold text-[#1C1B17]">{label}</span>
         </span>
         <span className={`text-[#6F6A5C] transition-transform duration-200 ${open ? 'rotate-180' : ''}`}>{Icon.chevron}</span>
       </button>
@@ -103,7 +103,7 @@ function CategoryDropdown({
               key={it.key} role="option" aria-selected={selected}
               onClick={() => { onChange(it.key); setOpen(false) }}
               className={`flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-right text-[13.5px] transition-colors ${
-                selected ? 'bg-[#DCEEE4]/70 font-bold text-[#14532D]' : 'text-[#5B564B] hover:bg-[#F7F5F0]'
+                selected ? 'bg-[#DCEEE4]/70 font-semibold text-[#14532D]' : 'text-[#5B564B] hover:bg-[#F7F5F0]'
               }${it.key === 'all' ? ' border-b border-[#EFEBE1] mb-1 rounded-b-none' : ''}`}
             >
               <span className="flex-1">{it.label}</span>
@@ -156,7 +156,7 @@ export function ManufacturerProfileClient({ initial, initialManager = '' }: {
      ⚠️ این‌جا فقط یک شبکه‌ی عکس بود: نه ویدیویی، نه آلبومی، و حذف با
      *اندیس* انجام می‌شد. حالا همان کامپوننتی رندر می‌شود که مربی،
      داور، خدمات فنی و بازیکن دارند. */
-  const MAX_VIDEO_MB = 25
+  const MAX_VIDEO_MB = 250
   const [vidBusy, setVidBusy] = useState(false)
   /* انتشار در بیلیارد مدیا — پنجره فقط وقتی باز می‌شود که کانال
      همین نقش نباشد. آپلود گالری هرگز به نتیجه‌اش وابسته نیست. */
@@ -610,7 +610,7 @@ export function ManufacturerProfileClient({ initial, initialManager = '' }: {
         .ch-hero-stats .ch-stats li.mfr-st--amber b { color: #F2D06B; }
         .ch-hero-stats .ch-stats li.mfr-st--violet b { color: #C4A7F5; }
 
-        .mfr-h { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 17px; font-weight: 800; color: #111111; }
+        .mfr-h { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 17px; font-weight: 600; color: #111111; }
         .mfr-p { margin: 0; font-size: 15px; line-height: 1.9; color: rgba(0,0,0,0.50); }
         .mfr-sub { display: block; margin-inline-start: 13px; font-size: 12.5px; color: rgba(0,0,0,0.40); }
         .mfr-none { margin: 0; padding: 26px 0; text-align: center; font-size: 13.5px; color: rgba(0,0,0,0.38); }
@@ -629,12 +629,12 @@ export function ManufacturerProfileClient({ initial, initialManager = '' }: {
         }
         .mfr-shop-txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
         .mfr-shop-kicker { font-size: 12px; color: rgba(0,0,0,0.40); }
-        .mfr-shop-txt > h2 { margin: 0; font-size: 17px; font-weight: 800; color: #1C1C1A; }
+        .mfr-shop-txt > h2 { margin: 0; font-size: 17px; font-weight: 600; color: #1C1C1A; }
         .mfr-shop-city { font-size: 12px; color: rgba(0,0,0,0.42); }
         .mfr-shop-go {
           display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0;
           padding: 12px 16px; border-radius: 12px;
-          font-size: 13.5px; font-weight: 800; text-decoration: none;
+          font-size: 13.5px; font-weight: 600; text-decoration: none;
           color: #0A66C2; background: rgba(10,102,194,0.12);
           border: 1px solid rgba(10,102,194,0.34);
           transition: transform .18s ease, background .18s ease;
@@ -648,8 +648,8 @@ export function ManufacturerProfileClient({ initial, initialManager = '' }: {
           display: grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr)); gap: 10px; }
         .mfr-facts li { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border-radius: 12px;
           background: rgba(10,102,194,0.06); border: 1px solid rgba(10,102,194,0.18); }
-        .mfr-facts li > span { font-size: 12px; font-weight: 700; color: #0A66C2; }
-        .mfr-facts li > b { font-size: 14px; font-weight: 700; line-height: 1.7; color: rgba(0,0,0,0.55); }
+        .mfr-facts li > span { font-size: 12px; font-weight: 600; color: #0A66C2; }
+        .mfr-facts li > b { font-size: 14px; font-weight: 600; line-height: 1.7; color: rgba(0,0,0,0.55); }
 
         .mfr-feat { list-style: none; margin: 0; padding: 0;
           display: grid; grid-template-columns: repeat(auto-fill, minmax(190px,1fr)); gap: 10px; }
@@ -669,14 +669,14 @@ export function ManufacturerProfileClient({ initial, initialManager = '' }: {
         .mfr-cert-img:focus-visible { outline: 2px solid #14532D; outline-offset: 2px; }
         .mfr-cert-none { cursor: default; }
         .mfr-cert-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-        .mfr-cert-txt > b { font-size: 13.5px; font-weight: 800; color: #1C1C1A; }
+        .mfr-cert-txt > b { font-size: 13.5px; font-weight: 600; color: #1C1C1A; }
         .mfr-cert-txt > span { font-size: 11.5px; color: rgba(0,0,0,0.42); }
         .mfr-post { margin: 0 0 12px; font-size: 13px; color: rgba(0,0,0,0.50); }
         .mfr-post b { color: #1C1C1A; }
 
         .mfr-chips { display: flex; flex-wrap: wrap; gap: 8px; }
         .mfr-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px;
-          font-size: 12.5px; font-weight: 700; color: rgba(0,0,0,0.55);
+          font-size: 12.5px; font-weight: 600; color: rgba(0,0,0,0.55);
           background: rgba(255,255,255,0.72); border: 1px solid rgba(17,17,16,0.08); }
 
         .mfr-addr { display: flex; gap: 8px; margin: 0 0 12px; font-size: 14px; line-height: 1.9; color: rgba(0,0,0,0.50); }
@@ -684,7 +684,7 @@ export function ManufacturerProfileClient({ initial, initialManager = '' }: {
         .mfr-mapbox { margin: 0 0 12px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(0,0,0,0.07); background: #EDEBE4; }
         .mfr-mapbox iframe { display: block; width: 100%; height: 180px; border: none; }
         .mfr-map { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 12px;
-          font-size: 13px; font-weight: 700; text-decoration: none; color: #0A66C2;
+          font-size: 13px; font-weight: 600; text-decoration: none; color: #0A66C2;
           background: rgba(10,102,194,0.12); border: 1px solid rgba(10,102,194,0.34);
           transition: transform .2s cubic-bezier(.22,1,.36,1); }
         .mfr-map:hover { transform: translateY(-2px); }
@@ -764,10 +764,10 @@ export function ManufacturerProfileClient({ initial, initialManager = '' }: {
         .mfr-prod-noimg { position: absolute; inset: 0; display: grid; place-items: center;
           font-size: 12px; color: rgba(0,0,0,0.30); }
         .mfr-prod-err { margin: 16px 0 0; padding: 12px 15px; border-radius: 12px;
-          font-size: 13px; font-weight: 700; color: #B23B2E;
+          font-size: 13px; font-weight: 600; color: #B23B2E;
           background: rgba(178,59,46,0.07); border: 1px solid rgba(178,59,46,0.22); }
         .mfr-prod-count { position: absolute; inset-block-end: 8px; inset-inline-end: 8px;
-          padding: 2px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+          padding: 2px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 600;
           color: rgba(255,255,255,0.94); background: rgba(12,11,9,0.52); backdrop-filter: blur(6px); }
 
         /* ── دکمه‌ی + و ابزارهای مالک ──
@@ -790,7 +790,7 @@ export function ManufacturerProfileClient({ initial, initialManager = '' }: {
         .mfr-prod-add {
           display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
           min-height: 190px; border-radius: 16px; cursor: pointer;
-          font: inherit; font-size: 12.5px; font-weight: 800; color: #0A66C2;
+          font: inherit; font-size: 12.5px; font-weight: 600; color: #0A66C2;
           background: rgba(10,102,194,0.07); border: 1.5px dashed rgba(10,102,194,0.50);
           transition: background .2s, border-color .2s, transform .28s cubic-bezier(.22,1,.36,1);
         }
@@ -801,7 +801,7 @@ export function ManufacturerProfileClient({ initial, initialManager = '' }: {
           .mfr-prod-add { transition: none }
           .mfr-prod-add:hover { transform: none }
         }
-        .mfr-prod-more { margin-top: 6px; font-size: 11px; font-weight: 700; color: #0A66C2; }
+        .mfr-prod-more { margin-top: 6px; font-size: 11px; font-weight: 600; color: #0A66C2; }
         .mfr-prod-img { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: #F1EFEA; }
         .mfr-prod-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
         /* ⚠️ inset-inline-start یعنی راست در RTL — همان جایی که نشان
@@ -809,9 +809,9 @@ export function ManufacturerProfileClient({ initial, initialManager = '' }: {
            می‌پرید و دو قاعده‌ی متفاوت برای یک نشان می‌ساخت
            (بک‌تیک در این کامنت ممنوع — داخل template literal است) */
         .mfr-prod-badge { position: absolute; inset-inline-start: 10px; top: 10px; padding: 4px 10px; border-radius: 999px;
-          font-size: 11px; font-weight: 800; color: #ffffff; background: rgba(10,102,194,0.94); }
+          font-size: 11px; font-weight: 600; color: #ffffff; background: rgba(10,102,194,0.94); }
         .mfr-prod-body { display: flex; flex: 1; flex-direction: column; gap: 4px; padding: 13px; }
-        .mfr-prod-cat { font-size: 11px; font-weight: 800; color: #0A66C2; }
+        .mfr-prod-cat { font-size: 11px; font-weight: 600; color: #0A66C2; }
         .mfr-prod-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
           font-size: 13.5px; font-weight: 600; line-height: 1.5; color: #1C1C1A; }
         /* دو خط، نه یک خط بریده: حالا توضیح محصول این‌جا می‌آید و
@@ -821,7 +821,7 @@ export function ManufacturerProfileClient({ initial, initialManager = '' }: {
           font-size: 11.5px; line-height: 1.65; color: rgba(0,0,0,0.42); }
 
         .mfr-empty { margin: 0; padding: 40px 0; text-align: center; font-size: 13.5px; color: rgba(0,0,0,0.38); }
-        .mfr-reset { margin-inline-start: 8px; border: 0; background: none; font: inherit; font-weight: 800;
+        .mfr-reset { margin-inline-start: 8px; border: 0; background: none; font: inherit; font-weight: 600;
           color: #0A66C2; cursor: pointer; }
         .mfr-reset:hover { opacity: .7; }
         .mfr-pager { display: flex; justify-content: center; gap: 8px; margin-top: 28px; }
@@ -1216,7 +1216,7 @@ export function ManufacturerProfileClient({ initial, initialManager = '' }: {
                       aria-label={`صفحه‌ی ${toFa(i + 1)}`}
                       aria-current={safePage === i + 1 ? 'page' : undefined}
                       className={`${LQ} flex h-9 w-9 items-center justify-center rounded-xl text-[13px] ${
-                        safePage === i + 1 ? `${LQ_FELT_ON} font-bold` : `${LQ_NEUTRAL} text-[#5B564B]`
+                        safePage === i + 1 ? `${LQ_FELT_ON} font-semibold` : `${LQ_NEUTRAL} text-[#5B564B]`
                       } ${MONO}`}>
                       {toFa(i + 1)}
                     </button>

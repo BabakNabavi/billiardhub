@@ -45,7 +45,7 @@ export function ProfileLoadError({ onRetry, bg = '#F7F5F0' }: { onRetry: () => v
   return (
     <div style={{ ...SHELL, background: bg, textAlign: 'center' }} role="alert">
       <div style={{ maxWidth: 420 }}>
-        <h1 style={{ fontSize: 16, fontWeight: 800, margin: 0, color: '#111110' }}>پروفایل خوانده نشد</h1>
+        <h1 style={{ fontSize: 16, fontWeight: 600, margin: 0, color: '#111110' }}>پروفایل خوانده نشد</h1>
         <p style={{ fontSize: 13, lineHeight: 2, color: 'rgba(17,17,16,0.52)', marginTop: 8 }}>
           ارتباط با سرور برقرار نشد، تا وقتی نسخه‌ی ثبت‌شده خوانده نشود فرم باز نمی‌شود،
           وگرنه ذخیره‌ی بعدی می‌تواند اطلاعات قبلی را پاک کند
@@ -55,7 +55,7 @@ export function ProfileLoadError({ onRetry, bg = '#F7F5F0' }: { onRetry: () => v
           style={{
             display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 7,
             marginTop: 14, padding: '11px 22px', borderRadius: 10, cursor: 'pointer',
-            fontFamily: 'inherit', fontSize: 14, fontWeight: 700,
+            fontFamily: 'inherit', fontSize: 14, fontWeight: 600,
             background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: '#0A66C2',
           }}
         >

@@ -53,7 +53,7 @@ import {
 const SECTION_IDS = ['credentials', 'about', 'media', 'contact'] as const
 
 /* همان سقفی که پنل اعمال می‌کند */
-const MAX_VIDEO_MB = 25
+const MAX_VIDEO_MB = 250
 
 /* ─── انواع ─── */
 interface GImg  { id:string; url:string; caption:string; album?:string }

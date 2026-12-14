@@ -47,7 +47,7 @@ const LOCKED: React.CSSProperties = {
    و ردیف به‌هم می‌ریزد */
 const LABEL: React.CSSProperties = {
   display: 'flex', alignItems: 'center', gap: 5, minHeight: 20,
-  fontSize: 12.5, fontWeight: 800, color: SEC, marginBottom: 6,
+  fontSize: 12.5, fontWeight: 600, color: SEC, marginBottom: 6,
 }
 
 interface PlanTier { id: string; name: string; price: number; durationDays: number; badge: string | null }
@@ -180,14 +180,14 @@ export default function AdvertisePage() {
       <div dir="rtl" className="lq-stage" style={{ minHeight: '70vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, fontFamily: 'Vazirmatn,Tahoma,sans-serif' }}>
         <div style={{ ...CARD, maxWidth: 440, textAlign: 'center', padding: '38px 30px' }}>
           <Check size={38} style={{ color: FELT, marginBottom: 12 }} />
-          <h1 style={{ fontSize: 19, fontWeight: 900, color: INK, margin: '0 0 10px' }}>درخواستتان ثبت شد</h1>
+          <h1 style={{ fontSize: 19, fontWeight: 700, color: INK, margin: '0 0 10px' }}>درخواستتان ثبت شد</h1>
           <p style={{ fontSize: 13.5, color: SEC, lineHeight: 2, margin: '0 0 20px' }}>
             تعرفه‌ی تبلیغات برای شما ارسال خواهد شد
           </p>
           <Link href="/" style={{
             display: 'inline-flex', alignItems: 'center', gap: 6, textDecoration: 'none',
             background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: GOLD_D,
-            borderRadius: 10, padding: '11px 20px', fontSize: 13.5, fontWeight: 800,
+            borderRadius: 10, padding: '11px 20px', fontSize: 13.5, fontWeight: 600,
           }}>بازگشت به خانه <ArrowLeft size={14} /></Link>
         </div>
       </div>
@@ -200,13 +200,13 @@ export default function AdvertisePage() {
 
         <div style={{ textAlign: 'center', marginBottom: 26 }}>
           <span style={{
-            display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5, fontWeight: 800,
+            display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5, fontWeight: 600,
             color: GOLD_D, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.28)',
             borderRadius: 20, padding: '5px 14px', marginBottom: 14,
           }}>
             <Megaphone size={15} /> تبلیغات
           </span>
-          <h1 style={{ fontSize: 'clamp(22px,3.4vw,30px)', fontWeight: 900, margin: '0 0 10px' }}>
+          <h1 style={{ fontSize: 'clamp(22px,3.4vw,30px)', fontWeight: 700, margin: '0 0 10px' }}>
             در بیلیارد هاب تبلیغ کنید
           </h1>
           <p style={{ fontSize: 14, color: SEC, lineHeight: 2, margin: 0, maxWidth: 560, marginInline: 'auto' }}>
@@ -220,7 +220,7 @@ export default function AdvertisePage() {
               display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 16,
               background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)',
               color: '#0A66C2', borderRadius: 10, padding: '9px 16px',
-              fontSize: 13, fontWeight: 800, textDecoration: 'none',
+              fontSize: 13, fontWeight: 600, textDecoration: 'none',
             }}>
               تبلیغات من <ArrowLeft size={14} />
             </Link>
@@ -243,7 +243,7 @@ export default function AdvertisePage() {
                   background: on ? 'rgba(10,102,194,0.12)' : '#fff',
                   border: `1px solid ${on ? 'rgba(10,102,194,0.34)' : LINE}`,
                   color: on ? GOLD_D : SEC, borderRadius: 10, padding: '10px 18px',
-                  fontSize: 13, fontWeight: 800,
+                  fontSize: 13, fontWeight: 600,
                 }}>
                 <t.icon size={14} /> {t.label}
               </button>
@@ -261,7 +261,7 @@ export default function AdvertisePage() {
               : (
                 <div style={{ ...CARD, fontSize: 13, color: SEC, lineHeight: 2 }}>
                   برای دیدن تعرفه‌ها و خرید مستقیم جایگاه،{' '}
-                  <Link href="/login?next=/advertise" style={{ color: GOLD_D, fontWeight: 800 }}>وارد شوید</Link>.
+                  <Link href="/login?next=/advertise" style={{ color: GOLD_D, fontWeight: 600 }}>وارد شوید</Link>.
                   بدون ورود هم می‌توانید درخواست تبلیغ سفارشی ثبت کنید
                 </div>
               )}
@@ -278,7 +278,7 @@ export default function AdvertisePage() {
         )}
 
         <form onSubmit={submit} style={{ ...CARD, display: tab === 'custom' ? 'block' : 'none' }}>
-          <h2 style={{ fontSize: 15, fontWeight: 900, margin: '0 0 6px' }}>درخواست تبلیغ سفارشی</h2>
+          <h2 style={{ fontSize: 15, fontWeight: 700, margin: '0 0 6px' }}>درخواست تبلیغ سفارشی</h2>
           <p style={{ fontSize: 12.5, color: MUT, lineHeight: 1.95, margin: '0 0 16px' }}>
             برای اسپانسری، کمپین ویژه یا تبلیغی خارج از جایگاه‌های استاندارد، تعرفه پس از بررسی برایتان فرستاده می‌شود
           </p>
@@ -366,13 +366,13 @@ export default function AdvertisePage() {
                     <p style={{ fontSize: 11.5, color: SEC, margin: '7px 0 0' }}>در حال بارگذاری…</p>
                   )}
                   {adVideo && !upBusy && (
-                    <p style={{ fontSize: 11.5, color: '#0E7A38', fontWeight: 700, margin: '7px 0 0' }}>
+                    <p style={{ fontSize: 11.5, color: '#0E7A38', fontWeight: 600, margin: '7px 0 0' }}>
                       ✓ ویدیو بارگذاری شد
                       {adDuration ? ` — ${toFa(String(adDuration))} ثانیه` : ''}
                     </p>
                   )}
                   {upErr && (
-                    <p style={{ fontSize: 11.5, color: '#B23B2E', fontWeight: 700, margin: '7px 0 0' }}>{upErr}</p>
+                    <p style={{ fontSize: 11.5, color: '#B23B2E', fontWeight: 600, margin: '7px 0 0' }}>{upErr}</p>
                   )}
 
                   <label style={{ ...LABEL, marginTop: 12 }}>نشانی مقصد (اختیاری)</label>
@@ -396,11 +396,11 @@ export default function AdvertisePage() {
                             border: '1px solid rgba(10,102,194,0.34)', background: 'rgba(10,102,194,0.08)',
                             borderRadius: 12, padding: '9px 13px', minWidth: 128,
                           }}>
-                            <div style={{ fontSize: 11.5, fontWeight: 800, color: '#5B564B' }}>
+                            <div style={{ fontSize: 11.5, fontWeight: 600, color: '#5B564B' }}>
                               {toFa(String(t.durationDays))} روزه
                               {t.badge ? <span style={{ color: '#0A66C2' }}> · {t.badge}</span> : ''}
                             </div>
-                            <div style={{ fontSize: 13.5, fontWeight: 900, color: '#0A66C2', marginTop: 3, fontVariantNumeric: 'tabular-nums' }}>
+                            <div style={{ fontSize: 13.5, fontWeight: 700, color: '#0A66C2', marginTop: 3, fontVariantNumeric: 'tabular-nums' }}>
                               {toFa(t.price.toLocaleString('fa-IR'))} تومان
                             </div>
                           </div>
@@ -420,13 +420,13 @@ export default function AdvertisePage() {
 
 
           {err && (
-            <p style={{ fontSize: 12.5, fontWeight: 800, color: '#B23B2E', margin: '14px 0 0' }}>{err}</p>
+            <p style={{ fontSize: 12.5, fontWeight: 600, color: '#B23B2E', margin: '14px 0 0' }}>{err}</p>
           )}
 
           <button type="submit" disabled={sending} style={{
             marginTop: 18, width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7,
             background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: GOLD_D,
-            borderRadius: 10, padding: '13px', fontSize: 14.5, fontWeight: 800, fontFamily: 'inherit',
+            borderRadius: 10, padding: '13px', fontSize: 14.5, fontWeight: 600, fontFamily: 'inherit',
             cursor: sending ? 'not-allowed' : 'pointer',
           }}>
             {sending ? <><Loader2 size={15} className="animate-spin" /> در حال ارسال…</> : 'ثبت درخواست تبلیغ'}
@@ -443,7 +443,7 @@ export default function AdvertisePage() {
             <div key={c.label} style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
               <span style={{ color: GOLD_D, marginTop: 2 }}>{c.icon}</span>
               <div>
-                <div style={{ fontSize: 11.5, fontWeight: 800, color: MUT, marginBottom: 3 }}>{c.label}</div>
+                <div style={{ fontSize: 11.5, fontWeight: 600, color: MUT, marginBottom: 3 }}>{c.label}</div>
                 <div style={{ fontSize: 13, color: INK, lineHeight: 1.85 }}>{c.value}</div>
               </div>
             </div>

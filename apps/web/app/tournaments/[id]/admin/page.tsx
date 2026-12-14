@@ -150,7 +150,7 @@ export default function TournamentAdminPage() {
           <ChevronRight size={14} /> داشبورد باشگاه
         </Link>
         <span style={{ color: LINE }}>/</span>
-        <h1 style={{ fontSize: 17, fontWeight: 900, color: INK, margin: 0 }}>
+        <h1 style={{ fontSize: 17, fontWeight: 700, color: INK, margin: 0 }}>
           {b?.tournament.title ?? 'مسابقه'}
         </h1>
       </div>
@@ -204,7 +204,7 @@ export default function TournamentAdminPage() {
           {b?.champion && (
             <div style={{ ...card, gridColumn: '1 / -1', display: 'flex', alignItems: 'center', gap: 11, flexWrap: 'wrap', borderColor: 'rgba(10,102,194,0.45)', background: 'rgba(10,102,194,0.07)' }}>
               <Trophy size={20} style={{ color: GOLD_D }} />
-              <span style={{ fontSize: 14.5, fontWeight: 900, color: INK }}>قهرمان: {b.champion.name}</span>
+              <span style={{ fontSize: 14.5, fontWeight: 700, color: INK }}>قهرمان: {b.champion.name}</span>
               {b.runnerUp && <span style={{ fontSize: 12.5, color: MUT }}>نایب‌قهرمان: {b.runnerUp.name}</span>}
             </div>
           )}
@@ -217,7 +217,7 @@ export default function TournamentAdminPage() {
           {hasBracket && b?.tournament.status !== 'completed' && (
             <div style={{ ...card, gridColumn: '1 / -1', display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
               <div style={{ minWidth: 0, flex: 1 }}>
-                <div style={{ fontSize: 13, fontWeight: 800, color: INK }}>پایان مسابقه</div>
+                <div style={{ fontSize: 13, fontWeight: 600, color: INK }}>پایان مسابقه</div>
                 <div style={{ fontSize: 11.5, color: MUT, lineHeight: 1.9, marginTop: 2 }}>
                   مسابقه به تب «پایان یافته» می‌رود و نتایج نهایی می‌شوند
                   {!b?.champion && ' هنوز قهرمان مشخص نشده — مطمئنید؟'}
@@ -339,7 +339,7 @@ export default function TournamentAdminPage() {
         !hasBracket ? (
           <div style={{ ...card, textAlign: 'center', padding: '50px 20px' }}>
             <GitBranch size={30} style={{ color: MUT, opacity: 0.4, marginBottom: 10 }} />
-            <p style={{ fontSize: 14.5, fontWeight: 800, margin: '0 0 6px', color: INK }}>هنوز براکتی ساخته نشده</p>
+            <p style={{ fontSize: 14.5, fontWeight: 600, margin: '0 0 6px', color: INK }}>هنوز براکتی ساخته نشده</p>
             <p style={{ ...pStyle, margin: 0 }}>از تب «قرعه‌کشی» شروع کنید</p>
           </div>
         ) : (
@@ -347,7 +347,7 @@ export default function TournamentAdminPage() {
             {b!.rounds.map(r => (
               <section key={r.round}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
-                  <h3 style={{ fontSize: 14.5, fontWeight: 900, color: INK, margin: 0 }}>{r.label}</h3>
+                  <h3 style={{ fontSize: 14.5, fontWeight: 700, color: INK, margin: 0 }}>{r.label}</h3>
                   <span style={{ fontSize: 11.5, color: MUT }}>
                     {faDigits(r.matches.filter(m => m.winner).length)} از {faDigits(r.matches.length)} انجام‌شده
                   </span>
@@ -495,7 +495,7 @@ function MatchEditor({
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: ready && !bye ? 10 : 0, flexWrap: 'wrap' }}>
         {target !== null && ready && !bye && (
           <span style={{
-            fontSize: 10.5, fontWeight: 800, color: GOLD_D,
+            fontSize: 10.5, fontWeight: 600, color: GOLD_D,
             background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.3)',
             borderRadius: 8, padding: '3px 9px',
           }}>تا {faDigits(target)} فریم</span>
@@ -508,7 +508,7 @@ function MatchEditor({
         {(match.high_break_p1 != null || match.high_break_p2 != null) && (
           <span style={{
             display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 10.5,
-            fontWeight: 800, color: '#6D28D9', background: 'rgba(139,92,246,0.10)',
+            fontWeight: 600, color: '#6D28D9', background: 'rgba(139,92,246,0.10)',
             border: '1px solid rgba(139,92,246,0.28)', borderRadius: 8, padding: '3px 9px',
           }}>
             <Sparkles size={10} /> برک {faDigits(Math.max(match.high_break_p1 ?? 0, match.high_break_p2 ?? 0))}
@@ -601,7 +601,7 @@ function ScoreLine({ name, win, value, onSet, cap, locked, brk, onBrk, onSaveBrk
           style={{
             width: 46, padding: '4px 4px', borderRadius: 8, textAlign: 'center',
             border: `1px solid ${LINE}`, background: '#fff', fontFamily: 'inherit',
-            fontSize: 12, fontWeight: 800, color: INK, outline: 'none',
+            fontSize: 12, fontWeight: 600, color: INK, outline: 'none',
           }} />
         <button type="button" onClick={onSaveBrk} disabled={brkBusy} aria-label="ثبت برک"
           style={{
@@ -618,7 +618,7 @@ function ScoreLine({ name, win, value, onSet, cap, locked, brk, onBrk, onSaveBrk
           <Minus size={13} />
         </StepBtn>
         <span style={{
-          minWidth: 26, textAlign: 'center', fontSize: 19, fontWeight: 900,
+          minWidth: 26, textAlign: 'center', fontSize: 19, fontWeight: 700,
           color: win ? FELT : INK, fontVariantNumeric: 'tabular-nums',
         }}>{faDigits(value)}</span>
         <StepBtn onClick={() => onSet(value + 1)} disabled={locked || value >= cap} label="زیاد کردن">
@@ -671,7 +671,7 @@ function ScoreBox({ value, onChange, label }: { value: string; onChange: (v: str
       style={{
         width: 52, textAlign: 'center', padding: '7px 4px', borderRadius: 9,
         border: `1px solid ${LINE}`, background: GROUND, fontFamily: 'inherit',
-        fontSize: 14, fontWeight: 800, color: INK, outline: 'none',
+        fontSize: 14, fontWeight: 600, color: INK, outline: 'none',
       }} />
   );
 }
@@ -682,8 +682,8 @@ function Stat({ label, value, unit, tone }: { label: string; value: number; unit
   return (
     <div style={{ ...card, padding: '13px 15px' }}>
       <div style={{ fontSize: 11.5, color: MUT, marginBottom: 5 }}>{label}</div>
-      <div style={{ fontSize: 19, fontWeight: 900, color, fontVariantNumeric: 'tabular-nums' }}>
-        {faDigits(value)}<span style={{ fontSize: 10.5, fontWeight: 700, color: MUT, marginInlineStart: 4 }}>{unit}</span>
+      <div style={{ fontSize: 19, fontWeight: 700, color, fontVariantNumeric: 'tabular-nums' }}>
+        {faDigits(value)}<span style={{ fontSize: 10.5, fontWeight: 600, color: MUT, marginInlineStart: 4 }}>{unit}</span>
       </div>
     </div>
   );
@@ -691,11 +691,11 @@ function Stat({ label, value, unit, tone }: { label: string; value: number; unit
 
 /* ── استایل‌ها ── */
 const card: React.CSSProperties = { background: '#fff', border: `1px solid ${LINE}`, borderRadius: 16, padding: 16 };
-const h3: React.CSSProperties = { fontSize: 15, fontWeight: 900, color: INK, margin: '0 0 8px' };
+const h3: React.CSSProperties = { fontSize: 15, fontWeight: 700, color: INK, margin: '0 0 8px' };
 const pStyle: React.CSSProperties = { fontSize: 12.5, color: MUT, margin: '0 0 6px', lineHeight: 2 };
 const banner: React.CSSProperties = {
   display: 'flex', alignItems: 'center', gap: 8, padding: '11px 14px',
-  border: '1px solid', borderRadius: 12, fontSize: 12.5, fontWeight: 700, marginBottom: 14,
+  border: '1px solid', borderRadius: 12, fontSize: 12.5, fontWeight: 600, marginBottom: 14,
 };
 /* `flex: 0 0 auto` و `whiteSpace: nowrap`: داخل نوار کشیدنی هیچ
    تبی نباید کوچک شود یا برچسبش دو خط شود. قاب خود تب هم برداشته
@@ -705,14 +705,14 @@ const chip = (on: boolean): React.CSSProperties => ({
   display: 'inline-flex', alignItems: 'center', gap: 5, padding: '8px 15px', borderRadius: 20,
   border: `1px solid ${on ? 'rgba(10,102,194,0.5)' : 'transparent'}`,
   background: on ? 'rgba(10,102,194,0.12)' : 'transparent',
-  color: on ? GOLD_D : MUT, fontSize: 12.5, fontWeight: 800,
+  color: on ? GOLD_D : MUT, fontSize: 12.5, fontWeight: 600,
   cursor: 'pointer', fontFamily: 'inherit', whiteSpace: 'nowrap',
 });
 const btnGold = (dis: boolean): React.CSSProperties => ({
   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 7,
   marginTop: 12, padding: '11px 20px', borderRadius: 11, border: 'none',
   background: dis ? '#DDD8CC' : GOLD, color: dis ? MUT : '#FFFFFF',
-  fontSize: 13.5, fontWeight: 800, cursor: dis ? 'not-allowed' : 'pointer', fontFamily: 'inherit',
+  fontSize: 13.5, fontWeight: 600, cursor: dis ? 'not-allowed' : 'pointer', fontFamily: 'inherit',
 });
 /* دکمه‌ی دوم کنار طلایی — همان اندازه ولی کم‌رنگ‌تر، چون انتخاب
    جایگزین است نه عمل اصلی */
@@ -721,20 +721,20 @@ const btnGhost = (dis: boolean): React.CSSProperties => ({
   marginTop: 12, padding: '11px 20px', borderRadius: 11,
   border: `1px solid ${dis ? LINE : 'rgba(10,102,194,0.45)'}`,
   background: dis ? '#F5F2EA' : '#FFFBF0', color: dis ? MUT : GOLD_D,
-  fontSize: 13.5, fontWeight: 800, cursor: dis ? 'not-allowed' : 'pointer', fontFamily: 'inherit',
+  fontSize: 13.5, fontWeight: 600, cursor: dis ? 'not-allowed' : 'pointer', fontFamily: 'inherit',
 });
 const btnDanger = (dis: boolean): React.CSSProperties => ({
   display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 15px', borderRadius: 10,
   border: '1px solid rgba(178,59,46,0.3)', background: 'rgba(178,59,46,0.06)', color: RED,
-  fontSize: 12.5, fontWeight: 800, cursor: dis ? 'not-allowed' : 'pointer', fontFamily: 'inherit',
+  fontSize: 12.5, fontWeight: 600, cursor: dis ? 'not-allowed' : 'pointer', fontFamily: 'inherit',
 });
 const btnGhostLink: React.CSSProperties = {
   display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 15px', borderRadius: 10,
   border: `1px solid ${LINE}`, background: '#fff', color: GOLD_D,
-  fontSize: 12.5, fontWeight: 800, textDecoration: 'none',
+  fontSize: 12.5, fontWeight: 600, textDecoration: 'none',
 };
 const btnSmall = (dis: boolean, color: string): React.CSSProperties => ({
   display: 'inline-flex', alignItems: 'center', gap: 4, padding: '7px 11px', borderRadius: 9,
   border: `1px solid ${color}44`, background: `${color}0F`, color,
-  fontSize: 11.5, fontWeight: 800, cursor: dis ? 'not-allowed' : 'pointer', fontFamily: 'inherit',
+  fontSize: 11.5, fontWeight: 600, cursor: dis ? 'not-allowed' : 'pointer', fontFamily: 'inherit',
 });

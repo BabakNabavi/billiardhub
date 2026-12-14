@@ -43,13 +43,13 @@ export function NewBusinessDialog({ onClose, onCreated }: { onClose: () => void;
   return (
     <div className="adm-modal-backdrop" role="presentation" onClick={e => { if (e.target === e.currentTarget) onClose() }}>
       <div className="adm-modal" role="dialog" aria-modal="true" aria-labelledby="nb-h">
-        <h2 id="nb-h" className="mb-1 text-lg font-bold text-ink">ساخت صفحه</h2>
+        <h2 id="nb-h" className="mb-1 text-lg font-semibold text-ink">ساخت صفحه</h2>
         <p className="mb-4 text-sm leading-7 text-ink-2">برای باشگاه، مربی، فروشگاه، داور یا بازیکنی که هنوز در سایت نیست. صفحه بی‌صاحب ساخته می‌شود و صاحبش از روی همان صفحه درخواست مالکیت می‌دهد</p>
         <form className="grid gap-4" onSubmit={e => { e.preventDefault(); void submit(false) }}>
           <fieldset className="flex flex-wrap gap-2">
-            <legend className="mb-2 text-sm font-bold text-ink">نوع</legend>
+            <legend className="mb-2 text-sm font-semibold text-ink">نوع</legend>
             {BIZ_KINDS.map(k => (
-              <label key={k} className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-bold ${kind === k ? 'border-gold-deep bg-gold/10 text-ink' : 'border-line/20 text-ink-2'}`}>
+              <label key={k} className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-semibold ${kind === k ? 'border-gold-deep bg-gold/10 text-ink' : 'border-line/20 text-ink-2'}`}>
                 <input type="radio" name="nb-kind" value={k} checked={kind === k} onChange={() => { setKind(k); setDups([]) }} className="sr-only" />{KIND_FA[k]}
               </label>
             ))}
@@ -78,10 +78,10 @@ export function NewBusinessDialog({ onClose, onCreated }: { onClose: () => void;
             <input id="nb-phone" className={INPUT} dir="ltr" inputMode="tel" value={phone} onChange={e => setPhone(e.target.value)} maxLength={40} />
           </div>
 
-          {err && <p role="alert" className="text-sm font-bold text-danger-ink">{err}</p>}
+          {err && <p role="alert" className="text-sm font-semibold text-danger-ink">{err}</p>}
           {dups.length > 0 && (
             <ul className="grid gap-1 text-sm">
-              {dups.map(d => <li key={d.href}><Link href={d.href} target="_blank" className="font-bold text-[#0A66C2] hover:underline">{d.name}</Link>{d.claimable ? ' · بی‌صاحب' : ''}</li>)}
+              {dups.map(d => <li key={d.href}><Link href={d.href} target="_blank" className="font-semibold text-[#0A66C2] hover:underline">{d.name}</Link>{d.claimable ? ' · بی‌صاحب' : ''}</li>)}
             </ul>
           )}
           <div className="adm-actions justify-end">

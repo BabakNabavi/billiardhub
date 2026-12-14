@@ -45,7 +45,7 @@ export function StatCard({ value, label, sub, color = '#0A66C2', icon, delay = 0
       )}
 
       <div style={{
-        fontSize: 'clamp(31px, 4.4vw, 44px)', fontWeight: 900, color: '#111111',
+        fontSize: 'clamp(31px, 4.4vw, 44px)', fontWeight: 700, color: '#111111',
         letterSpacing: '-0.03em', lineHeight: 1,
         textShadow: `0 0 40px ${color}30`,
         marginBottom: '8px',

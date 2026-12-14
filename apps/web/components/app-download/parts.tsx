@@ -25,7 +25,7 @@ export function CardHead({ os, title, desc }: { os: 'android' | 'ios'; title: st
     <div className="flex flex-col gap-2">
       <div className="flex flex-wrap items-center gap-3">
         <h2 id={`app-${os}`} className="text-section">{title}</h2>
-        <span className={`${BADGE_CLASS[os]} items-center rounded-full bg-gold/[.12] px-3 text-body font-bold text-gold-text`}>
+        <span className={`${BADGE_CLASS[os]} items-center rounded-full bg-gold/[.12] px-3 text-body font-semibold text-gold-text`}>
           مناسب گوشی شما
         </span>
       </div>
@@ -46,7 +46,7 @@ export function StepList({ steps }: { steps: readonly Step[] }) {
     <ol role="list" className="flex flex-col gap-3">
       {steps.map((s, i) => (
         <li key={s.text} className="flex items-center gap-3">
-          <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold/[.12] text-body font-bold text-gold-text">
+          <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold/[.12] text-body font-semibold text-gold-text">
             {faNum(i + 1)}
           </span>
           <span className="min-w-0 flex-1 text-body">{s.text}</span>

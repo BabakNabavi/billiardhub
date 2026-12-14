@@ -62,7 +62,7 @@ export default function MyBookings() {
     <div style={{ textAlign: 'center', padding: '40px 20px' }}>
       <CalendarDays size={30} style={{ color: 'rgba(0,0,0,0.2)', marginBottom: 10 }} />
       <p style={{ fontSize: 15, color: MUT, margin: '0 0 14px' }}>هنوز رزروی ثبت نکرده‌اید</p>
-      <Link href="/clubs" style={{ display: 'inline-flex', padding: '10px 20px', borderRadius: 12, textDecoration: 'none', fontSize: 13.5, fontWeight: 800, background: 'rgba(10,102,194,0.14)', border: '1px solid rgba(10,102,194,0.4)', color: GOLD_D }}>
+      <Link href="/clubs" style={{ display: 'inline-flex', padding: '10px 20px', borderRadius: 12, textDecoration: 'none', fontSize: 13.5, fontWeight: 600, background: 'rgba(10,102,194,0.14)', border: '1px solid rgba(10,102,194,0.4)', color: GOLD_D }}>
         رزرو میز
       </Link>
     </div>
@@ -91,7 +91,7 @@ export default function MyBookings() {
             <div style={{ width: 42, height: 42, borderRadius: 12, background: st.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, flexShrink: 0 }}>🎱</div>
 
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontSize: 15.5, fontWeight: 700, color: INK, marginBottom: 4, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{b.clubName}</div>
+              <div style={{ fontSize: 15.5, fontWeight: 600, color: INK, marginBottom: 4, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{b.clubName}</div>
               <div style={{ display: 'flex', gap: 10, fontSize: 12.5, color: MUT, flexWrap: 'wrap' }}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: 3 }}><Calendar size={11} /> {faDate(b.bookingDate)}</span>
                 <span style={{ display: 'flex', alignItems: 'center', gap: 3 }}><Clock3 size={11} /> {timeLabel}</span>
@@ -102,7 +102,7 @@ export default function MyBookings() {
               )}
               {b.canCancel ? (
                 <button onClick={() => setConfirm(b)} disabled={busy === b.id}
-                  style={{ marginTop: 8, display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 9, cursor: 'pointer', fontFamily: 'inherit', fontSize: 11.5, fontWeight: 800, background: '#fff', border: `1px solid ${LINE}`, color: RED }}>
+                  style={{ marginTop: 8, display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 9, cursor: 'pointer', fontFamily: 'inherit', fontSize: 11.5, fontWeight: 600, background: '#fff', border: `1px solid ${LINE}`, color: RED }}>
                   <X size={12} /> لغو رزرو
                 </button>
               ) : b.cancelBlockedReason && b.booking_status !== 'CANCELLED' ? (
@@ -115,8 +115,8 @@ export default function MyBookings() {
             </div>
 
             <div style={{ textAlign: 'left', flexShrink: 0 }}>
-              <div style={{ fontSize: 10, color: st.color, background: st.bg, borderRadius: 20, padding: '3px 10px', fontWeight: 700, marginBottom: 5, textAlign: 'center' }}>{st.label}</div>
-              <div style={{ fontSize: 14, fontWeight: 700, color: 'rgba(0,0,0,0.55)', fontVariantNumeric: 'tabular-nums' }}>{fa(b.final_amount)}</div>
+              <div style={{ fontSize: 10, color: st.color, background: st.bg, borderRadius: 20, padding: '3px 10px', fontWeight: 600, marginBottom: 5, textAlign: 'center' }}>{st.label}</div>
+              <div style={{ fontSize: 14, fontWeight: 600, color: 'rgba(0,0,0,0.55)', fontVariantNumeric: 'tabular-nums' }}>{fa(b.final_amount)}</div>
             </div>
           </div>
         )
@@ -138,7 +138,7 @@ export default function MyBookings() {
             <span style={{ display: 'inline-flex', width: 54, height: 54, borderRadius: 17, background: 'rgba(178,59,46,0.09)', color: RED, alignItems: 'center', justifyContent: 'center', marginBottom: 14 }}>
               <AlertTriangle size={25} />
             </span>
-            <h3 style={{ fontSize: 16.5, fontWeight: 900, color: INK, margin: '0 0 8px' }}>لغو رزرو</h3>
+            <h3 style={{ fontSize: 16.5, fontWeight: 700, color: INK, margin: '0 0 8px' }}>لغو رزرو</h3>
             <p style={{ fontSize: 13, color: SEC, margin: '0 0 16px', lineHeight: 2 }}>
               رزرو <b>{confirm.clubName}</b> در تاریخ <b>{faDate(confirm.bookingDate)}</b>،
               ساعت <b>{faTimeRange(confirm.timeSlots)}</b> لغو شود؟
@@ -149,7 +149,7 @@ export default function MyBookings() {
                 <div style={{ fontSize: 11.5, color: MUT, marginBottom: 8 }}>{confirm.refundPreview.label}</div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <span style={{ fontSize: 12.5, color: SEC }}>مبلغ بازگشتی</span>
-                  <span style={{ fontSize: 17, fontWeight: 900, color: FELT, fontVariantNumeric: 'tabular-nums' }}>
+                  <span style={{ fontSize: 17, fontWeight: 700, color: FELT, fontVariantNumeric: 'tabular-nums' }}>
                     {fa(confirm.refundPreview.refundAmount)} <span style={{ fontSize: 11, color: MUT }}>تومان</span>
                   </span>
                 </div>
@@ -169,11 +169,11 @@ export default function MyBookings() {
 
             <div style={{ display: 'flex', gap: 10 }}>
               <button onClick={() => setConfirm(null)} disabled={!!busy}
-                style={{ flex: 1, padding: 12, borderRadius: 12, border: `1px solid ${LINE}`, background: '#F4F3F1', color: SEC, fontSize: 13.5, fontWeight: 800, cursor: 'pointer', fontFamily: 'inherit' }}>
+                style={{ flex: 1, padding: 12, borderRadius: 12, border: `1px solid ${LINE}`, background: '#F4F3F1', color: SEC, fontSize: 13.5, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}>
                 انصراف
               </button>
               <button onClick={() => cancel(confirm)} disabled={!!busy}
-                style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: 12, borderRadius: 12, border: 'none', background: RED, color: '#fff', fontSize: 13.5, fontWeight: 800, cursor: busy ? 'not-allowed' : 'pointer', fontFamily: 'inherit' }}>
+                style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: 12, borderRadius: 12, border: 'none', background: RED, color: '#fff', fontSize: 13.5, fontWeight: 600, cursor: busy ? 'not-allowed' : 'pointer', fontFamily: 'inherit' }}>
                 {busy ? <Loader2 size={15} style={{ animation: 'mbspin 1s linear infinite' }} /> : <CheckCircle2 size={15} />} لغو رزرو
               </button>
             </div>

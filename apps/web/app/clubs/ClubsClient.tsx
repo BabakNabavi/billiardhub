@@ -51,7 +51,7 @@ function ClubRating({ club, pill }: { club: Club; pill?: boolean }) {
     >
       <Star size={10} className="fill-amber-500 text-amber-500" aria-hidden />
       {/* amber-700: ۶۰۰ روی زمینه‌ی کهربایی حدودِ ۲٫۹:۱ بود (زیرِ AA) */}
-      <span className="text-sm font-extrabold text-amber-700" aria-hidden>{faDec(club.rating)}</span>
+      <span className="text-sm font-semibold text-amber-700" aria-hidden>{faDec(club.rating)}</span>
       <span className="text-xs text-gray-500" aria-hidden>({toFaDigits(club.reviewCount)})</span>
     </div>
   );
@@ -170,7 +170,7 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
           {/* open badge روی تصویر — same pill style as table type badges.
               ⚠️ فقط وقتی وضعیت معلوم است: API فهرست ساعتِ کاری نمی‌فرستد،
               پس `isOpen` خالی بود و هر کارت «بسته» می‌گفت. */}
-          {isOpen !== null && <div style={{ position: 'absolute', bottom: 8, insetInlineEnd: 8, fontSize: 10, fontWeight: 700, color: isOpen ? '#30C55A' : '#ef4444', background: isOpen ? 'rgba(48,197,90,0.10)' : 'rgba(239,68,68,0.10)', border: `1px solid ${isOpen ? 'rgba(48,197,90,0.22)' : 'rgba(239,68,68,0.22)'}`, borderRadius: 20, padding: '2px 7px' }}>
+          {isOpen !== null && <div style={{ position: 'absolute', bottom: 8, insetInlineEnd: 8, fontSize: 10, fontWeight: 600, color: isOpen ? '#30C55A' : '#ef4444', background: isOpen ? 'rgba(48,197,90,0.10)' : 'rgba(239,68,68,0.10)', border: `1px solid ${isOpen ? 'rgba(48,197,90,0.22)' : 'rgba(239,68,68,0.22)'}`, borderRadius: 20, padding: '2px 7px' }}>
             {isOpen ? 'باز' : 'بسته'}
           </div>}
           {/* story ring */}
@@ -192,7 +192,7 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
             {/* تیک بیرون h2 است: نام بلند با ellipsis بریده می‌شود و
                 تیک داخل h2 هم با آن حذف می‌شد. */}
             <div style={{ display: 'flex', alignItems: 'center', gap: 4, minWidth: 0 }}>
-              <h2 className="lc-title" style={{ fontSize: 16, fontWeight: 800, color: '#111111', margin: 0, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{club.name}</h2>
+              <h2 className="lc-title" style={{ fontSize: 16, fontWeight: 600, color: '#111111', margin: 0, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{club.name}</h2>
               {club.isVerified && <VerifiedBadge title="باشگاه تأیید شده" style={{ marginInlineStart: 0 }} />}
             </div>
             <ClubRating club={club} pill />
@@ -212,13 +212,13 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
               </span>
             ))}
             {/* دکمه رزرو — same pill style as table type badges */}
-            <span className="lc-hide-sm" style={{ fontSize: 12, color: '#0A66C2', background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.22)', borderRadius: 20, padding: '2px 8px', fontWeight: 700, flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+            <span className="lc-hide-sm" style={{ fontSize: 12, color: '#0A66C2', background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.22)', borderRadius: 20, padding: '2px 8px', fontWeight: 600, flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
               رزرو <span style={{ lineHeight: 1 }}>←</span>
             </span>
           </div>
           {tournBadge && (
             <div style={{ display: 'flex' }}>
-              <span style={{ fontSize: 11, fontWeight: 800, color: tournBadge.color, background: tournBadge.bg, border: `1px solid ${tournBadge.border}`, borderRadius: 20, padding: '3px 10px', animation: tournBadge.pulse ? 'gentlePulse 1.8s ease-in-out infinite' : 'none', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+              <span style={{ fontSize: 11, fontWeight: 600, color: tournBadge.color, background: tournBadge.bg, border: `1px solid ${tournBadge.border}`, borderRadius: 20, padding: '3px 10px', animation: tournBadge.pulse ? 'gentlePulse 1.8s ease-in-out infinite' : 'none', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                 <Trophy size={9} /> {tournBadge.label}
               </span>
             </div>
@@ -271,7 +271,7 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
           {/* رزرو badge — same pill style as table type badges (gold) */}
           <div className="lc-hide-sm" style={{
             position: 'absolute', bottom: 10, insetInlineEnd: 10,
-            fontSize: 12, fontWeight: 700,
+            fontSize: 12, fontWeight: 600,
             color: '#0A66C2',
             background: 'rgba(10,102,194,0.10)',
             border: '1px solid rgba(10,102,194,0.22)',
@@ -328,7 +328,7 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
           {/* tournament badge */}
           {tournBadge && (
             <div style={{ paddingTop: 4 }}>
-              <span style={{ fontSize: 11, fontWeight: 800, color: tournBadge.color, background: tournBadge.bg, border: `1px solid ${tournBadge.border}`, borderRadius: 20, padding: '4px 12px', animation: tournBadge.pulse ? 'gentlePulse 1.8s ease-in-out infinite' : 'none', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+              <span style={{ fontSize: 11, fontWeight: 600, color: tournBadge.color, background: tournBadge.bg, border: `1px solid ${tournBadge.border}`, borderRadius: 20, padding: '4px 12px', animation: tournBadge.pulse ? 'gentlePulse 1.8s ease-in-out infinite' : 'none', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
                 <Trophy size={9} /> {tournBadge.label}
               </span>
             </div>
@@ -542,7 +542,7 @@ export function ClubsClient({ initialClubs }: { initialClubs: Club[] | null }) {
               </div>
 
               {/* Near me — order 3, no arrow icon */}
-              <button className="tb-ctl" onClick={getLocation} title="نزدیک‌ترین باشگاه‌ها" style={{ order: 3, height: 44, borderRadius: 12, padding: '0 16px', border: `1px solid ${sortBy === 'distance' ? 'rgba(10,102,194,0.40)' : 'rgba(0,0,0,0.09)'}`, background: sortBy === 'distance' ? 'rgba(10,102,194,0.10)' : '#FFFFFF', color: sortBy === 'distance' ? '#0A66C2' : 'rgba(0,0,0,0.55)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 7, justifyContent: 'center', flexShrink: 0, transition: 'all 0.2s', fontFamily: 'inherit', fontSize: 14, fontWeight: 700, whiteSpace: 'nowrap' }}>
+              <button className="tb-ctl" onClick={getLocation} title="نزدیک‌ترین باشگاه‌ها" style={{ order: 3, height: 44, borderRadius: 12, padding: '0 16px', border: `1px solid ${sortBy === 'distance' ? 'rgba(10,102,194,0.40)' : 'rgba(0,0,0,0.09)'}`, background: sortBy === 'distance' ? 'rgba(10,102,194,0.10)' : '#FFFFFF', color: sortBy === 'distance' ? '#0A66C2' : 'rgba(0,0,0,0.55)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 7, justifyContent: 'center', flexShrink: 0, transition: 'all 0.2s', fontFamily: 'inherit', fontSize: 14, fontWeight: 600, whiteSpace: 'nowrap' }}>
                 {locLoading
                   ? <div style={{ width: 14, height: 14, border: '2px solid rgba(10,102,194,0.3)', borderTop: '2px solid #0A66C2', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
                   : <Navigation size={15} />}
@@ -553,13 +553,13 @@ export function ClubsClient({ initialClubs }: { initialClubs: Club[] | null }) {
               <div ref={filterRef} style={{ position: 'relative', flexShrink: 0, order: 1 }}>
                 <button className="tb-ctl" onClick={() => { setFilterOpen(p => !p); setSortOpen(false); }} style={{ height: 44, display: 'flex', alignItems: 'center', gap: 6, padding: '0 14px', borderRadius: 12, border: `1px solid ${filterOpen || activeFilters > 0 ? 'rgba(10,102,194,0.40)' : 'rgba(0,0,0,0.09)'}`, background: filterOpen || activeFilters > 0 ? 'rgba(10,102,194,0.10)' : '#FFFFFF', color: filterOpen || activeFilters > 0 ? '#0A66C2' : 'rgba(0,0,0,0.55)', fontSize: 14, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit', transition: 'all 0.2s' }}>
                   <SlidersHorizontal size={13} /> فیلتر
-                  {activeFilters > 0 && <span style={{ width: 16, height: 16, borderRadius: '50%', background: '#0A66C2', color: '#fff', fontSize: 10, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{toFa(activeFilters)}</span>}
+                  {activeFilters > 0 && <span style={{ width: 16, height: 16, borderRadius: '50%', background: '#0A66C2', color: '#fff', fontSize: 10, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{toFa(activeFilters)}</span>}
                 </button>
 
                 {filterOpen && (
                   <div style={{ position: 'absolute', top: 'calc(100% + 10px)', right: 0, width: 300, background: 'rgba(255,255,255,0.985)', border: '1px solid rgba(0,0,0,0.10)', borderRadius: 18, padding: 18, zIndex: 9999, boxShadow: '0 24px 70px rgba(0,0,0,0.22)', backdropFilter: 'blur(28px) saturate(1.4)', WebkitBackdropFilter: 'blur(28px) saturate(1.4)', animation: 'fadeUp 0.2s ease both' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-                      <span style={{ fontSize: 16, fontWeight: 800, color: '#111111' }}>فیلترها</span>
+                      <span style={{ fontSize: 16, fontWeight: 600, color: '#111111' }}>فیلترها</span>
                       <div style={{ display: 'flex', gap: 8 }}>
                         {activeFilters > 0 && <button onClick={clearFilters} style={{ fontSize: 13, color: '#ef4444', background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.18)', borderRadius: 20, padding: '3px 10px', cursor: 'pointer', fontFamily: 'inherit' }}>پاک</button>}
                         <button aria-label="بستن فیلترها" onClick={() => setFilterOpen(false)} style={{ background: 'rgba(0,0,0,0.04)', border: '1px solid rgba(0,0,0,0.08)', borderRadius: 8, cursor: 'pointer', color: 'rgba(0,0,0,0.45)', padding: 4, display: 'flex' }}><X size={12} /></button>
@@ -567,7 +567,7 @@ export function ClubsClient({ initialClubs }: { initialClubs: Club[] | null }) {
                     </div>
 
                     <div style={{ marginBottom: 14 }}>
-                      <div style={{ fontSize: 12, color: 'rgba(0,0,0,0.62)', fontWeight: 700, marginBottom: 8 }}>نوع میز</div>
+                      <div style={{ fontSize: 12, color: 'rgba(0,0,0,0.62)', fontWeight: 600, marginBottom: 8 }}>نوع میز</div>
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                         {TABLE_TYPES.map(t => (
                           <button key={t.key} onClick={() => toggleType(t.key)} style={{ padding: '5px 12px', borderRadius: 20, fontSize: 13, fontWeight: 600, border: `1px solid ${selectedTypes.includes(t.key) ? `${t.color}40` : 'rgba(0,0,0,0.09)'}`, background: selectedTypes.includes(t.key) ? `${t.color}14` : 'transparent', color: selectedTypes.includes(t.key) ? t.color : 'rgba(0,0,0,0.66)', cursor: 'pointer', fontFamily: 'inherit', transition: 'all 0.2s' }}>
@@ -578,7 +578,7 @@ export function ClubsClient({ initialClubs }: { initialClubs: Club[] | null }) {
                     </div>
 
                     <div style={{ marginBottom: 14 }}>
-                      <div style={{ fontSize: 12, color: 'rgba(0,0,0,0.62)', fontWeight: 700, marginBottom: 8 }}>امکانات</div>
+                      <div style={{ fontSize: 12, color: 'rgba(0,0,0,0.62)', fontWeight: 600, marginBottom: 8 }}>امکانات</div>
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                         {AMENITIES.map(a => (
                           <button key={a.key} onClick={() => toggleAmen(a.key)} style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '5px 10px', borderRadius: 20, fontSize: 13, fontWeight: 600, border: `1px solid ${selectedAmens.includes(a.key) ? 'rgba(10,102,194,0.40)' : 'rgba(0,0,0,0.09)'}`, background: selectedAmens.includes(a.key) ? 'rgba(10,102,194,0.10)' : 'transparent', color: selectedAmens.includes(a.key) ? '#0A66C2' : 'rgba(0,0,0,0.66)', cursor: 'pointer', fontFamily: 'inherit', transition: 'all 0.2s' }}>
@@ -667,9 +667,9 @@ export function ClubsClient({ initialClubs }: { initialClubs: Club[] | null }) {
             </div>
           ) : loadError ? (
             <div style={{ textAlign: 'center', padding: '80px 24px' }}>
-              <h3 style={{ fontSize: 19, fontWeight: 800, color: '#111111', margin: '0 0 8px' }}>فهرست باشگاه‌ها بارگذاری نشد</h3>
+              <h3 style={{ fontSize: 19, fontWeight: 600, color: '#111111', margin: '0 0 8px' }}>فهرست باشگاه‌ها بارگذاری نشد</h3>
               <div style={{ fontSize: 15, color: 'rgba(0,0,0,0.55)', margin: '0 0 20px' }}>اتصال اینترنت را بررسی کنید و دوباره امتحان کنید</div>
-              <button type="button" onClick={() => { setLoading(true); setReloadKey(n => n + 1); }} style={{ padding: '10px 24px', background: 'linear-gradient(135deg,#0A66C2,#0A66C2)', borderRadius: 12, color: '#fff', fontSize: 15, fontWeight: 700, border: 'none', cursor: 'pointer', fontFamily: 'inherit' }}>تلاش دوباره</button>
+              <button type="button" onClick={() => { setLoading(true); setReloadKey(n => n + 1); }} style={{ padding: '10px 24px', background: 'linear-gradient(135deg,#0A66C2,#0A66C2)', borderRadius: 12, color: '#fff', fontSize: 15, fontWeight: 600, border: 'none', cursor: 'pointer', fontFamily: 'inherit' }}>تلاش دوباره</button>
             </div>
           ) : filtered.length === 0 ? (
             /* «هیچ باشگاهی ثبت نشده» با «فیلتر چیزی پیدا نکرد» فرق دارد؛
@@ -678,19 +678,19 @@ export function ClubsClient({ initialClubs }: { initialClubs: Club[] | null }) {
               <div style={{ fontSize: 44, opacity: 0.15, marginBottom: 14 }}>🎱</div>
               {clubs.length === 0 ? (
                 <>
-                  <h3 style={{ fontSize: 19, fontWeight: 800, color: '#111111', margin: '0 0 8px' }}>هنوز باشگاهی ثبت نشده</h3>
+                  <h3 style={{ fontSize: 19, fontWeight: 600, color: '#111111', margin: '0 0 8px' }}>هنوز باشگاهی ثبت نشده</h3>
                   <div style={{ fontSize: 15, color: 'rgba(0,0,0,0.40)', margin: '0 0 20px', lineHeight: 2 }}>
                     اگر باشگاه دارید، می‌توانید همین حالا ثبتش کنید
                   </div>
-                  <Link href="/dashboard/club" style={{ display: 'inline-block', padding: '10px 24px', background: 'linear-gradient(135deg,#0A66C2,#0A66C2)', borderRadius: 12, color: '#fff', fontSize: 15, fontWeight: 700, textDecoration: 'none' }}>
+                  <Link href="/dashboard/club" style={{ display: 'inline-block', padding: '10px 24px', background: 'linear-gradient(135deg,#0A66C2,#0A66C2)', borderRadius: 12, color: '#fff', fontSize: 15, fontWeight: 600, textDecoration: 'none' }}>
                     ثبت باشگاه
                   </Link>
                 </>
               ) : (
                 <>
-                  <h3 style={{ fontSize: 19, fontWeight: 800, color: '#111111', margin: '0 0 8px' }}>باشگاهی یافت نشد</h3>
+                  <h3 style={{ fontSize: 19, fontWeight: 600, color: '#111111', margin: '0 0 8px' }}>باشگاهی یافت نشد</h3>
                   <div style={{ fontSize: 15, color: 'rgba(0,0,0,0.40)', margin: '0 0 20px' }}>فیلترها یا جستجو را تغییر دهید</div>
-                  <button onClick={clearFilters} style={{ padding: '10px 24px', background: 'linear-gradient(135deg,#0A66C2,#0A66C2)', borderRadius: 12, color: '#fff', fontSize: 15, fontWeight: 700, border: 'none', cursor: 'pointer', fontFamily: 'inherit' }}>پاک کردن فیلترها</button>
+                  <button onClick={clearFilters} style={{ padding: '10px 24px', background: 'linear-gradient(135deg,#0A66C2,#0A66C2)', borderRadius: 12, color: '#fff', fontSize: 15, fontWeight: 600, border: 'none', cursor: 'pointer', fontFamily: 'inherit' }}>پاک کردن فیلترها</button>
                 </>
               )}
             </div>

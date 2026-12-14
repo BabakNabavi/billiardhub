@@ -145,7 +145,7 @@ export default function AdminTournaments() {
   }
   const chip = (on: boolean): React.CSSProperties => ({
     flexShrink: 0, padding: '8px 14px', borderRadius: 999, cursor: 'pointer',
-    fontFamily: 'inherit', fontSize: 12.5, fontWeight: 800,
+    fontFamily: 'inherit', fontSize: 12.5, fontWeight: 600,
     background: on ? INK : '#fff', color: on ? '#fff' : SEC,
     border: `1px solid ${on ? INK : LINE}`,
   })
@@ -171,7 +171,7 @@ export default function AdminTournaments() {
         <div style={{
           marginBottom: 12, padding: '11px 14px', borderRadius: 11, display: 'flex', gap: 8,
           background: 'rgba(239,68,68,0.07)', border: '1px solid rgba(239,68,68,0.26)',
-          color: '#991B1B', fontSize: 12.5, fontWeight: 700, lineHeight: 1.9,
+          color: '#991B1B', fontSize: 12.5, fontWeight: 600, lineHeight: 1.9,
         }}><AlertCircle size={15} style={{ flexShrink: 0, marginTop: 2 }} />{err}</div>
       )}
 
@@ -256,7 +256,7 @@ export default function AdminTournaments() {
         <div key={t.id} style={card}>
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, flexWrap: 'wrap', marginBottom: 10 }}>
             <div style={{ minWidth: 0, flex: 1 }}>
-              <div style={{ fontSize: 15, fontWeight: 800, color: INK }}>{t.title}</div>
+              <div style={{ fontSize: 15, fontWeight: 600, color: INK }}>{t.title}</div>
               <div style={{ fontSize: 12, color: SEC, marginTop: 4 }}>
                 {t.clubName} · ورودی {fa(t.entry_fee)} تومان · ظرفیت {fa(t.max_players)}
               </div>
@@ -268,12 +268,12 @@ export default function AdminTournaments() {
               {t.is_featured && (
                 <span style={{
                   display: 'inline-flex', alignItems: 'center', gap: 4,
-                  padding: '4px 11px', borderRadius: 999, fontSize: 11.5, fontWeight: 800,
+                  padding: '4px 11px', borderRadius: 999, fontSize: 11.5, fontWeight: 600,
                   background: 'rgba(10,102,194,0.14)', color: GOLD_D, whiteSpace: 'nowrap',
                 }}><Star size={12} /> رویداد اصلی</span>
               )}
               <span style={{
-                padding: '4px 11px', borderRadius: 999, fontSize: 11.5, fontWeight: 800, whiteSpace: 'nowrap',
+                padding: '4px 11px', borderRadius: 999, fontSize: 11.5, fontWeight: 600, whiteSpace: 'nowrap',
                 background: STATUS[t.status]?.bg, color: STATUS[t.status]?.fg,
               }}>{STATUS[t.status]?.label ?? t.status}</span>
             </span>
@@ -300,7 +300,7 @@ export default function AdminTournaments() {
           <div style={{ display: 'flex', gap: 7, flexWrap: 'wrap' }}>
             <Link href={`/tournaments/${t.id}`} target="_blank" style={{
               display: 'inline-flex', alignItems: 'center', gap: 5, padding: '7px 13px', minHeight: 44, borderRadius: 999,
-              fontSize: 12, fontWeight: 700, textDecoration: 'none',
+              fontSize: 12, fontWeight: 600, textDecoration: 'none',
               border: `1px solid ${LINE}`, background: '#fff', color: SEC,
             }}><ExternalLink size={12} /> صفحه‌ی عمومی</Link>
 
@@ -353,7 +353,7 @@ export default function AdminTournaments() {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label style={{ display: 'flex', flexDirection: 'column', gap: 5, minWidth: 0 }}>
-      <span style={{ fontSize: 11.5, fontWeight: 700, color: '#5B564B' }}>{label}</span>
+      <span style={{ fontSize: 11.5, fontWeight: 600, color: '#5B564B' }}>{label}</span>
       {children}
     </label>
   )
@@ -370,7 +370,7 @@ function Act({ children, onClick, on, tone }: {
   return (
     <button disabled={!on} onClick={onClick} style={{
       display: 'inline-flex', alignItems: 'center', gap: 5, padding: '7px 13px', borderRadius: 999,
-      fontSize: 12, fontWeight: 700, fontFamily: 'inherit',
+      fontSize: 12, fontWeight: 600, fontFamily: 'inherit',
       cursor: on ? 'pointer' : 'not-allowed', opacity: on ? 1 : 0.5,
       border: `1px solid ${c.b}`, background: c.g, color: c.t,
     }}>{children}</button>

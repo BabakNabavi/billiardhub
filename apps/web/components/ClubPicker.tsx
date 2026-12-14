@@ -170,7 +170,7 @@ export default function ClubPicker({
 
   return (
     <div>
-      <label style={{ display: 'block', fontSize: 13, fontWeight: 800, color: INK, marginBottom: 5 }}>
+      <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: INK, marginBottom: 5 }}>
         {label}
       </label>
       {hint ? (
@@ -192,7 +192,7 @@ export default function ClubPicker({
 
           <div style={{ flex: '1 1 150px', minWidth: 0 }}>
             <div style={{
-              fontSize: 14, fontWeight: 800, color: INK,
+              fontSize: 14, fontWeight: 600, color: INK,
               overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
             }}>{value.name}</div>
             {members !== null ? (
@@ -240,7 +240,7 @@ export default function ClubPicker({
             display: 'grid', placeItems: 'center',
             background: 'rgba(10,102,194,0.13)', color: GOLD_D,
           }}><Building2 size={17} /></span>
-          <span style={{ flex: 1, fontSize: 13.5, fontWeight: 700, color: SEC }}>
+          <span style={{ flex: 1, fontSize: 13.5, fontWeight: 600, color: SEC }}>
             انتخاب باشگاه
           </span>
           <Search size={16} style={{ color: MUT }} />
@@ -262,7 +262,7 @@ export default function ClubPicker({
 
 const ghostBtn: React.CSSProperties = {
   border: `1px solid ${LINE}`, background: '#fff', color: SEC,
-  borderRadius: 9, padding: '7px 13px', fontSize: 12, fontWeight: 800,
+  borderRadius: 9, padding: '7px 13px', fontSize: 12, fontWeight: 600,
   fontFamily: 'var(--font-base)', cursor: 'pointer', whiteSpace: 'nowrap',
 }
 
@@ -311,7 +311,7 @@ function Sheet({
           padding: '15px 18px 12px', borderBottom: `1px solid ${LINE}`,
         }}>
           <Building2 size={18} style={{ color: GOLD_D }} />
-          <span style={{ flex: 1, fontSize: 15, fontWeight: 900, color: INK }}>انتخاب باشگاه</span>
+          <span style={{ flex: 1, fontSize: 15, fontWeight: 700, color: INK }}>انتخاب باشگاه</span>
           <button type="button" onClick={onClose} aria-label="بستن" style={{
             border: 'none', background: '#F5F3EE', color: SEC, borderRadius: 9,
             width: 30, height: 30, display: 'grid', placeItems: 'center', cursor: 'pointer',
@@ -365,7 +365,7 @@ function Sheet({
                 }}>
                 <span style={{
                   width: 32, height: 32, borderRadius: 9, flexShrink: 0,
-                  display: 'grid', placeItems: 'center', fontSize: 13, fontWeight: 900,
+                  display: 'grid', placeItems: 'center', fontSize: 13, fontWeight: 700,
                   background: on ? 'rgba(14,122,56,0.10)' : 'rgba(10,102,194,0.13)',
                   color: on ? FELT : GOLD_D,
                 }}>
@@ -373,7 +373,7 @@ function Sheet({
                 </span>
                 <span style={{ flex: 1, minWidth: 0 }}>
                   <span style={{
-                    display: 'block', fontSize: 13.5, fontWeight: 800, color: INK,
+                    display: 'block', fontSize: 13.5, fontWeight: 600, color: INK,
                     overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
                   }}>{c.name}</span>
                   {c.city ? (

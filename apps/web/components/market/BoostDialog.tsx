@@ -86,7 +86,7 @@ export default function BoostDialog({ productId, title, onClose }: {
         fontFamily: 'var(--font-base)',
       }}>
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: 4 }}>
-          <h2 style={{ fontSize: 17, fontWeight: 900, color: INK, margin: 0, flex: 1 }}>
+          <h2 style={{ fontSize: 17, fontWeight: 700, color: INK, margin: 0, flex: 1 }}>
             ارتقای آگهی
           </h2>
           <button type="button" onClick={onClose} aria-label="بستن" style={{
@@ -100,7 +100,7 @@ export default function BoostDialog({ productId, title, onClose }: {
 
         {err && (
           <div style={{
-            fontSize: 12.5, fontWeight: 700, color: '#8A2A20', marginBottom: 14,
+            fontSize: 12.5, fontWeight: 600, color: '#8A2A20', marginBottom: 14,
             background: 'rgba(178,59,46,0.07)', border: '1px solid rgba(178,59,46,0.28)',
             borderRadius: 11, padding: '9px 12px', lineHeight: 1.9,
           }}>{err}</div>
@@ -108,7 +108,7 @@ export default function BoostDialog({ productId, title, onClose }: {
 
         {blocked && (
           <div style={{
-            fontSize: 12.5, fontWeight: 700, color: '#8A2A20', marginBottom: 14,
+            fontSize: 12.5, fontWeight: 600, color: '#8A2A20', marginBottom: 14,
             background: 'rgba(178,59,46,0.07)', border: '1px solid rgba(178,59,46,0.28)',
             borderRadius: 11, padding: '9px 12px', lineHeight: 1.9,
           }}>{blocked}</div>
@@ -189,25 +189,25 @@ function Card({
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
         {icon}
-        <span style={{ fontSize: 14, fontWeight: 900, color: INK }}>{name}</span>
+        <span style={{ fontSize: 14, fontWeight: 700, color: INK }}>{name}</span>
       </div>
       <p style={{ fontSize: 12.5, color: '#4B4638', margin: 0, lineHeight: 1.95 }}>{what}</p>
       <p style={{ fontSize: 11.5, color: MUT, margin: 0, lineHeight: 1.9 }}>{note}</p>
 
       {activeText && (
-        <p style={{ fontSize: 11.5, color: '#0E7A38', fontWeight: 700, margin: 0, lineHeight: 1.9 }}>
+        <p style={{ fontSize: 11.5, color: '#0E7A38', fontWeight: 600, margin: 0, lineHeight: 1.9 }}>
           {activeText}
         </p>
       )}
 
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginTop: 'auto', paddingTop: 6 }}>
-        <span style={{ fontSize: 16, fontWeight: 900, color: INK }}>{fa(price)}</span>
+        <span style={{ fontSize: 16, fontWeight: 700, color: INK }}>{fa(price)}</span>
         <span style={{ fontSize: 11.5, color: MUT }}>تومان{extra ? ` · ${extra}` : ''}</span>
       </div>
 
       <button type="button" onClick={onBuy} disabled={disabled || busy} style={{
         width: '100%', padding: '10px', borderRadius: 11, cursor: disabled ? 'not-allowed' : 'pointer',
-        fontFamily: 'inherit', fontSize: 13, fontWeight: 800,
+        fontFamily: 'inherit', fontSize: 13, fontWeight: 600,
         border: `1px solid ${edge}`, background: '#fff', color: INK,
         opacity: disabled || busy ? 0.5 : 1,
       }}>

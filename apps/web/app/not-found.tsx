@@ -60,7 +60,7 @@ export default function NotFound() {
         {/* متن — در RTL ستونِ اول سمتِ راست است. روی گوشی هم اول می‌آید: راهِ
             بیرون (دکمه‌ها) باید بی‌اسکرول دیده شود؛ میز زیرش. */}
         <div>
-          <p aria-hidden className="m-0 flex items-center gap-2 text-[clamp(3.5rem,2.4rem+5vw,6.5rem)] font-extrabold leading-none text-gold-deep">
+          <p aria-hidden className="m-0 flex items-center gap-2 text-[clamp(3.5rem,2.4rem+5vw,6.5rem)] font-semibold leading-none text-gold-deep">
             <span>۴</span><CueBallZero /><span>۴</span>
           </p>
           <h1 className="m-0 mt-6 text-balance text-display text-ink">

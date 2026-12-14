@@ -225,7 +225,7 @@ export function TechnicianProfileClient({ initial }: { initial: PublicProfile<Te
      لایت‌باکس دست‌ساز. یعنی دو پیاده‌سازی برای یک چیز، با دو رفتار —
      همان دوباره‌کاری‌ای که بارها منبع باگ بوده. حالا کامپوننت مشترک
      رندر می‌کند و این‌جا فقط «چه چیزی ذخیره شود» می‌ماند. */
-  const MAX_VIDEO_MB = 25
+  const MAX_VIDEO_MB = 250
   const [vidBusy, setVidBusy] = useState(false)
   /* انتشار در بیلیارد مدیا — پنجره فقط وقتی باز می‌شود که کانال
      همین نقش نباشد. آپلود گالری هرگز به نتیجه‌اش وابسته نیست. */

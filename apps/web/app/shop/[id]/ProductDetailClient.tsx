@@ -46,17 +46,17 @@ const glassPanel: React.CSSProperties = {
 const lqGold: React.CSSProperties = {
   background: 'rgba(10,102,194,0.12)',
   border: '1px solid rgba(10,102,194,0.34)',
-  color: GOLDD, fontWeight: 700,
+  color: GOLDD, fontWeight: 600,
 }
 const lqGreen: React.CSSProperties = {
   background: 'rgba(37,211,102,0.12)',
   border: '1px solid rgba(37,211,102,0.34)',
-  color: '#0E7A38', fontWeight: 700,
+  color: '#0E7A38', fontWeight: 600,
 }
 const lqWhite: React.CSSProperties = {
   background: 'rgba(28,28,26,0.04)',
   border: `1px solid ${HAIR}`,
-  color: TEXT, fontWeight: 700,
+  color: TEXT, fontWeight: 600,
 }
 
 
@@ -343,8 +343,8 @@ export function ProductDetailClient({ initialAd }: { initialAd: Record<string, u
     return (
       <div className="lq-stage" style={{ minHeight: '100vh', direction: 'rtl', fontFamily: 'Vazirmatn,Tahoma,sans-serif', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ textAlign: 'center' }}>
-          <p style={{ fontSize: 16, fontWeight: 700, color: TEXT, marginBottom: 14 }}>محصول پیدا نشد</p>
-          <Link href="/shop" style={{ color: GOLDD, fontWeight: 700, fontSize: 14, textDecoration: 'none' }}>← بازگشت به بیلیارد بازار</Link>
+          <p style={{ fontSize: 16, fontWeight: 600, color: TEXT, marginBottom: 14 }}>محصول پیدا نشد</p>
+          <Link href="/shop" style={{ color: GOLDD, fontWeight: 600, fontSize: 14, textDecoration: 'none' }}>← بازگشت به بیلیارد بازار</Link>
         </div>
       </div>
     )
@@ -400,7 +400,7 @@ export function ProductDetailClient({ initialAd }: { initialAd: Record<string, u
             <div style={{ width: 32, height: 32, borderRadius: 8, overflow: 'hidden' }}>
               <img loading="lazy" decoding="async" src="/images/Logo/bh-tile-256-v13.webp" alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             </div>
-            <span style={{ fontSize: 14, fontWeight: 800, color: TEXT }}>بیلیارد بازار</span>
+            <span style={{ fontSize: 14, fontWeight: 600, color: TEXT }}>بیلیارد بازار</span>
           </Link>
           <Link href="/shop" className="lq-lift" style={{ marginInlineStart: 'auto', display: 'inline-flex', alignItems: 'center', gap: 5, padding: '8px 14px', borderRadius: 10, ...lqGold, fontSize: 12.5, textDecoration: 'none' }}>
             {/* فلش سمتِ چپِ کلمه (خواستِ مالک، آذرِ ۱۴۰۵) — در RTL یعنی بعد از متن */}
@@ -443,7 +443,7 @@ export function ProductDetailClient({ initialAd }: { initialAd: Record<string, u
                   فهرست بازار فرق داشت؛ یک محصول در دو صفحه دو نشان
                   متفاوت می‌گرفت. رنگ و شکل و متن هر سه یکی شد. */}
               {product.disc > 0 && (
-                <div dir="ltr" style={{ position: 'absolute', top: 12, insetInlineStart: 12, background: '#b400ae', color: '#fff', fontSize: 13.8, fontWeight: 800, borderRadius: 999, padding: '5px 12px 3px', lineHeight: 1 }}>
+                <div dir="ltr" style={{ position: 'absolute', top: 12, insetInlineStart: 12, background: '#b400ae', color: '#fff', fontSize: 13.8, fontWeight: 600, borderRadius: 999, padding: '5px 12px 3px', lineHeight: 1 }}>
                   ٪{toFa(product.disc)}
                 </div>
               )}
@@ -489,7 +489,7 @@ export function ProductDetailClient({ initialAd }: { initialAd: Record<string, u
                 اسنوکر» است — آن یکی می‌گوید چه چیزی است، این یکی
                 می‌گوید کدام. جهتشان هم خودکار است: با                 نام لاتین از چپ و نام فارسی از راست چیده می‌شود. */}
             <div style={{ ...glassPanel, borderRadius: 20, padding: '16px 18px', marginBottom: 16 }}>
-              <h1 style={{ fontSize: 'clamp(19px,2.4vw,25px)', fontWeight: 800, lineHeight: 1.45, margin: 0, letterSpacing: '-0.01em' }}>
+              <h1 style={{ fontSize: 'clamp(19px,2.4vw,25px)', fontWeight: 600, lineHeight: 1.45, margin: 0, letterSpacing: '-0.01em' }}>
                 {titleHead}
               </h1>
               {titleTail && (
@@ -503,7 +503,7 @@ export function ProductDetailClient({ initialAd }: { initialAd: Record<string, u
                       اولین چیزهایی است که می‌سنجد. */}
                   {brandCountry && <CountryFlag code={brandCountry} label={brandCountryFa} />}
                   <span {...keepLatinProps(titleTail)}
-                    style={{ fontSize: 'clamp(16px,2vw,21px)', fontWeight: 800, color: TEXT, letterSpacing: '-0.01em' }}>
+                    style={{ fontSize: 'clamp(16px,2vw,21px)', fontWeight: 600, color: TEXT, letterSpacing: '-0.01em' }}>
                     {titleTail}
                   </span>
                 </div>
@@ -511,7 +511,7 @@ export function ProductDetailClient({ initialAd }: { initialAd: Record<string, u
               {(urgent || place || posted) && (
                 <div className="mt-3 pt-3 border-t border-dashed border-black/10 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-gray-500">
                   {urgent && (
-                    <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-amber-50 text-amber-700 font-bold">
+                    <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-amber-50 text-amber-700 font-semibold">
                       <Zap size={12} aria-hidden /> فوری
                     </span>
                   )}
@@ -552,7 +552,7 @@ export function ProductDetailClient({ initialAd }: { initialAd: Record<string, u
               <div style={{
                 marginBottom: 16, borderRadius: 14, padding: '12px 16px',
                 background: 'rgba(178,59,46,0.06)', border: '1px solid rgba(178,59,46,0.24)',
-                fontSize: 13, fontWeight: 800, color: '#B23B2E',
+                fontSize: 13, fontWeight: 600, color: '#B23B2E',
               }}>
                 این کالا فروخته شده است
               </div>
@@ -566,9 +566,9 @@ export function ProductDetailClient({ initialAd }: { initialAd: Record<string, u
                 آنکه خواندنش را سخت کند. */}
             {!!product.desc.trim() && (
               <div style={{ ...glassPanel, borderRadius: 20, padding: '16px 18px 18px', marginBottom: 20, position: 'relative', overflow: 'hidden' }}>
-                <span aria-hidden style={{ position: 'absolute', top: -18, insetInlineStart: 10, fontSize: 96, lineHeight: 1, color: 'rgba(10,102,194,0.13)', fontWeight: 900, pointerEvents: 'none', userSelect: 'none' }}>”</span>
+                <span aria-hidden style={{ position: 'absolute', top: -18, insetInlineStart: 10, fontSize: 96, lineHeight: 1, color: 'rgba(10,102,194,0.13)', fontWeight: 700, pointerEvents: 'none', userSelect: 'none' }}>”</span>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 9, marginBottom: 11, position: 'relative' }}>
-                  <h2 style={{ fontSize: 14.5, fontWeight: 800, color: TEXT, margin: 0 }}>توضیحات محصول</h2>
+                  <h2 style={{ fontSize: 14.5, fontWeight: 600, color: TEXT, margin: 0 }}>توضیحات محصول</h2>
                 </div>
                 <p style={{ fontSize: 14, lineHeight: 2.1, color: 'rgba(28,28,26,0.72)', margin: 0, position: 'relative', whiteSpace: 'pre-line' }}>
                   {product.desc}
@@ -591,8 +591,8 @@ export function ProductDetailClient({ initialAd }: { initialAd: Record<string, u
             {specRows_.length > 0 && (
               <div style={{ ...glassPanel, borderRadius: 20, padding: '18px 18px 8px', marginBottom: 20 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 9, marginBottom: 14 }}>
-                  <h2 style={{ fontSize: 14.5, fontWeight: 800, color: TEXT, margin: 0 }}>مشخصات فنی</h2>
-                  <span style={{ fontSize: 11, fontWeight: 700, color: GOLDD, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.30)', borderRadius: 999, padding: '2px 9px' }}>
+                  <h2 style={{ fontSize: 14.5, fontWeight: 600, color: TEXT, margin: 0 }}>مشخصات فنی</h2>
+                  <span style={{ fontSize: 11, fontWeight: 600, color: GOLDD, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.30)', borderRadius: 999, padding: '2px 9px' }}>
                     {specRows_.length.toLocaleString('fa-IR')} مورد
                   </span>
                 </div>
@@ -604,7 +604,7 @@ export function ProductDetailClient({ initialAd }: { initialAd: Record<string, u
                   <div key={g.title ?? '_'}>
                     {g.title && (
                       <h3 style={{
-                        fontSize: 11.5, fontWeight: 800, color: GOLDD, margin: '14px 0 2px',
+                        fontSize: 11.5, fontWeight: 600, color: GOLDD, margin: '14px 0 2px',
                         letterSpacing: '0.02em',
                       }}>{g.title}</h3>
                     )}
@@ -619,7 +619,7 @@ export function ProductDetailClient({ initialAd }: { initialAd: Record<string, u
                           {/* مقدار لاتین ارقامش لاتین می‌ماند: «6811 Tournament
                               30oz» نام مدل است، نه عدد. */}
                           <span {...keepLatinProps(s.value)}
-                            style={{ fontSize: 13, fontWeight: 700, color: TEXT, textAlign: 'end', minWidth: 0 }}>{s.value}</span>
+                            style={{ fontSize: 13, fontWeight: 600, color: TEXT, textAlign: 'end', minWidth: 0 }}>{s.value}</span>
                         </div>
                       ))}
                     </div>
@@ -649,7 +649,7 @@ export function ProductDetailClient({ initialAd }: { initialAd: Record<string, u
               return (
                 <div style={{ ...glassPanel, borderRadius: 20, padding: '16px 18px', marginBottom: 20 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 9, marginBottom: 12 }}>
-                    <h2 style={{ fontSize: 14.5, fontWeight: 800, color: TEXT, margin: 0 }}>وضعیت کالا</h2>
+                    <h2 style={{ fontSize: 14.5, fontWeight: 600, color: TEXT, margin: 0 }}>وضعیت کالا</h2>
                   </div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                     {CONDITIONS.map(c => {
@@ -676,13 +676,13 @@ export function ProductDetailClient({ initialAd }: { initialAd: Record<string, u
               {negotiable ? (
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}>
                   <span style={{ fontSize: 13, fontWeight: 600, color: TSEC }}>قیمت:</span>
-                  <span style={{ fontSize: 22, fontWeight: 900, color: '#1A6B3A' }}>توافقی</span>
+                  <span style={{ fontSize: 22, fontWeight: 700, color: '#1A6B3A' }}>توافقی</span>
                   <span style={{ marginInlineStart: 'auto', fontSize: 12, color: TMUT }}>با فروشنده تماس بگیرید</span>
                 </div>
               ) : (
                 <>
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
-                    <span style={{ fontSize: 24, fontWeight: 900, color: '#1A6B3A', fontVariantNumeric: 'tabular-nums' }}>{fmt(product.price)}</span>
+                    <span style={{ fontSize: 24, fontWeight: 700, color: '#1A6B3A', fontVariantNumeric: 'tabular-nums' }}>{fmt(product.price)}</span>
                     <span style={{ fontSize: 13, fontWeight: 600, color: TSEC }}>تومان</span>
                     {product.disc > 0 && product.old > product.price && (
                       <span style={{ marginInlineStart: 'auto', fontSize: 13.5, color: TMUT, textDecoration: 'line-through', fontVariantNumeric: 'tabular-nums' }}>{fmt(product.old)}</span>
@@ -690,7 +690,7 @@ export function ProductDetailClient({ initialAd }: { initialAd: Record<string, u
                   </div>
                   {product.disc > 0 && (
                     <div style={{ marginTop: 8, display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <span dir="ltr" style={{ background: '#b400ae', color: '#fff', fontSize: 11.5, fontWeight: 800, borderRadius: 999, padding: '3px 9px 1px', lineHeight: 1 }}>
+                      <span dir="ltr" style={{ background: '#b400ae', color: '#fff', fontSize: 11.5, fontWeight: 600, borderRadius: 999, padding: '3px 9px 1px', lineHeight: 1 }}>
                         ٪{toFa(product.disc)}
                       </span>
                       <span style={{ fontSize: 12, color: TSEC, fontWeight: 600 }}>
@@ -712,10 +712,10 @@ export function ProductDetailClient({ initialAd }: { initialAd: Record<string, u
                   <div style={{ fontSize: 11, color: TMUT, marginBottom: 2 }}>
                     {hasStore ? 'فروشنده این محصول' : 'آگهی‌دهنده'}
                   </div>
-                  <div style={{ fontSize: 14, fontWeight: 800, color: TEXT, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{product.sellerName}</div>
+                  <div style={{ fontSize: 14, fontWeight: 600, color: TEXT, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{product.sellerName}</div>
                 </div>
                 {hasStore && storeVerified && (
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11, fontWeight: 700, color: '#16803C', background: 'rgba(22,128,60,0.10)', border: '1px solid rgba(22,128,60,0.25)', borderRadius: 999, padding: '4px 10px' }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11, fontWeight: 600, color: '#16803C', background: 'rgba(22,128,60,0.10)', border: '1px solid rgba(22,128,60,0.25)', borderRadius: 999, padding: '4px 10px' }}>
                     <ShieldCheck size={13} strokeWidth={2.2} /> فروشگاه
                   </span>
                 )}
@@ -762,8 +762,8 @@ export function ProductDetailClient({ initialAd }: { initialAd: Record<string, u
         {related.length > 0 && (
           <div style={{ marginTop: 48 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 18 }}>
-              <h2 style={{ fontSize: 16, fontWeight: 800, margin: 0 }}>محصولات مشابه</h2>
-              <Link href="/shop" style={{ fontSize: 13, color: GOLDD, fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 3 }}>
+              <h2 style={{ fontSize: 16, fontWeight: 600, margin: 0 }}>محصولات مشابه</h2>
+              <Link href="/shop" style={{ fontSize: 13, color: GOLDD, fontWeight: 600, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 3 }}>
                 مشاهده همه <ChevronLeft size={14} strokeWidth={2.4} />
               </Link>
             </div>
@@ -779,13 +779,13 @@ export function ProductDetailClient({ initialAd }: { initialAd: Record<string, u
                   </div>
                   <div style={{ padding: '10px 10px 12px', flex: 1, display: 'flex', flexDirection: 'column', gap: 6 }}>
                     {/* همان دو خط کارت بازار: بولد بالا، برند و مدل پایینش */}
-                    <span style={{ fontSize: 12, fontWeight: 800, color: TEXT, lineHeight: 1.5, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{rp.head}</span>
+                    <span style={{ fontSize: 12, fontWeight: 600, color: TEXT, lineHeight: 1.5, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{rp.head}</span>
                     {rp.tail && (
                       <span style={{ fontSize: 11, fontWeight: 400, color: TSEC, lineHeight: 1.5, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{rp.tail}</span>
                     )}
                     {/* برند حالا در خط عنوان است؛ دوباره گفتنش تکرار بود */}
                     {p.city && <span style={{ fontSize: 10.5, color: TMUT }}>{p.city}</span>}
-                    <div style={{ marginTop: 'auto', fontSize: 13, fontWeight: 800, color: '#1A6B3A' }}>
+                    <div style={{ marginTop: 'auto', fontSize: 13, fontWeight: 600, color: '#1A6B3A' }}>
                       {/* آگهی توافقی قیمت ندارد؛ «۰ تومان» دروغ است */}
                       {p.negotiable
                         ? 'توافقی'

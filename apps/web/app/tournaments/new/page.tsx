@@ -126,7 +126,7 @@ function StepIndicator({ current }: { current: number }) {
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
             <div style={{
               width: 36, height: 36, borderRadius: '50%', display: 'flex', alignItems: 'center',
-              justifyContent: 'center', fontWeight: 800, fontSize: 15, transition: 'all 0.2s',
+              justifyContent: 'center', fontWeight: 600, fontSize: 15, transition: 'all 0.2s',
               background: i < current ? '#30C55A' : i === current ? 'linear-gradient(135deg,#0A66C2,#0A66C2)' : 'rgba(0,0,0,0.06)',
               color: i <= current ? '#fff' : '#aaa',
               border: i > current ? '1.5px solid rgba(0,0,0,0.10)' : 'none',
@@ -153,7 +153,7 @@ function FormField({ label, required, children, hint }: {
 }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-      <label style={{ fontSize: 14, fontWeight: 700, color: '#444' }}>
+      <label style={{ fontSize: 14, fontWeight: 600, color: '#444' }}>
         {label}{required && <span style={{ color: '#ef4444', marginRight: 4 }}>*</span>}
       </label>
       {children}
@@ -182,7 +182,7 @@ function lqBtn(active: boolean, rgb = '199,166,106', color = '#0A66C2'): React.C
     border: `1px solid rgba(${rgb},${active ? '0.30' : '0.12'})`,
     background: `rgba(${rgb},${active ? '0.12' : '0.05'})`,
     color: active ? color : 'rgba(0,0,0,0.25)',
-    fontSize: 15, fontWeight: 800, cursor: active ? 'pointer' : 'not-allowed',
+    fontSize: 15, fontWeight: 600, cursor: active ? 'pointer' : 'not-allowed',
     fontFamily: 'inherit', transition: 'all 0.18s', display: 'flex',
     alignItems: 'center', gap: 8,
   };
@@ -235,7 +235,7 @@ function DatePicker({ value, onChange, label, required }: {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-      <label style={{ fontSize: 14, fontWeight: 700, color: '#444' }}>
+      <label style={{ fontSize: 14, fontWeight: 600, color: '#444' }}>
         {label}{required && <span style={{ color: '#ef4444', marginRight: 4 }}>*</span>}
       </label>
 
@@ -272,7 +272,7 @@ function DatePicker({ value, onChange, label, required }: {
               }}>
                 <ChevronRight size={15} />
               </button>
-              <span style={{ fontSize: 17, fontWeight: 800, color: '#111' }}>
+              <span style={{ fontSize: 17, fontWeight: 600, color: '#111' }}>
                 {MONTHS[viewM - 1]} {toFa(viewY)}
               </span>
               <button type="button" aria-label="ماه بعد" onClick={nextM} style={{
@@ -289,7 +289,7 @@ function DatePicker({ value, onChange, label, required }: {
               {J_DAY_NAMES.map(d => (
                 <div key={d} style={{
                   textAlign: 'center', fontSize: 12, color: 'rgba(0,0,0,0.35)',
-                  fontWeight: 700, padding: '4px 0',
+                  fontWeight: 600, padding: '4px 0',
                 }}>{d}</div>
               ))}
             </div>
@@ -321,7 +321,7 @@ function DatePicker({ value, onChange, label, required }: {
       {weekday && (
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6,
           background: 'rgba(10,102,194,0.08)', border: '1px solid rgba(10,102,194,0.20)',
-          borderRadius: 20, padding: '4px 14px', fontSize: 13, fontWeight: 700, color: '#0A66C2',
+          borderRadius: 20, padding: '4px 14px', fontSize: 13, fontWeight: 600, color: '#0A66C2',
           alignSelf: 'flex-start' }}>
           <Calendar size={11} color="#0A66C2" />
           {displayVal} — {weekday}
@@ -352,7 +352,7 @@ function TimePicker({ value, onChange, label, required }: {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
       {label && (
-        <label style={{ fontSize: 14, fontWeight: 700, color: '#444' }}>
+        <label style={{ fontSize: 14, fontWeight: 600, color: '#444' }}>
           {label}{required && <span style={{ color: '#ef4444', marginRight: 4 }}>*</span>}
         </label>
       )}
@@ -469,7 +469,7 @@ export default function NewTournamentPage() {
           display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
           <Check size={32} color="#30C55A" />
         </div>
-        <h2 style={{ fontSize: 22, fontWeight: 900, color: '#111', margin: '0 0 10px' }}>
+        <h2 style={{ fontSize: 22, fontWeight: 700, color: '#111', margin: '0 0 10px' }}>
           مسابقه با موفقیت ایجاد شد!
         </h2>
         <p style={{ fontSize: 15, color: '#777', margin: '0 0 28px', lineHeight: 1.7 }}>
@@ -502,7 +502,7 @@ export default function NewTournamentPage() {
             <ChevronRight size={16} /> مسابقات
           </button>
           <span style={{ color: 'rgba(0,0,0,0.15)' }}>›</span>
-          <span style={{ fontSize: 15, fontWeight: 700, color: '#111' }}>ایجاد مسابقه جدید</span>
+          <span style={{ fontSize: 15, fontWeight: 600, color: '#111' }}>ایجاد مسابقه جدید</span>
         </div>
       </div>
 
@@ -517,7 +517,7 @@ export default function NewTournamentPage() {
               <Trophy size={22} color="#0A66C2" />
             </div>
             <div>
-              <h1 style={{ fontSize: 20, fontWeight: 900, color: '#111', margin: 0 }}>ایجاد مسابقه</h1>
+              <h1 style={{ fontSize: 20, fontWeight: 700, color: '#111', margin: 0 }}>ایجاد مسابقه</h1>
               <p style={{ fontSize: 14, color: '#888', margin: '2px 0 0' }}>اطلاعات مسابقه را وارد کنید</p>
             </div>
           </div>
@@ -564,12 +564,12 @@ export default function NewTournamentPage() {
                         style={off ? {
                           padding: '12px 8px', borderRadius: 20, cursor: 'not-allowed',
                           border: '1px solid rgba(0,0,0,0.06)', background: 'rgba(0,0,0,0.03)',
-                          fontFamily: 'inherit', fontSize: 14, fontWeight: 800, color: '#C4C4C4',
+                          fontFamily: 'inherit', fontSize: 14, fontWeight: 600, color: '#C4C4C4',
                         } : {
                           padding: '12px 8px', borderRadius: 20, cursor: 'pointer',
                           border: `1px solid rgba(${g.rgb},${gameType === g.key ? '0.35' : '0.12'})`,
                           background: `rgba(${g.rgb},${gameType === g.key ? '0.12' : '0.04'})`,
-                          fontFamily: 'inherit', fontSize: 14, fontWeight: 800,
+                          fontFamily: 'inherit', fontSize: 14, fontWeight: 600,
                           color: gameType === g.key ? g.color : '#999',
                           transition: 'all 0.18s',
                         }}>
@@ -618,7 +618,7 @@ export default function NewTournamentPage() {
                       padding: '14px 8px', borderRadius: 20, cursor: 'pointer',
                       border: `1px solid rgba(10,102,194,${maxPlayers === n ? '0.35' : '0.12'})`,
                       background: `rgba(10,102,194,${maxPlayers === n ? '0.12' : '0.03'})`,
-                      fontFamily: 'inherit', fontSize: 16, fontWeight: 900,
+                      fontFamily: 'inherit', fontSize: 16, fontWeight: 700,
                       color: maxPlayers === n ? '#0A66C2' : '#bbb',
                       transition: 'all 0.18s',
                     }}>
@@ -636,7 +636,7 @@ export default function NewTournamentPage() {
                       textAlign: 'center', transition: 'all 0.18s',
                       border: `1px solid rgba(10,102,194,${elimType === key ? '0.35' : '0.12'})`,
                       background: `rgba(10,102,194,${elimType === key ? '0.12' : '0.03'})`,
-                      fontSize: 15, fontWeight: 900,
+                      fontSize: 15, fontWeight: 700,
                       color: elimType === key ? '#0A66C2' : '#888',
                     }}>
                       {key === 'single' ? 'تک حذفی' : key === 'double' ? 'دو حذفی' : 'لیگ'}
@@ -713,7 +713,7 @@ export default function NewTournamentPage() {
                     fontSize: 13, color: '#bbb', fontWeight: 600 }}>تومان</span>
                 </div>
                 {entryFeeRaw && (
-                  <p style={{ fontSize: 13, color: '#0A66C2', margin: 0, fontWeight: 700 }}>
+                  <p style={{ fontSize: 13, color: '#0A66C2', margin: 0, fontWeight: 600 }}>
                     {numToWords(parseInt(entryFeeRaw, 10))} تومان
                   </p>
                 )}

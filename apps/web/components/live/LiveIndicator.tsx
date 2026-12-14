@@ -58,7 +58,7 @@ export default function LiveIndicator() {
       }}
     >
       <span style={{ width: 8, height: 8, borderRadius: '50%', background: FELT, flexShrink: 0, animation: 'liPulse 1.4s infinite' }} />
-      <span style={{ fontSize: 12.5, fontWeight: 800, color: '#fff', whiteSpace: 'nowrap' }}>
+      <span style={{ fontSize: 12.5, fontWeight: 600, color: '#fff', whiteSpace: 'nowrap' }}>
         <Radio size={12} style={{ verticalAlign: '-1px', marginInlineEnd: 4 }} aria-hidden />
         در حال پخش
         {st.feeds.length > 1 && ` · ${fa(st.feeds.length)} دوربین`}
@@ -77,7 +77,7 @@ export default function LiveIndicator() {
           display: inline-flex; align-items: center; gap: 5px;
           border: none; border-radius: 999px; cursor: pointer;
           background: #fff; color: ${INK};
-          font-family: inherit; font-size: 12px; font-weight: 800;
+          font-family: inherit; font-size: 12px; font-weight: 600;
           padding: 8px 14px; min-height: 34px;
           transition: background 0.16s ease;
         }

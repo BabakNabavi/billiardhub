@@ -92,7 +92,7 @@ export function ChannelWatch({ channelId, title, initialLive }: { channelId: str
         ? <HlsPlayer src={url} title={title} />
         : <Notice icon={<RadioTower className="h-7 w-7" aria-hidden />} text="پخش شروع شده ولی تصویر هنوز از باشگاه به سرویس پخش نرسیده است، چند لحظه بعد صفحه را تازه کنید" />}
       <p className="flex items-center gap-2 text-meta text-ink-3">
-        <span className="inline-flex items-center gap-1 rounded-chip bg-danger/10 px-2 py-1 font-bold text-danger">● زنده</span>
+        <span className="inline-flex items-center gap-1 rounded-chip bg-danger/10 px-2 py-1 font-semibold text-danger">● زنده</span>
         <Eye className="h-4 w-4" aria-hidden /> {faNum(viewers)} بیننده
       </p>
     </div>

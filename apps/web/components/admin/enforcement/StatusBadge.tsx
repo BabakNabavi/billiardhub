@@ -14,7 +14,7 @@ const TONE: Record<AccountStatus, string> = {
 export function StatusBadge({ status }: { status: string }) {
   const s = (status in TONE ? status : 'active') as AccountStatus
   return (
-    <span className={`inline-flex items-center rounded-chip border px-2 py-1 text-xs font-bold ${TONE[s]}`}>
+    <span className={`inline-flex items-center rounded-chip border px-2 py-1 text-xs font-semibold ${TONE[s]}`}>
       {STATUS_LABEL[s]}
     </span>
   )

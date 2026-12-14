@@ -116,7 +116,7 @@ export function ContactForm() {
         <h3 ref={doneRef} tabIndex={-1} className="text-section focus:outline-none">پیام شما ثبت شد</h3>
         <p className="max-w-sm text-body text-ink-2">
           اگر وارد حساب باشید، پاسخ در{' '}
-          <Link href="/support" className="font-bold text-gold-text underline-offset-4 hover:underline">تیکت‌های من</Link>
+          <Link href="/support" className="font-semibold text-gold-text underline-offset-4 hover:underline">تیکت‌های من</Link>
           {' '}ثبت می‌شود؛ در غیر این صورت از راه ایمیل یا شماره‌ای که نوشته‌اید پیگیری می‌شود
         </p>
         <button type="button" className={buttonClasses({ variant: 'secondary' })}
@@ -138,7 +138,7 @@ export function ContactForm() {
         </div>
         <Field label="پیام شما" value={form.message} onChange={set('message')} error={errors.message} textarea />
         {errors.submit && (
-          <p role="alert" className="rounded-field border border-danger/20 bg-danger/[.06] px-4 py-3 text-body font-bold text-danger">
+          <p role="alert" className="rounded-field border border-danger/20 bg-danger/[.06] px-4 py-3 text-body font-semibold text-danger">
             {errors.submit}
           </p>
         )}

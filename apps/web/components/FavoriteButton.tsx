@@ -114,7 +114,7 @@ export default function FavoriteButton({
         background: 'rgba(255,255,255,0.92)', border: '1px solid rgba(0,0,0,0.08)',
         borderRadius: 999, padding: showLabel ? '7px 13px' : 7,
         cursor: busy ? 'wait' : 'pointer', fontFamily: 'inherit',
-        fontSize: 12.5, fontWeight: 700,
+        fontSize: 12.5, fontWeight: 600,
         color: on ? '#E0245E' : 'rgba(0,0,0,0.42)',
         opacity: ready ? 1 : 0.55,
         transition: 'color .2s, transform .15s',

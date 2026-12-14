@@ -80,7 +80,7 @@ export default function BannerSlider({ slides }: { slides: readonly BannerSlide[
             <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to left, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.28) 55%, transparent 100%)' }} />
             <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', padding: '0 clamp(20px,5%,80px)' }}>
               <div style={{ maxWidth: '420px', textAlign: 'right' }}>
-                <h3 style={{ fontSize: 'clamp(22px,3.2vw,42px)', fontWeight: 700, color: '#fff', letterSpacing: '-0.025em', lineHeight: 1.12, marginBottom: '10px' }}>{slide.title}</h3>
+                <h3 style={{ fontSize: 'clamp(22px,3.2vw,42px)', fontWeight: 600, color: '#fff', letterSpacing: '-0.025em', lineHeight: 1.12, marginBottom: '10px' }}>{slide.title}</h3>
                 <p style={{ fontSize: 'clamp(13px,1.4vw,17px)', color: 'rgba(255,255,255,0.86)', marginBottom: '22px', lineHeight: 1.6 }}>{slide.sub}</p>
                 <Link href={slide.link} style={{ textDecoration: 'none' }}>
                   <button className="banner-cta-btn" style={{ background: 'var(--brand)', color: '#fff', border: 'none', borderRadius: '10px', padding: '11px 24px', fontSize: '13px', fontWeight: 600, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>

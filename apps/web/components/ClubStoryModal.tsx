@@ -143,7 +143,7 @@ export default function ClubStoryModal({ club, onClose, index = 0, count = 1, on
             background: 'rgba(10,102,194,0.25)',
             border: '2px solid rgba(10,102,194,0.7)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontWeight: 900, color: '#fff', fontSize: 19,
+            fontWeight: 700, color: '#fff', fontSize: 19,
             boxShadow: '0 0 16px rgba(10,102,194,0.5)',
           }}>
             {club.logo
@@ -151,9 +151,9 @@ export default function ClubStoryModal({ club, onClose, index = 0, count = 1, on
               : club.name[0]}
           </div>
           <div style={{ flex: 1 }}>
-            <div style={{ color: '#fff', fontWeight: 700, fontSize: 16 }}>{club.name}</div>
+            <div style={{ color: '#fff', fontWeight: 600, fontSize: 16 }}>{club.name}</div>
           </div>
-          <span style={{ fontSize: 12, color: '#0A66C2', background: 'rgba(10,102,194,0.18)', border: '1px solid rgba(10,102,194,0.4)', borderRadius: 20, padding: '4px 11px', fontWeight: 700, backdropFilter: 'blur(10px)' }}>
+          <span style={{ fontSize: 12, color: '#0A66C2', background: 'rgba(10,102,194,0.18)', border: '1px solid rgba(10,102,194,0.4)', borderRadius: 20, padding: '4px 11px', fontWeight: 600, backdropFilter: 'blur(10px)' }}>
             {club.badge ?? 'باشگاه'}
           </span>
           <button type="button" onClick={onClose} aria-label="بستن استوری" style={{

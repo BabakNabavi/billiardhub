@@ -478,7 +478,7 @@ function ClubCard({ club, h = '360px', featured = false }: { club: RealClub; h?:
                 { label: 'پاکت',   n: pocketTables,  clr: '#1D4ED8' },
                 { label: 'هی‌بال', n: hiballTables,  clr: '#6D28D9' },
               ].filter(t => t.n > 0).map(t => (
-                <span key={t.label} style={{ fontSize: '10px', fontWeight: 700, color: t.clr,
+                <span key={t.label} style={{ fontSize: '10px', fontWeight: 600, color: t.clr,
                   background: `${t.clr}12`, border: `1px solid ${t.clr}26`,
                   borderRadius: '20px', padding: '1px 6px', whiteSpace: 'nowrap' }}>
                   {t.label} {t.n.toLocaleString('fa-IR')}
@@ -627,12 +627,12 @@ function SellerCard({ s }: { s: RealStore }) {
         {s.rating > 0 && (
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', marginTop: '6px' }}>
             <Star size={10} style={{ color: '#F5A623', fill: '#F5A623' }} />
-            <span style={{ fontSize: '12px', fontWeight: 700, color: TEXT }}>{s.rating}</span>
+            <span style={{ fontSize: '12px', fontWeight: 600, color: TEXT }}>{s.rating}</span>
             <span style={{ fontSize: '10px', color: TEXT_M }}>({s.reviews})</span>
           </div>
         )}
         {/* قرصِ آبیِ لینکدینی، هم‌جنسِ دکمه‌ی کارتِ باشگاه و مربی (آذرِ ۱۴۰۵) */}
-        <div style={{ marginTop: '12px', padding: '8px 0', borderRadius: '999px', background: hov ? 'rgb(10 102 194 / .08)' : '#fff', border: '1.5px solid #0A66C2', boxShadow: hov ? 'inset 0 0 0 1px #0A66C2' : 'none', color: '#0A66C2', fontSize: '12px', fontWeight: 700, transition: 'background .2s ease, box-shadow .2s ease' }}>
+        <div style={{ marginTop: '12px', padding: '8px 0', borderRadius: '999px', background: hov ? 'rgb(10 102 194 / .08)' : '#fff', border: '1.5px solid #0A66C2', boxShadow: hov ? 'inset 0 0 0 1px #0A66C2' : 'none', color: '#0A66C2', fontSize: '12px', fontWeight: 600, transition: 'background .2s ease, box-shadow .2s ease' }}>
           مشاهده فروشگاه
         </div>
       </div>
@@ -665,11 +665,11 @@ function MktBanner({ slides, label, body, cta, accent, href, initialIdx = 0, lqC
         <div>
           {/* ⚠️ برچسب رنگِ accent نمی‌گیرد: accent سبزِ برند است و روی عکسِ ماهوتِ
               سبز («مستقیم از فروشنده») عملاً دیده نمی‌شد. روشن روی پرده‌ی تیره همه‌جا خواناست. */}
-          <div style={{ fontSize: '9px', color: 'rgba(255,255,255,0.86)', fontWeight: 700, letterSpacing: '0.24em', marginBottom: '5px', textShadow: '0 1px 6px rgba(0,0,0,0.9)' }}>{label}</div>
-          <div style={{ fontSize: 'clamp(13px,1.3vw,18px)', fontWeight: 700, color: '#fff', letterSpacing: '-0.03em', lineHeight: 1.2, marginBottom: '10px', textShadow: '0 2px 10px rgba(0,0,0,0.85)' }} dangerouslySetInnerHTML={{ __html: body }} />
+          <div style={{ fontSize: '9px', color: 'rgba(255,255,255,0.86)', fontWeight: 600, letterSpacing: '0.24em', marginBottom: '5px', textShadow: '0 1px 6px rgba(0,0,0,0.9)' }}>{label}</div>
+          <div style={{ fontSize: 'clamp(13px,1.3vw,18px)', fontWeight: 600, color: '#fff', letterSpacing: '-0.03em', lineHeight: 1.2, marginBottom: '10px', textShadow: '0 2px 10px rgba(0,0,0,0.85)' }} dangerouslySetInnerHTML={{ __html: body }} />
           <div style={lqCta
-            ? { display: 'inline-flex', alignItems: 'center', gap: '5px', background: 'rgb(var(--c-paper))', border: '1px solid var(--brand-line)', color: CTA_INK, padding: '5px 13px', borderRadius: '10px', fontSize: '11px', fontWeight: 700 }
-            : { display: 'inline-flex', alignItems: 'center', gap: '5px', background: accent, padding: '4px 12px', borderRadius: '20px', fontSize: '11px', fontWeight: 700, color: '#fff' }
+            ? { display: 'inline-flex', alignItems: 'center', gap: '5px', background: 'rgb(var(--c-paper))', border: '1px solid var(--brand-line)', color: CTA_INK, padding: '5px 13px', borderRadius: '10px', fontSize: '11px', fontWeight: 600 }
+            : { display: 'inline-flex', alignItems: 'center', gap: '5px', background: accent, padding: '4px 12px', borderRadius: '20px', fontSize: '11px', fontWeight: 600, color: '#fff' }
           }>{cta} <ArrowLeft size={9} /></div>
         </div>
       </div>
@@ -1062,7 +1062,7 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
           background:var(--brand-tint);
           color:${GOLD};
           border:1px solid var(--border);
-          padding:14px 32px; font-size:14px; font-weight:700;
+          padding:14px 32px; font-size:14px; font-weight:600;
         }
         .btn-primary:hover { background:var(--brand-tint); }
 
@@ -1071,7 +1071,7 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
           background:rgba(48,197,90,0.10);
           color:#30C55A;
           border:1px solid rgba(48,197,90,0.22);
-          padding:14px 30px; font-size:14px; font-weight:700;
+          padding:14px 30px; font-size:14px; font-weight:600;
         }
         .btn-green:hover { background:rgba(48,197,90,0.18); }
 
@@ -1098,7 +1098,7 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
           display:inline-flex; align-items:center; gap:6px;
           background:var(--brand-tint); color:var(--brand);
           border:1px solid var(--border); border-radius:10px;
-          padding:9px 16px; font-size:13px; font-weight:700; text-decoration:none;
+          padding:9px 16px; font-size:13px; font-weight:600; text-decoration:none;
           transition:background .2s ease, transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s;
         }
         .see-all-lq:hover { background:var(--brand-tint-2); transform:translateY(-2px); box-shadow:0 8px 20px rgb(var(--c-ink) / 0.076); }
@@ -1150,7 +1150,7 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
           width:90%; text-align:center; padding:7px 0;
           background:#fff;
           border:1.5px solid #0A66C2; border-radius:999px;
-          color:#0A66C2; font-size:13px; font-weight:700;
+          color:#0A66C2; font-size:13px; font-weight:600;
           font-family:var(--font-base);
           transition:box-shadow .2s ease, background .2s ease;
         }
@@ -1161,7 +1161,7 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
             box-shadow:inset 0 0 0 1px #0A66C2;
           }
         }
-        .sec-title{font-size:clamp(24px,3.2vw,40px);font-weight:700;letter-spacing:-0.022em;line-height:1.16;margin:0 0 8px;}
+        .sec-title{font-size:clamp(24px,3.2vw,40px);font-weight:600;letter-spacing:-0.022em;line-height:1.16;margin:0 0 8px;}
         /* وردمارک outline پس‌زمینه‌ی هر سکشن — امضای هویت جدید */
         /* خط مویی اریب — امضای برند */
         .sec-hair{position:absolute;top:-25%;bottom:-25%;width:1px;transform:rotate(14deg);pointer-events:none;}

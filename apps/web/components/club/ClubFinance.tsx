@@ -286,7 +286,7 @@ export default function ClubFinance({ clubId, onEditBank }: { clubId: string; on
           <div style={{ ...card, padding: 0, overflow: 'hidden' }}>
             {d.settlements.map((s, i) => (
               <div key={String(s.id)} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '13px 16px', borderTop: i ? `1px solid ${LINE}` : 'none', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: 15, fontWeight: 900, color: INK, fontVariantNumeric: 'tabular-nums' }}>{fa(Number(s.amount))} <span style={{ fontSize: 11, fontWeight: 700, color: MUT }}>تومان</span></span>
+                <span style={{ fontSize: 15, fontWeight: 700, color: INK, fontVariantNumeric: 'tabular-nums' }}>{fa(Number(s.amount))} <span style={{ fontSize: 11, fontWeight: 600, color: MUT }}>تومان</span></span>
                 <span style={settleBadge(String(s.status))}>{settleLabel(String(s.status))}</span>
                 {!!s.reference_number && <span style={{ fontSize: 11, color: MUT, direction: 'ltr' }}>#{String(s.reference_number)}</span>}
                 <span style={{ marginInlineStart: 'auto', fontSize: 11.5, color: MUT }}>{faDate(String(s.completed_at || s.requested_at))}</span>
@@ -303,7 +303,7 @@ export default function ClubFinance({ clubId, onEditBank }: { clubId: string; on
         .cf-range { display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
           padding: 10px 12px; background: ${GROUND}; border: 1px solid ${LINE};
           border-radius: 12px; }
-        .cf-chip { font-family: inherit; font-size: 11.5px; font-weight: 800; color: ${SEC};
+        .cf-chip { font-family: inherit; font-size: 11.5px; font-weight: 600; color: ${SEC};
           background: #fff; border: 1px solid ${LINE}; border-radius: 999px;
           padding: 6px 12px; cursor: pointer; }
         .cf-chip.on { background: ${INK}; color: #fff; border-color: ${INK}; }
@@ -314,7 +314,7 @@ export default function ClubFinance({ clubId, onEditBank }: { clubId: string; on
         /* دو تقویم کنار چیپ‌ها؛ در موبایل تمام‌عرض می‌شوند */
         .cf-dp { min-width: 160px; flex: 1 1 160px; }
         .cf-print { display: inline-flex; align-items: center; gap: 6px; font-family: inherit;
-          font-size: 11.5px; font-weight: 800; color: #fff; background: ${INK};
+          font-size: 11.5px; font-weight: 600; color: #fff; background: ${INK};
           border: 1px solid ${INK}; border-radius: 999px; padding: 7px 13px; cursor: pointer; }
         .cf-print:hover { opacity: .88; }
         .cf-print:focus-visible { outline: 2px solid ${GOLD_D}; outline-offset: 2px; }
@@ -322,9 +322,9 @@ export default function ClubFinance({ clubId, onEditBank }: { clubId: string; on
         /* جدول تفکیک — روی صفحه هم مفید است، روی کاغذ لازم */
         .cf-tbl { width: 100%; border-collapse: collapse; margin-top: 12px;
           font-size: 12.5px; border: 1px solid ${LINE}; border-radius: 12px; overflow: hidden; }
-        .cf-tbl th { text-align: start; font-weight: 700; color: ${SEC};
+        .cf-tbl th { text-align: start; font-weight: 600; color: ${SEC};
           padding: 9px 12px; border-bottom: 1px solid ${LINE}; background: ${GROUND}; }
-        .cf-tbl td { text-align: end; font-weight: 800; color: ${INK};
+        .cf-tbl td { text-align: end; font-weight: 600; color: ${INK};
           padding: 9px 12px; border-bottom: 1px solid ${LINE}; }
         .cf-tbl tr:last-child th, .cf-tbl tr:last-child td { border-bottom: 0; }
         .cf-tbl-sum th, .cf-tbl-sum td { background: rgba(14,122,56,0.06); color: ${FELT}; }
@@ -363,13 +363,13 @@ export default function ClubFinance({ clubId, onEditBank }: { clubId: string; on
 
 /* ── اجزا ── */
 const card: React.CSSProperties = { background: '#fff', border: `1px solid ${LINE}`, borderRadius: 16, padding: 16 }
-const btnGhost: React.CSSProperties = { padding: '7px 14px', borderRadius: 10, border: `1px solid ${LINE}`, background: '#fff', color: GOLD_D, fontSize: 12, fontWeight: 800, cursor: 'pointer', fontFamily: 'inherit' }
+const btnGhost: React.CSSProperties = { padding: '7px 14px', borderRadius: 10, border: `1px solid ${LINE}`, background: '#fff', color: GOLD_D, fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }
 
 function Head({ icon, title, action, desc }: { icon: React.ReactNode; title: string; action?: React.ReactNode; desc?: string }) {
   return (
     <div style={{ marginBottom: 11 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-        {icon}<h3 style={{ fontSize: 15, fontWeight: 900, color: INK, margin: 0 }}>{title}</h3>
+        {icon}<h3 style={{ fontSize: 15, fontWeight: 700, color: INK, margin: 0 }}>{title}</h3>
         {action && <span style={{ marginInlineStart: 'auto' }}>{action}</span>}
       </div>
       {desc && <p style={{ fontSize: 11.5, color: MUT, margin: '6px 0 0', lineHeight: 1.9 }}>{desc}</p>}
@@ -382,9 +382,9 @@ function Stat({ label, value, tone, strong, muted, count, hint, unit }: { label:
   return (
     <div style={{ background: '#fff', border: `1px solid ${tone === 'gold' ? 'rgba(10,102,194,0.4)' : LINE}`, borderRadius: 16, padding: '14px 16px' }}>
       <div style={{ fontSize: 11.5, color: MUT, marginBottom: 6 }}>{label}</div>
-      <div style={{ fontSize: strong ? 21 : 18, fontWeight: 900, color, fontVariantNumeric: 'tabular-nums', lineHeight: 1.3 }}>
+      <div style={{ fontSize: strong ? 21 : 18, fontWeight: 700, color, fontVariantNumeric: 'tabular-nums', lineHeight: 1.3 }}>
         {fa(value)}
-        <span style={{ fontSize: 10.5, fontWeight: 700, color: MUT, marginInlineStart: 4 }}>{count ? (unit ?? '') : 'تومان'}</span>
+        <span style={{ fontSize: 10.5, fontWeight: 600, color: MUT, marginInlineStart: 4 }}>{count ? (unit ?? '') : 'تومان'}</span>
       </div>
       {hint && <div style={{ fontSize: 10.5, color: MUT, marginTop: 6, lineHeight: 1.7 }}>{hint}</div>}
     </div>
@@ -395,7 +395,7 @@ function Row({ label, value, mono }: { label: string; value: string; mono?: bool
   return (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
       <span style={{ fontSize: 12, color: MUT }}>{label}</span>
-      <span style={{ fontSize: 13, fontWeight: 700, color: INK, direction: mono ? 'ltr' : 'rtl' }}>{value}</span>
+      <span style={{ fontSize: 13, fontWeight: 600, color: INK, direction: mono ? 'ltr' : 'rtl' }}>{value}</span>
     </div>
   )
 }
@@ -404,19 +404,19 @@ function Empty({ icon, title, desc }: { icon: React.ReactNode; title: string; de
   return (
     <div style={{ ...card, textAlign: 'center', padding: '40px 20px' }}>
       <span style={{ display: 'inline-flex', width: 52, height: 52, borderRadius: 16, background: GROUND, color: MUT, alignItems: 'center', justifyContent: 'center', marginBottom: 12 }}>{icon}</span>
-      <p style={{ fontSize: 14.5, fontWeight: 800, color: INK, margin: '0 0 6px' }}>{title}</p>
+      <p style={{ fontSize: 14.5, fontWeight: 600, color: INK, margin: '0 0 6px' }}>{title}</p>
       <p style={{ fontSize: 12.5, color: MUT, margin: 0, lineHeight: 1.9 }}>{desc}</p>
     </div>
   )
 }
 
 const badge = (s?: string): React.CSSProperties => ({
-  display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11.5, fontWeight: 800, borderRadius: 999, padding: '4px 11px',
+  display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11.5, fontWeight: 600, borderRadius: 999, padding: '4px 11px',
   color: s === 'VERIFIED' ? FELT : s === 'REJECTED' ? '#B23B2E' : GOLD_D,
   background: s === 'VERIFIED' ? 'rgba(14,122,56,0.1)' : s === 'REJECTED' ? 'rgba(178,59,46,0.09)' : 'rgba(10,102,194,0.13)',
 })
 const settleBadge = (s: string): React.CSSProperties => ({
-  fontSize: 11, fontWeight: 800, borderRadius: 999, padding: '3px 10px',
+  fontSize: 11, fontWeight: 600, borderRadius: 999, padding: '3px 10px',
   color: s === 'COMPLETED' ? FELT : s === 'FAILED' ? '#B23B2E' : GOLD_D,
   background: s === 'COMPLETED' ? 'rgba(14,122,56,0.1)' : s === 'FAILED' ? 'rgba(178,59,46,0.09)' : 'rgba(10,102,194,0.13)',
 })

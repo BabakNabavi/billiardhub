@@ -41,7 +41,7 @@ const CARD  = 'rounded-2xl border border-[#E7E2D6] bg-white p-5 sm:p-6'
 const LABEL = 'mb-1.5 block text-[12.5px] font-semibold text-[#5B564B]'
 const HINT  = 'mt-1 text-[11.5px] text-[#6F6A5C]'
 const INPUT = 'w-full rounded-[10px] border border-[#E7E2D6] bg-[#FAFAF7] px-3.5 py-2.5 text-[13.5px] text-[#1C1B17] placeholder:text-[#A69F8E] focus:border-[#14532D] focus:outline-none'
-const LQ_BTN = 'inline-flex items-center justify-center gap-2 rounded-[10px] border border-[rgba(10,102,194,0.34)] bg-[rgba(10,102,194,0.12)] px-4 py-2.5 text-[13px] font-bold text-[#0A66C2] transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:translate-y-0'
+const LQ_BTN = 'inline-flex items-center justify-center gap-2 rounded-[10px] border border-[rgba(10,102,194,0.34)] bg-[rgba(10,102,194,0.12)] px-4 py-2.5 text-[13px] font-semibold text-[#0A66C2] transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:translate-y-0'
 
 const Icon = {
   upload: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5-5 5 5"/><path d="M12 5v12"/></svg>,
@@ -272,7 +272,7 @@ export default function SellerDashboard() {
       <div dir="rtl" className="flex min-h-screen items-center justify-center bg-[#F7F5F0] p-6 text-center">
         <div className={`${CARD} max-w-[420px]`}>
           <div className="mx-auto mb-3 w-fit text-[#6F6A5C]">{Icon.store}</div>
-          <h1 className="text-[16px] font-bold">این صفحه مخصوص فروشندگان است</h1>
+          <h1 className="text-[16px] font-semibold">این صفحه مخصوص فروشندگان است</h1>
           <p className="mt-2 text-[13px] leading-relaxed text-[#5B564B]">
             برای ساختن فروشگاه، اول باید نقش «فروشنده» را بگیرید
           </p>
@@ -301,7 +301,7 @@ export default function SellerDashboard() {
         {/* سربرگ */}
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-[19px] font-bold">پنل فروشگاه</h1>
+            <h1 className="text-[19px] font-semibold">پنل فروشگاه</h1>
             <p className="mt-1 text-[12.5px] text-[#6F6A5C]">
               هرچه اینجا وارد کنید، همان روی صفحه‌ی فروشگاه شما دیده می‌شود
             </p>
@@ -322,7 +322,7 @@ export default function SellerDashboard() {
 
           {/* ═══ هویت فروشگاه ═══ */}
           <section className={CARD}>
-            <h2 className="mb-4 text-[14.5px] font-bold">هویت فروشگاه</h2>
+            <h2 className="mb-4 text-[14.5px] font-semibold">هویت فروشگاه</h2>
 
             {/* لوگو */}
             <div className="mb-5 flex flex-wrap items-center gap-4">
@@ -401,7 +401,7 @@ export default function SellerDashboard() {
           <section id="f-banner" className={`${CARD} scroll-mt-24`}>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-[14.5px] font-bold">بنر هدر فروشگاه</h2>
+                <h2 className="text-[14.5px] font-semibold">بنر هدر فروشگاه</h2>
                 <p className="mt-1 text-[12px] text-[#6F6A5C]">
                   {form.banners.length ? `${toFa(form.banners.length)} از ۳ عکس` : 'حداکثر ۳ عکس (اسلایدی)؛ اگر خالی باشد بنر پیش‌فرض نمایش داده می‌شود'}
                 </p>
@@ -434,7 +434,7 @@ export default function SellerDashboard() {
 
           {/* ═══ برندهای نمایندگی ═══ */}
           <section className={CARD}>
-            <h2 className="text-[14.5px] font-bold">برندهای نمایندگی</h2>
+            <h2 className="text-[14.5px] font-semibold">برندهای نمایندگی</h2>
             <p className="mb-3 mt-1 text-[12px] leading-relaxed text-[#5B564B]">
               اگر نماینده‌ی برند یا برندهایی هستید، اینجا اضافه کنید؛ زیر نام فروشگاه به‌صورت برچسب نمایش داده می‌شوند
             </p>
@@ -463,7 +463,7 @@ export default function SellerDashboard() {
 
           {/* ═══ راه‌های ارتباطی ═══ */}
           <section className={CARD}>
-            <h2 className="mb-1 text-[14.5px] font-bold">راه‌های ارتباطی</h2>
+            <h2 className="mb-1 text-[14.5px] font-semibold">راه‌های ارتباطی</h2>
             <p className="mb-4 text-[12px] text-[#6F6A5C]">این‌ها در فوتر فروشگاه دیده می‌شوند</p>
 
             <div className="mb-4">
@@ -489,7 +489,7 @@ export default function SellerDashboard() {
               </div>
               {form.phones.length < 4 && (
                 <button type="button" onClick={() => set('phones', [...form.phones, ''])}
-                  className="mt-2 inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#0A66C2] transition hover:opacity-70">
+                  className="mt-2 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#0A66C2] transition hover:opacity-70">
                   {Icon.plus} افزودن تلفن
                 </button>
               )}
@@ -545,7 +545,7 @@ export default function SellerDashboard() {
           <section className={CARD}>
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-[14.5px] font-bold">عکس‌های «درباره ما»</h2>
+                <h2 className="text-[14.5px] font-semibold">عکس‌های «درباره ما»</h2>
                 <p className="mt-1 text-[12px] text-[#6F6A5C]">
                   {form.aboutImages.length > 0
                     ? `${toFa(form.aboutImages.length)} از ۳ عکس`
@@ -585,7 +585,7 @@ export default function SellerDashboard() {
           <section id="f-gallery" className={`${CARD} scroll-mt-24`}>
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-[14.5px] font-bold">گالری تصاویر فروشگاه</h2>
+                <h2 className="text-[14.5px] font-semibold">گالری تصاویر فروشگاه</h2>
                 <p className="mt-1 text-[12px] text-[#6F6A5C]">
                   {form.gallery.length > 0
                     ? `${toFa(form.gallery.length)} از ۱۲ عکس`
@@ -623,7 +623,7 @@ export default function SellerDashboard() {
 
           {/* ═══ محصولات — جای دیگری مدیریت می‌شوند ═══ */}
           <section className={CARD}>
-            <h2 className="text-[14.5px] font-bold">محصولات</h2>
+            <h2 className="text-[14.5px] font-semibold">محصولات</h2>
             <p className="mt-1 text-[12.5px] leading-relaxed text-[#5B564B]">
               محصولات، قیمت‌ها و تخفیف‌ها در «فروشگاه من» مدیریت می‌شوند و همان‌ها روی صفحه‌ی فروشگاه می‌آیند
             </p>
@@ -632,7 +632,7 @@ export default function SellerDashboard() {
 
           {/* ═══ جواز کسب (اختیاری — برای تیک تأیید) ═══ */}
           <section id="f-license" className={`${CARD} scroll-mt-24`}>
-            <h2 className="text-[14.5px] font-bold">جواز کسب</h2>
+            <h2 className="text-[14.5px] font-semibold">جواز کسب</h2>
             <div className="mb-4 mt-2">
               <VerificationPrompt role="seller" done={!!form.certificate} compact />
             </div>
@@ -676,7 +676,7 @@ export default function SellerDashboard() {
               {saved && !err && <p className="me-auto text-[12.5px] font-semibold text-[#14532D]">ذخیره و منتشر شد ✓ — در صفحه‌ی «فروشگاه‌ها» نمایش داده می‌شود</p>}
               {/* دکمه به طرح LQ (طلایی) */}
               <button type="submit" disabled={busy}
-                className="inline-flex items-center gap-2 rounded-[10px] border border-[rgba(10,102,194,0.34)] bg-[rgba(10,102,194,0.12)] px-6 py-2.5 text-[13.5px] font-bold text-[#0A66C2] transition hover:-translate-y-0.5 hover:bg-[rgba(10,102,194,0.18)] disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:translate-y-0">
+                className="inline-flex items-center gap-2 rounded-[10px] border border-[rgba(10,102,194,0.34)] bg-[rgba(10,102,194,0.12)] px-6 py-2.5 text-[13.5px] font-semibold text-[#0A66C2] transition hover:-translate-y-0.5 hover:bg-[rgba(10,102,194,0.18)] disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:translate-y-0">
                 ذخیره‌ی تغییرات
               </button>
             </div>
@@ -691,7 +691,7 @@ export default function SellerDashboard() {
               <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-[rgba(180,60,46,0.10)] text-[#B23B2E]">
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
               </div>
-              <h3 className="text-[16px] font-bold">جواز کسب آپلود نشده</h3>
+              <h3 className="text-[16px] font-semibold">جواز کسب آپلود نشده</h3>
               <p className="mt-2 text-[13px] leading-relaxed text-[#5B564B]">
                 برای درخواست تیک تأیید و افزایش اعتبار پروفایل، لطفا جواز کسب فروشگاه خود را آپلود نمایید
                 آپلود آن اختیاری است و می‌توانید فروشگاه را بدون آن هم ثبت کنید

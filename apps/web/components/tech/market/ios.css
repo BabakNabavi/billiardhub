@@ -146,7 +146,7 @@
 /* سطرِ دوم: خودِ تیتر */
 .tm .tm-hero-t {
   font-size: clamp(28px, 7.6vw, 56px);
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.03em;
   color: #CFE5FF;
 }
@@ -212,7 +212,7 @@
 /* ═══════════════ کنترل‌ها ═══════════════ */
 .tm .tm-btn {
   border-radius: 999px;
-  font-weight: 700;
+  font-weight: 600;
   transition: transform .16s cubic-bezier(.22,1,.36,1), background .16s, opacity .16s;
 }
 /* ⚠️ فشردن به‌جای بالاپریدن: روی iOS دکمه هنگام لمس کمی جمع می‌شود.
@@ -297,7 +297,7 @@
 .tm .tm-chip {
   border: 1px solid rgb(var(--sn) / .22); border-radius: 999px;
   background: rgb(var(--sn) / .08); color: var(--sn-ink);
-  font-weight: 700;
+  font-weight: 600;
 }
 .tm .tm-chip--more { background: var(--ios-fill-2); color: var(--ios-label-2); }
 
@@ -363,7 +363,7 @@
    درشت می‌شد. اگر خواستی دوباره یکی‌شان کنی، هر دو فایل را با هم
    عوض کن — نه فقط این یکی. */
 .tm .tm-cat-t {
-  font-size: clamp(11px, 1.05vw, 14px); font-weight: 700; line-height: 1.3;
+  font-size: clamp(11px, 1.05vw, 14px); font-weight: 600; line-height: 1.3;
   color: var(--ios-label);
 }
 .tm .tm-cat-n {
@@ -556,7 +556,7 @@
    بزرگ‌ترند، هم نشانه‌ی بصریِ خودشان را دارند. */
 .tmp .tmp-card > h2,
 .tmp .tmp-card .ch-sec-head > h2 {
-  font-size: 20px; font-weight: 800; letter-spacing: -0.02em;
+  font-size: 20px; font-weight: 600; letter-spacing: -0.02em;
   display: flex; align-items: center; gap: 12px;
   color: var(--ios-label);
 }
@@ -572,7 +572,7 @@
 .tmp .tmp-card .ch-sec-head > .rule { display: none; }
 .tmp .tmp-prose { color: rgb(60 60 67 / .78); }
 .tmp .tmp-none { color: var(--ios-label-2); }
-.tmp .tmp-more { color: var(--ios-tint-ink); font-weight: 700; }
+.tmp .tmp-more { color: var(--ios-tint-ink); font-weight: 600; }
 
 /* ردیف خدمت: ردیف تنظیمات — جداکننده مویی با تورفتگی */
 /* ═══════════════ ردیف‌های کپسولی ═══════════════
@@ -612,7 +612,7 @@
   box-shadow: 0 4px 12px rgba(var(--rgb, 120,120,128), .20);
 }
 .tmp .tmp-svc-ic svg { inline-size: 21px; block-size: 21px; }
-.tmp .tmp-svc-t { font-size: 14px; font-weight: 700; }
+.tmp .tmp-svc-t { font-size: 14px; font-weight: 600; }
 
 /* ── «درباره متخصص»: همان زبانِ کپسولی ── */
 .tmp .tmp-facts-grid { gap: 8px; color: var(--ios-label-2); }
@@ -635,7 +635,7 @@
   border: 1px solid rgb(var(--sn) / .22);
 }
 .tmp .tmp-facts-grid dt { font-size: 12px; color: var(--ios-label-2); }
-.tmp .tmp-facts-grid dd { margin: 0; font-size: 14px; font-weight: 700; color: var(--ios-label); }
+.tmp .tmp-facts-grid dd { margin: 0; font-size: 14px; font-weight: 600; color: var(--ios-label); }
 /* متنِ معرفی هم یک کپسول است، نه پاراگرافِ رها */
 .tmp .tmp-card .tmp-prose {
   padding: 12px 14px; border-radius: 18px;
@@ -646,7 +646,7 @@
 .tmp .tmp-svc-cat {
   display: flex; align-items: center; gap: 8px;
   margin-block: 4px 12px;
-  font-size: 15px; font-weight: 800; letter-spacing: -0.01em;
+  font-size: 15px; font-weight: 600; letter-spacing: -0.01em;
   color: var(--sn-ink);
 }
 .tmp .tmp-svc-cat::before {
@@ -678,7 +678,7 @@
 /* ═══════════════ ریز‌جزئیات مشترک ═══════════════ */
 .tm .tm-sec-head,
 .tmp .tmp-head-act { letter-spacing: -0.01em; }
-.tm .tm-link { color: var(--ios-tint-ink); font-weight: 700; }
+.tm .tm-link { color: var(--ios-tint-ink); font-weight: 600; }
 .tm .tm-count,
 .tm .tm-soon { color: var(--ios-label-2); }
 
@@ -784,7 +784,7 @@
 .tm .tm-search .tm-field + .tm-field { border-block-start: 1px solid var(--line); }
 .tm .tm-search .tm-label {
   /* ⚠️ ۱۰٫۵ پیکسل زیر کفِ متادیتای پروژه (۱۲) بود */
-  color: var(--ios-label); font-size: 12px; font-weight: 700;
+  color: var(--ios-label); font-size: 12px; font-weight: 600;
 }
 /* فیلدها بی‌بردرند: سطحِ بیرونی خودش مرز است */
 /* ⚠️ متنِ ورودی ۱۶ می‌ماند (زیر ۱۶ سافاریِ iOS صفحه را زوم می‌کند)
@@ -987,7 +987,7 @@
   display: inline-flex; align-items: center; gap: 7px;
   margin-block: 10px 0; min-block-size: 34px; padding-inline: 12px;
   border-radius: 999px; cursor: pointer;
-  font: inherit; font-size: 12px; font-weight: 700;
+  font: inherit; font-size: 12px; font-weight: 600;
   max-inline-size: 100%;
   transition: background .2s, border-color .2s;
 }
@@ -1037,7 +1037,7 @@
 .tmp .tmp-ct-b { display: grid; gap: 2px; min-inline-size: 0; }
 .tmp .tmp-ct-k { font-size: 12px; color: var(--ios-label-2); }
 .tmp .tmp-ct-v {
-  font-size: 15px; font-weight: 700; color: var(--ios-label);
+  font-size: 15px; font-weight: 600; color: var(--ios-label);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .tmp .tmp-ct-go { display: grid; place-items: center; color: var(--ios-label-2); }
@@ -1213,7 +1213,7 @@
 .tm .tm-search .tm-field + .tm-field { border-block-start: 1px solid rgb(255 255 255 / .20); }
 
 /* برچسب و ورودی روی شیشه — سفید، نه جوهرِ تمِ روشن */
-.tm .tm-search .tm-label { color: rgb(255 255 255 / .92); font-size: 13px; font-weight: 700; }
+.tm .tm-search .tm-label { color: rgb(255 255 255 / .92); font-size: 13px; font-weight: 600; }
 .tm .tm-search .tm-input,
 .tm .tm-search .tm-citybtn {
   border: 0; background: transparent; box-shadow: none;
@@ -1273,7 +1273,7 @@
    داشت؛ حالا فارسی است، پس فاصله‌ی حروف هم رفت — اتصال را می‌شکست. */
 .tm .tm-eyebrow {
   display: block;
-  font-size: 11px; font-weight: 700;
+  font-size: 11px; font-weight: 600;
   color: var(--ios-label-2);
   margin-block-end: 8px;
   text-align: end;
@@ -1286,7 +1286,7 @@
 /* ⚠️ یک پله کوچک‌تر از نسخه‌ی اول (۵۲ ⟵ ۳۸): مالک گفت بزرگ است. */
 .tm .tm-h2--xl {
   font-size: clamp(23px, 4.6vw, 38px);
-  font-weight: 800; letter-spacing: -.02em; line-height: 1.32;
+  font-weight: 600; letter-spacing: -.02em; line-height: 1.32;
   margin: 0; min-inline-size: 0;
 }
 .tm .tm-sec-sub {
@@ -1301,7 +1301,7 @@
 .tm .tm-pill {
   display: inline-flex; align-items: center; gap: 7px;
   padding: 9px 15px; border-radius: 999px;
-  font-size: 12px; font-weight: 700; text-decoration: none;
+  font-size: 12px; font-weight: 600; text-decoration: none;
   white-space: nowrap;
   color: var(--ink);
   background: var(--surface);

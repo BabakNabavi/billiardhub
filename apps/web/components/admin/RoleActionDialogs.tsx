@@ -43,13 +43,13 @@ export function RevokeRoleDialog({ userId, role, roleLabel, onCancel, onDone }: 
           <ul className="flex list-disc flex-col gap-1 ps-4 text-xs leading-loose text-ink-2">
             {revokeConsequences(role, 'admin').map(t => <li key={t}>{t}</li>)}
           </ul>
-          <label className="flex flex-col gap-1 text-xs font-bold text-ink">
+          <label className="flex flex-col gap-1 text-xs font-semibold text-ink">
             دلیل برداشتن — به کاربر نشان داده می‌شود
             <textarea value={reason} onChange={e => { setReason(e.target.value); if (err) setErr('') }} rows={3} maxLength={400}
               disabled={busy}
               className="w-full resize-y rounded-field border border-line/20 bg-surface p-2 text-sm font-normal text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep disabled:opacity-60" />
           </label>
-          {err && <p role="alert" className="text-xs font-bold text-danger">{err}</p>}
+          {err && <p role="alert" className="text-xs font-semibold text-danger">{err}</p>}
         </div>
       } />
   )
@@ -75,7 +75,7 @@ export function RestoreRoleDialog({ userId, role, roleLabel, onCancel, onDone }:
         <div className="flex flex-col gap-2 text-start text-xs leading-loose text-ink-2">
           <p>نقش به کاربر برمی‌گردد و اگر پروفایلی داشت، برای انتشار دوباره به صف بررسی می‌رود</p>
           <p>باشگاه ردشده و نشان فروشگاه آگهی‌ها خودکار برنمی‌گردند و هرکدام از بخش خودش تأیید می‌شود</p>
-          {err && <p role="alert" className="font-bold text-danger">{err}</p>}
+          {err && <p role="alert" className="font-semibold text-danger">{err}</p>}
         </div>
       } />
   )

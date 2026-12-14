@@ -15,7 +15,7 @@ import { priceShort } from '../../lib/coach/list-card'
 import { OFFERING_KINDS, NOTE_MAX, type CoachOffering, type OfferingKind } from '../../lib/coach/offerings'
 
 export const FIELD = 'min-h-11 w-full rounded-field border border-line/[.14] bg-surface px-3 text-sm text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep'
-const LABEL = 'mb-2 block text-xs font-bold text-ink-2'
+const LABEL = 'mb-2 block text-xs font-semibold text-ink-2'
 
 /** فیلدِ عددیِ برچسب‌دار — ارقامِ فارسی دیده و لاتین ذخیره می‌شود (FaNumberInput) */
 export function NumField({ label, value, onChange, hint, price, className = '' }: {

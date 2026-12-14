@@ -50,7 +50,7 @@ export function CardMeta({ p, style }: { p: CardFacts; style?: React.CSSProperti
       {/* سبز، مثلِ نشانه‌ی مکان روی کارتِ مربی و داور */}
       <MapPin size={10} style={{ color: PIN_GREEN, flexShrink: 0 }} />
       <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.city || 'ایران'}</span>
-      <span style={{ marginInlineStart: 'auto', background: '#F4F3F1', borderRadius: 999, padding: '1.5px 7px', fontWeight: 700, flexShrink: 0 }}>
+      <span style={{ marginInlineStart: 'auto', background: '#F4F3F1', borderRadius: 999, padding: '1.5px 7px', fontWeight: 600, flexShrink: 0 }}>
         {conditionLabel(p.condition)}
       </span>
     </div>

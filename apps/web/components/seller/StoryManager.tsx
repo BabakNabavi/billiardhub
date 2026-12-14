@@ -125,14 +125,14 @@ export default function StoryManager({ ownerId }: { ownerId: string }) {
             <Camera size={16} className="text-amber-500" />
           </div>
           <div>
-            <h2 className="font-bold text-gray-800 text-sm">استوری‌های من</h2>
+            <h2 className="font-semibold text-gray-800 text-sm">استوری‌های من</h2>
             <p className="text-xs text-gray-400">تا ۲۴ ساعت در صفحه اصلی نمایش داده می‌شود</p>
           </div>
         </div>
         <button
           type="button"
           onClick={() => storyFileRef.current?.click()}
-          className={`${LQ} flex items-center gap-1.5 text-xs font-bold px-3 py-2`}>
+          className={`${LQ} flex items-center gap-1.5 text-xs font-semibold px-3 py-2`}>
           <Plus size={14} />
           استوری جدید
         </button>
@@ -153,7 +153,7 @@ export default function StoryManager({ ownerId }: { ownerId: string }) {
                 <div style={{
                   position: 'absolute', bottom: 16, left: 8, right: 8, textAlign: 'center',
                   color: storyDraft.textColor, fontSize: storyDraft.textSize,
-                  fontWeight: 700, textShadow: '0 1px 8px rgba(0,0,0,0.7)', lineHeight: 1.4,
+                  fontWeight: 600, textShadow: '0 1px 8px rgba(0,0,0,0.7)', lineHeight: 1.4,
                 }}>
                   {storyDraft.text}
                 </div>
@@ -191,7 +191,7 @@ export default function StoryManager({ ownerId }: { ownerId: string }) {
                   <div className="flex gap-1.5">
                     {STORY_TEXT_SIZES.map(s => (
                       <button key={s.value} type="button" onClick={() => setStoryDraft(d => d ? { ...d, textSize: s.value } : d)}
-                        className={`w-8 h-8 rounded-lg text-xs font-bold transition-all ${
+                        className={`w-8 h-8 rounded-lg text-xs font-semibold transition-all ${
                           storyDraft.textSize === s.value
                             ? 'bg-[rgba(10,102,194,0.18)] border border-[rgba(10,102,194,0.44)] text-[#0A66C2]'
                             : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
@@ -204,12 +204,12 @@ export default function StoryManager({ ownerId }: { ownerId: string }) {
               </div>
               <div className="flex gap-2 pt-1">
                 <button type="button" onClick={uploadStory} disabled={uploadingStory}
-                  className={`${LQ} flex items-center gap-1.5 disabled:opacity-60 text-sm font-bold px-4 py-2`}>
+                  className={`${LQ} flex items-center gap-1.5 disabled:opacity-60 text-sm font-semibold px-4 py-2`}>
                   {uploadingStory ? <Loader2 size={15} className="animate-spin" /> : <Share2 size={15} />}
                   {uploadingStory ? 'در حال آپلود...' : 'اشتراک‌گذاری'}
                 </button>
                 <button type="button" onClick={() => { URL.revokeObjectURL(storyDraft.previewUrl); setStoryDraft(null); }}
-                  className={`${LQ_NEUTRAL} flex items-center gap-1.5 text-sm font-bold px-4 py-2`}>
+                  className={`${LQ_NEUTRAL} flex items-center gap-1.5 text-sm font-semibold px-4 py-2`}>
                   <X size={15} />
                   لغو
                 </button>

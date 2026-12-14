@@ -58,7 +58,7 @@ export default function ServicesSection() {
         .svc-card:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
         .svc-num {
           position: absolute; top: -6px; left: 8px;
-          font-size: clamp(42px,4.5vw,58px); font-weight: 900;
+          font-size: clamp(42px,4.5vw,58px); font-weight: 700;
           color: rgba(255,255,255,0.04); line-height: 1;
           pointer-events: none; user-select: none;
         }
@@ -101,7 +101,7 @@ export default function ServicesSection() {
               }}>
                 <s.Icon size={20} color={s.color} style={{ filter: `drop-shadow(0 0 5px ${s.color}99)` }} />
               </span>
-              <span style={{ fontSize: 'clamp(12px,1.1vw,15px)', fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.02em', lineHeight: 1.3 }}>
+              <span style={{ fontSize: 'clamp(12px,1.1vw,15px)', fontWeight: 600, color: '#FFFFFF', letterSpacing: '-0.02em', lineHeight: 1.3 }}>
                 {s.title}
               </span>
               <span style={{
@@ -110,7 +110,7 @@ export default function ServicesSection() {
               }}>
                 {s.desc}
               </span>
-              <span style={{ marginTop: 'auto', display: 'inline-flex', alignItems: 'center', gap: 4, color: s.color, fontSize: 11, fontWeight: 700 }}>
+              <span style={{ marginTop: 'auto', display: 'inline-flex', alignItems: 'center', gap: 4, color: s.color, fontSize: 11, fontWeight: 600 }}>
                 جزئیات <ArrowLeft size={11} />
               </span>
             </Link>

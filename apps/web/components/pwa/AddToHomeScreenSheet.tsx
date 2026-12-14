@@ -233,7 +233,7 @@ const CSS = `
 .bh-a2hs-badge img{ width:52px; height:52px; border-radius:11px; display:block; }
 .bh-a2hs-titles{ min-width:0; }      /* بدون این، متن بلند فلکس را پهن می‌کند */
 .bh-a2hs-title{
-  margin:2px 0 6px; font-size:16.5px; font-weight:800; line-height:1.55;
+  margin:2px 0 6px; font-size:16.5px; font-weight:600; line-height:1.55;
   color:#111111; letter-spacing:-.2px; text-wrap:balance;
 }
 .bh-a2hs-desc{ margin:0; font-size:13px; line-height:1.85; color:#5B5B5B; }
@@ -245,7 +245,7 @@ const CSS = `
 .bh-a2hs-num{
   flex-shrink:0; width:23px; height:23px; border-radius:50%;
   display:flex; align-items:center; justify-content:center;
-  background:#F6F1E8; color:#8A6430; font-size:11.5px; font-weight:800;
+  background:#F6F1E8; color:#8A6430; font-size:11.5px; font-weight:600;
 }
 .bh-a2hs-steptext{ flex:1; min-width:0; font-size:13px; line-height:1.8; color:#2E2E2C; }
 .bh-a2hs-glyph{
@@ -257,7 +257,7 @@ const CSS = `
 .bh-a2hs-actions{ display:flex; }
 .bh-a2hs-primary{
   width:100%; min-height:48px; border-radius:13px; cursor:pointer;
-  font-size:14.5px; font-weight:700; font-family:inherit;
+  font-size:14.5px; font-weight:600; font-family:inherit;
   background:#141413; color:#FFFFFF; border:1px solid #141413;
   transition:background .16s ease, transform .16s ease;
   -webkit-tap-highlight-color:transparent;

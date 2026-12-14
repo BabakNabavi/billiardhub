@@ -49,7 +49,7 @@ export default function AppDownloadPage() {
         <div className="ab-in flex max-w-3xl flex-col gap-4">
           <Image src="/images/Logo/bh-apple-180-v13.png" alt="" width={64} height={64}
             className="h-16 w-16 rounded-card shadow-e1" />
-          <p className="text-body font-bold text-gold-text">اپلیکیشن بیلیارد هاب</p>
+          <p className="text-body font-semibold text-gold-text">اپلیکیشن بیلیارد هاب</p>
           <h1 className="text-balance text-display">
             بیلیارد هاب روی گوشی شما
             <span className="block text-ink-2">رزرو باشگاه، مسابقات و بازار همیشه در دسترس</span>
@@ -65,7 +65,7 @@ export default function AppDownloadPage() {
         </div>
 
         {/* داخلِ خودِ اپ (TWA یا وب‌اپِ نصب‌شده) — بی جاوااسکریپت، با media query */}
-        <p className="mt-8 hidden items-center gap-2 rounded-card bg-gold/[.12] p-4 text-body font-bold text-gold-text [@media(display-mode:standalone)]:flex">
+        <p className="mt-8 hidden items-center gap-2 rounded-card bg-gold/[.12] p-4 text-body font-semibold text-gold-text [@media(display-mode:standalone)]:flex">
           <CircleCheck size={20} aria-hidden className="shrink-0" />
           اپ بیلیارد هاب روی همین گوشی نصب است
         </p>

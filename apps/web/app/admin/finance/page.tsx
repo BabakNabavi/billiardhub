@@ -201,7 +201,7 @@ export default function AdminFinance() {
             <div style={{
               marginTop: 14, padding: '12px 15px', borderRadius: 12,
               background: 'rgba(239,68,68,0.06)', border: '1px solid rgba(239,68,68,0.28)',
-              fontSize: 12.5, fontWeight: 700, color: '#991B1B', lineHeight: 1.9,
+              fontSize: 12.5, fontWeight: 600, color: '#991B1B', lineHeight: 1.9,
             }}>
               ⚠ ناترازی دفتر: {fa(o.balanceCheck)} تومان
               وجوه دریافتی منهای بازپرداخت‌ها باید برابر «درآمد پلتفرم + سهم باشگاه‌ها
@@ -282,7 +282,7 @@ export default function AdminFinance() {
         .af-range { display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
           padding: 11px 14px; background: ${GROUND}; border: 1px solid ${LINE};
           border-radius: 12px; margin-bottom: 16px; }
-        .af-range-l { font-size: 12px; font-weight: 800; color: ${MUT}; }
+        .af-range-l { font-size: 12px; font-weight: 600; color: ${MUT}; }
         .af-range-f { display: inline-flex; align-items: center; gap: 6px;
           font-size: 11.5px; color: ${MUT}; }
         .af-range-f input { font-family: inherit; font-size: 12px; color: ${INK};
@@ -297,11 +297,11 @@ export default function AdminFinance() {
 }
 
 /* ── اجزا ── */
-const btnPrimary: React.CSSProperties = { padding: '6px 13px', borderRadius: 9, border: 'none', background: GOLD, color: '#FFFFFF', fontSize: 11.5, fontWeight: 800, cursor: 'pointer', fontFamily: 'inherit' }
-const btnGhost: React.CSSProperties = { padding: '6px 12px', borderRadius: 9, border: `1px solid ${LINE}`, background: '#fff', color: SEC, fontSize: 11.5, fontWeight: 800, cursor: 'pointer', fontFamily: 'inherit' }
+const btnPrimary: React.CSSProperties = { padding: '6px 13px', borderRadius: 9, border: 'none', background: GOLD, color: '#FFFFFF', fontSize: 11.5, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }
+const btnGhost: React.CSSProperties = { padding: '6px 12px', borderRadius: 9, border: `1px solid ${LINE}`, background: '#fff', color: SEC, fontSize: 11.5, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }
 
 /* چیپ‌های میان‌بُرِ بازه — روشن/خاموش */
-const chipBase: React.CSSProperties = { padding: '6px 12px', borderRadius: 999, fontSize: 11.5, fontWeight: 800, cursor: 'pointer', fontFamily: 'inherit' }
+const chipBase: React.CSSProperties = { padding: '6px 12px', borderRadius: 999, fontSize: 11.5, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }
 const chipOn: React.CSSProperties = { ...chipBase, background: INK, color: '#fff', border: `1px solid ${INK}` }
 const chipOff: React.CSSProperties = { ...chipBase, background: '#fff', color: SEC, border: `1px solid ${LINE}` }
 
@@ -358,7 +358,7 @@ const PayBadge = ({ s }: { s: string }) => {
     REFUNDED: ['بازپرداخت', '#7C3AED', 'rgba(124,58,237,0.09)'],
   }
   const [t, c, bg] = map[s] ?? [s, MUT, GROUND]
-  return <span style={{ fontSize: 11, fontWeight: 800, color: c, background: bg, borderRadius: 999, padding: '3px 10px' }}>{t}</span>
+  return <span style={{ fontSize: 11, fontWeight: 600, color: c, background: bg, borderRadius: 999, padding: '3px 10px' }}>{t}</span>
 }
 
 const SettleBadge = ({ s }: { s: string }) => {
@@ -370,7 +370,7 @@ const SettleBadge = ({ s }: { s: string }) => {
     FAILED: ['ناموفق', '#B23B2E', 'rgba(178,59,46,0.09)'],
   }
   const [t, c, bg] = map[s] ?? [s, MUT, GROUND]
-  return <span style={{ fontSize: 11, fontWeight: 800, color: c, background: bg, borderRadius: 999, padding: '3px 10px' }}>{t}</span>
+  return <span style={{ fontSize: 11, fontWeight: 600, color: c, background: bg, borderRadius: 999, padding: '3px 10px' }}>{t}</span>
 }
 
 function RefModal({ amount, onClose, onSubmit }: { amount: number; onClose: () => void; onSubmit: (ref: string) => void }) {

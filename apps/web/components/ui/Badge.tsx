@@ -38,7 +38,7 @@ export function Badge({ children, tone = 'neutral', dot, className = '' }: {
   return (
     <span className={[
       'inline-flex items-center gap-1.5 rounded-full border',
-      'px-2.5 py-1 text-meta font-bold leading-none',
+      'px-2.5 py-1 text-meta font-semibold leading-none',
       TONE[tone], className,
     ].join(' ')}>
       {dot && <span className="size-1.5 shrink-0 rounded-full bg-current" aria-hidden />}

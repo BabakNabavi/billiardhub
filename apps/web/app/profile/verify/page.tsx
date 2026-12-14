@@ -40,7 +40,7 @@ function Steps({ current }: { current: 1 | 2 | 3 }) {
               background: s.n < current ? '#0A66C2' : s.n === current ? 'rgba(10,102,194,0.15)' : 'rgba(0,0,0,0.04)',
               border: `2px solid ${s.n <= current ? '#0A66C2' : 'rgba(0,0,0,0.08)'}`,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: 15, fontWeight: 700,
+              fontSize: 15, fontWeight: 600,
               color: s.n < current ? '#FFFFFF' : s.n === current ? '#0A66C2' : '#475569',
               transition: 'all 0.3s',
             }}>
@@ -93,7 +93,7 @@ function OtpInput({ value, onChange }: { value: string; onChange: (v: string) =>
             width: 44, height: 52, textAlign: 'center',
             background: d ? 'rgba(10,102,194,0.1)' : 'rgba(0,0,0,0.04)',
             border: `1.5px solid ${d ? 'rgba(10,102,194,0.5)' : 'rgba(0,0,0,0.08)'}`,
-            borderRadius: 12, fontSize: 24, fontWeight: 700,
+            borderRadius: 12, fontSize: 24, fontWeight: 600,
             color: '#111111', outline: 'none', fontFamily: 'inherit',
             transition: 'all 0.2s',
           }}
@@ -151,7 +151,7 @@ export default function VerifyPage() {
     width: '100%', marginTop: 16, padding: '13px', borderRadius: 12, border: 'none',
     background: disabled ? 'rgba(0,0,0,0.04)' : '#0A66C2',
     color: disabled ? 'rgba(0,0,0,0.35)' : '#FFFFFF',
-    fontSize: 16, fontWeight: 700, fontFamily: 'inherit',
+    fontSize: 16, fontWeight: 600, fontFamily: 'inherit',
     cursor: disabled ? 'not-allowed' : 'pointer', transition: 'all 0.2s',
     display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
   })
@@ -237,7 +237,7 @@ export default function VerifyPage() {
               <Ti name="shield-check" size={15} />
               احراز هویت
             </div>
-            <h1 style={{ fontSize: 22, fontWeight: 700, color: '#111111', margin: '0 0 6px' }}>
+            <h1 style={{ fontSize: 22, fontWeight: 600, color: '#111111', margin: '0 0 6px' }}>
               {step === 3 ? 'احراز هویت کامل شد' : 'تأیید هویت کاربر'}
             </h1>
             <p style={{ fontSize: 14, color: 'rgba(0,0,0,0.45)', margin: 0 }}>
@@ -295,7 +295,7 @@ export default function VerifyPage() {
                     style={{ ...inputStyle, letterSpacing: 6, textAlign: 'center', fontSize: 20, direction: 'ltr' }}
                   />
                   <div style={{ display: 'flex', justifyContent: 'center', marginTop: 6 }}>
-                    <span style={{ fontSize: 18, letterSpacing: 6, color: '#0A66C2', fontWeight: 700, direction: 'ltr' }}>
+                    <span style={{ fontSize: 18, letterSpacing: 6, color: '#0A66C2', fontWeight: 600, direction: 'ltr' }}>
                       {toFa(nationalId).padEnd(10, '·')}
                     </span>
                   </div>
@@ -344,7 +344,7 @@ export default function VerifyPage() {
 
               {countdown > 0 && (
                 <p style={{ textAlign: 'center', fontSize: 14, color: 'rgba(0,0,0,0.38)', margin: '14px 0 0' }}>
-                  ارسال مجدد تا <span style={{ color: '#0A66C2', fontWeight: 700 }}>{toFa(countdown)}</span> ثانیه دیگر
+                  ارسال مجدد تا <span style={{ color: '#0A66C2', fontWeight: 600 }}>{toFa(countdown)}</span> ثانیه دیگر
                 </p>
               )}
 
@@ -375,7 +375,7 @@ export default function VerifyPage() {
               <div style={{ width: 72, height: 72, borderRadius: '50%', background: 'rgba(10,102,194,0.15)', border: '2px solid rgba(10,102,194,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px', boxShadow: '0 0 32px rgba(10,102,194,0.2)' }}>
                 <Ti name="check" size={40} color={'#0A66C2'} />
               </div>
-              <h2 style={{ fontSize: 20, fontWeight: 700, color: '#111111', margin: '0 0 8px' }}>هویت شما تأیید شد</h2>
+              <h2 style={{ fontSize: 20, fontWeight: 600, color: '#111111', margin: '0 0 8px' }}>هویت شما تأیید شد</h2>
               <p style={{ fontSize: 14, color: 'rgba(0,0,0,0.45)', margin: '0 0 24px', lineHeight: 1.7 }}>
                 اکنون می‌توانید از همه امکانات بیلیارد پلاس استفاده کنید
               </p>

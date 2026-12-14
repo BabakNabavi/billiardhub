@@ -83,7 +83,7 @@ export default function TabStrip({
             flex: '0 0 auto', whiteSpace: 'nowrap',
             display: 'inline-flex', alignItems: 'center', gap: 5,
             padding: '7px 12px', borderRadius: 20,
-            fontSize: 12.5, fontWeight: 700, cursor: 'pointer',
+            fontSize: 12.5, fontWeight: 600, cursor: 'pointer',
             fontFamily: 'var(--font-base)',
             border: `1px solid ${on ? fg + '55' : 'transparent'}`,
             background: on ? bg : 'transparent',
@@ -93,7 +93,7 @@ export default function TabStrip({
             {t.label}
             {t.count !== undefined && (
               <span style={{
-                fontSize: 11, fontWeight: 800,
+                fontSize: 11, fontWeight: 600,
                 color: on ? fg : '#9CA3AF',
                 background: on ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.05)',
                 borderRadius: 999, padding: '1px 6px', minWidth: 18, textAlign: 'center',

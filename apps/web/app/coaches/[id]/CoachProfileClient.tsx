@@ -52,7 +52,7 @@ import { useCoachViewBeacon } from '@/components/coach/useCoachViewBeacon'
 /* ترتیبِ نوارِ تب. بیرونِ کامپوننت چون مرجعش باید بین رندرها یکی بماند. */
 const SECTION_IDS = ['about', 'career', 'media', 'reviews'] as const
 
-const MAX_VIDEO_MB = 25
+const MAX_VIDEO_MB = 250
 
 /* ─── انواع ─── */
 interface GImg  { id:string; url:string; caption:string; album?:string }
@@ -526,7 +526,7 @@ export function CoachProfileClient({ initial, clubs = [], stories = [] }: { init
                 {/* شهرهای محلِ تدریس — سربرگ فقط سه‌تای اول را دارد، این‌جا همه (آذرِ ۱۴۰۵) */}
                 {coach.cities.length > 1 && (
                   <div className="mt-4">
-                    <h3 className="mb-2 text-sm font-bold text-ink">شهرهای محل تدریس</h3>
+                    <h3 className="mb-2 text-sm font-semibold text-ink">شهرهای محل تدریس</h3>
                     <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
                       {coach.cities.map(c => (
                         <li key={c}>

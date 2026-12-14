@@ -31,7 +31,7 @@ import { useMenuFlags } from '../hooks/use-menu-flags';
    رنگِ برند فقط روی خودِ نشانِ متنی می‌ماند (lib/brand.ts). */
 const GOLD = 'var(--brand)';
 /* سه‌تاییِ کانالِ برند — هرجا رنگ با شفافیت ترکیب می‌شود */
-const BRAND_CH = '143 101 49';   // طلاییِ تیره (--c-gold-deep) — تنها رنگِ تأکید
+const BRAND_CH = '10 102 194';   // آبیِ تأکید (--c-gold، آذرِ ۱۴۰۵) — تنها رنگِ تأکید
 const GOLD_LIGHT = 'var(--brand-tint)';
 const GOLD_BORDER = 'var(--brand-line)';
 
@@ -156,6 +156,9 @@ export default function Navbar() {
     : `به استوری شما پاسخ داد: ${n.text}`;
   const router = useRouter();
   const pathname = usePathname();
+  /** صفحه‌ی فعلی در منوی موبایل — صفحه‌ی اصلی فقط خودِ «/» */
+  const isHere = (item: { href: string }) =>
+    item.href === '/' ? pathname === '/' : !!pathname && (pathname === item.href || pathname.startsWith(item.href + '/'));
   const [profileOpen, setProfileOpen] = useState(false);
   const [exploreOpen, setExploreOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -321,7 +324,7 @@ export default function Navbar() {
   const WM        = isLight ? WORDMARK_GREEN : WORDMARK_GREEN_ON_DARK;
   /* کانالِ تینت و خطِ زیرِ لینکِ فعال. تا مهرِ ۱۴۰۵ سبز بود و تنها
      سبزِ نوار (جز نشانِ متنی) را می‌ساخت — همان دوگانگیِ دو تأکید. */
-  const ACC_CH    = isLight ? '199 166 106' : '226 201 140';
+  const ACC_CH    = isLight ? '10 102 194' : '112 181 249';
   const TEXT      = isLight ? '#1C1C1A' : 'rgba(255,255,255,0.88)';
   const TEXT_MUT  = isLight ? 'rgba(28,28,26,0.48)' : 'rgba(255,255,255,0.48)';
   const BORDER_C  = isLight ? 'rgba(28,28,26,0.08)' : 'rgba(255,255,255,0.18)';
@@ -456,7 +459,7 @@ export default function Navbar() {
         .lnb {
           display:inline-flex; align-items:center; gap:6px;
           text-decoration:none; white-space:nowrap; flex-shrink:0;
-          color:#dc2626; font-weight:800; font-size:14px;
+          color:#dc2626; font-weight:600; font-size:14px;
           border:1px solid rgba(239,68,68,0.32);
           background:rgba(239,68,68,0.08);
           border-radius:999px; padding:6px 12px;
@@ -556,7 +559,7 @@ export default function Navbar() {
                 <span aria-hidden style={{ position: 'absolute', inset: 0, borderRadius: '12px', pointerEvents: 'none',
                   boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.26), inset 0 -1px 2px rgba(0,0,0,0.18)' }} />
               </div>
-            <span className="nav-brand" style={{ fontWeight: 700, fontSize: '20px', letterSpacing: '-0.03em', whiteSpace: 'nowrap', transition: 'color 0.4s' }}>
+            <span className="nav-brand" style={{ fontWeight: 600, fontSize: '20px', letterSpacing: '-0.03em', whiteSpace: 'nowrap', transition: 'color 0.4s' }}>
               <span style={{ color: isLight ? '#000000' : '#ffffff' }}>بیلیارد</span>{' '}
               <span style={{ color: WM }}>هاب</span>
             </span>
@@ -593,7 +596,7 @@ export default function Navbar() {
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 24px 12px', borderBottom: '1px solid rgba(28,28,26,0.06)' }}>
                     {/* برچسبِ انگلیسیِ فاصله‌دار («EXPLORE BILLIARD HUB») بود — تزئینِ قالبی،
                         روی منوی فارسی. */}
-                    <span style={{ fontSize: '12px', color: 'rgba(28,28,26,0.62)', fontWeight: 700 }}>همه‌ی بخش‌ها</span>
+                    <span style={{ fontSize: '12px', color: 'rgba(28,28,26,0.62)', fontWeight: 600 }}>همه‌ی بخش‌ها</span>
                     <button aria-label="بستن منو" onClick={() => setExploreOpen(false)} style={{ background: 'rgba(28,28,26,0.05)', border: '1px solid rgba(28,28,26,0.08)', borderRadius: '8px', cursor: 'pointer', color: 'rgba(28,28,26,0.38)', padding: '5px', display: 'flex', transition: 'all 0.2s' }}>
                       <X size={12} />
                     </button>
@@ -613,7 +616,7 @@ export default function Navbar() {
                           {/* Column header */}
                           <div style={{ display: 'flex', alignItems: 'center', gap: '7px', marginBottom: '10px', paddingBottom: '8px', borderBottom: `1px solid rgb(${colCh} / .09)` }}>
                             {/* فاصله‌ی حروف و uppercase روی فارسی کاری نمی‌کرد جز گسستنِ اتصال */}
-                            <span style={{ fontSize: '12px', color: 'rgba(28,28,26,0.62)', fontWeight: 700 }}>{section.title}</span>
+                            <span style={{ fontSize: '12px', color: 'rgba(28,28,26,0.62)', fontWeight: 600 }}>{section.title}</span>
                           </div>
                           {section.items.map((item, ii) => (
                             <Link prefetch={false} key={ii} href={item.href}
@@ -649,10 +652,10 @@ export default function Navbar() {
                   {/* Bottom strip */}
                   <div style={{ margin: '4px 20px 18px', padding: '12px 18px', background: 'var(--brand-tint)', border: '1px solid var(--brand-tint-2)', borderRadius: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', backdropFilter: 'blur(8px)' }}>
                     <div>
-                      <div style={{ fontSize: '12px', fontWeight: 700, color: 'rgba(28,28,26,0.7)' }}>اولین پلتفرم تخصصی بیلیارد ایران</div>
+                      <div style={{ fontSize: '12px', fontWeight: 600, color: 'rgba(28,28,26,0.7)' }}>اولین پلتفرم تخصصی بیلیارد ایران</div>
                       <div style={{ fontSize: '11px', color: 'rgba(28,28,26,0.36)', marginTop: '2px' }}>اتصال بی واسطه و خانه‌ی دیجیتال جامعه‌ی بیلیارد کشور</div>
                     </div>
-                    <Link prefetch={false} href="/register" onClick={() => setExploreOpen(false)} style={{ fontSize: '13px', color: 'var(--brand)', fontWeight: 700, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '5px', background: 'var(--brand-tint)', border: '1px solid var(--border)', borderRadius: '10px', padding: '7px 16px', whiteSpace: 'nowrap', transition: 'transform .25s cubic-bezier(.22,1,.36,1), background .2s' }}
+                    <Link prefetch={false} href="/register" onClick={() => setExploreOpen(false)} style={{ fontSize: '13px', color: 'var(--brand)', fontWeight: 600, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '5px', background: 'var(--brand-tint)', border: '1px solid var(--border)', borderRadius: '10px', padding: '7px 16px', whiteSpace: 'nowrap', transition: 'transform .25s cubic-bezier(.22,1,.36,1), background .2s' }}
                       onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.background = 'var(--brand-tint-2)'; }}
                       onMouseLeave={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.background = 'var(--brand-tint)'; }}>
                       ثبت‌نام رایگان <ArrowLeft size={10} />
@@ -708,8 +711,8 @@ export default function Navbar() {
                 {notifOpen && (
                   <div style={{ position: 'absolute', top: 'calc(100% + 10px)', left: 0, width: '320px', maxWidth: '92vw', background: 'rgba(252,251,249,0.98)', border: '1px solid rgba(28,28,26,0.08)', borderRadius: '18px', boxShadow: '0 24px 60px rgba(28,28,26,0.16)', backdropFilter: 'blur(30px)', zIndex: 320, overflow: 'hidden', animation: 'fadeDown 0.2s ease both' }}>
                     <div style={{ padding: '14px 18px 10px', borderBottom: '1px solid rgba(28,28,26,0.06)', display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <span style={{ fontSize: 14, fontWeight: 700, color: TEXT }}>اعلان‌ها</span>
-                      <Link prefetch={false} href="/direct" onClick={() => setNotifOpen(false)} style={{ marginInlineStart: 'auto', fontSize: 11.5, fontWeight: 700, color: 'var(--brand)', textDecoration: 'none' }}>دایرکت</Link>
+                      <span style={{ fontSize: 14, fontWeight: 600, color: TEXT }}>اعلان‌ها</span>
+                      <Link prefetch={false} href="/direct" onClick={() => setNotifOpen(false)} style={{ marginInlineStart: 'auto', fontSize: 11.5, fontWeight: 600, color: 'var(--brand)', textDecoration: 'none' }}>دایرکت</Link>
                     </div>
                     <div style={{ maxHeight: '340px', overflowY: 'auto' }}>
                       {notifs.length === 0 ? (
@@ -746,7 +749,7 @@ export default function Navbar() {
 
             {!user ? (
               <Link prefetch={false} href="/login">
-                <button className="nav-login-btn" style={{ display: 'flex', alignItems: 'center', gap: '6px', background: SURF, border: `1px solid ${BORDER_C}`, borderRadius: '12px', padding: '9px 16px', color: LOGIN_TXT, fontSize: '14px', fontWeight: 700, cursor: 'pointer', whiteSpace: 'nowrap', fontFamily: 'inherit', transition: 'all 0.3s', backdropFilter: 'blur(12px)', height: '40px' }}
+                <button className="nav-login-btn" style={{ display: 'flex', alignItems: 'center', gap: '6px', background: SURF, border: `1px solid ${BORDER_C}`, borderRadius: '12px', padding: '9px 16px', color: LOGIN_TXT, fontSize: '14px', fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap', fontFamily: 'inherit', transition: 'all 0.3s', backdropFilter: 'blur(12px)', height: '40px' }}
                   onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = SURF_HOV }}
                   onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = SURF }}>
                   <User size={16} /> ورود | عضویت
@@ -765,7 +768,7 @@ export default function Navbar() {
                 {profileOpen && (
                   <div style={{ position: 'absolute', top: 'calc(100% + 10px)', left: 0, width: '232px', maxWidth: 'calc(100vw - 24px)', maxHeight: 'calc(100dvh - 96px - env(safe-area-inset-top))', overflowY: 'auto', overscrollBehavior: 'contain', background: 'rgba(247,247,245,0.97)', border: '1px solid rgba(28,28,26,0.08)', borderRadius: '18px', boxShadow: '0 24px 60px rgba(28,28,26,0.14)', backdropFilter: 'blur(40px)', padding: '8px', zIndex: 300, animation: 'fadeDown 0.2s ease both' }}>
                     <div style={{ padding: '10px 12px', borderBottom: '1px solid rgba(28,28,26,0.06)', marginBottom: '6px' }}>
-                      <div style={{ fontSize: '15px', fontWeight: 700, color: '#1C1C1A' }}>{user.firstName} {user.lastName}</div>
+                      <div style={{ fontSize: '15px', fontWeight: 600, color: '#1C1C1A' }}>{user.firstName} {user.lastName}</div>
                       <div style={{ fontSize: '12px', color: 'rgba(28,28,26,0.35)', marginTop: '2px' }}>
                         {({'admin':'ادمین سیستم','user':'کاربر','player':'بازیکن رنکینگی','coach':'مربی','referee':'داور','club_owner':'باشگاه‌دار','seller':'فروشنده','manufacturer':'تولیدکننده','installer':'متخصص نصب'} as Record<string,string>)[user.primaryRole] ?? user.primaryRole}
                       </div>
@@ -845,7 +848,8 @@ export default function Navbar() {
       {mobileOpen && (
         <div style={{
           position: 'fixed', inset: 0, zIndex: 9999,
-          background: '#F7F5F0',
+          /* آذرِ ۱۴۰۵: خاکستریِ سرد و خنثی به‌جای کرم — همان زمینه‌ی منوی اپ‌های بین‌المللی */
+          background: '#F5F6F8',
           overflowY: 'auto',
           display: 'flex', flexDirection: 'column',
           /* بدون این، منو از خط صفر باز می‌شد و دکمه‌ی بستن زیر نوار
@@ -882,13 +886,13 @@ export default function Navbar() {
           </div>
 
           {/* Gold separator */}
-          <div style={{ height: '1px', background: `linear-gradient(90deg,transparent,${GOLD},transparent)` }} />
+          <div style={{ height: '1px', background: 'rgba(28,28,26,0.08)' }} />
 
           {/* User section */}
           <div style={{ padding: '16px 20px' }}>
             {!user ? (
               <Link prefetch={false} href="/login" onClick={() => setMobileOpen(false)}
-                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', padding: '15px', borderRadius: '16px', background: 'linear-gradient(135deg,var(--brand-tint-2),var(--brand-tint))', border: `1px solid var(--brand-line)`, color: 'var(--brand)', fontSize: '17px', fontWeight: 600, textDecoration: 'none' }}>
+                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', padding: '15px', borderRadius: '999px', background: 'var(--brand)', border: '1px solid var(--brand)', boxShadow: '0 6px 16px -8px rgb(10 102 194 / .55)', color: '#fff', fontSize: '17px', fontWeight: 600, textDecoration: 'none' }}>
                 <User size={17} /> ورود | ثبت‌نام رایگان
               </Link>
             ) : (
@@ -897,7 +901,7 @@ export default function Navbar() {
                   background="var(--brand)" iconColor="rgba(255,255,255,0.95)" />
 
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ color: '#1C1B17', fontWeight: 700, fontSize: '16px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user.firstName} {user.lastName}</div>
+                  <div style={{ color: '#1C1B17', fontWeight: 600, fontSize: '16px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user.firstName} {user.lastName}</div>
                   <div style={{ color: 'rgba(28,28,26,0.42)', fontSize: '13px', marginTop: '2px' }}>{ROLE_LABEL[user.primaryRole] ?? user.primaryRole}</div>
                 </div>
                 <button onClick={() => { void doLogout(); setMobileOpen(false); }}
@@ -918,9 +922,9 @@ export default function Navbar() {
                   style={{
                     display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '7px',
                     padding: '12px 5px', borderRadius: '14px',
-                    background: 'rgba(255,255,255,0.72)',
+                    background: '#fff',
                     border: '1px solid rgba(28,28,26,0.07)',
-                    boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 2px 10px rgba(28,28,26,0.04)',
+                    boxShadow: '0 1px 2px rgba(28,28,26,0.04)',
                     textDecoration: 'none', position: 'relative', overflow: 'hidden',
                     transition: 'background 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease',
                     ...(isClosedSection(item.href) ? CLOSED_STYLE : {}),
@@ -933,14 +937,15 @@ export default function Navbar() {
                   }}
                   onMouseLeave={e => {
                     const el = e.currentTarget as HTMLElement;
-                    el.style.background = 'rgba(255,255,255,0.72)';
+                    el.style.background = '#fff';
                     el.style.borderColor = 'rgba(28,28,26,0.07)';
-                    el.style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,0.9), 0 2px 10px rgba(28,28,26,0.04)';
+                    el.style.boxShadow = '0 1px 2px rgba(28,28,26,0.04)';
                   }}>
-                  <div style={{ width: '38px', height: '38px', borderRadius: '11px', background: `rgb(${item.color} / .13)`, border: `1px solid rgb(${item.color} / .18)`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: `rgb(${item.color})`, flexShrink: 0 }}>
+                  {/* آیکونِ خنثی؛ فقط صفحه‌ای که الان در آن هستید آبی می‌شود (آذرِ ۱۴۰۵) */}
+                  <div style={{ width: '38px', height: '38px', borderRadius: '11px', background: isHere(item) ? 'var(--brand-tint)' : '#F1F3F5', border: `1px solid ${isHere(item) ? 'var(--brand-line)' : 'transparent'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: isHere(item) ? 'var(--brand)' : '#3C4043', flexShrink: 0 }}>
                     {item.icon}
                   </div>
-                  <span style={{ fontSize: '11.6px', fontWeight: 700, color: 'rgba(28,28,26,0.72)', textAlign: 'center', lineHeight: 1.25 }}>{item.label}</span>
+                  <span style={{ fontSize: '11.6px', fontWeight: isHere(item) ? 600 : 500, color: isHere(item) ? 'var(--brand)' : 'rgba(28,28,26,0.78)', textAlign: 'center', lineHeight: 1.25 }}>{item.label}</span>
                   {/* ⚠️ نشانِ «LIVE» این‌جا بود و همیشه روشن می‌ماند (live: true ثابت)، چه
                       پخشی در جریان بود چه نه. ادعای بی‌پشتوانه برداشته شد. */}
                 </Link>
@@ -949,12 +954,12 @@ export default function Navbar() {
           </div>
 
           {/* Bottom promo — pinned to bottom */}
-          <div style={{ margin: '20px 20px calc(14px + env(safe-area-inset-bottom))', marginTop: 'auto', padding: '18px 20px', background: 'var(--brand-tint-2)', border: '1px solid var(--brand-line)', borderRadius: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexShrink: 0 }}>
+          <div style={{ margin: '20px 20px calc(14px + env(safe-area-inset-bottom))', marginTop: 'auto', padding: '18px 20px', background: '#fff', border: '1px solid rgba(28,28,26,0.08)', borderRadius: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexShrink: 0 }}>
             <div>
-              <div style={{ fontSize: '12px', fontWeight: 700, color: 'rgba(28,28,26,0.78)' }}>اولین پلتفرم تخصصی بیلیارد ایران</div>
+              <div style={{ fontSize: '12px', fontWeight: 600, color: 'rgba(28,28,26,0.78)' }}>اولین پلتفرم تخصصی بیلیارد ایران</div>
               <div style={{ fontSize: '11px', color: 'rgba(28,28,26,0.42)', marginTop: '2px' }}>خانه‌ی دیجیتال جامعه‌ی بیلیارد کشور</div>
             </div>
-            <Link prefetch={false} href="/register" onClick={() => setMobileOpen(false)} style={{ fontSize: '13px', color: '#fff', fontWeight: 700, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px', background: GOLD, borderRadius: '20px', padding: '8px 16px', whiteSpace: 'nowrap' }}>
+            <Link prefetch={false} href="/register" onClick={() => setMobileOpen(false)} style={{ fontSize: '13px', color: '#fff', fontWeight: 600, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px', background: GOLD, borderRadius: '20px', padding: '8px 16px', whiteSpace: 'nowrap' }}>
               ثبت‌نام <ArrowLeft size={10} />
             </Link>
           </div>

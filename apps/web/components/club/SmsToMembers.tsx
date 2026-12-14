@@ -146,7 +146,7 @@ export default function SmsToMembers({ clubId }: { clubId: string }) {
     <div dir="rtl" style={{ fontFamily: 'var(--font-base)' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 9, marginBottom: 6 }}>
         <MessageSquare size={18} style={{ color: GOLD_D }} />
-        <h3 style={{ fontSize: 15.5, fontWeight: 900, color: INK, margin: 0 }}>پیامک به اعضا</h3>
+        <h3 style={{ fontSize: 15.5, fontWeight: 700, color: INK, margin: 0 }}>پیامک به اعضا</h3>
       </div>
       <p style={{ fontSize: 12, color: MUT, lineHeight: 2, margin: '0 0 16px', maxWidth: 640 }}>
         پیامک با نام هر عضو، به شماره‌ی ثبت‌شده در پروفایل خودش فرستاده می‌شود
@@ -177,12 +177,12 @@ export default function SmsToMembers({ clubId }: { clubId: string }) {
                 border: `1px solid ${on ? GOLD_D : LINE}`,
                 background: on ? GOLD_D : 'transparent', color: '#fff',
               }}>{on ? <Check size={12} /> : null}</span>
-              <span style={{ flex: 1, fontSize: 13, fontWeight: 800, color: off ? MUT : on ? GOLD_D : SEC }}>
+              <span style={{ flex: 1, fontSize: 13, fontWeight: 600, color: off ? MUT : on ? GOLD_D : SEC }}>
                 {t.title}
               </span>
               {off ? (
                 <span style={{
-                  fontSize: 10.5, fontWeight: 800, color: MUT, background: '#EFEDE7',
+                  fontSize: 10.5, fontWeight: 600, color: MUT, background: '#EFEDE7',
                   borderRadius: 20, padding: '3px 8px', whiteSpace: 'nowrap',
                 }}>به‌زودی</span>
               ) : null}
@@ -212,7 +212,7 @@ export default function SmsToMembers({ clubId }: { clubId: string }) {
                   />
                 ) : (
                   <>
-                    <label style={{ display: 'block', fontSize: 12.5, fontWeight: 800, color: SEC, marginBottom: 6 }}>
+                    <label style={{ display: 'block', fontSize: 12.5, fontWeight: 600, color: SEC, marginBottom: 6 }}>
                       {f.label}
                     </label>
                     {/* فهرست بسته، نه متن آزاد — مقدارهای هر متغیر
@@ -249,7 +249,7 @@ export default function SmsToMembers({ clubId }: { clubId: string }) {
             padding: '11px 15px', borderBottom: `1px solid ${LINE}`, background: '#FAFAF7',
             display: 'flex', alignItems: 'center', gap: 8,
           }}>
-            <span style={{ fontSize: 12.5, fontWeight: 800, color: SEC, flex: 1 }}>پیش‌نمایش پیامک</span>
+            <span style={{ fontSize: 12.5, fontWeight: 600, color: SEC, flex: 1 }}>پیش‌نمایش پیامک</span>
             {estBusy ? <Loader2 size={13} className="animate-spin" style={{ color: MUT }} /> : null}
           </div>
 
@@ -312,7 +312,7 @@ export default function SmsToMembers({ clubId }: { clubId: string }) {
           border: '1px solid', borderColor: complete && ok ? 'rgba(10,102,194,0.34)' : LINE,
           background: complete && ok ? 'rgba(10,102,194,0.12)' : '#F7F6F2',
           color: complete && ok ? GOLD_D : MUT, borderRadius: 11,
-          padding: '11px 20px', fontSize: 13.5, fontWeight: 800,
+          padding: '11px 20px', fontSize: 13.5, fontWeight: 600,
           fontFamily: 'var(--font-base)', cursor: complete && ok ? 'pointer' : 'not-allowed',
         }}>
         <Send size={15} />
@@ -336,7 +336,7 @@ export default function SmsToMembers({ clubId }: { clubId: string }) {
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 9, marginBottom: 12 }}>
               <Send size={17} style={{ color: GOLD_D }} />
-              <span style={{ flex: 1, fontSize: 15, fontWeight: 900, color: INK }}>تأیید ارسال</span>
+              <span style={{ flex: 1, fontSize: 15, fontWeight: 700, color: INK }}>تأیید ارسال</span>
               <button type="button" onClick={() => setConfirm(false)} disabled={busy} aria-label="بستن" style={{
                 border: 'none', background: '#F5F3EE', color: SEC, borderRadius: 9,
                 width: 28, height: 28, display: 'grid', placeItems: 'center', cursor: 'pointer',
@@ -356,7 +356,7 @@ export default function SmsToMembers({ clubId }: { clubId: string }) {
               <button type="button" onClick={() => void pay()} disabled={busy} style={{
                 flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 7,
                 border: '1px solid rgba(10,102,194,0.34)', background: 'rgba(10,102,194,0.12)',
-                color: GOLD_D, borderRadius: 11, padding: '11px 16px', fontSize: 13, fontWeight: 800,
+                color: GOLD_D, borderRadius: 11, padding: '11px 16px', fontSize: 13, fontWeight: 600,
                 fontFamily: 'var(--font-base)', cursor: busy ? 'wait' : 'pointer',
               }}>
                 {busy ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />}
@@ -364,7 +364,7 @@ export default function SmsToMembers({ clubId }: { clubId: string }) {
               </button>
               <button type="button" onClick={() => setConfirm(false)} disabled={busy} style={{
                 border: `1px solid ${LINE}`, background: '#fff', color: SEC, borderRadius: 11,
-                padding: '11px 18px', fontSize: 13, fontWeight: 800,
+                padding: '11px 18px', fontSize: 13, fontWeight: 600,
                 fontFamily: 'var(--font-base)', cursor: 'pointer',
               }}>انصراف</button>
             </div>
@@ -375,7 +375,7 @@ export default function SmsToMembers({ clubId }: { clubId: string }) {
       {/* ── تاریخچه ── */}
       {data.history.length ? (
         <div style={{ marginTop: 26 }}>
-          <h4 style={{ fontSize: 13, fontWeight: 900, color: INK, margin: '0 0 10px' }}>ارسال‌های پیشین</h4>
+          <h4 style={{ fontSize: 13, fontWeight: 700, color: INK, margin: '0 0 10px' }}>ارسال‌های پیشین</h4>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
             {data.history.map(h => {
               const s = STATUS_FA[h.status] ?? { t: h.status, c: MUT }
@@ -385,12 +385,12 @@ export default function SmsToMembers({ clubId }: { clubId: string }) {
                   display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap',
                   border: `1px solid ${LINE}`, borderRadius: 12, padding: '10px 13px',
                 }}>
-                  <span style={{ flex: '1 1 130px', fontSize: 12.5, fontWeight: 800, color: INK }}>{title}</span>
+                  <span style={{ flex: '1 1 130px', fontSize: 12.5, fontWeight: 600, color: INK }}>{title}</span>
                   <span style={{ fontSize: 11.5, color: MUT }}>
                     {toFaDigits(h.sent_count || h.recipient_count)} گیرنده
                   </span>
                   <span style={{ fontSize: 11.5, color: MUT }}>{fa(h.total_amount)} تومان</span>
-                  <span style={{ fontSize: 11.5, fontWeight: 800, color: s.c }}>{s.t}</span>
+                  <span style={{ fontSize: 11.5, fontWeight: 600, color: s.c }}>{s.t}</span>
                 </div>
               )
             })}

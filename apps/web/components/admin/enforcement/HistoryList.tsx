@@ -27,7 +27,7 @@ export function HistoryList({ rows, actors }: { rows: HistoryRow[]; actors: Acto
       {rows.map(h => (
         <li key={h.id} className="rounded-card border border-line/10 bg-surface p-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <p className="m-0 text-sm font-bold text-ink">{label(ACTIONS as Record<ActionKey, { label: string }>, h.action)}</p>
+            <p className="m-0 text-sm font-semibold text-ink">{label(ACTIONS as Record<ActionKey, { label: string }>, h.action)}</p>
             <time dateTime={h.created_at} className="text-xs text-ink-2">{faDateTime(h.created_at)}</time>
           </div>
           <dl className="m-0 mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs">

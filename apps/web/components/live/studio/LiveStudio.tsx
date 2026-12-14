@@ -157,7 +157,7 @@ export function LiveStudio({ clubId, channelId, onClose }: { clubId: string; cha
       <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-2 bg-gradient-to-b from-black/60 to-transparent px-4 pb-8"
         style={{ paddingTop: 'max(12px, env(safe-area-inset-top))' }}>
         <StudioButton label="بستن" onClick={close} disabled={live}><X className="h-5 w-5" /></StudioButton>
-        <div className="flex items-center gap-2 rounded-full bg-black/55 px-4 py-2 text-sub font-bold backdrop-blur" role="status" aria-live="polite">
+        <div className="flex items-center gap-2 rounded-full bg-black/55 px-4 py-2 text-sub font-semibold backdrop-blur" role="status" aria-live="polite">
           {live ? (<>
             <span className="h-2 w-2 animate-pulse rounded-full bg-danger" aria-hidden />
             زنده <span dir="ltr" className="tabular-nums">{toFaDigits(clock)}</span>

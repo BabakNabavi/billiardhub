@@ -164,7 +164,7 @@ function ResultBody() {
           <Icon size={32} color={tone.color} />
         </div>
 
-        <h1 style={{ fontSize: 20, fontWeight: 900, color: INK, margin: '0 0 12px', lineHeight: 1.6 }}>
+        <h1 style={{ fontSize: 20, fontWeight: 700, color: INK, margin: '0 0 12px', lineHeight: 1.6 }}>
           {v.title}
         </h1>
         <p style={{ fontSize: 14, color: MUT, margin: '0 0 24px', lineHeight: 2.1 }}>
@@ -193,7 +193,7 @@ function ResultBody() {
                 fontSize: 13, padding: '7px 0',
               }}>
                 <span style={{ color: MUT }}>{k}</span>
-                <span style={{ fontWeight: 700, color: INK, overflowWrap: 'anywhere' }}>{val}</span>
+                <span style={{ fontWeight: 600, color: INK, overflowWrap: 'anywhere' }}>{val}</span>
               </div>
             ))}
           </div>
@@ -222,7 +222,7 @@ function ResultBody() {
 function btn(primary: boolean): React.CSSProperties {
   return {
     padding: '11px 20px', borderRadius: 12, textDecoration: 'none',
-    fontSize: 13.5, fontWeight: 800,
+    fontSize: 13.5, fontWeight: 600,
     background: primary ? 'rgba(10,102,194,0.12)' : 'rgba(0,0,0,0.04)',
     border: `1px solid ${primary ? 'rgba(10,102,194,0.34)' : 'rgba(0,0,0,0.10)'}`,
     color: primary ? GOLD_D : '#555',

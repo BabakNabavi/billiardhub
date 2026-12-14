@@ -100,11 +100,11 @@ export default function CommissionPanel() {
   }
   const input: React.CSSProperties = {
     width: 110, padding: '8px 10px', borderRadius: 9, border: `1px solid ${LINE}`,
-    fontSize: 14, fontWeight: 700, fontFamily: 'inherit', textAlign: 'center', background: '#FAFAFA',
+    fontSize: 14, fontWeight: 600, fontFamily: 'inherit', textAlign: 'center', background: '#FAFAFA',
   }
   const btn = (on: boolean): React.CSSProperties => ({
     display: 'inline-flex', alignItems: 'center', gap: 5,
-    padding: '8px 16px', borderRadius: 20, fontSize: 12.5, fontWeight: 700,
+    padding: '8px 16px', borderRadius: 20, fontSize: 12.5, fontWeight: 600,
     fontFamily: 'inherit', cursor: on ? 'pointer' : 'not-allowed', opacity: on ? 1 : 0.5,
     border: '1px solid rgba(10,102,194,0.42)', background: 'rgba(10,102,194,0.14)', color: GOLD_D,
   })
@@ -119,7 +119,7 @@ export default function CommissionPanel() {
 
       {msg && (
         <div style={{
-          marginBottom: 12, padding: '10px 13px', borderRadius: 11, fontSize: 12.5, fontWeight: 700,
+          marginBottom: 12, padding: '10px 13px', borderRadius: 11, fontSize: 12.5, fontWeight: 600,
           background: msg.ok ? 'rgba(48,197,90,0.09)' : 'rgba(239,68,68,0.07)',
           border: `1px solid ${msg.ok ? 'rgba(48,197,90,0.28)' : 'rgba(239,68,68,0.26)'}`,
           color: msg.ok ? FELT : '#991B1B', lineHeight: 1.9,
@@ -127,7 +127,7 @@ export default function CommissionPanel() {
       )}
 
       {/* ── نرخ سراسری ── */}
-      <div style={{ fontSize: 13.5, fontWeight: 800, color: INK, marginBottom: 8 }}>نرخ سراسری</div>
+      <div style={{ fontSize: 13.5, fontWeight: 600, color: INK, marginBottom: 8 }}>نرخ سراسری</div>
       {['RESERVATION', 'TOURNAMENT'].map(ctx => {
         const rule = globals.find(r => r.context === ctx)
         const key = `g-${ctx}`
@@ -136,7 +136,7 @@ export default function CommissionPanel() {
         return (
           <div key={ctx} style={{ ...card, display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
             <div style={{ minWidth: 140 }}>
-              <div style={{ fontSize: 13.5, fontWeight: 800, color: INK }}>{CTX_LABEL[ctx]}</div>
+              <div style={{ fontSize: 13.5, fontWeight: 600, color: INK }}>{CTX_LABEL[ctx]}</div>
               <div style={{ fontSize: 11.5, color: MUT, marginTop: 3 }}>
                 {rule ? `اکنون ${fa(rule.value)}٪` : 'تعریف نشده'}
               </div>
@@ -161,7 +161,7 @@ export default function CommissionPanel() {
       })}
 
       {/* ── نرخ اختصاصی باشگاه ── */}
-      <div style={{ fontSize: 13.5, fontWeight: 800, color: INK, margin: '18px 0 8px' }}>
+      <div style={{ fontSize: 13.5, fontWeight: 600, color: INK, margin: '18px 0 8px' }}>
         نرخ اختصاصی باشگاه
         <span style={{ fontSize: 11.5, fontWeight: 600, color: MUT, marginRight: 6 }}>
           (بر نرخ سراسری اولویت دارد)
@@ -171,14 +171,14 @@ export default function CommissionPanel() {
       {perClub.map(r => (
         <div key={r.id} style={{ ...card, display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
           <div style={{ minWidth: 180 }}>
-            <div style={{ fontSize: 13.5, fontWeight: 800, color: INK }}>{r.clubName ?? '—'}</div>
+            <div style={{ fontSize: 13.5, fontWeight: 600, color: INK }}>{r.clubName ?? '—'}</div>
             <div style={{ fontSize: 11.5, color: MUT, marginTop: 3 }}>{CTX_LABEL[r.context]}</div>
           </div>
           <b style={{ fontSize: 15, color: GOLD_D }}>{fa(r.value)}٪</b>
           <button disabled={busy === r.id} onClick={() => void remove(r.id)}
             style={{
               display: 'inline-flex', alignItems: 'center', gap: 5, marginRight: 'auto',
-              padding: '7px 13px', borderRadius: 20, fontSize: 12, fontWeight: 700,
+              padding: '7px 13px', borderRadius: 20, fontSize: 12, fontWeight: 600,
               fontFamily: 'inherit', cursor: 'pointer',
               border: '1px solid rgba(239,68,68,0.3)', background: 'rgba(239,68,68,0.07)', color: '#dc2626',
             }}><Trash2 size={12} /> برداشتن</button>
@@ -210,7 +210,7 @@ export default function CommissionPanel() {
           هر تاریخی نرخ چند بوده. */}
       {history.length > 0 && (
         <>
-          <div style={{ fontSize: 13.5, fontWeight: 800, color: INK, margin: '18px 0 8px' }}>
+          <div style={{ fontSize: 13.5, fontWeight: 600, color: INK, margin: '18px 0 8px' }}>
             تاریخچه‌ی تغییرات
           </div>
           <div style={{ ...card, padding: 0, overflow: 'hidden' }}>
@@ -219,7 +219,7 @@ export default function CommissionPanel() {
                 display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px',
                 borderTop: i ? `1px solid ${LINE}` : 'none', fontSize: 12.5, color: SEC,
               }}>
-                <span style={{ minWidth: 110, fontWeight: 700, color: INK }}>{CTX_LABEL[r.context] ?? r.context}</span>
+                <span style={{ minWidth: 110, fontWeight: 600, color: INK }}>{CTX_LABEL[r.context] ?? r.context}</span>
                 <span style={{ minWidth: 140 }}>{r.scope === 'GLOBAL' ? 'سراسری' : (r.clubName ?? 'باشگاه')}</span>
                 <b>{fa(r.value)}٪</b>
                 <span style={{ marginRight: 'auto', fontSize: 11.5, color: MUT }}>
@@ -235,7 +235,7 @@ export default function CommissionPanel() {
         <div style={{
           marginTop: 12, padding: '11px 14px', borderRadius: 11,
           background: 'rgba(239,68,68,0.07)', border: '1px solid rgba(239,68,68,0.26)',
-          fontSize: 12.5, fontWeight: 700, color: '#991B1B', display: 'flex', gap: 8,
+          fontSize: 12.5, fontWeight: 600, color: '#991B1B', display: 'flex', gap: 8,
         }}>
           <AlertCircle size={15} style={{ flexShrink: 0 }} />
           هیچ نرخ سراسری‌ای تعریف نشده — کمیسیون صفر محاسبه می‌شود

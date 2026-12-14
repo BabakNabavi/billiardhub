@@ -206,7 +206,7 @@ export default function AdminSms() {
         display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap',
         border: `1px solid ${LINE}`, borderRadius: 14, padding: '12px 15px', marginBottom: 18,
       }}>
-        <span style={{ fontSize: 12.5, fontWeight: 800, color: SEC, whiteSpace: 'nowrap' }}>
+        <span style={{ fontSize: 12.5, fontWeight: 600, color: SEC, whiteSpace: 'nowrap' }}>
           پیامک آزمایشی به:
         </span>
         <input
@@ -233,7 +233,7 @@ export default function AdminSms() {
           borderRadius: 14, padding: '13px 16px', marginBottom: 16,
           fontSize: 12.5, color: RED, lineHeight: 2,
         }}>
-          <div style={{ display: 'flex', gap: 8, alignItems: 'center', fontWeight: 900, marginBottom: 5 }}>
+          <div style={{ display: 'flex', gap: 8, alignItems: 'center', fontWeight: 700, marginBottom: 5 }}>
             <AlertCircle size={16} /> سرویس‌های استعلام کار نمی‌کنند
           </div>
           {st.inquiry.wrongKey
@@ -242,7 +242,7 @@ export default function AdminSms() {
               کلید s.api.ir را در <code>SAPIR_API_KEY</code> بگذارید و
               کلید ملی‌پیامک را در <code>MELIPAYAMAK_KEY</code>.</>
             : <>کلید سرویس استعلام تنظیم نشده، آن را در <code>SAPIR_API_KEY</code> بگذارید</>}
-          <div style={{ marginTop: 6, fontWeight: 800 }}>
+          <div style={{ marginTop: 6, fontWeight: 600 }}>
             تا آن موقع این‌ها کار نمی‌کنند: کد ورود و ثبت‌نام · احراز هویت (شاهکار) ·
             استعلام بانکی · جواز کسب · کد پستی · اعتبارسنجی ایمیل
           </div>
@@ -276,7 +276,7 @@ export default function AdminSms() {
                   padding: '12px 15px', background: has ? 'rgba(14,122,56,0.03)' : '#fff',
                 }}>
                   <div style={{ flex: '1 1 240px', minWidth: 0 }}>
-                    <div style={{ fontSize: 13.5, fontWeight: 800, color: INK, marginBottom: 3 }}>{meta.fa}</div>
+                    <div style={{ fontSize: 13.5, fontWeight: 600, color: INK, marginBottom: 3 }}>{meta.fa}</div>
                     <div style={{ fontSize: 11.5, color: MUT, lineHeight: 1.7 }}>{meta.when}</div>
                   </div>
 
@@ -298,7 +298,7 @@ export default function AdminSms() {
                       borderColor: !has || !phoneOk ? LINE : 'rgba(10,102,194,0.34)',
                       background: !has || !phoneOk ? '#F7F6F2' : 'rgba(10,102,194,0.12)',
                       color: !has || !phoneOk ? MUT : GOLD_D, borderRadius: 10,
-                      padding: '8px 13px', fontSize: 12.5, fontWeight: 800,
+                      padding: '8px 13px', fontSize: 12.5, fontWeight: 600,
                       fontFamily: 'var(--font-base)', cursor: !has || !phoneOk ? 'not-allowed' : 'pointer',
                       whiteSpace: 'nowrap',
                     }}>
@@ -308,7 +308,7 @@ export default function AdminSms() {
 
                   {res?.msg ? (
                     <span style={{
-                      flex: '1 1 100%', fontSize: 11.5, fontWeight: 700, lineHeight: 1.8,
+                      flex: '1 1 100%', fontSize: 11.5, fontWeight: 600, lineHeight: 1.8,
                       color: res.ok ? FELT : RED,
                     }}>
                       {res.ok ? '✅ ' : '❌ '}{res.msg}
@@ -327,7 +327,7 @@ export default function AdminSms() {
                 border: '1px solid', borderColor: changed ? 'rgba(10,102,194,0.34)' : LINE,
                 background: changed ? 'rgba(10,102,194,0.12)' : '#F7F6F2',
                 color: changed ? GOLD_D : MUT, borderRadius: 10, padding: '10px 18px',
-                fontSize: 13, fontWeight: 800, fontFamily: 'var(--font-base)',
+                fontSize: 13, fontWeight: 600, fontFamily: 'var(--font-base)',
                 cursor: changed && !saving ? 'pointer' : 'not-allowed',
               }}>
               {saving ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />}
@@ -351,8 +351,8 @@ function Flag2({ ok, label, on, off }: { ok: boolean; label: string; on: string;
       {ok
         ? <Check size={15} style={{ color: FELT }} />
         : <AlertCircle size={15} style={{ color: RED }} />}
-      <span style={{ fontWeight: 800, color: SEC }}>{label}:</span>
-      <span style={{ color: ok ? FELT : RED, fontWeight: 700 }}>{ok ? on : off}</span>
+      <span style={{ fontWeight: 600, color: SEC }}>{label}:</span>
+      <span style={{ color: ok ? FELT : RED, fontWeight: 600 }}>{ok ? on : off}</span>
     </span>
   )
 }

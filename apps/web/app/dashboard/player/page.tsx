@@ -30,9 +30,9 @@ import VerificationBadges from '../../../components/VerificationBadges'
 import { Plus, Trash2, Images, Trophy, ArrowLeft, Check } from 'lucide-react'
 
 const CARD   = 'rounded-2xl border border-[#E7E2D6] bg-white p-5 shadow-[0_2px_10px_rgba(28,27,23,0.05)]'
-const LQ_BTN = 'inline-flex items-center gap-2 rounded-[10px] border border-[rgba(10,102,194,0.34)] bg-[rgba(10,102,194,0.12)] px-4 py-2.5 text-[13px] font-bold text-[#0A66C2] transition hover:-translate-y-0.5'
+const LQ_BTN = 'inline-flex items-center gap-2 rounded-[10px] border border-[rgba(10,102,194,0.34)] bg-[rgba(10,102,194,0.12)] px-4 py-2.5 text-[13px] font-semibold text-[#0A66C2] transition hover:-translate-y-0.5'
 const INPUT  = 'w-full rounded-xl border border-[#E7E2D6] bg-[#FAFAF7] px-3.5 py-2.5 text-[13.5px] text-[#1C1B17] outline-none transition focus:border-[#0A66C2] placeholder:text-[11.5px] placeholder:text-[#A69F8E]'
-const LABEL  = 'mb-1.5 block text-[12.5px] font-bold text-[#5B564B]'
+const LABEL  = 'mb-1.5 block text-[12.5px] font-semibold text-[#5B564B]'
 const rid = () => Math.random().toString(36).slice(2, 9)
 
 const TONE_LABEL: Record<keyof typeof TONES, string> = {
@@ -271,7 +271,7 @@ export default function PlayerDashboard() {
       <div dir="rtl" className="flex min-h-screen items-center justify-center bg-[#F7F5F0] p-6 text-center font-[Vazirmatn,Tahoma,sans-serif]">
         <div className={`${CARD} max-w-[420px]`}>
           <Trophy size={26} className="mx-auto mb-3 text-[#6F6A5C]" />
-          <h1 className="text-[16px] font-bold">این صفحه مخصوص بازیکنان است</h1>
+          <h1 className="text-[16px] font-semibold">این صفحه مخصوص بازیکنان است</h1>
           <p className="mt-2 text-[13px] leading-relaxed text-[#5B564B]">برای ساختن پروفایل بازیکن، اول باید نقش «بازیکن» را بگیرید</p>
           <Link href="/profile/role" className={`${LQ_BTN} mt-4`}>انتخاب نقش</Link>
         </div>
@@ -297,7 +297,7 @@ export default function PlayerDashboard() {
 
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-[19px] font-bold">پنل بازیکن</h1>
+            <h1 className="text-[19px] font-semibold">پنل بازیکن</h1>
             <p className="mt-1 text-[12.5px] text-[#6F6A5C]">هرچه این‌جا وارد کنید، همان در پروفایل عمومی شما در بخش «بازیکنان» دیده می‌شود</p>
           </div>
           <Link href={`/players/${form.slug}`} className={LQ_BTN}>
@@ -313,7 +313,7 @@ export default function PlayerDashboard() {
 
           {/* ═══ هویت بازیکن ═══ */}
           <section className={CARD}>
-            <h2 className="mb-4 text-[14.5px] font-bold">هویت بازیکن</h2>
+            <h2 className="mb-4 text-[14.5px] font-semibold">هویت بازیکن</h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label className={LABEL}>نام و نام‌خانوادگی *</label>
@@ -387,7 +387,7 @@ export default function PlayerDashboard() {
 
           {/* ═══ ظاهر کارت ═══ */}
           <section className={CARD}>
-            <h2 className="mb-1 text-[14.5px] font-bold">ظاهر کارت و پس‌زمینه</h2>
+            <h2 className="mb-1 text-[14.5px] font-semibold">ظاهر کارت و پس‌زمینه</h2>
             <p className="mb-4 text-[12px] text-[#6F6A5C]">تم رنگی کارت و تصویر پس‌زمینه‌ی سینمایی پروفایل شما</p>
             <div className="mb-4 flex flex-wrap gap-2">
               {(Object.keys(TONES) as (keyof typeof TONES)[]).map(k => {
@@ -395,7 +395,7 @@ export default function PlayerDashboard() {
                 const on = form.tone === k
                 return (
                   <button key={k} type="button" onClick={() => set('tone', k)}
-                    className={`inline-flex items-center gap-2 rounded-[10px] border px-3.5 py-2 text-[12.5px] font-bold transition ${on ? 'border-[rgba(10,102,194,0.5)] bg-[rgba(10,102,194,0.13)] text-[#0A66C2]' : 'border-[#E7E2D6] bg-white text-[#5B564B]'}`}>
+                    className={`inline-flex items-center gap-2 rounded-[10px] border px-3.5 py-2 text-[12.5px] font-semibold transition ${on ? 'border-[rgba(10,102,194,0.5)] bg-[rgba(10,102,194,0.13)] text-[#0A66C2]' : 'border-[#E7E2D6] bg-white text-[#5B564B]'}`}>
                     <span className="h-4 w-7 rounded-md" style={{ background: `linear-gradient(135deg, ${t.from}, ${t.to})` }} />
                     {TONE_LABEL[k]}
                     {on && <Check size={13} />}
@@ -415,7 +415,7 @@ export default function PlayerDashboard() {
                   <img loading="lazy" decoding="async" src={form.photo} alt="پیش‌نمایش عکس پروفایل"
                     className="h-14 w-14 rounded-lg border border-[#E7E2D6] object-cover" />
                   <button type="button" onClick={() => set('photo', '')}
-                    className="text-[11.5px] font-bold text-[#B23B2E]">حذف</button>
+                    className="text-[11.5px] font-semibold text-[#B23B2E]">حذف</button>
                 </div>
               )}
 
@@ -426,7 +426,7 @@ export default function PlayerDashboard() {
               {form.scene && (
                 <>
                   <img loading="lazy" decoding="async" src={form.scene} alt="" className="h-14 w-24 rounded-lg border border-[#E7E2D6] object-cover" />
-                  <button type="button" onClick={() => set('scene', '')} className="text-[11.5px] font-bold text-[#B23B2E]">حذف</button>
+                  <button type="button" onClick={() => set('scene', '')} className="text-[11.5px] font-semibold text-[#B23B2E]">حذف</button>
                 </>
               )}
             </div>
@@ -434,7 +434,7 @@ export default function PlayerDashboard() {
 
           {/* ═══ معرفی و بیوگرافی ═══ */}
           <section className={CARD}>
-            <h2 className="mb-4 text-[14.5px] font-bold">معرفی و بیوگرافی</h2>
+            <h2 className="mb-4 text-[14.5px] font-semibold">معرفی و بیوگرافی</h2>
             <div className="space-y-4">
               <div>
                 <label className={LABEL}>معرفی کوتاه (یک خط) *</label>
@@ -467,14 +467,14 @@ export default function PlayerDashboard() {
 
           {/* ═══ افتخارات ═══ */}
           <section className={CARD}>
-            <h2 className="mb-1 text-[14.5px] font-bold">افتخارات و دستاوردها</h2>
+            <h2 className="mb-1 text-[14.5px] font-semibold">افتخارات و دستاوردها</h2>
             <p className="mb-4 text-[12px] text-[#6F6A5C]">به‌شکل تایم‌لاین در پروفایل نمایش داده می‌شود</p>
             {form.highlights.length > 0 && (
               <div className="mb-4 space-y-2">
                 {form.highlights.map((h, i) => (
                   <div key={i} className="flex items-center gap-3 rounded-xl border border-[#EFEBE1] bg-[#FAFAF7] px-3 py-2.5">
-                    <span className="text-[13px] font-black text-[#0A66C2]">{h.year}</span>
-                    <span className="flex-1 text-[13px] font-bold">{h.title}</span>
+                    <span className="text-[13px] font-bold text-[#0A66C2]">{h.year}</span>
+                    <span className="flex-1 text-[13px] font-semibold">{h.title}</span>
                     <button aria-label={`حذف افتخار ${h.title}`} type="button" onClick={() => set('highlights', form.highlights.filter((_, x) => x !== i))}
                       className="rounded-lg p-1.5 text-[#B23B2E] transition hover:bg-[rgba(178,59,46,0.08)]"><Trash2 size={14} /></button>
                   </div>
@@ -494,14 +494,14 @@ export default function PlayerDashboard() {
 
           {/* ═══ گالری ═══ */}
           <section className={CARD}>
-            <h2 className="mb-1 text-[14.5px] font-bold">گالری — آلبوم‌ها</h2>
+            <h2 className="mb-1 text-[14.5px] font-semibold">گالری — آلبوم‌ها</h2>
             <p className="mb-4 text-[12px] text-[#6F6A5C]">مثل «آلبوم مسابقات»، «آلبوم تیم ملی»، «آلبوم تمرینات»…</p>
             {form.albums.map(name => {
               const photos = form.gallery.filter(g => (g.album ?? '') === name)
               return (
                 <div key={name} className="mb-3 rounded-xl border border-[#EFEBE1] bg-[#FAFAF7] p-3">
                   <div className="mb-2 flex items-center justify-between gap-2">
-                    <div className="text-[13px] font-bold">{name}</div>
+                    <div className="text-[13px] font-semibold">{name}</div>
                     <div className="flex items-center gap-2">
                       <input ref={el => { albImgRefs.current[name] = el }} type="file" accept="image/*" multiple className="hidden"
                         onChange={e => { void addAlbumPhotos(name, e.target.files); e.target.value = '' }} />
@@ -530,7 +530,7 @@ export default function PlayerDashboard() {
             {/* عکس‌های بدون آلبوم — در صفحه‌ی عمومی تب «تصاویر» هستند */}
             {form.gallery.some(g => !(g.album ?? '').trim()) && (
               <div className="mb-3 rounded-xl border border-[#EFEBE1] bg-[#FAFAF7] p-3">
-                <div className="mb-2 text-[13px] font-bold">بدون آلبوم</div>
+                <div className="mb-2 text-[13px] font-semibold">بدون آلبوم</div>
                 <div className="flex flex-wrap gap-2">
                   {form.gallery.filter(g => !(g.album ?? '').trim()).map(g => (
                     <span key={g.id} className="relative">
@@ -558,8 +558,8 @@ export default function PlayerDashboard() {
               disabled={busy}>
               ذخیره و انتشار پروفایل
             </button>
-            {saved && <span className="text-[12.5px] font-bold text-[#0E7A38]">ذخیره و منتشر شد ✓ — در بخش «بازیکنان» نمایش داده می‌شود</span>}
-            {err && <span className="text-[12.5px] font-bold text-[#B23B2E]">{err}</span>}
+            {saved && <span className="text-[12.5px] font-semibold text-[#0E7A38]">ذخیره و منتشر شد ✓ — در بخش «بازیکنان» نمایش داده می‌شود</span>}
+            {err && <span className="text-[12.5px] font-semibold text-[#B23B2E]">{err}</span>}
           </div>
         </form>
       </div>

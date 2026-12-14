@@ -21,7 +21,7 @@ export default function CancellationPolicy({ compact = false }: { compact?: bool
     }}>
       <div style={{
         display: 'flex', alignItems: 'center', gap: 7, marginBottom: compact ? 9 : 12,
-        fontSize: compact ? 12.5 : 14, fontWeight: 900, color: '#1C1B17',
+        fontSize: compact ? 12.5 : 14, fontWeight: 700, color: '#1C1B17',
       }}>
         <svg width={compact ? 14 : 16} height={compact ? 14 : 16} viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0 }}>
           <circle cx="12" cy="12" r="9" stroke={GOLD_D} strokeWidth="1.8" />
@@ -36,7 +36,7 @@ export default function CancellationPolicy({ compact = false }: { compact?: bool
             <span style={{
               flexShrink: 0, minWidth: compact ? 40 : 46, textAlign: 'center',
               padding: compact ? '3px 6px' : '4px 8px', borderRadius: 8,
-              fontSize: compact ? 10.5 : 11.5, fontWeight: 900, fontVariantNumeric: 'tabular-nums',
+              fontSize: compact ? 10.5 : 11.5, fontWeight: 700, fontVariantNumeric: 'tabular-nums',
               color: tone(t.refundPercent), background: bg(t.refundPercent),
               border: `1px solid ${tone(t.refundPercent)}28`,
             }}>
@@ -56,7 +56,7 @@ export default function CancellationPolicy({ compact = false }: { compact?: bool
         <>
           <div style={{
             display: 'flex', alignItems: 'center', gap: 7, margin: '18px 0 12px',
-            fontSize: 14, fontWeight: 900, color: '#1C1B17',
+            fontSize: 14, fontWeight: 700, color: '#1C1B17',
           }}>
             <svg width={16} height={16} viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0 }}>
               <path d="M6 3h9l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" stroke={GOLD_D} strokeWidth="1.8" strokeLinejoin="round" />

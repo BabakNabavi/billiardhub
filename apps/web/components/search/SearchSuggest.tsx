@@ -143,7 +143,7 @@ export function SearchSuggest({ q, onPick, id, className = '', hideEmpty = false
                              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep">
                   <Thumb image={h.image} Icon={meta.Icon} rank={h.rank} />
                   <span className="flex min-w-0 flex-col gap-1">
-                    <span className="truncate text-body font-bold text-ink">{h.title}</span>
+                    <span className="truncate text-body font-semibold text-ink">{h.title}</span>
                     <span className="truncate text-sub text-ink-2">{h.sub || meta.label}</span>
                   </span>
                 </Link>
@@ -155,7 +155,7 @@ export function SearchSuggest({ q, onPick, id, className = '', hideEmpty = false
 
       {state.kind !== 'loading' && (
         <Link href={`/search?q=${encodeURIComponent(term)}`} prefetch={false} onClick={onPick}
-          className="flex min-h-11 items-center justify-between gap-2 border-t border-line/10 px-4 text-sub font-bold text-gold-text no-underline
+          className="flex min-h-11 items-center justify-between gap-2 border-t border-line/10 px-4 text-sub font-semibold text-gold-text no-underline
                      hover:bg-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold-deep">
           همه‌ی نتیجه‌ها برای «{term}»
           <ArrowLeft size={14} aria-hidden />

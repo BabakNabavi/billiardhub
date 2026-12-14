@@ -298,7 +298,7 @@ export default function GoLive({ clubId, clubName, ownerKey }: { clubId: string;
     return (
       <div role="status" style={{ display: 'flex', alignItems: 'flex-start', gap: 10, background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.32)', borderRadius: 14, padding: '14px 16px' }}>
         <Radio size={16} style={{ color: GOLD_D, flexShrink: 0, marginTop: 2 }} aria-hidden />
-        <span style={{ fontSize: 12.5, fontWeight: 700, color: INK, flex: 1, lineHeight: 1.9 }}>
+        <span style={{ fontSize: 12.5, fontWeight: 600, color: INK, flex: 1, lineHeight: 1.9 }}>
           هم‌اکنون پخش باشگاه دیگری روی این دستگاه در جریان است، برای شروع پخش این باشگاه، اول آن را پایان دهید
         </span>
       </div>
@@ -352,7 +352,7 @@ export default function GoLive({ clubId, clubName, ownerKey }: { clubId: string;
       {!st.session && joinable && (
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.32)', borderRadius: 14, padding: '12px 14px' }}>
           <Radio size={16} style={{ color: GOLD_D, flexShrink: 0, marginTop: 2 }} aria-hidden />
-          <span style={{ fontSize: 12.5, fontWeight: 700, color: INK, flex: 1, lineHeight: 1.9 }}>
+          <span style={{ fontSize: 12.5, fontWeight: 600, color: INK, flex: 1, lineHeight: 1.9 }}>
             «{joinable.title}» هم‌اکنون در حال پخش است، دوربین این دستگاه را به‌عنوان یک میز دیگر به همان پخش اضافه کنید
           </span>
         </div>
@@ -398,13 +398,13 @@ export default function GoLive({ clubId, clubName, ownerKey }: { clubId: string;
       )}
 
       {recovering && (
-        <div role="status" style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12.5, fontWeight: 700, color: GOLD_D, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', borderRadius: 12, padding: '10px 13px' }}>
+        <div role="status" style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12.5, fontWeight: 600, color: GOLD_D, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', borderRadius: 12, padding: '10px 13px' }}>
           <Loader2 size={15} className="gl-spin" aria-hidden /> دوربین قطع شد؛ در حال وصل دوباره…
         </div>
       )}
 
       {err && (
-        <div role="alert" style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12.5, fontWeight: 700, color: '#B23B2E', background: 'rgba(178,59,46,0.08)', border: '1px solid rgba(178,59,46,0.2)', borderRadius: 12, padding: '10px 13px' }}>
+        <div role="alert" style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12.5, fontWeight: 600, color: '#B23B2E', background: 'rgba(178,59,46,0.08)', border: '1px solid rgba(178,59,46,0.2)', borderRadius: 12, padding: '10px 13px' }}>
           <AlertCircle size={15} aria-hidden /> {err}
         </div>
       )}
@@ -444,10 +444,10 @@ export default function GoLive({ clubId, clubName, ownerKey }: { clubId: string;
         <>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, background: 'rgba(14,122,56,0.07)', border: '1px solid rgba(14,122,56,0.2)', borderRadius: 14, padding: '12px 14px', flexWrap: 'wrap' }}>
             <span style={{ width: 9, height: 9, borderRadius: '50%', background: FELT, animation: 'glPulse 1.4s infinite', flexShrink: 0 }} />
-            <span style={{ fontSize: 13, fontWeight: 800, color: INK }}>
+            <span style={{ fontSize: 13, fontWeight: 600, color: INK }}>
               در حال پخش{st.feeds.length > 1 && ` · ${fa(st.feeds.length)} دوربین`}
             </span>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, fontWeight: 700, color: SEC }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, fontWeight: 600, color: SEC }}>
               <Users size={13} aria-hidden /> {fa(totalViewers)}
             </span>
           </div>
@@ -512,14 +512,14 @@ export default function GoLive({ clubId, clubName, ownerKey }: { clubId: string;
 
 const btn: React.CSSProperties = {
   display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-  padding: '13px', borderRadius: 13, cursor: 'pointer', fontFamily: 'inherit', fontSize: 14, fontWeight: 800,
+  padding: '13px', borderRadius: 13, cursor: 'pointer', fontFamily: 'inherit', fontSize: 14, fontWeight: 600,
 }
 const inp: React.CSSProperties = {
   width: '100%', boxSizing: 'border-box', padding: '11px 13px', borderRadius: 12,
   border: `1px solid ${LINE}`, background: GROUND, fontSize: 13.5, fontFamily: 'inherit', color: INK, outline: 'none',
 }
 const lbl: React.CSSProperties = {
-  display: 'block', fontSize: 11.5, fontWeight: 800, color: SEC, marginBottom: 6,
+  display: 'block', fontSize: 11.5, fontWeight: 600, color: SEC, marginBottom: 6,
 }
 const ctrl: React.CSSProperties = {
   width: 38, height: 38, borderRadius: '50%', border: 'none', cursor: 'pointer',

@@ -118,7 +118,7 @@ export default function AdminCommission() {
               {CONTEXT_FA[r.context] ?? r.context}
               {r.scope === 'CLUB' ? ` — ${r.clubName ?? 'باشگاه'}` : ' — همه‌ی باشگاه‌ها'}
             </div>
-            <div style={{ fontSize: 21, fontWeight: 900, color: GOLD_D, fontVariantNumeric: 'tabular-nums' }}>
+            <div style={{ fontSize: 21, fontWeight: 700, color: GOLD_D, fontVariantNumeric: 'tabular-nums' }}>
               {showRule(r)}
             </div>
             <div style={{ fontSize: 11, color: MUT, marginTop: 5 }}>از {faDate(r.created_at)}</div>
@@ -128,7 +128,7 @@ export default function AdminCommission() {
 
       {/* ── تغییر نرخ ── */}
       <div className="adm-card max-w-[var(--ad-form-max)]">
-        <h3 style={{ fontSize: 14, fontWeight: 900, color: INK, margin: '0 0 13px' }}>ثبت نرخ تازه</h3>
+        <h3 style={{ fontSize: 14, fontWeight: 700, color: INK, margin: '0 0 13px' }}>ثبت نرخ تازه</h3>
 
         <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit,minmax(165px,1fr))' }}>
           <Field label="مورد">
@@ -185,7 +185,7 @@ export default function AdminCommission() {
             border: '1px solid', borderColor: form.value ? 'rgba(10,102,194,0.34)' : LINE,
             background: form.value ? 'rgba(10,102,194,0.12)' : '#F7F6F2',
             color: form.value ? GOLD_D : MUT, borderRadius: 11, padding: '10px 20px',
-            fontSize: 13, fontWeight: 800, fontFamily: 'inherit',
+            fontSize: 13, fontWeight: 600, fontFamily: 'inherit',
             cursor: busy || !form.value ? 'not-allowed' : 'pointer',
           }}>
           {busy ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />}
@@ -212,7 +212,7 @@ export default function AdminCommission() {
           <button onClick={() => setShowHistory(v => !v)} style={{
             display: 'inline-flex', alignItems: 'center', gap: 6, border: `1px solid ${LINE}`,
             background: '#fff', color: SEC, borderRadius: 10, padding: '8px 14px',
-            fontSize: 12.5, fontWeight: 800, fontFamily: 'inherit', cursor: 'pointer',
+            fontSize: 12.5, fontWeight: 600, fontFamily: 'inherit', cursor: 'pointer',
           }}>
             <History size={14} /> تاریخچه‌ی نرخ‌ها ({toFaDigits(history.length)})
           </button>
@@ -225,7 +225,7 @@ export default function AdminCommission() {
                   border: `1px solid ${LINE}`, borderRadius: 11, padding: '9px 13px',
                   fontSize: 12, color: MUT,
                 }}>
-                  <span style={{ fontWeight: 800, color: SEC }}>{showRule(r)}</span>
+                  <span style={{ fontWeight: 600, color: SEC }}>{showRule(r)}</span>
                   <span>{CONTEXT_FA[r.context] ?? r.context}</span>
                   <span>{r.scope === 'CLUB' ? (r.clubName ?? 'باشگاه') : 'همه‌ی باشگاه‌ها'}</span>
                   <span style={{ marginInlineStart: 'auto' }}>{faDate(r.created_at)}</span>
@@ -248,7 +248,7 @@ const sel: React.CSSProperties = {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <label style={{ display: 'block', fontSize: 11.5, fontWeight: 800, color: SEC, marginBottom: 6 }}>{label}</label>
+      <label style={{ display: 'block', fontSize: 11.5, fontWeight: 600, color: SEC, marginBottom: 6 }}>{label}</label>
       {children}
     </div>
   )

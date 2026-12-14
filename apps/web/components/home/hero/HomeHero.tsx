@@ -59,7 +59,7 @@ export function HomeHero({ data, newestClubs, newestProducts, stores }: {
           {/* همان تیترِ قبلی — کلیدواژه‌ی اصلیِ سئو هم همین است. یک‌دست سفید (آذرِ ۱۴۰۵، خواستِ مالک):
               «بیلیارد»ِ زرد به عکسِ تازه نمی‌خورد و غیرحرفه‌ای دیده می‌شد */}
           {/* suppressHydrationWarning: HoldTitleLine تا رسیدنِ فونت سبکِ درون‌خطیِ موقت می‌گذارد */}
-          <h1 id="hh-title" className="hh-rise text-display font-extrabold max-[900px]:text-center" suppressHydrationWarning>
+          <h1 id="hh-title" className="hh-rise text-display font-semibold max-[900px]:text-center" suppressHydrationWarning>
             {HERO_TITLE_LEAD} {HERO_TITLE_ACCENT}
           </h1>
           {/* متن و پهنای اندازه‌گرفته‌اش یک‌جا در hero-title — آزمون: test-hero-title */}
@@ -67,7 +67,7 @@ export function HomeHero({ data, newestClubs, newestProducts, stores }: {
           <p className="hh-in mt-3 max-w-prose text-sub text-white/70 hh-d1 max-[900px]:mx-auto max-[900px]:text-center">
             اتصال بی‌واسطه؛ خانه‌ی دیجیتال جامعه‌ی بیلیارد{' '}
             {/* «ایران» با گرادیانِ عمودیِ پرچم: سبز، سفید، قرمز */}
-            <span className="hh-iran font-bold">ایران</span>
+            <span className="hh-iran font-semibold">ایران</span>
           </p>
 
           {/* فرمِ معمولی: بی‌جاوااسکریپت هم کار می‌کند و همان نشانیِ /search?q= */}
@@ -78,7 +78,7 @@ export function HomeHero({ data, newestClubs, newestProducts, stores }: {
             <input id="hh-q" name="q" type="search" required maxLength={80} enterKeyHint="search"
               placeholder="باشگاه، تجهیزات، مربی، مسابقه…"
               className="min-w-0 flex-1 bg-transparent py-3 text-sub text-white placeholder:text-meta placeholder:text-white/50 outline-none" />
-            <button type="submit" className={`shrink-0 rounded-field bg-gold/20 px-4 py-2 max-[399px]:p-3 text-sub font-bold text-gold-light transition-colors duration-base hover:bg-gold/30 ${FOCUS}`}>
+            <button type="submit" className={`shrink-0 rounded-field bg-gold/20 px-4 py-2 max-[399px]:p-3 text-sub font-semibold text-gold-light transition-colors duration-base hover:bg-gold/30 ${FOCUS}`}>
               <Search size={18} aria-hidden className="min-[400px]:hidden" />
               <span className="max-[399px]:sr-only">جست‌وجو</span>
             </button>
@@ -88,13 +88,13 @@ export function HomeHero({ data, newestClubs, newestProducts, stores }: {
           <div className="hh-in mt-4 flex flex-wrap gap-3 hh-d3 max-[900px]:justify-center">
             {/* طرحِ LQ روی زمینه‌ی تیره: تینتِ طلایی، متنِ طلاییِ روشن */}
             <Link prefetch={false} href="/clubs"
-              className={`inline-flex items-center gap-2 rounded-field border border-gold/40 bg-gold/15 px-6 py-3 text-sub font-bold text-gold-light transition-[transform,background-color] duration-base ease-smooth hover:-translate-y-0.5 hover:bg-gold/25 ${FOCUS}`}>
+              className={`inline-flex items-center gap-2 rounded-field border border-gold/40 bg-gold/15 px-6 py-3 text-sub font-semibold text-gold-light transition-[transform,background-color] duration-base ease-smooth hover:-translate-y-0.5 hover:bg-gold/25 ${FOCUS}`}>
               <Calendar size={16} aria-hidden />
               رزرو میز
             </Link>
             {/* پخشی زنده است ⟵ دکمه قرمزِ چشمک‌زن (hh-live-on)؛ وگرنه شیشه‌ایِ آرام */}
             <Link prefetch={false} href="/live"
-              className={`inline-flex items-center gap-2 rounded-field border px-6 py-3 text-sub font-bold transition-transform duration-base ease-smooth hover:-translate-y-0.5 ${data.live ? 'hh-live-on text-white' : 'border-white/20 bg-white/5 text-white/90 hover:bg-white/10'} ${FOCUS}`}>
+              className={`inline-flex items-center gap-2 rounded-field border px-6 py-3 text-sub font-semibold transition-transform duration-base ease-smooth hover:-translate-y-0.5 ${data.live ? 'hh-live-on text-white' : 'border-white/20 bg-white/5 text-white/90 hover:bg-white/10'} ${FOCUS}`}>
               {data.live
                 ? <span aria-hidden className="hh-live-dot h-2 w-2 rounded-full bg-white" />
                 : <Radio size={16} aria-hidden />}
@@ -115,13 +115,13 @@ export function HomeHero({ data, newestClubs, newestProducts, stores }: {
               {isClosedSection(href) ? (
                 /* بخشِ موقتاً بسته (lib/nav-gates): دکمه می‌ماند ولی لینک نیست */
                 <span role="link" aria-disabled="true"
-                  className="flex cursor-default items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sub font-bold text-white/85 opacity-40">
+                  className="flex cursor-default items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sub font-semibold text-white/85 opacity-40">
                   <Icon size={16} aria-hidden className={clr} />
                   {label}
                 </span>
               ) : (
                 <Link prefetch={false} href={href}
-                  className={`flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sub font-bold text-white/85 transition-colors duration-base hover:border-white/25 hover:bg-white/10 ${FOCUS}`}>
+                  className={`flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sub font-semibold text-white/85 transition-colors duration-base hover:border-white/25 hover:bg-white/10 ${FOCUS}`}>
                   <Icon size={16} aria-hidden className={clr} />
                   {label}
                 </Link>

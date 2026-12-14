@@ -11,9 +11,9 @@ export function StatsSection({ s }: { s: Stats }) {
   }) => (
     <div style={{ border: `1px solid ${LINE}`, borderRadius: 14, padding: '13px 15px', background: '#FAFAF7', minWidth: 0 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 7, color: color ?? MUT }}>
-        {icon}<span style={{ fontSize: 11.5, fontWeight: 800, color: SEC }}>{label}</span>
+        {icon}<span style={{ fontSize: 11.5, fontWeight: 600, color: SEC }}>{label}</span>
       </div>
-      <div style={{ fontSize: 19, fontWeight: 900, color: color ?? INK, fontVariantNumeric: 'tabular-nums' }}>{value}</div>
+      <div style={{ fontSize: 19, fontWeight: 700, color: color ?? INK, fontVariantNumeric: 'tabular-nums' }}>{value}</div>
       {hint && <div style={{ fontSize: 11, color: MUT, marginTop: 3, lineHeight: 1.7 }}>{hint}</div>}
     </div>
   )
@@ -22,7 +22,7 @@ export function StatsSection({ s }: { s: Stats }) {
     <section style={CARD}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
         <BarChart3 size={17} style={{ color: GOLD_D }} />
-        <h2 style={{ fontSize: 15, fontWeight: 900, color: INK, margin: 0 }}>آمار تبلیغات</h2>
+        <h2 style={{ fontSize: 15, fontWeight: 700, color: INK, margin: 0 }}>آمار تبلیغات</h2>
       </div>
 
       <div style={{ display: 'grid', gap: 11, gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', marginBottom: 14 }}>
@@ -47,15 +47,15 @@ export function StatsSection({ s }: { s: Stats }) {
             <thead>
               <tr style={{ background: '#FAFAF7' }}>
                 {['جایگاه', 'فعال', 'نمایش', 'کلیک', 'CTR'].map(h => (
-                  <th key={h} style={{ textAlign: h === 'جایگاه' ? 'right' : 'center', padding: '9px 12px', fontSize: 11.5, fontWeight: 800, color: SEC, borderBottom: `1px solid ${LINE}` }}>{h}</th>
+                  <th key={h} style={{ textAlign: h === 'جایگاه' ? 'right' : 'center', padding: '9px 12px', fontSize: 11.5, fontWeight: 600, color: SEC, borderBottom: `1px solid ${LINE}` }}>{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {s.byPlacement.map(b => (
                 <tr key={b.key}>
-                  <td style={{ padding: '9px 12px', fontWeight: 700, color: INK, borderBottom: `1px solid ${LINE}` }}>{b.title}</td>
-                  <td style={{ padding: '9px 12px', textAlign: 'center', color: b.active > 0 ? FELT : MUT, fontWeight: 800, borderBottom: `1px solid ${LINE}` }}>{fa(b.active)}</td>
+                  <td style={{ padding: '9px 12px', fontWeight: 600, color: INK, borderBottom: `1px solid ${LINE}` }}>{b.title}</td>
+                  <td style={{ padding: '9px 12px', textAlign: 'center', color: b.active > 0 ? FELT : MUT, fontWeight: 600, borderBottom: `1px solid ${LINE}` }}>{fa(b.active)}</td>
                   <td style={{ padding: '9px 12px', textAlign: 'center', color: SEC, fontVariantNumeric: 'tabular-nums', borderBottom: `1px solid ${LINE}` }}>{fa(b.impressions)}</td>
                   <td style={{ padding: '9px 12px', textAlign: 'center', color: SEC, fontVariantNumeric: 'tabular-nums', borderBottom: `1px solid ${LINE}` }}>{fa(b.clicks)}</td>
                   <td style={{ padding: '9px 12px', textAlign: 'center', color: SEC, fontVariantNumeric: 'tabular-nums', borderBottom: `1px solid ${LINE}` }}>{faDec(b.ctr, 2)}٪</td>

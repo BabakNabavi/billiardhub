@@ -25,7 +25,7 @@ function Result() {
     }}>
       {ok ? <CheckCircle2 size={54} style={{ color: FELT }} /> : <XCircle size={54} style={{ color: RED }} />}
 
-      <h1 style={{ fontSize: 20, fontWeight: 900, color: INK, margin: '18px 0 10px' }}>
+      <h1 style={{ fontSize: 20, fontWeight: 700, color: INK, margin: '18px 0 10px' }}>
         {ok ? 'پرداخت با موفقیت انجام شد' : 'پرداخت انجام نشد'}
       </h1>
 
@@ -39,13 +39,13 @@ function Result() {
         <Link href="/advertise/dashboard" style={{
           display: 'inline-flex', alignItems: 'center', gap: 6, textDecoration: 'none',
           background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)',
-          color: GOLD_D, borderRadius: 10, padding: '10px 18px', fontSize: 13, fontWeight: 800,
+          color: GOLD_D, borderRadius: 10, padding: '10px 18px', fontSize: 13, fontWeight: 600,
         }}>
           تبلیغات من <ArrowLeft size={14} />
         </Link>
         <Link href="/advertise" style={{
           display: 'inline-flex', alignItems: 'center', gap: 6, textDecoration: 'none',
-          border: `1px solid ${LINE}`, color: SEC, borderRadius: 10, padding: '10px 18px', fontSize: 13, fontWeight: 800,
+          border: `1px solid ${LINE}`, color: SEC, borderRadius: 10, padding: '10px 18px', fontSize: 13, fontWeight: 600,
         }}>
           بازگشت به صفحه‌ی تبلیغات
         </Link>

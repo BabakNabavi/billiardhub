@@ -54,7 +54,7 @@ export default async function ChannelPage({ params }: { params: Promise<{ id: st
         <h1 className="text-title text-ink">{ch.title}</h1>
         <p className="flex flex-wrap items-center gap-2 text-meta text-ink-3">
           <Building2 className="h-4 w-4" aria-hidden />
-          <Link href={clubHref} className="rounded font-bold text-gold-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep">{ch.club.name}</Link>
+          <Link href={clubHref} className="rounded font-semibold text-gold-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep">{ch.club.name}</Link>
           <span aria-hidden>·</span> {KIND_LABEL[ch.kind]}{ch.tableLabel ? ` — ${ch.tableLabel}` : ''}
         </p>
       </header>
@@ -66,7 +66,7 @@ export default async function ChannelPage({ params }: { params: Promise<{ id: st
         {archiveLock === 'login' ? (
           <p className="rounded-card bg-ink/[.03] px-4 py-6 text-sub text-ink-3">
             ضبط‌های این کانال فقط برای کاربران عضو است{' '}
-            <Link href={`/login?next=/live/c/${ch.id}`} className="rounded font-bold text-gold-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep">ورود</Link>
+            <Link href={`/login?next=/live/c/${ch.id}`} className="rounded font-semibold text-gold-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep">ورود</Link>
           </p>
         ) : archiveLock === 'blocked'
           ? <p className="rounded-card bg-ink/[.03] px-4 py-6 text-sub text-ink-3">آرشیو این کانال در دسترس نیست</p>

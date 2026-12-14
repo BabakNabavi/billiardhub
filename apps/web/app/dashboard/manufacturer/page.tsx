@@ -27,9 +27,9 @@ import { Plus, Trash2, Images, Factory, ArrowLeft, MapPin } from 'lucide-react'
 import { docTooBig, DOC_TOO_BIG } from '../../../lib/profiles/doc-limit'
 
 const CARD   = 'rounded-2xl border border-[#E7E2D6] bg-white p-5 shadow-[0_2px_10px_rgba(28,27,23,0.05)]'
-const LQ_BTN = 'inline-flex items-center gap-2 rounded-[10px] border border-[rgba(10,102,194,0.34)] bg-[rgba(10,102,194,0.12)] px-4 py-2.5 text-[13px] font-bold text-[#0A66C2] transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A66C2] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0'
+const LQ_BTN = 'inline-flex items-center gap-2 rounded-[10px] border border-[rgba(10,102,194,0.34)] bg-[rgba(10,102,194,0.12)] px-4 py-2.5 text-[13px] font-semibold text-[#0A66C2] transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A66C2] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0'
 const INPUT  = 'w-full rounded-xl border border-[#E7E2D6] bg-[#FAFAF7] px-3.5 py-2.5 text-[13.5px] text-[#1C1B17] outline-none transition focus:border-[#0A66C2] placeholder:text-[11.5px] placeholder:text-[#A69F8E]'
-const LABEL  = 'mb-1.5 block text-[12.5px] font-bold text-[#5B564B]'
+const LABEL  = 'mb-1.5 block text-[12.5px] font-semibold text-[#5B564B]'
 /* ارقام فارسی به لاتین — کد پستی باید رقمِ خوانا برای سرور بماند */
 const faToEn = (v: string) =>
   v.replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
@@ -390,7 +390,7 @@ export default function ManufacturerDashboard() {
       <div dir="rtl" className="flex min-h-screen items-center justify-center bg-[#F7F5F0] p-6 text-center font-[Vazirmatn,Tahoma,sans-serif]">
         <div className={`${CARD} max-w-[420px]`}>
           <Factory size={26} className="mx-auto mb-3 text-[#6F6A5C]" />
-          <h1 className="text-[16px] font-bold">این صفحه مخصوص تولیدکنندگان است</h1>
+          <h1 className="text-[16px] font-semibold">این صفحه مخصوص تولیدکنندگان است</h1>
           <p className="mt-2 text-[13px] leading-relaxed text-[#5B564B]">برای ساختن پروفایل، اول باید نقش «تولیدکننده» را بگیرید</p>
           <Link href="/profile/role" className={`${LQ_BTN} mt-4`}>انتخاب نقش</Link>
         </div>
@@ -419,7 +419,7 @@ export default function ManufacturerDashboard() {
 
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-[19px] font-bold">پنل تولیدکننده</h1>
+            <h1 className="text-[19px] font-semibold">پنل تولیدکننده</h1>
             <p className="mt-1 text-[12.5px] text-[#6F6A5C]">هرچه این‌جا وارد کنید، همان در بخش «تولیدکنندگان» سایت دیده می‌شود</p>
           </div>
           {/* ⚠️ تا نامک روی سرور ثبت نشده این لینک ۴۰۴ می‌دهد:
@@ -445,7 +445,7 @@ export default function ManufacturerDashboard() {
 
           {/* ═══ هویت کارخانه ═══ */}
           <section className={CARD}>
-            <h2 className="mb-4 text-[14.5px] font-bold">هویت کارخانه / برند</h2>
+            <h2 className="mb-4 text-[14.5px] font-semibold">هویت کارخانه / برند</h2>
 
             {/* ⚠️ باکس‌های آپلودِ «عکس پروفایل» و «بنر» از این‌جا
                 برداشته شدند: هر دو حالا با دکمه‌ی دوربین روی خودِ
@@ -529,7 +529,7 @@ export default function ManufacturerDashboard() {
 
           {/* ═══ گواهینامه‌ها و استانداردها ═══ */}
           <section className={CARD}>
-            <h2 className="mb-1 text-[14.5px] font-bold">گواهینامه‌ها و استانداردها</h2>
+            <h2 className="mb-1 text-[14.5px] font-semibold">گواهینامه‌ها و استانداردها</h2>
             <p className="mb-4 text-[12px] text-[#6F6A5C]">در صفحه‌ی تولیدکننده نمایش داده می‌شوند</p>
             {form.certificates.length > 0 && (
               <div className="mb-4 space-y-2">
@@ -538,7 +538,7 @@ export default function ManufacturerDashboard() {
                     {c.image
                       ? <img loading="lazy" decoding="async" src={c.image} alt="" className="h-11 w-8 rounded border border-[#E7E2D6] object-cover" />
                       : <span className="h-11 w-8 shrink-0 rounded border border-[#E7E2D6] bg-[#F2EFE7]" aria-hidden />}
-                    <span className="flex-1 text-[13px] font-bold">{c.title}</span>
+                    <span className="flex-1 text-[13px] font-semibold">{c.title}</span>
                     <span className="text-[11.5px] text-[#6F6A5C]">{c.issuer}</span>
                     <span className="text-[11.5px] text-[#6F6A5C]">{c.year}</span>
                     <button aria-label="حذف گواهی" type="button" onClick={() => set('certificates', form.certificates.filter((_, x) => x !== i))}
@@ -580,7 +580,7 @@ export default function ManufacturerDashboard() {
 
           {/* ═══ پروانه‌ی تولید / جواز کسب ═══ */}
           <section className={CARD}>
-            <h2 className="mb-1 text-[14.5px] font-bold">پروانه‌ی تولید / جواز کسب</h2>
+            <h2 className="mb-1 text-[14.5px] font-semibold">پروانه‌ی تولید / جواز کسب</h2>
             <p className="mb-4 text-[12px] text-[#6F6A5C]">
               برای گرفتن تیک تأیید لازم است، ادمین شماره را با فایل آپلودشده تطبیق می‌دهد
             </p>
@@ -611,7 +611,7 @@ export default function ManufacturerDashboard() {
 
           {/* ═══ راه‌های ارتباطی ═══ */}
           <section className={CARD}>
-            <h2 className="mb-4 text-[14.5px] font-bold">راه‌های ارتباطی</h2>
+            <h2 className="mb-4 text-[14.5px] font-semibold">راه‌های ارتباطی</h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label className={LABEL} htmlFor="mfr-phone">شماره تماس *</label>
@@ -674,7 +674,7 @@ export default function ManufacturerDashboard() {
                     تغییرِ محتوا در DOM باشد وگرنه screen reader
                     چیزی اعلام نمی‌کند. */}
                 <p role="status" aria-live="polite"
-                  className={`mt-2 text-[12px] font-bold ${!postalMsg ? 'sr-only' : postalMsg.ok ? 'text-[#0E7A38]' : 'text-[#B23B2E]'}`}>
+                  className={`mt-2 text-[12px] font-semibold ${!postalMsg ? 'sr-only' : postalMsg.ok ? 'text-[#0E7A38]' : 'text-[#B23B2E]'}`}>
                   {postalMsg?.text ?? ''}
                 </p>
               </div>
@@ -687,11 +687,11 @@ export default function ManufacturerDashboard() {
                   <MapPin size={14} /> {geoBusy ? 'در حال دریافت…' : 'دریافت موقعیت فعلی'}
                 </button>
                 {form.latitude && form.longitude && (
-                  <p className="mt-2 text-[12px] font-bold text-[#0E7A38]">
+                  <p className="mt-2 text-[12px] font-semibold text-[#0E7A38]">
                     ثبت شد: {Number(form.latitude).toFixed(4)}، {Number(form.longitude).toFixed(4)}
                   </p>
                 )}
-                {geoErr && <p className="mt-2 text-[12px] font-bold text-[#B23B2E]">{geoErr}</p>}
+                {geoErr && <p className="mt-2 text-[12px] font-semibold text-[#B23B2E]">{geoErr}</p>}
               </div>
               <div className="sm:col-span-2">
                 <label className={LABEL}>ساعات کاری</label>
@@ -704,8 +704,8 @@ export default function ManufacturerDashboard() {
             <button type="submit" className={`${LQ_BTN} px-7 py-3 text-[14px]`} disabled={busy}>
               ذخیره و انتشار پروفایل
             </button>
-            {saved && <span className="text-[12.5px] font-bold text-[#0E7A38]">ذخیره و منتشر شد ✓ — در «تولیدکنندگان» نمایش داده می‌شود</span>}
-            {err && <span className="text-[12.5px] font-bold text-[#B23B2E]">{err}</span>}
+            {saved && <span className="text-[12.5px] font-semibold text-[#0E7A38]">ذخیره و منتشر شد ✓ — در «تولیدکنندگان» نمایش داده می‌شود</span>}
+            {err && <span className="text-[12.5px] font-semibold text-[#B23B2E]">{err}</span>}
           </div>
         </form>
       </div>

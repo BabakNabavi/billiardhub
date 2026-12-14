@@ -80,7 +80,7 @@ export default function TransactionTimeline(
           border: `1px solid ${LINE}`, borderRadius: 16, padding: 18 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
           <Clock3 size={17} style={{ color: GOLD_D }} />
-          <h3 id="tl-h" style={{ fontSize: 15, fontWeight: 900, color: INK, margin: 0 }}>سیر این تراکنش</h3>
+          <h3 id="tl-h" style={{ fontSize: 15, fontWeight: 700, color: INK, margin: 0 }}>سیر این تراکنش</h3>
           <button ref={closeRef} type="button" onClick={onClose} aria-label="بستن" className="tl-x">
             <X size={17} />
           </button>
@@ -95,7 +95,7 @@ export default function TransactionTimeline(
                     <li key={`${e.kind}-${e.at}-${i}`} style={{ display: 'flex', gap: 10, alignItems: 'baseline',
                       paddingBottom: 10, borderBottom: i < evs.length - 1 ? `1px solid ${LINE}` : 0 }}>
                       <span style={{ fontSize: 11, color: MUT, minWidth: 110 }}>{faDateTime(e.at)}</span>
-                      <span style={{ fontSize: 12.5, color: INK, fontWeight: 700, flex: 1 }}>
+                      <span style={{ fontSize: 12.5, color: INK, fontWeight: 600, flex: 1 }}>
                         {LEDGER_LABEL[e.kind.replace(/^LEDGER_/, '')] ?? e.label}
                       </span>
                       {typeof e.amount === 'number' && Number.isFinite(e.amount) && (

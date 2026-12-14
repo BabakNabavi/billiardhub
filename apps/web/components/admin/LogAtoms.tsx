@@ -85,7 +85,7 @@ export function ActionBadge({ action, onFilter }: { action: string; onFilter: On
        بقیه‌ی سایت جدا بیفتد. امروز هیچ‌کدام از ۱۲۷ کنش رقم ندارد، و
        این صفت همان روزی که یکی بگیرد کار را درست نگه می‌دارد. */
     <button type="button" data-no-fa onClick={() => onFilter('action', action)}
-      className={`inline-flex items-center rounded-[8px] px-2 py-1 text-[11.5px] font-bold transition ${RING} ${
+      className={`inline-flex items-center rounded-[8px] px-2 py-1 text-[11.5px] font-semibold transition ${RING} ${
         isDanger(action)
           ? 'bg-[rgba(220,38,38,0.10)] text-[#B91C1C] hover:bg-[rgba(220,38,38,0.18)]'
           : 'bg-[rgba(10,102,194,0.12)] text-[#0A66C2] hover:bg-[rgba(10,102,194,0.2)]'

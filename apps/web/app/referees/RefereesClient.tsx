@@ -201,11 +201,11 @@ function RefereeHeroSlider() {
           <div style={{ maxWidth:1280, width:'100%', margin:'0 auto' }}>
             {/* `end` در RTL همان چپِ پیشین است */}
             <div style={{ textAlign:'end', marginBottom:11 }}>
-              <div style={{ display:'inline-flex', alignItems:'center', gap:7, background:'rgba(10,102,194,0.14)', border:'1px solid rgba(10,102,194,0.34)', color:'#D4A843', fontSize:12, fontWeight:800, borderRadius:24, padding:'4px 11px', transform:'translateY(-13px)', animation:'softBlink 2.6s .7s ease-in-out infinite' }}>
+              <div style={{ display:'inline-flex', alignItems:'center', gap:7, background:'rgba(10,102,194,0.14)', border:'1px solid rgba(10,102,194,0.34)', color:'#D4A843', fontSize:12, fontWeight:600, borderRadius:24, padding:'4px 11px', transform:'translateY(-13px)', animation:'softBlink 2.6s .7s ease-in-out infinite' }}>
                 داوران رسمی را بشناس · بیلیارد هاب
               </div>
             </div>
-            <h1 style={{ fontSize:'clamp(25px,4vw,50px)', fontWeight:900, color:'#fff', margin:'0 0 12px', letterSpacing:'-0.03em', lineHeight:1.08, transform:'translateY(-6px)' }}>
+            <h1 style={{ fontSize:'clamp(25px,4vw,50px)', fontWeight:700, color:'#fff', margin:'0 0 12px', letterSpacing:'-0.03em', lineHeight:1.08, transform:'translateY(-6px)' }}>
               معرفی داوران
             </h1>
             <p style={{ fontSize:'clamp(12px,1.35vw,17px)', color:'#D4A843', margin:'13px 0 0', fontWeight:600, textShadow:'0 0 22px rgba(212,168,67,0.55)' }}>
@@ -259,7 +259,7 @@ function RefereeCard({ referee, view, idx }: { referee: Referee; view: 'grid' | 
         </div>
         <div style={{ flex:1, minWidth:0 }}>
           <div style={{ display:'flex', alignItems:'center', gap:5, marginBottom:2, minWidth:0 }}>
-            <h2 style={{ fontSize:15, fontWeight:800, color:TEXT, lineHeight:1.2, letterSpacing:'-0.02em', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>{referee.name}</h2>
+            <h2 style={{ fontSize:15, fontWeight:600, color:TEXT, lineHeight:1.2, letterSpacing:'-0.02em', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>{referee.name}</h2>
             {referee.verified && <VerifiedBadge style={{ marginInlineStart: 0 }} />}
           </div>
           <p style={{ fontSize:12, color:TEXT_S, marginBottom:5 }}>{specText}</p>
@@ -304,7 +304,7 @@ function RefereeCard({ referee, view, idx }: { referee: Referee; view: 'grid' | 
             حالا هر دو آیتم یک ردیف flex با `alignItems:center`اند —
             همان الگویی که کارت مربی دارد و درست کار می‌کند. */}
         <div style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:5, marginBottom:4, maxWidth:'100%' }}>
-          <h2 style={{ fontSize:16, fontWeight:800, color:TEXT, lineHeight:1.2, letterSpacing:'-0.02em', minWidth:0, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{referee.name}</h2>
+          <h2 style={{ fontSize:16, fontWeight:600, color:TEXT, lineHeight:1.2, letterSpacing:'-0.02em', minWidth:0, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{referee.name}</h2>
           {referee.verified && <VerifiedBadge style={{ marginInlineStart: 0 }} />}
         </div>
         {/* `-webkit-box` ارث‌بری text-align را قابل اتکا نمی‌گذارد؛ صریح نوشته می‌شود */}
@@ -314,7 +314,7 @@ function RefereeCard({ referee, view, idx }: { referee: Referee; view: 'grid' | 
           <span style={{ fontSize:11.5, color:TEXT_S }}>{referee.city}</span>
         </div>
         <div style={{ flex:1 }}/>
-        <Link href={`/referees/${referee.id}`} className="btnConnect" style={{ alignSelf:'stretch', textDecoration:'none', display:'flex', alignItems:'center', justifyContent:'center', gap:7, padding:'9px 12px', border:'1px solid rgba(10,102,194,0.34)', borderRadius:10, fontSize:13, fontWeight:700, color:'#0A66C2', background:'rgba(10,102,194,0.12)' }}>
+        <Link href={`/referees/${referee.id}`} className="btnConnect" style={{ alignSelf:'stretch', textDecoration:'none', display:'flex', alignItems:'center', justifyContent:'center', gap:7, padding:'9px 12px', border:'1px solid rgba(10,102,194,0.34)', borderRadius:10, fontSize:13, fontWeight:600, color:'#0A66C2', background:'rgba(10,102,194,0.12)' }}>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
           مشاهده پروفایل
         </Link>
@@ -470,7 +470,7 @@ export function RefereesClient({ initialProfiles }: { initialProfiles: RemotePro
         {/* ── Divider ── */}
         <div style={{ maxWidth:1280, margin:'22px auto 20px', padding:'0 clamp(24px,6vw,80px)' }}>
           <div style={{ display:'flex', alignItems:'center', gap:18 }}>
-            <span style={{ fontSize:12, fontWeight:800, color:GOLD_D, whiteSpace:'nowrap' }}>
+            <span style={{ fontSize:12, fontWeight:600, color:GOLD_D, whiteSpace:'nowrap' }}>
               داوران فعال
             </span>
           </div>

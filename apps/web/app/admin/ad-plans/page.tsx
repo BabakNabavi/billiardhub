@@ -30,11 +30,11 @@ const INPUT: React.CSSProperties = {
   width: '100%', border: `1px solid ${LINE}`, borderRadius: 11, padding: '10px 13px',
   fontSize: 13.5, fontFamily: 'inherit', color: INK, background: '#FAFAF7', outline: 'none',
 }
-const LABEL: React.CSSProperties = { display: 'block', fontSize: 12, fontWeight: 800, color: SEC, marginBottom: 7 }
+const LABEL: React.CSSProperties = { display: 'block', fontSize: 12, fontWeight: 600, color: SEC, marginBottom: 7 }
 const BTN: React.CSSProperties = {
   display: 'inline-flex', alignItems: 'center', gap: 7, borderRadius: 10, cursor: 'pointer',
   border: '1px solid rgba(10,102,194,0.34)', background: 'rgba(10,102,194,0.12)', color: GOLD_D,
-  fontSize: 13, fontWeight: 800, fontFamily: 'inherit', padding: '10px 16px', transition: 'transform .2s',
+  fontSize: 13, fontWeight: 600, fontFamily: 'inherit', padding: '10px 16px', transition: 'transform .2s',
 }
 
 type Period = 'day' | 'week' | 'month'
@@ -197,7 +197,7 @@ export default function AdminAdPlans() {
       {err && (
         <div style={{ ...CARD, borderColor: 'rgba(178,59,46,0.3)', display: 'flex', gap: 9, alignItems: 'center' }}>
           <AlertCircle size={17} style={{ color: RED }} />
-          <span style={{ fontSize: 13, fontWeight: 700, color: RED }}>{err}</span>
+          <span style={{ fontSize: 13, fontWeight: 600, color: RED }}>{err}</span>
         </div>
       )}
 
@@ -205,7 +205,7 @@ export default function AdminAdPlans() {
       <section style={CARD}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
           <div style={{ minWidth: 250, flex: 1 }}>
-            <div style={{ fontSize: 15, fontWeight: 900, color: INK, marginBottom: 5 }}>اعمال محدودیت تعداد آگهی</div>
+            <div style={{ fontSize: 15, fontWeight: 700, color: INK, marginBottom: 5 }}>اعمال محدودیت تعداد آگهی</div>
             <p style={{ fontSize: 12.5, color: MUT, margin: 0, lineHeight: 1.95 }}>
               تا وقتی خاموش است، هیچ کاربری محدود نمی‌شود و همه آزادانه آگهی می‌گذارند
               با روشن‌کردنش، هرکس سهمیه‌ی رایگان نقشش تمام شود باید بسته بخرد
@@ -227,7 +227,7 @@ export default function AdminAdPlans() {
         <div style={{ borderTop: `1px dashed ${LINE}`, marginTop: 20, paddingTop: 18 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 5 }}>
             <Users size={16} style={{ color: GOLD_D }} />
-            <h2 style={{ fontSize: 14, fontWeight: 900, color: INK, margin: 0 }}>سهمیه‌ی رایگان، به تفکیک نقش</h2>
+            <h2 style={{ fontSize: 14, fontWeight: 700, color: INK, margin: 0 }}>سهمیه‌ی رایگان، به تفکیک نقش</h2>
           </div>
           <p style={{ fontSize: 12.5, color: MUT, margin: '0 0 16px', lineHeight: 1.95 }}>
             عدد صفر یعنی نامحدود، کاربری که چند نقش دارد، سخاوتمندانه‌ترین سهمیه را می‌گیرد —
@@ -241,7 +241,7 @@ export default function AdminAdPlans() {
                 <div key={r.key} style={{
                   border: `1px solid ${LINE}`, borderRadius: 13, padding: '13px 14px', background: '#FAFAF7',
                 }}>
-                  <div style={{ fontSize: 13, fontWeight: 900, color: INK, marginBottom: 10 }}>{r.fa}</div>
+                  <div style={{ fontSize: 13, fontWeight: 700, color: INK, marginBottom: 10 }}>{r.fa}</div>
                   <div style={{ display: 'flex', gap: 9, alignItems: 'flex-end' }}>
                     <div style={{ width: 92 }}>
                       <label style={LABEL}>تعداد</label>
@@ -280,7 +280,7 @@ export default function AdminAdPlans() {
       <section style={CARD}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', marginBottom: 16 }}>
           <div style={{ minWidth: 250, flex: 1 }}>
-            <div style={{ fontSize: 15, fontWeight: 900, color: INK, marginBottom: 5 }}>ارتقای آگهی</div>
+            <div style={{ fontSize: 15, fontWeight: 700, color: INK, marginBottom: 5 }}>ارتقای آگهی</div>
             <p style={{ fontSize: 12.5, color: MUT, margin: 0, lineHeight: 1.95 }}>
               «تازه‌سازی» آگهی را به بالای فهرست می‌برد و بعد طبیعتا پایین می‌آید
               «فوری» تا چند روز در نوار رزروشده‌ی بالای بازار می‌ماند و نشان قرمز می‌گیرد
@@ -339,7 +339,7 @@ export default function AdminAdPlans() {
 
       {/* ── ساخت بسته‌ی تازه ── */}
       <section style={CARD}>
-        <h2 style={{ fontSize: 15, fontWeight: 900, color: INK, margin: '0 0 16px' }}>ساخت بسته‌ی تازه</h2>
+        <h2 style={{ fontSize: 15, fontWeight: 700, color: INK, margin: '0 0 16px' }}>ساخت بسته‌ی تازه</h2>
         <div style={{ display: 'grid', gap: 14, gridTemplateColumns: 'repeat(auto-fit,minmax(170px,1fr))' }}>
           <div><label style={LABEL}>نام بسته *</label>
             <input style={INPUT} value={draft.name} onChange={e => setDraft(d => ({ ...d, name: e.target.value }))} placeholder="مثال: بسته‌ی برنزی" /></div>
@@ -383,7 +383,7 @@ export default function AdminAdPlans() {
       {toast && (
         <div style={{
           position: 'fixed', bottom: `calc(26px + env(safe-area-inset-bottom))`, insetInline: 0, margin: '0 auto', width: 'fit-content', zIndex: 60,
-          background: INK, color: '#fff', fontSize: 13, fontWeight: 800, padding: '10px 20px', borderRadius: 22,
+          background: INK, color: '#fff', fontSize: 13, fontWeight: 600, padding: '10px 20px', borderRadius: 22,
         }}>{toast}</div>
       )}
     </main>
@@ -407,12 +407,12 @@ function PlanRow({ p, busy, onPatch }: {
     }}>
       <div style={{ minWidth: 190, flex: 1 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 7, flexWrap: 'wrap' }}>
-          <span style={{ fontSize: 15, fontWeight: 900, color: INK }}>{p.name}</span>
+          <span style={{ fontSize: 15, fontWeight: 700, color: INK }}>{p.name}</span>
           {p.badge && (
-            <span style={{ fontSize: 10.5, fontWeight: 800, color: GOLD_D, background: 'rgba(10,102,194,0.13)', borderRadius: 20, padding: '3px 9px' }}>{p.badge}</span>
+            <span style={{ fontSize: 10.5, fontWeight: 600, color: GOLD_D, background: 'rgba(10,102,194,0.13)', borderRadius: 20, padding: '3px 9px' }}>{p.badge}</span>
           )}
           {!p.isActive && (
-            <span style={{ fontSize: 10.5, fontWeight: 800, color: MUT, background: 'rgba(0,0,0,0.05)', borderRadius: 20, padding: '3px 9px' }}>غیرفعال</span>
+            <span style={{ fontSize: 10.5, fontWeight: 600, color: MUT, background: 'rgba(0,0,0,0.05)', borderRadius: 20, padding: '3px 9px' }}>غیرفعال</span>
           )}
         </div>
         <div style={{ fontSize: 12, color: MUT, marginTop: 6, lineHeight: 1.95 }}>

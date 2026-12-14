@@ -76,7 +76,7 @@ export function ProfileMissing({
         </div>
         {/* `h1` بود نه `p`: در این حالت صفحه هیچ عنوان دیگری ندارد و
             خواننده‌ی صفحه چیزی برای لنگر انداختن پیدا نمی‌کرد. */}
-        <h1 style={{ fontSize: 17, fontWeight: 900, color: TEXT, margin: '0 0 8px' }}>
+        <h1 style={{ fontSize: 17, fontWeight: 700, color: TEXT, margin: '0 0 8px' }}>
           {netFail ? 'بارگذاری نشد' : title}
         </h1>
         <p style={{ fontSize: 13, color: MUT, margin: '0 0 20px', lineHeight: 1.8 }}>

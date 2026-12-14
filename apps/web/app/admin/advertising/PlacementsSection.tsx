@@ -89,7 +89,7 @@ export function NewPlacement({ onDone, flash, call }: {
 
   return (
     <div style={{ marginTop: 12, border: `1px dashed ${LINE}`, borderRadius: 14, padding: 15, background: '#FAFAF7' }}>
-      <div style={{ fontSize: 13.5, fontWeight: 900, color: INK, marginBottom: 12 }}>جایگاه جدید</div>
+      <div style={{ fontSize: 13.5, fontWeight: 700, color: INK, marginBottom: 12 }}>جایگاه جدید</div>
 
       <div style={{ display: 'grid', gap: 11, gridTemplateColumns: 'repeat(auto-fit,minmax(190px,1fr))' }}>
         <div>
@@ -213,10 +213,10 @@ export function PlacementRow({ p, busy, campaignCount, onPatch }: {
       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center', marginBottom: 12 }}>
         <div style={{ minWidth: 220, flex: 1 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 7, flexWrap: 'wrap' }}>
-            <span style={{ fontSize: 13.5, fontWeight: 900, color: INK }}>{p.title}</span>
-            <span style={{ fontSize: 10, fontWeight: 800, color: MUT, background: 'rgba(0,0,0,0.05)', borderRadius: 20, padding: '2px 8px', direction: 'ltr' }}>{p.key}</span>
+            <span style={{ fontSize: 13.5, fontWeight: 700, color: INK }}>{p.title}</span>
+            <span style={{ fontSize: 10, fontWeight: 600, color: MUT, background: 'rgba(0,0,0,0.05)', borderRadius: 20, padding: '2px 8px', direction: 'ltr' }}>{p.key}</span>
             {campaignCount > 0 && (
-              <span style={{ fontSize: 10.5, fontWeight: 800, color: FELT, background: 'rgba(14,122,56,0.09)', borderRadius: 20, padding: '2px 8px' }}>
+              <span style={{ fontSize: 10.5, fontWeight: 600, color: FELT, background: 'rgba(14,122,56,0.09)', borderRadius: 20, padding: '2px 8px' }}>
                 {fa(campaignCount)} کمپین فعال
               </span>
             )}

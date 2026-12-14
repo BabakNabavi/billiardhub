@@ -22,7 +22,7 @@ const PHONE = '۰۲۱-۲۲۸۵۹۵۵۱'
 const PHONE_DIAL = '02122859551'
 const ADDRESS = 'تهران، پاسداران، خیابان شهید محمود گل نبی، پلاک ۳۶'
 
-const LINK = 'font-bold text-gold-text underline-offset-4 hover:underline'
+const LINK = 'font-semibold text-gold-text underline-offset-4 hover:underline'
 const FAQ = [
   {
     q: 'پاسخ پیام من کجا می‌آید؟',
@@ -105,7 +105,7 @@ export default function ContactPage() {
             <div className="flex flex-col gap-3">
               {FAQ.map(item => (
                 <details key={item.q} className="ab-reveal group rounded-panel border border-line/10 bg-surface open:shadow-e1">
-                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-panel px-6 py-4 text-body font-bold text-ink transition-colors duration-base hover:bg-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep [&::-webkit-details-marker]:hidden">
+                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-panel px-6 py-4 text-body font-semibold text-ink transition-colors duration-base hover:bg-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep [&::-webkit-details-marker]:hidden">
                     {item.q}
                     <ChevronDown size={18} aria-hidden className="shrink-0 text-ink-2 transition-transform duration-base group-open:rotate-180" />
                   </summary>

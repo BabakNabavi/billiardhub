@@ -125,7 +125,7 @@ export function LogFilters({ tab, f, setF, actionOptions, names }: {
             </button>
           ))}
           <button type="button" onClick={() => setF(() => EMPTY_FILTERS)}
-            className={`text-[11.5px] font-bold text-[#6F6A5C] underline underline-offset-4 ${RING}`}>
+            className={`text-[11.5px] font-semibold text-[#6F6A5C] underline underline-offset-4 ${RING}`}>
             پاک‌کردن همه
           </button>
         </div>

@@ -197,7 +197,7 @@ export default function GalleryTab({ club, onLogoChange }: {
                 width: 88, height: 88, borderRadius: '50%', overflow: 'hidden',
                 background: `${GOLD}18`, border: `2px solid ${GOLD}44`,
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: 32, fontWeight: 900, color: GOLD,
+                fontSize: 32, fontWeight: 700, color: GOLD,
               }}>
                 {/* همان نشانی که بازدیدکننده می‌بیند — تا صاحب باشگاه
                     پیش‌نمایش واقعی داشته باشد، نه حرف اول نام. */}
@@ -241,7 +241,7 @@ export default function GalleryTab({ club, onLogoChange }: {
               ) : null}
             </div>
             <div>
-              <div style={{ fontSize: 15, fontWeight: 700, color: DARK, marginBottom: 4 }}>{club?.name}</div>
+              <div style={{ fontSize: 15, fontWeight: 600, color: DARK, marginBottom: 4 }}>{club?.name}</div>
               <div style={{ fontSize: 13, color: '#6B7280', marginBottom: 10 }}>
                 روی آیکون دوربین کلیک کنید تا لوگو یا تصویر پروفایل باشگاه را آپلود کنید
               </div>
@@ -258,7 +258,7 @@ export default function GalleryTab({ club, onLogoChange }: {
                 display: 'inline-flex', alignItems: 'center', gap: 6, cursor: 'pointer',
                 padding: '7px 16px', borderRadius: 20,
                 background: `${GOLD}12`, border: `1px solid ${GOLD}44`,
-                fontSize: 13, fontWeight: 700, color: '#0A66C2',
+                fontSize: 13, fontWeight: 600, color: '#0A66C2',
                 opacity: storyUploading ? 0.5 : 1,
               }}>
                 {storyUploading ? <><Loader2 size={13} /> آپلود...</> : <><Upload size={13} /> استوری جدید</>}
@@ -279,7 +279,7 @@ export default function GalleryTab({ club, onLogoChange }: {
               display: 'flex', alignItems: 'flex-start', gap: 7, marginBottom: 14,
               padding: '10px 12px', borderRadius: 10, lineHeight: 1.9,
               background: 'rgba(220,38,38,0.06)', border: '1px solid rgba(220,38,38,0.28)',
-              fontSize: 12.5, fontWeight: 700, color: '#B91C1C',
+              fontSize: 12.5, fontWeight: 600, color: '#B91C1C',
             }}>
               <AlertCircle size={14} style={{ flexShrink: 0, marginTop: 2 }} />
               <span>{storyError}</span>
@@ -319,7 +319,7 @@ export default function GalleryTab({ club, onLogoChange }: {
                     {([['S',11],['M',15],['L',20],['XL',28]] as [string,number][]).map(([lbl,sz]) => (
                       <button key={lbl} onClick={() => setStoryTextSize(sz)} style={{ padding: '2px 8px', borderRadius: 6, fontSize: 11, fontWeight: 600, cursor: 'pointer', border: `1px solid ${storyTextSize === sz ? GOLD : '#E5E7EB'}`, background: storyTextSize === sz ? `${GOLD}20` : '#fff', color: storyTextSize === sz ? '#0A66C2' : '#6B7280' }}>{lbl}</button>
                     ))}
-                    <button onClick={() => setStoryTextBold(v => !v)} style={{ padding: '2px 10px', borderRadius: 6, fontSize: 13, fontWeight: 900, cursor: 'pointer', border: `1px solid ${storyTextBold ? GOLD : '#E5E7EB'}`, background: storyTextBold ? `${GOLD}20` : '#fff', color: storyTextBold ? '#0A66C2' : '#6B7280' }}>B</button>
+                    <button onClick={() => setStoryTextBold(v => !v)} style={{ padding: '2px 10px', borderRadius: 6, fontSize: 13, fontWeight: 700, cursor: 'pointer', border: `1px solid ${storyTextBold ? GOLD : '#E5E7EB'}`, background: storyTextBold ? `${GOLD}20` : '#fff', color: storyTextBold ? '#0A66C2' : '#6B7280' }}>B</button>
                   </div>
                   <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', alignItems: 'center' }}>
                     <span style={{ fontSize: 11, color: '#6B7280' }}>چینش:</span>
@@ -333,7 +333,7 @@ export default function GalleryTab({ club, onLogoChange }: {
                   </div>
                 </div>
                 <div style={{ display: 'flex', gap: 8 }}>
-                  <button onClick={() => uploadStory(storyDraft.file, storyDraft.text)} disabled={storyUploading} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 20px', borderRadius: 20, border: '1px solid rgba(10,102,194,0.50)', background: 'rgba(10,102,194,0.16)', color: '#0A66C2', fontSize: 13, fontWeight: 700, cursor: storyUploading ? 'not-allowed' : 'pointer', opacity: storyUploading ? 0.6 : 1, fontFamily: 'var(--font-base)' }}>{storyUploading ? <><Loader2 size={13} /> آپلود...</> : <><Upload size={13} /> اشتراک‌گذاری</>}</button>
+                  <button onClick={() => uploadStory(storyDraft.file, storyDraft.text)} disabled={storyUploading} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 20px', borderRadius: 20, border: '1px solid rgba(10,102,194,0.50)', background: 'rgba(10,102,194,0.16)', color: '#0A66C2', fontSize: 13, fontWeight: 600, cursor: storyUploading ? 'not-allowed' : 'pointer', opacity: storyUploading ? 0.6 : 1, fontFamily: 'var(--font-base)' }}>{storyUploading ? <><Loader2 size={13} /> آپلود...</> : <><Upload size={13} /> اشتراک‌گذاری</>}</button>
                   <button onClick={() => { URL.revokeObjectURL(storyDraft.previewUrl); setStoryDraft(null); }} disabled={storyUploading} style={{ padding: '8px 16px', borderRadius: 20, border: '1px solid rgba(0,0,0,0.11)', background: 'rgba(0,0,0,0.04)', color: '#6B7280', fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'var(--font-base)' }}>انصراف</button>
                 </div>
               </div>

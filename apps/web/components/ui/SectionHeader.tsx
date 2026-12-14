@@ -34,7 +34,7 @@ export function SectionHeader({ title, sub, href, linkLabel = 'مشاهده هم
       {href && (
         /* ⚠️ در RTL «جلو» سمت چپ است، پس `ArrowLeft` جهت درست است. */
         <Link href={href}
-          className="text-sub inline-flex shrink-0 items-center gap-1.5 font-bold text-gold-deep
+          className="text-sub inline-flex shrink-0 items-center gap-1.5 font-semibold text-gold-deep
                      transition-colors duration-fast ease-smooth hover:text-ink
                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep
                      focus-visible:ring-offset-2 focus-visible:ring-offset-paper rounded-chip">

@@ -307,13 +307,13 @@ export default function AdminPage() {
         {/* سربرگ */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', marginBottom: 22 }}>
           <div>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, fontSize: 9.5, fontWeight: 800, letterSpacing: '0.24em', color: GOLD_D, border: '1px solid rgba(10,102,194,0.35)', borderRadius: 999, padding: '4px 12px', marginBottom: 10 }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, fontSize: 9.5, fontWeight: 600, letterSpacing: '0.24em', color: GOLD_D, border: '1px solid rgba(10,102,194,0.35)', borderRadius: 999, padding: '4px 12px', marginBottom: 10 }}>
               <Crown size={11} /> SUPER ADMIN
             </span>
-            <h1 style={{ fontSize: 'clamp(19px,2.6vw,24px)', fontWeight: 900, margin: 0 }}>پنل مدیریت بیلیارد هاب</h1>
+            <h1 style={{ fontSize: 'clamp(19px,2.6vw,24px)', fontWeight: 700, margin: 0 }}>پنل مدیریت بیلیارد هاب</h1>
             <p style={{ fontSize: 12.5, color: MUT, margin: '6px 0 0' }}>مدیریت کاربران، کسب‌وکارها، محتوا و رویدادهای کل پلتفرم</p>
           </div>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, fontSize: 12.5, fontWeight: 800, color: '#B23B2E', background: 'rgba(178,59,46,0.08)', border: '1px solid rgba(178,59,46,0.25)', borderRadius: 12, padding: '8px 14px' }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, fontSize: 12.5, fontWeight: 600, color: '#B23B2E', background: 'rgba(178,59,46,0.08)', border: '1px solid rgba(178,59,46,0.25)', borderRadius: 12, padding: '8px 14px' }}>
             <ShieldCheck size={15} /> {user.firstName} {user.lastName}
           </span>
         </div>
@@ -352,18 +352,18 @@ export default function AdminPage() {
               background: 'rgba(220,38,38,0.05)', border: '1px solid rgba(220,38,38,0.24)',
               borderRadius: 14, padding: '12px 16px', marginBottom: 18,
             }}>
-              <span style={{ fontSize: 13, fontWeight: 900, color: '#991B1B' }}>
+              <span style={{ fontSize: 13, fontWeight: 700, color: '#991B1B' }}>
                 {total.toLocaleString('fa-IR')} کار بی‌پاسخ
               </span>
               {rows.map(r => (
                 <Link key={r.label} href={r.link} style={{
                   display: 'inline-flex', alignItems: 'center', gap: 6, textDecoration: 'none',
-                  fontSize: 11.5, fontWeight: 800, color: '#991B1B',
+                  fontSize: 11.5, fontWeight: 600, color: '#991B1B',
                   background: '#fff', border: '1px solid rgba(220,38,38,0.22)',
                   borderRadius: 999, padding: '4px 11px', whiteSpace: 'nowrap',
                 }}>
                   {r.label}
-                  <span style={{ fontSize: 10.5, fontWeight: 900, color: '#fff', background: '#dc2626', borderRadius: 999, padding: '1px 6px' }}>
+                  <span style={{ fontSize: 10.5, fontWeight: 700, color: '#fff', background: '#dc2626', borderRadius: 999, padding: '1px 6px' }}>
                     {r.n.toLocaleString('fa-IR')}
                   </span>
                 </Link>
@@ -377,10 +377,10 @@ export default function AdminPage() {
         <div className="ad-stats" style={{ marginBottom: 28 }}>
           {STAT_CARDS.filter(s => allowed(s.link)).map((s, i) => (
             <Link key={s.key} href={s.link} className="ad-stat" style={{ animation: `adUp .4s ${i * 40}ms ease both` }}>
-              <div style={{ fontSize: 20, fontWeight: 900, color: GOLD_D, fontVariantNumeric: 'tabular-nums' }}>
+              <div style={{ fontSize: 20, fontWeight: 700, color: GOLD_D, fontVariantNumeric: 'tabular-nums' }}>
                 {stats ? (stats[s.key] ?? 0).toLocaleString('fa-IR') : '—'}
               </div>
-              <div style={{ fontSize: 11, color: SEC, marginTop: 3, fontWeight: 700 }}>{s.label}</div>
+              <div style={{ fontSize: 11, color: SEC, marginTop: 3, fontWeight: 600 }}>{s.label}</div>
             </Link>
           ))}
 
@@ -390,10 +390,10 @@ export default function AdminPage() {
             .map((q, i) => (
               <Link key={q.kind} href={q.link} className="ad-stat"
                 style={{ animation: `adUp .4s ${(STAT_CARDS.length + i) * 40}ms ease both` }}>
-                <div style={{ fontSize: 20, fontWeight: 900, color: '#B45309', fontVariantNumeric: 'tabular-nums' }}>
+                <div style={{ fontSize: 20, fontWeight: 700, color: '#B45309', fontVariantNumeric: 'tabular-nums' }}>
                   {pendingOf(q.kind).toLocaleString('fa-IR')}
                 </div>
-                <div style={{ fontSize: 11, color: SEC, marginTop: 3, fontWeight: 700 }}>{q.label}</div>
+                <div style={{ fontSize: 11, color: SEC, marginTop: 3, fontWeight: 600 }}>{q.label}</div>
               </Link>
             ))}
         </div>
@@ -406,9 +406,9 @@ export default function AdminPage() {
           .map((sec, si) => (
           <section key={sec.en} style={{ marginBottom: 26 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
-              <h2 style={{ fontSize: 15, fontWeight: 900, margin: 0 }}>{sec.title}</h2>
+              <h2 style={{ fontSize: 15, fontWeight: 700, margin: 0 }}>{sec.title}</h2>
               <span style={{ width: 7, height: 7, borderRadius: '50%', background: sec.dot }} />
-              <span style={{ fontSize: 9, fontWeight: 800, letterSpacing: '0.22em', color: MUT }}>{sec.en}</span>
+              <span style={{ fontSize: 9, fontWeight: 600, letterSpacing: '0.22em', color: MUT }}>{sec.en}</span>
             </div>
             <div className="ad-grid">
               {sec.items.map((item, i) => {
@@ -422,18 +422,18 @@ export default function AdminPage() {
                   <>
                     <span className="ad-ic">{item.icon}</span>
                     <span style={{ minWidth: 0 }}>
-                      <span style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13.5, fontWeight: 900, color: TEXT }}>
+                      <span style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13.5, fontWeight: 700, color: TEXT }}>
                         {item.title}
                         {/* نشان صف — قرمز، چون کار روی‌میز است نه آمار */}
                         {pending > 0 && (
                           <span title={`${pending} مورد در انتظار`} style={{
-                            fontSize: 10, fontWeight: 900, color: '#fff', background: '#dc2626',
+                            fontSize: 10, fontWeight: 700, color: '#fff', background: '#dc2626',
                             borderRadius: 999, padding: '2px 8px', minWidth: 20, textAlign: 'center',
                             boxShadow: '0 0 0 3px rgba(220,38,38,0.14)',
                           }}>{pending.toLocaleString('fa-IR')}</span>
                         )}
                         {!item.link && (
-                          <span style={{ fontSize: 9.5, fontWeight: 800, color: GOLD_D, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.3)', borderRadius: 999, padding: '2px 8px' }}>به‌زودی</span>
+                          <span style={{ fontSize: 9.5, fontWeight: 600, color: GOLD_D, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.3)', borderRadius: 999, padding: '2px 8px' }}>به‌زودی</span>
                         )}
                       </span>
                       <span style={{ display: 'block', fontSize: 11.5, color: MUT, lineHeight: 1.8, marginTop: 3 }}>{item.desc}</span>

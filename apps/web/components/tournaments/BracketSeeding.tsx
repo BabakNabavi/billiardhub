@@ -237,7 +237,7 @@ export default function BracketSeeding({ tournamentId, onChanged }: {
       {done && (
         <div style={{
           ...notice, borderColor: 'rgba(14,122,56,0.28)',
-          background: 'rgba(14,122,56,0.07)', color: '#0E7A38', fontWeight: 700,
+          background: 'rgba(14,122,56,0.07)', color: '#0E7A38', fontWeight: 600,
         }}><CheckCircle2 size={14} /> {done}</div>
       )}
 
@@ -286,9 +286,9 @@ export default function BracketSeeding({ tournamentId, onChanged }: {
           }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 10 }}>
             <Users size={13} color={GOLD_D} />
-            <span style={{ fontSize: 12.5, fontWeight: 800, color: INK }}>چیده‌نشده</span>
+            <span style={{ fontSize: 12.5, fontWeight: 600, color: INK }}>چیده‌نشده</span>
             <span style={{
-              marginInlineStart: 'auto', fontSize: 11, fontWeight: 800,
+              marginInlineStart: 'auto', fontSize: 11, fontWeight: 600,
               color: GOLD_D, background: 'rgba(10,102,194,0.12)',
               borderRadius: 999, padding: '2px 8px',
             }}>{faDigits(pool.length)}</span>
@@ -313,7 +313,7 @@ export default function BracketSeeding({ tournamentId, onChanged }: {
                       setHeld(on ? null : { from: 'pool', player: p })
                     }}
                     style={{
-                      padding: '8px 10px', borderRadius: 9, fontSize: 12.5, fontWeight: 700,
+                      padding: '8px 10px', borderRadius: 9, fontSize: 12.5, fontWeight: 600,
                       color: on ? '#fff' : INK,
                       background: on ? GOLD_D : '#FAF8F3',
                       border: `1px solid ${on ? GOLD_D : LINE}`,
@@ -337,7 +337,7 @@ export default function BracketSeeding({ tournamentId, onChanged }: {
                     onDragEnd={() => { setHeld(null); setHover('') }}
                     onClick={e => { e.stopPropagation(); if (!started) setHeld(on ? null : { from: 'bye' }) }}
                     style={{
-                      padding: '8px 10px', borderRadius: 9, fontSize: 12.5, fontWeight: 800,
+                      padding: '8px 10px', borderRadius: 9, fontSize: 12.5, fontWeight: 600,
                       color: on ? '#fff' : '#B23B2E',
                       background: on ? '#B23B2E' : 'rgba(178,59,46,0.09)',
                       border: `1px dashed ${on ? '#B23B2E' : 'rgba(178,59,46,0.45)'}`,
@@ -380,7 +380,7 @@ function HalfColumn({ title, matches, held, hover, setHover, setHeld, onDrop, on
 }) {
   return (
     <div style={{ ...card, padding: 12 }}>
-      <div style={{ fontSize: 12, fontWeight: 800, color: MUT, marginBottom: 10 }}>{title}</div>
+      <div style={{ fontSize: 12, fontWeight: 600, color: MUT, marginBottom: 10 }}>{title}</div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
         {matches.map(m => (
           <div key={m.id} style={{ border: `1px solid ${LINE}`, borderRadius: 11, padding: 8 }}>
@@ -450,7 +450,7 @@ const notice: React.CSSProperties = {
 function btn(on: boolean, ghost = false): React.CSSProperties {
   return {
     display: 'inline-flex', alignItems: 'center', gap: 6,
-    padding: '8px 14px', borderRadius: 10, fontSize: 12.5, fontWeight: 700,
+    padding: '8px 14px', borderRadius: 10, fontSize: 12.5, fontWeight: 600,
     fontFamily: 'var(--font-base)', cursor: on ? 'pointer' : 'not-allowed',
     opacity: on ? 1 : 0.5,
     border: `1px solid ${ghost ? 'rgba(0,0,0,0.12)' : GOLD}`,

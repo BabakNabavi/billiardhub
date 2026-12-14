@@ -25,7 +25,7 @@
 .st-inner {
   width: 67px; height: 67px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  font-weight: 700; font-size: 24px; color: #fff;
+  font-weight: 600; font-size: 24px; color: #fff;
   border: 2px solid rgba(4,2,10,0.55); overflow: hidden;
 }
 .st-name {

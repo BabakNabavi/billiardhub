@@ -69,7 +69,7 @@ export function CoachShareKit({ slug, card }: { slug: string; card: Omit<ShareCa
     } else download()
   }
 
-  const btn = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-field px-4 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep disabled:opacity-60'
+  const btn = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-field px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep disabled:opacity-60'
   const primary = `${btn} border border-gold/40 bg-gold/10 text-gold-text hover:bg-gold/20`
   const quiet = `${btn} border border-line/[.12] bg-surface text-ink-2 hover:border-gold/40`
 

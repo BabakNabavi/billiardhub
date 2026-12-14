@@ -87,7 +87,7 @@ export default function TableSizeField({
     node: (
       <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
         <span style={{ width: 21, textAlign: 'center', color: GOLD, fontSize: 16 }}>+</span>
-        <span style={{ color: GOLD_D, fontWeight: 700 }}>سایر / نامشخص</span>
+        <span style={{ color: GOLD_D, fontWeight: 600 }}>سایر / نامشخص</span>
       </span>
     ),
   })

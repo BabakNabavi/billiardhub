@@ -103,7 +103,7 @@ function buildLocalGroups(stories: StoredStory[]): StoryGroup[] {
         caption: s.caption || undefined,
         createdAt: relativeTimeFrom(s.createdAt),
         mediaUrl: s.mediaUrl,
-        mediaType: 'image',
+        mediaType: s.mediaType === 'video' ? 'video' : 'image',
       })),
     };
   });
@@ -124,7 +124,7 @@ function buildServerGroups(stories: SStory[]): StoryGroup[] {
       userName: first.userName, userAvatar: first.avatar, logoUrl: first.logoUrl,
       userRole: first.roleKey, roleColor: first.roleColor, roleLabel: first.roleLabel,
       allSeen: false,
-      stories: sorted.map(s => ({ id: s.id, caption: s.caption || undefined, createdAt: relativeTimeFrom(s.createdAt), mediaUrl: s.mediaUrl, mediaType: 'image' as const })),
+      stories: sorted.map(s => ({ id: s.id, caption: s.caption || undefined, createdAt: relativeTimeFrom(s.createdAt), mediaUrl: s.mediaUrl, mediaType: (s.mediaType === 'video' ? 'video' : 'image') as 'image' | 'video' })),
     };
   });
 }
@@ -209,7 +209,7 @@ function compressStory(file: File): Promise<string> {
 }
 
 /* ── Story viewer ── */
-function StoryViewer({ groups, activeGroup, activeStory, liked, showEmojis, comment, sentReaction, paused, replySent, canReply, interactionsOn, onClose, onNext, onPrev, onLike, onReaction, onToggleEmojis, onComment, onSendComment, onReplyFocus, onReplyBlur, onLinkHold }: any) {
+function StoryViewer({ groups, activeGroup, activeStory, liked, showEmojis, comment, sentReaction, paused, replySent, canReply, interactionsOn, onClose, onNext, onPrev, onLike, onReaction, onToggleEmojis, onComment, onSendComment, onReplyFocus, onReplyBlur, onLinkHold, durationMs = STORY_DURATION, onVideoDuration }: any) {
   const currentGroup = groups[activeGroup];
   const currentStory = currentGroup?.stories[activeStory];
 
@@ -315,7 +315,14 @@ function StoryViewer({ groups, activeGroup, activeStory, liked, showEmojis, comm
                   دیده می‌شود. با lazy مرورگر گاهی بارگذاری را عقب
                   می‌انداخت و کاربر چند لحظه صفحه‌ی سیاه می‌دید. */}
               {currentStory.mediaType === 'video'
-                ? <video src={currentStory.mediaUrl} autoPlay muted playsInline loop
+                /* ویدیو یک‌بار و با صدا پخش می‌شود و مدتش زمانِ استوری است (آذرِ ۱۴۰۵).
+                   مرورگری که پخشِ صدادار را نپذیرد، بی‌صدا پخش می‌کند. */
+                ? <video key={currentStory.id} src={currentStory.mediaUrl} autoPlay playsInline preload="auto"
+                    ref={(v) => { if (v) v.muted = false }}
+                    onLoadedMetadata={(e) => onVideoDuration?.((e.currentTarget as HTMLVideoElement).duration)}
+                    onPlay={(e) => { const v = e.currentTarget as HTMLVideoElement; if (paused) v.pause() }}
+                    onError={() => onVideoDuration?.(NaN)}
+                    onCanPlay={(e) => { const v = e.currentTarget as HTMLVideoElement; void v.play().catch(() => { v.muted = true; void v.play().catch(() => {}) }) }}
                     style={{ position:'relative', width:'100%', height:'100%', objectFit:'contain' }} />
                 : <img loading="eager" decoding="async" fetchPriority="high"
                     src={currentStory.mediaUrl} alt="story"
@@ -336,7 +343,7 @@ function StoryViewer({ groups, activeGroup, activeStory, liked, showEmojis, comm
                 {si < activeStory ? (
                   <div style={{ width:'100%',height:'100%',background:'rgba(255,255,255,0.95)',borderRadius:'3px' }} />
                 ) : si === activeStory ? (
-                  <div key={`p-${activeGroup}-${activeStory}`} style={{ height:'100%',background:'rgba(255,255,255,0.95)',borderRadius:'3px',boxShadow:'0 0 6px rgba(255,255,255,0.7)',animation:`storyProgress ${STORY_DURATION}ms linear forwards`,animationPlayState: paused ? 'paused' : 'running' }} />
+                  <div key={`p-${activeGroup}-${activeStory}`} style={{ height:'100%',background:'rgba(255,255,255,0.95)',borderRadius:'3px',boxShadow:'0 0 6px rgba(255,255,255,0.7)',animation:`storyProgress ${durationMs}ms linear forwards`,animationPlayState: paused ? 'paused' : 'running' }} />
                 ) : null}
               </div>
             ))}
@@ -349,10 +356,10 @@ function StoryViewer({ groups, activeGroup, activeStory, liked, showEmojis, comm
                 size={36} background="transparent" iconColor="rgba(255,255,255,0.9)" />
             </div>
             <div style={{ flex:1,minWidth:0 }}>
-              <div style={{ color:'#fff',fontWeight:700,fontSize:'15px',textShadow:'0 1px 4px rgba(0,0,0,0.5)' }}>{currentGroup.userName}</div>
+              <div style={{ color:'#fff',fontWeight:600,fontSize:'15px',textShadow:'0 1px 4px rgba(0,0,0,0.5)' }}>{currentGroup.userName}</div>
               <div style={{ color:'rgba(255,255,255,0.7)',fontSize:'12px',textShadow:'0 1px 4px rgba(0,0,0,0.5)' }}>{currentStory.createdAt}</div>
             </div>
-            <span style={{ fontSize:'11px',color:'#fff',background:`${currentGroup.roleColor}`,borderRadius:'20px',padding:'3px 11px',fontWeight:700,flexShrink:0 }}>{currentGroup.roleLabel}</span>
+            <span style={{ fontSize:'11px',color:'#fff',background:`${currentGroup.roleColor}`,borderRadius:'20px',padding:'3px 11px',fontWeight:600,flexShrink:0 }}>{currentGroup.roleLabel}</span>
             <button type="button" aria-label="بستن استوری" onClick={onClose} style={{ width:'32px',height:'32px',borderRadius:'50%',background:'none',border:'none',cursor:'pointer',color:'#fff',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0 }}><X size={22} /></button>
           </div>
 
@@ -387,7 +394,7 @@ function StoryViewer({ groups, activeGroup, activeStory, liked, showEmojis, comm
         <div onClick={e => e.stopPropagation()} style={{ pointerEvents:'auto',width:'min(440px,96vw)',padding: vp.kb>0 ? '0 0 8px' : '0 0 calc(env(safe-area-inset-bottom) + 10px)' }}>
           {replySent && (
             <div style={{ textAlign:'center',marginBottom:10 }}>
-              <span style={{ display:'inline-flex',alignItems:'center',gap:6,fontSize:12.5,fontWeight:700,color:'#fff',background:'rgba(16,185,129,0.92)',borderRadius:100,padding:'6px 14px' }}>
+              <span style={{ display:'inline-flex',alignItems:'center',gap:6,fontSize:12.5,fontWeight:600,color:'#fff',background:'rgba(16,185,129,0.92)',borderRadius:100,padding:'6px 14px' }}>
                 <Check size={13} /> پیام ارسال شد
               </span>
             </div>
@@ -412,7 +419,7 @@ function StoryViewer({ groups, activeGroup, activeStory, liked, showEmojis, comm
             </div>
           ) : (
             /* مهمان فقط می‌بیند */
-            <a href="/login" style={{ display:'flex',alignItems:'center',justifyContent:'center',gap:8,textDecoration:'none',padding:'13px',borderRadius:100,background:'transparent',border:'1.5px solid rgba(255,255,255,0.5)',color:'#fff',fontSize:13.5,fontWeight:700,fontFamily:'inherit' }}>
+            <a href="/login" style={{ display:'flex',alignItems:'center',justifyContent:'center',gap:8,textDecoration:'none',padding:'13px',borderRadius:100,background:'transparent',border:'1.5px solid rgba(255,255,255,0.5)',color:'#fff',fontSize:13.5,fontWeight:600,fontFamily:'inherit' }}>
               برای پاسخ به استوری وارد شوید
             </a>
           )}
@@ -634,7 +641,24 @@ export default function Stories() {
     if (ownerKey) markSeen(ownerKey, ids);
   };
 
-  const onStoryFile = async (file?: File) => { if (file) setStoryImg(await compressStory(file)); };
+  /* عکس فشرده و dataURL می‌شود؛ ویدیو همان فایل می‌ماند (فشرده‌سازیِ ویدیو در مرورگر نداریم).
+     سقفِ ویدیو همان MAX_VIDEOِ lib/upload/policy است (۲۵۰ مگابایت). */
+  const [storyVideo, setStoryVideo] = useState<File | null>(null);
+  const onStoryFile = async (file?: File) => {
+    if (!file) return;
+    setPostErr('');
+    if (file.type.startsWith('video/')) {
+      if (file.size > 250 * 1024 * 1024) { setPostErr('حجم ویدیو بیشتر از ۲۵۰ مگابایت است'); return; }
+      if (storyImg.startsWith('blob:')) URL.revokeObjectURL(storyImg);
+      setStoryVideo(file); setStoryImg(URL.createObjectURL(file));
+      return;
+    }
+    setStoryVideo(null); setStoryImg(await compressStory(file));
+  };
+  const clearStoryMedia = () => {
+    if (storyImg.startsWith('blob:')) URL.revokeObjectURL(storyImg);
+    setStoryImg(''); setStoryVideo(null);
+  };
 
   /* dataURL → File برای آپلود در Supabase */
   const dataUrlToFile = (dataUrl: string, name: string): File | null => {
@@ -675,14 +699,17 @@ export default function Stories() {
     setPublishing(true); setPostErr('');
     try {
       const id = `st-${Date.now()}-${Math.floor(Math.random() * 1e4)}`;
-      const file = dataUrlToFile(storyImg, `${id}.jpg`);
-      const mediaUrl = file ? (await uploadFile('club-media', file, `social/stories/img/${id}.jpg`)) || '' : '';
-      if (!mediaUrl) { setPostErr('بارگذاری عکس انجام نشد، اتصال را بررسی کنید و دوباره بزنید'); return; }
+      const isVideo = !!storyVideo;
+      const ext = isVideo ? ((/\.(mp4|webm|mov)$/i.exec(storyVideo!.name)?.[1] ?? (storyVideo!.type.includes('webm') ? 'webm' : storyVideo!.type.includes('quicktime') ? 'mov' : 'mp4')).toLowerCase()) : 'jpg';
+      const file = isVideo ? storyVideo : dataUrlToFile(storyImg, `${id}.jpg`);
+      const mediaUrl = file ? (await uploadFile('club-media', file, isVideo ? `social/stories/vid/${id}.${ext}` : `social/stories/img/${id}.jpg`)) || '' : '';
+      if (!mediaUrl) { setPostErr(isVideo ? 'بارگذاری ویدیو انجام نشد، اتصال را بررسی کنید و دوباره بزنید' : 'بارگذاری عکس انجام نشد، اتصال را بررسی کنید و دوباره بزنید'); return; }
       const res = await postStory({
         ownerKey, userName: meName(),
         roleKey: roleInfo.key, roleLabel: roleInfo.label, roleColor: roleInfo.color,
         avatar: (user.firstName ?? 'ک').charAt(0) || 'ک',
         logoUrl: user.avatar || undefined, mediaUrl, caption: storyCaption.trim(),
+        mediaType: isVideo ? 'video' : 'image',
       });
       /* هر خطا ⟵ پیام و پنجره باز می‌ماند. پیش‌تر ۵xx و خطای شبکه استوری را فقط
          در localStorageِ همین گوشی می‌گذاشت: کاربر «منتشر شد» می‌دید و هیچ‌کسِ
@@ -690,7 +717,7 @@ export default function Stories() {
       if (!res.ok) { setPostErr(res.status > 0 && res.message ? res.message : 'انتشار استوری انجام نشد، اتصال را بررسی کنید و دوباره بزنید'); return; }
       await reloadServer();
       void refreshQuota();
-      setPosting(false); setStoryImg(''); setStoryCaption('');
+      setPosting(false); clearStoryMedia(); setStoryCaption('');
     } catch {
       setPostErr('انتشار استوری انجام نشد، اتصال را بررسی کنید و دوباره بزنید');
     } finally { setPublishing(false); }
@@ -762,11 +789,17 @@ export default function Stories() {
 
   /* استوری هنگام نوشتن ریپلای، تمرکز روی فیلد یا بازبودن استیکرها متوقف می‌شود */
   const storyPaused = showEmojis || replyFocus || linkHold || comment.trim().length > 0;
+  /* مدتِ استوریِ ویدیویی از خودِ ویدیو (۳ تا ۶۰ ثانیه)؛ تا رسیدنِ متادیتا همان ۱۵ ثانیه */
+  const [videoMs, setVideoMs] = useState<number | null>(null);
+  useEffect(() => { setVideoMs(null); }, [activeGroup, activeStory]);
+  const onVideoDuration = (sec: number) =>
+    setVideoMs(Number.isFinite(sec) && sec > 0 ? Math.min(60000, Math.max(3000, Math.round(sec * 1000))) : null);
+  const storyMs = videoMs ?? STORY_DURATION;
   useEffect(() => {
     if (activeGroup === null || storyPaused) return;
-    const timer = setTimeout(() => { nextStory(); }, STORY_DURATION);
+    const timer = setTimeout(() => { nextStory(); }, storyMs);
     return () => clearTimeout(timer);
-  }, [activeGroup, activeStory, storyPaused]);
+  }, [activeGroup, activeStory, storyPaused, storyMs]);
 
   /* ریپلای/استیکر → دایرکت صاحب استوری (سمت‌سرور؛ آفلاین ⇒ فالبک لوکال) */
   const sendReply = async (text: string, kind: 'text' | 'reaction') => {
@@ -867,6 +900,7 @@ export default function Stories() {
           onComment={setComment} onSendComment={handleSendComment}
           onReplyFocus={() => setReplyFocus(true)} onReplyBlur={() => setReplyFocus(false)}
           onLinkHold={() => setLinkHold(true)}
+          durationMs={storyMs} onVideoDuration={onVideoDuration}
         />
       )}
 
@@ -883,7 +917,7 @@ export default function Stories() {
             <div style={{ fontSize:12.5, color:'#777', marginBottom:12 }}>به‌عنوان <span style={{ color:roleInfo.color, fontWeight: 600 }}>{roleInfo.label}</span> منتشر می‌شود و ۲۴ ساعت در نوار استوری صفحه‌ی اول نمایش داده می‌شود</div>
             {/* شمارنده‌ی سقف روزانه — فقط وقتی سهمیه در پنلِ ادمین روشن است */}
             {quotaOn && dailyLimit > 0 && <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:14, padding:'8px 12px', borderRadius:10, background:'var(--brand-tint)', border:'1px solid var(--border)' }}>
-              <span style={{ fontSize:11.5, fontWeight:700, color:'var(--brand)' }}>سقف امروز:</span>
+              <span style={{ fontSize:11.5, fontWeight:600, color:'var(--brand)' }}>سقف امروز:</span>
               <span style={{ fontSize:12, fontWeight: 600, color:'#1C1B17' }}>{usedToday.toLocaleString('fa-IR')} از {dailyLimit.toLocaleString('fa-IR')}</span>
               <span style={{ marginInlineStart:'auto', display:'flex', gap:4 }}>
                 {Array.from({ length: dailyLimit }).map((_, i) => (
@@ -892,18 +926,20 @@ export default function Stories() {
               </span>
             </div>}
             {postErr && (
-              <div style={{ fontSize:12, fontWeight:700, color:'#B23B2E', background:'rgba(178,59,46,0.07)', border:'1px solid rgba(178,59,46,0.25)', borderRadius:10, padding:'9px 12px', marginBottom:14 }}>{postErr}</div>
+              <div style={{ fontSize:12, fontWeight:600, color:'#B23B2E', background:'rgba(178,59,46,0.07)', border:'1px solid rgba(178,59,46,0.25)', borderRadius:10, padding:'9px 12px', marginBottom:14 }}>{postErr}</div>
             )}
             {storyImg ? (
               <div style={{ position:'relative', borderRadius:14, overflow:'hidden', marginBottom:14, maxHeight:340, background:'#000', display:'flex', justifyContent:'center' }}>
-                <img loading="lazy" decoding="async" src={storyImg} alt="" style={{ maxWidth:'100%', maxHeight:340, objectFit:'contain' }} />
-                <button onClick={() => setStoryImg('')} aria-label="حذف" style={{ position:'absolute', top:8, insetInlineStart:8, width:30, height:30, borderRadius:'50%', background:'rgba(0,0,0,0.6)', border:'none', color:'#fff', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center' }}><X size={15} /></button>
+                {storyVideo
+                  ? <video src={storyImg} controls playsInline style={{ maxWidth:'100%', maxHeight:340, objectFit:'contain' }} />
+                  : <img loading="lazy" decoding="async" src={storyImg} alt="" style={{ maxWidth:'100%', maxHeight:340, objectFit:'contain' }} />}
+                <button onClick={clearStoryMedia} aria-label="حذف" style={{ position:'absolute', top:8, insetInlineStart:8, width:30, height:30, borderRadius:'50%', background:'rgba(0,0,0,0.6)', border:'none', color:'#fff', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center' }}><X size={15} /></button>
               </div>
             ) : (
-              <label style={{ display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:8, border:'1.5px dashed var(--brand-line)', borderRadius:14, padding:'34px 16px', cursor:'pointer', color:'var(--brand)', fontWeight:700, marginBottom:14 }}>
+              <label style={{ display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:8, border:'1.5px dashed var(--brand-line)', borderRadius:14, padding:'34px 16px', cursor:'pointer', color:'var(--brand)', fontWeight:600, marginBottom:14 }}>
                 <Plus size={26} style={{ color:'var(--brand)' }} />
-                انتخاب تصویر استوری
-                <input type="file" accept="image/*" hidden onChange={e => onStoryFile(e.target.files?.[0])} />
+                انتخاب عکس یا ویدیوی استوری
+                <input type="file" accept="image/*,video/mp4,video/quicktime,video/webm" hidden onChange={e => onStoryFile(e.target.files?.[0])} />
               </label>
             )}
             <input value={storyCaption} onChange={e => setStoryCaption(e.target.value)} placeholder="کپشن (اختیاری) — لینک هم بگذارید، مثلا instagram.com/…" aria-label="کپشن استوری" maxLength={300} style={{ width:'100%', padding:'10px 13px', border:'1px solid rgba(17,17,16,0.14)', borderRadius:10, fontSize:14, fontFamily:'inherit', outline:'none', marginBottom:16, direction:'rtl' }} />

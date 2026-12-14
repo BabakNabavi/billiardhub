@@ -8,6 +8,8 @@ export interface SStory {
   id: string; ownerKey: string; userName: string
   roleKey: string; roleLabel: string; roleColor: string
   avatar: string; logoUrl?: string; mediaUrl: string; caption: string; createdAt: number
+  /** آذرِ ۱۴۰۵: استوریِ ویدیویی؛ نبودنش یعنی عکس (ردیف‌های قدیمی) */
+  mediaType?: 'image' | 'video'
 }
 export interface Party { key: string; name: string; role?: string }
 export interface DMsg { id: string; fromKey: string; text: string; kind: string; storyRef?: string; at: number }

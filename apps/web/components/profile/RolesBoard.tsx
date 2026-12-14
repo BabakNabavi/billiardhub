@@ -187,11 +187,11 @@ export function RolesBoard({ states, locked, queued, blockedUser, canChangePrima
       {/* نقش‌هایی که مدیریت برداشته */}
       {locked.length > 0 && (
         <div className="mt-4 rounded-card bg-danger/[.06] p-3">
-          <div className="mb-1 text-xs font-bold text-danger-ink">برداشته‌شده توسط مدیریت سایت</div>
+          <div className="mb-1 text-xs font-semibold text-danger-ink">برداشته‌شده توسط مدیریت سایت</div>
           <ul className="m-0 flex list-none flex-col gap-1 p-0">
             {locked.map(l => (
               <li key={l.role} className="text-xs leading-loose text-ink-2">
-                <span className="font-bold text-ink">{ROLE_MAP[l.role as RoleValue]?.label ?? l.role}</span>
+                <span className="font-semibold text-ink">{ROLE_MAP[l.role as RoleValue]?.label ?? l.role}</span>
                 {l.reason ? ` — ${l.reason}` : ''}
               </li>
             ))}

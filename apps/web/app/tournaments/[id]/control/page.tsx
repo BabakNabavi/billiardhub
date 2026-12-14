@@ -166,13 +166,13 @@ export default function LiveControlPage() {
             display: 'inline-flex', alignItems: 'center', gap: 3,
             fontSize: 12, color: MUT, textDecoration: 'none',
           }}><ChevronRight size={14} /> پنل مسابقه</Link>
-          <h1 style={{ fontSize: 16, fontWeight: 900, margin: 0 }}>مدیریت زنده</h1>
+          <h1 style={{ fontSize: 16, fontWeight: 700, margin: 0 }}>مدیریت زنده</h1>
           <span style={{ fontSize: 11.5, color: MUT }}>
             {faDigits(playable.length)} بازی قابل ثبت
           </span>
           {target !== null && (
             <span style={{
-              marginInlineStart: 'auto', fontSize: 11, fontWeight: 800, color: GOLD_D,
+              marginInlineStart: 'auto', fontSize: 11, fontWeight: 600, color: GOLD_D,
               background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)',
               borderRadius: 8, padding: '3px 9px',
             }}>تا {faDigits(target)} فریم</span>
@@ -181,13 +181,13 @@ export default function LiveControlPage() {
 
         {err && (
           <div style={{
-            fontSize: 12, fontWeight: 700, color: '#8A2A20', background: 'rgba(178,59,46,0.07)',
+            fontSize: 12, fontWeight: 600, color: '#8A2A20', background: 'rgba(178,59,46,0.07)',
             border: '1px solid rgba(178,59,46,0.28)', borderRadius: 10, padding: '9px 12px',
           }}>{err}</div>
         )}
         {ok && (
           <div style={{
-            fontSize: 12, fontWeight: 700, color: '#0E7A38', background: 'rgba(14,122,56,0.07)',
+            fontSize: 12, fontWeight: 600, color: '#0E7A38', background: 'rgba(14,122,56,0.07)',
             border: '1px solid rgba(14,122,56,0.28)', borderRadius: 10, padding: '9px 12px',
           }}>{ok}</div>
         )}
@@ -226,7 +226,7 @@ export default function LiveControlPage() {
                     style={{
                       width: 52, padding: '4px 6px', borderRadius: 8, textAlign: 'center',
                       border: `1px solid ${LINE}`, background: '#fff',
-                      color: INK, fontFamily: 'inherit', fontSize: 12, fontWeight: 800, outline: 'none',
+                      color: INK, fontFamily: 'inherit', fontSize: 12, fontWeight: 600, outline: 'none',
                     }} />
                   <button type="button" onClick={() => void saveTable(m)} disabled={busy === m.id}
                     aria-label="ثبت میز"
@@ -244,7 +244,7 @@ export default function LiveControlPage() {
                 <button type="button" onClick={() => void toggleLive(m)} disabled={!!busy}
                   style={{
                     display: 'inline-flex', alignItems: 'center', gap: 4,
-                    padding: '4px 10px', borderRadius: 999, fontSize: 10.5, fontWeight: 800,
+                    padding: '4px 10px', borderRadius: 999, fontSize: 10.5, fontWeight: 600,
                     cursor: 'pointer', fontFamily: 'inherit',
                     border: `1px solid ${live ? 'rgba(178,59,46,0.4)' : LINE}`,
                     background: live ? 'rgba(178,59,46,0.08)' : '#fff',
@@ -257,7 +257,7 @@ export default function LiveControlPage() {
                     امتیاز می‌نشست و معلوم نبود چیست. */}
                 <span style={{
                   marginInlineStart: 'auto', width: BRK_W, textAlign: 'center',
-                  fontSize: 10, fontWeight: 800, color: '#6D28D9',
+                  fontSize: 10, fontWeight: 600, color: '#6D28D9',
                 }}>بالاترین برک</span>
               </div>
 
@@ -272,13 +272,13 @@ export default function LiveControlPage() {
                     marginBottom: side === 0 ? 8 : 0, flexWrap: 'wrap',
                   }}>
                     <span style={{
-                      flex: 1, minWidth: 90, fontSize: 13.5, fontWeight: 700, color: INK,
+                      flex: 1, minWidth: 90, fontSize: 13.5, fontWeight: 600, color: INK,
                       overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
                     }}>{name}</span>
 
                     <button type="button" onClick={() => bump(m, side, -1)} style={stepBtn}>−</button>
                     <span style={{
-                      minWidth: 30, textAlign: 'center', fontSize: 20, fontWeight: 900,
+                      minWidth: 30, textAlign: 'center', fontSize: 20, fontWeight: 700,
                       color: INK, fontVariantNumeric: 'tabular-nums',
                     }}>{faDigits(val)}</span>
                     <button type="button" onClick={() => bump(m, side, +1)} style={stepBtn}>+</button>
@@ -305,7 +305,7 @@ export default function LiveControlPage() {
                         border: `1px solid ${isBest ? 'rgba(139,92,246,0.55)' : LINE}`,
                         background: isBest ? 'rgba(139,92,246,0.10)' : '#fff',
                         color: isBest ? '#6D28D9' : INK,
-                        fontFamily: 'inherit', fontSize: 13, fontWeight: 800, outline: 'none',
+                        fontFamily: 'inherit', fontSize: 13, fontWeight: 600, outline: 'none',
                       }} />
                   </div>
                 );
@@ -316,7 +316,7 @@ export default function LiveControlPage() {
                   style={{
                     flex: 1, padding: '10px', borderRadius: 10,
                     border: `1px solid ${LINE}`, background: '#FAF8F3',
-                    color: INK, fontSize: 12.5, fontWeight: 800, cursor: 'pointer',
+                    color: INK, fontSize: 12.5, fontWeight: 600, cursor: 'pointer',
                     fontFamily: 'inherit', opacity: busy === m.id ? 0.6 : 1,
                   }}>تأیید روی مانیتور</button>
                 <button type="button" onClick={() => void finish(m)}
@@ -324,7 +324,7 @@ export default function LiveControlPage() {
                   style={{
                     flex: 1, padding: '10px', borderRadius: 10,
                     border: 'none', background: '#0A66C2', color: '#FFFFFF',
-                    fontSize: 12.5, fontWeight: 800, fontFamily: 'inherit',
+                    fontSize: 12.5, fontWeight: 600, fontFamily: 'inherit',
                     cursor: canFinish ? 'pointer' : 'not-allowed',
                     opacity: busy === m.id || !canFinish ? 0.45 : 1,
                   }}>{busy === m.id ? 'در حال ثبت…' : 'پایان بازی'}</button>
@@ -341,7 +341,7 @@ export default function LiveControlPage() {
 const stepBtn: React.CSSProperties = {
   width: 36, height: 36, borderRadius: 9, flexShrink: 0,
   border: '1px solid rgba(10,102,194,0.4)', background: 'rgba(10,102,194,0.10)',
-  color: GOLD_D, fontSize: 19, fontWeight: 800, cursor: 'pointer',
+  color: GOLD_D, fontSize: 19, fontWeight: 600, cursor: 'pointer',
   fontFamily: 'inherit', lineHeight: 1,
 };
 

@@ -266,13 +266,13 @@ function DirectInner() {
             <ArrowRight size={17} />
           </button>
           <div style={{ minWidth: 0 }}>
-            <span style={{ fontSize: 11, fontWeight: 800, color: MUT }}>پیام‌های استوری</span>
-            <h1 style={{ fontSize: 17.5, fontWeight: 900, margin: '2px 0 0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <span style={{ fontSize: 11, fontWeight: 600, color: MUT }}>پیام‌های استوری</span>
+            <h1 style={{ fontSize: 17.5, fontWeight: 700, margin: '2px 0 0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {active ? active.otherName : 'دایرکت'}
             </h1>
           </div>
           {!active && totalUnread > 0 && (
-            <span style={{ marginInlineStart: 'auto', fontSize: 11, fontWeight: 800, color: '#fff', background: '#ef4444', borderRadius: 999, padding: '3px 9px' }}>
+            <span style={{ marginInlineStart: 'auto', fontSize: 11, fontWeight: 600, color: '#fff', background: '#ef4444', borderRadius: 999, padding: '3px 9px' }}>
               {totalUnread.toLocaleString('fa-IR')} جدید
             </span>
           )}
@@ -297,7 +297,7 @@ function DirectInner() {
                 style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 10, textAlign: 'right', marginBottom: 12, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', borderRadius: 12, padding: '11px 14px', cursor: 'pointer', fontFamily: 'inherit', color: GOLD_D }}>
                 <span style={{ display: 'inline-flex', width: 34, height: 34, borderRadius: 9, background: 'rgba(10,102,194,0.18)', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><Bell size={17} /></span>
                 <span style={{ minWidth: 0 }}>
-                  <span style={{ display: 'block', fontSize: 13.5, fontWeight: 800, color: TEXT }}>اعلان پیام‌ها را روشن کنید</span>
+                  <span style={{ display: 'block', fontSize: 13.5, fontWeight: 600, color: TEXT }}>اعلان پیام‌ها را روشن کنید</span>
                   <span style={{ display: 'block', fontSize: 11.5, color: MUT, marginTop: 1 }}>تا وقتی اپ بسته است هم از پیام‌های جدید باخبر شوید</span>
                 </span>
               </button>
@@ -307,7 +307,7 @@ function DirectInner() {
                 <span style={{ display: 'inline-flex', width: 62, height: 62, borderRadius: 18, background: 'rgba(10,102,194,0.1)', border: '1px solid rgba(10,102,194,0.3)', alignItems: 'center', justifyContent: 'center', color: GOLD_D, marginBottom: 16 }}>
                   <Inbox size={26} />
                 </span>
-                <p style={{ fontSize: 15.5, fontWeight: 800, margin: '0 0 6px' }}>هنوز گفتگویی ندارید</p>
+                <p style={{ fontSize: 15.5, fontWeight: 600, margin: '0 0 6px' }}>هنوز گفتگویی ندارید</p>
                 <p style={{ fontSize: 13, color: MUT, lineHeight: 2, margin: 0 }}>
                   وقتی کسی به استوری شما پاسخ بدهد، گفتگو اینجا ساخته می‌شود و می‌توانید جواب بدهید
                 </p>
@@ -317,12 +317,12 @@ function DirectInner() {
                 {convs.map(c => (
                   <button key={c.convId} onClick={() => openConv(c)}
                     style={{ display: 'flex', alignItems: 'center', gap: 12, background: '#fff', border: `1px solid ${LINE}`, borderRadius: 14, padding: '12px 14px', cursor: 'pointer', fontFamily: 'inherit', textAlign: 'right', width: '100%' }}>
-                    <span style={{ width: 46, height: 46, borderRadius: '50%', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 17, fontWeight: 900, color: '#FFFFFF', background: 'linear-gradient(135deg,#378FE9,#004182)' }}>
+                    <span style={{ width: 46, height: 46, borderRadius: '50%', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 17, fontWeight: 700, color: '#FFFFFF', background: 'linear-gradient(135deg,#378FE9,#004182)' }}>
                       {c.otherName.charAt(0)}
                     </span>
                     <span style={{ minWidth: 0, flex: 1 }}>
                       <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                        <span style={{ fontSize: 14.5, fontWeight: 800, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.otherName}</span>
+                        <span style={{ fontSize: 14.5, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.otherName}</span>
                         {c.otherRole && <span style={{ fontSize: 10, color: MUT }}>{c.otherRole}</span>}
                         <span style={{ marginInlineStart: 'auto', fontSize: 10.5, color: MUT, flexShrink: 0 }}>{timeAgo(c.lastAt)}</span>
                       </span>
@@ -331,7 +331,7 @@ function DirectInner() {
                           {preview(c.lastKind, c.lastText)}
                         </span>
                         {c.unread > 0 && (
-                          <span style={{ fontSize: 10, fontWeight: 800, color: '#fff', background: '#ef4444', borderRadius: 999, minWidth: 18, height: 18, padding: '0 5px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                          <span style={{ fontSize: 10, fontWeight: 600, color: '#fff', background: '#ef4444', borderRadius: 999, minWidth: 18, height: 18, padding: '0 5px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                             {c.unread.toLocaleString('fa-IR')}
                           </span>
                         )}
@@ -407,17 +407,17 @@ function DirectInner() {
             <span style={{ display: 'inline-flex', width: 54, height: 54, borderRadius: 16, background: 'rgba(239,68,68,0.1)', color: '#ef4444', alignItems: 'center', justifyContent: 'center', marginBottom: 14 }}>
               <Trash2 size={24} />
             </span>
-            <h3 style={{ fontSize: 16.5, fontWeight: 900, margin: '0 0 7px', color: TEXT }}>حذف گفتگو</h3>
+            <h3 style={{ fontSize: 16.5, fontWeight: 700, margin: '0 0 7px', color: TEXT }}>حذف گفتگو</h3>
             <p style={{ fontSize: 13, color: MUT, lineHeight: 2, margin: '0 0 20px' }}>
               این گفتگو فقط برای شما پاک می‌شود؛ برای طرف مقابل باقی می‌ماند
             </p>
             <div style={{ display: 'flex', gap: 10 }}>
               <button onClick={() => setConfirmDel(false)}
-                style={{ flex: 1, padding: '12px', borderRadius: 12, border: `1px solid ${LINE}`, background: '#F4F3F1', color: SEC, fontSize: 14, fontWeight: 800, cursor: 'pointer', fontFamily: 'inherit' }}>
+                style={{ flex: 1, padding: '12px', borderRadius: 12, border: `1px solid ${LINE}`, background: '#F4F3F1', color: SEC, fontSize: 14, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}>
                 انصراف
               </button>
               <button onClick={doDelConv}
-                style={{ flex: 1, padding: '12px', borderRadius: 12, border: '1px solid rgba(239,68,68,0.9)', background: '#ef4444', color: '#fff', fontSize: 14, fontWeight: 800, cursor: 'pointer', fontFamily: 'inherit' }}>
+                style={{ flex: 1, padding: '12px', borderRadius: 12, border: '1px solid rgba(239,68,68,0.9)', background: '#ef4444', color: '#fff', fontSize: 14, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}>
                 حذف
               </button>
             </div>

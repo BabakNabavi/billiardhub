@@ -17,7 +17,7 @@ import { apiFetch } from '../../lib/http'
 const SUBJECT = { club: 'باشگاه', coach: 'مربی', seller: 'فروشگاه', referee: 'داور', player: 'بازیکن' } as const
 const OWNER = { club: 'مدیر این باشگاه', coach: 'خودِ این مربی', seller: 'صاحب این فروشگاه', referee: 'خودِ این داور', player: 'خودِ این بازیکن' } as const
 
-const BTN = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border-[1.5px] border-[#0A66C2] bg-white px-5 text-sm font-bold text-[#0A66C2] transition-colors hover:bg-[#0A66C2]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A66C2] focus-visible:ring-offset-2 disabled:opacity-60'
+const BTN = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border-[1.5px] border-[#0A66C2] bg-white px-5 text-sm font-semibold text-[#0A66C2] transition-colors hover:bg-[#0A66C2]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A66C2] focus-visible:ring-offset-2 disabled:opacity-60'
 
 export function ClaimBanner({ kind, id }: { kind: keyof typeof SUBJECT; id: string }) {
   const pathname = usePathname()
@@ -59,15 +59,15 @@ export function ClaimBanner({ kind, id }: { kind: keyof typeof SUBJECT; id: stri
         <BadgeCheck size={22} aria-hidden className="shrink-0 text-[#0A66C2]" />
         {/* پایه‌ی ۱۶rem: روی گوشی متن تمام‌عرض می‌ماند و دکمه به سطرِ بعد می‌رود (پیش‌تر متن در ستونی باریک فشرده می‌شد) */}
         <div className="min-w-0 flex-[1_1_16rem]">
-          <h2 className="text-base font-bold text-ink">{OWNER[kind]} هستید؟</h2>
+          <h2 className="text-base font-semibold text-ink">{OWNER[kind]} هستید؟</h2>
           <p className="mt-1 text-sm leading-7 text-ink-2">
             این صفحه را بیلیارد هاب ساخته است. با درخواست مالکیت، پس از تأیید مدیر سایت، اطلاعات، عکس‌ها و راه‌های ارتباطی صفحه‌ی این {SUBJECT[kind]} را خودتان مدیریت می‌کنید
           </p>
         </div>
         {st.isOwner ? (
-          <p className="text-sm font-bold text-ink-2" role="status">این صفحه را شما ساخته‌اید؛ صاحبِ واقعی از همین‌جا درخواست می‌دهد و در «گزارش کسب‌وکارها» تأییدش می‌کنید</p>
+          <p className="text-sm font-semibold text-ink-2" role="status">این صفحه را شما ساخته‌اید؛ صاحبِ واقعی از همین‌جا درخواست می‌دهد و در «گزارش کسب‌وکارها» تأییدش می‌کنید</p>
         ) : st.mine === 'pending' ? (
-          <p className="text-sm font-bold text-[#0A66C2]" role="status">درخواست شما ثبت شده و در حال بررسی است</p>
+          <p className="text-sm font-semibold text-[#0A66C2]" role="status">درخواست شما ثبت شده و در حال بررسی است</p>
         ) : !st.signedIn ? (
           <Link href={`/login?next=${encodeURIComponent(`${pathname ?? '/'}#claim`)}`} className={BTN}>ورود و درخواست مالکیت</Link>
         ) : !open ? (
@@ -79,16 +79,16 @@ export function ClaimBanner({ kind, id }: { kind: keyof typeof SUBJECT; id: stri
       )}
       {open && (
         <div className="mt-4">
-          <label htmlFor="claim-note" className="mb-1 block text-sm font-bold text-ink">توضیح برای مدیر سایت (اختیاری)</label>
+          <label htmlFor="claim-note" className="mb-1 block text-sm font-semibold text-ink">توضیح برای مدیر سایت (اختیاری)</label>
           <textarea id="claim-note" rows={3} maxLength={1000} value={note} onChange={e => setNote(e.target.value)}
             placeholder="مثلاً شماره‌ی جواز کسب یا راهی که بتوانیم برای تأیید با شما تماس بگیریم"
             className="w-full resize-y rounded-field border border-line/20 bg-white p-3 text-sm leading-7 text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A66C2]" />
-          {msg && <p className="mt-2 text-sm font-bold text-danger" role="alert">{msg}</p>}
+          {msg && <p className="mt-2 text-sm font-semibold text-danger" role="alert">{msg}</p>}
           <div className="mt-3 flex flex-wrap gap-2">
             <button type="button" className={BTN} onClick={send} disabled={busy}>
               {busy && <Loader2 size={16} aria-hidden className="animate-spin" />} ثبت درخواست
             </button>
-            <button type="button" className="min-h-11 rounded-full px-4 text-sm font-bold text-ink-2 hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-3" onClick={() => { setOpen(false); setMsg('') }}>انصراف</button>
+            <button type="button" className="min-h-11 rounded-full px-4 text-sm font-semibold text-ink-2 hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-3" onClick={() => { setOpen(false); setMsg('') }}>انصراف</button>
           </div>
         </div>
       )}

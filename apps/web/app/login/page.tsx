@@ -150,7 +150,7 @@ export default function LoginPage() {
         <p className="au-sub">با شماره موبایل و رمز عبور وارد شوید</p>
 
         <div style={{ marginBottom: 14 }}>
-          <label htmlFor="au-phone" style={{ display: 'block', fontSize: 12.5, fontWeight: 700, marginBottom: 8 }}>شماره موبایل</label>
+          <label htmlFor="au-phone" style={{ display: 'block', fontSize: 12.5, fontWeight: 600, marginBottom: 8 }}>شماره موبایل</label>
           <div className={`au-wrap${phoneFocus ? ' on' : ''}${error && errIsCred && !phone ? ' err' : ''}`}>
             <span className="au-ic"><Phone size={16} aria-hidden /></span>
             <input
@@ -177,7 +177,7 @@ export default function LoginPage() {
 
         <div style={{ marginBottom: 22 }}>
           <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10, marginBottom: 8 }}>
-            <label htmlFor="au-pass" style={{ fontSize: 12.5, fontWeight: 700 }}>رمز عبور</label>
+            <label htmlFor="au-pass" style={{ fontSize: 12.5, fontWeight: 600 }}>رمز عبور</label>
             <Link href="/forgot-password" className="au-forgot">فراموشی رمز عبور؟</Link>
           </div>
           <div className={`au-wrap${passFocus ? ' on' : ''}${error && !password ? ' err' : ''}`}>
@@ -216,7 +216,7 @@ export default function LoginPage() {
               padding: '9px 11px', borderRadius: 10, lineHeight: 1.9,
               background: hint.persian ? 'rgba(178,59,46,0.07)' : 'rgb(var(--c-gold) / 0.10)',
               border: `1px solid ${hint.persian ? 'rgba(178,59,46,0.28)' : 'rgb(var(--c-gold) / 0.32)'}`,
-              fontSize: 12, fontWeight: 700,
+              fontSize: 12, fontWeight: 600,
               color: hint.persian ? '#B23B2E' : 'var(--brand)',
             }}>
               <AlertCircle size={14} style={{ flexShrink: 0, marginTop: 2 }} />

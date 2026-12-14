@@ -55,7 +55,7 @@ export function FullTableDialog(props: Props) {
               paddingLeft: 'env(safe-area-inset-left)', paddingRight: 'env(safe-area-inset-right)' }}>
             <div className="flex items-center gap-3 px-4 py-3">
               <div className="min-w-0 flex-1">
-                <p className="m-0 truncate text-sm font-bold">{props.title}</p>
+                <p className="m-0 truncate text-sm font-semibold">{props.title}</p>
                 <p className="m-0 text-xs text-white/60">{zoom ? 'برای دیدن کل جدول، دوباره روی آن بزنید' : 'برای بزرگ‌نمایی روی جدول بزنید'}</p>
               </div>
               <button type="button" onClick={close} aria-label="بستن جدول"

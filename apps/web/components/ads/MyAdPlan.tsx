@@ -65,13 +65,13 @@ export default function MyAdPlan({ compact = false }: { compact?: boolean }) {
     <section dir="rtl" style={{ background: '#fff', border: `1px solid ${LINE}`, borderRadius: 16, padding: 18, fontFamily: 'inherit' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12, flexWrap: 'wrap' }}>
         <Package size={17} style={{ color: GOLD_D }} />
-        <h2 style={{ fontSize: 14.5, fontWeight: 900, color: INK, margin: 0 }}>بسته‌ی آگهی من</h2>
-        <Link href="/plans" style={{ marginInlineStart: 'auto', fontSize: 12.5, fontWeight: 800, color: GOLD_D, textDecoration: 'none' }}>
+        <h2 style={{ fontSize: 14.5, fontWeight: 700, color: INK, margin: 0 }}>بسته‌ی آگهی من</h2>
+        <Link href="/plans" style={{ marginInlineStart: 'auto', fontSize: 12.5, fontWeight: 600, color: GOLD_D, textDecoration: 'none' }}>
           بسته‌ها ←
         </Link>
       </div>
 
-      <div style={{ fontSize: 13.5, fontWeight: 800, color: INK, marginBottom: 4 }}>
+      <div style={{ fontSize: 13.5, fontWeight: 600, color: INK, marginBottom: 4 }}>
         {quota.planName ?? 'بسته‌ی رایگان'}
       </div>
       <div style={{ fontSize: 12.5, color: MUT, lineHeight: 1.9, marginBottom: 12 }}>
@@ -90,7 +90,7 @@ export default function MyAdPlan({ compact = false }: { compact?: boolean }) {
               transition: 'width .4s ease',
             }} />
           </div>
-          <div style={{ fontSize: 12.5, fontWeight: 800, color: left === 0 ? '#B23B2E' : FELT, marginBottom: 12 }}>
+          <div style={{ fontSize: 12.5, fontWeight: 600, color: left === 0 ? '#B23B2E' : FELT, marginBottom: 12 }}>
             {left === 0 ? 'سهمیه‌ی این بازه تمام شده' : `${fa(left)} آگهی مانده`}
           </div>
         </>
@@ -103,7 +103,7 @@ export default function MyAdPlan({ compact = false }: { compact?: boolean }) {
       )}
 
       {quota.enabled && quota.identityRequired && (
-        <p style={{ fontSize: 12, color: '#B23B2E', fontWeight: 700, lineHeight: 1.9, margin: '0 0 12px' }}>
+        <p style={{ fontSize: 12, color: '#B23B2E', fontWeight: 600, lineHeight: 1.9, margin: '0 0 12px' }}>
           سهمیه‌ی رایگان به هویت تأییدشده تعلق می‌گیرد؛ برای فعال‌شدنش،
           کد ملی خود را از{' '}
           <Link href="/profile/verify" style={{ color: GOLD_D, textDecoration: 'underline' }}>بخش احراز هویت</Link>
@@ -115,7 +115,7 @@ export default function MyAdPlan({ compact = false }: { compact?: boolean }) {
         <Link href="/plans" style={{
           display: 'inline-flex', alignItems: 'center', gap: 6, textDecoration: 'none',
           background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: GOLD_D,
-          borderRadius: 10, padding: '9px 16px', fontSize: 13, fontWeight: 800, marginBottom: 4,
+          borderRadius: 10, padding: '9px 16px', fontSize: 13, fontWeight: 600, marginBottom: 4,
         }}>
           خرید بسته <ArrowLeft size={14} />
         </Link>
@@ -123,7 +123,7 @@ export default function MyAdPlan({ compact = false }: { compact?: boolean }) {
 
       {!compact && paid.length > 0 && (
         <div style={{ borderTop: `1px dashed ${LINE}`, marginTop: 12, paddingTop: 12 }}>
-          <div style={{ fontSize: 12, fontWeight: 800, color: SEC, marginBottom: 8 }}>خریدهای شما</div>
+          <div style={{ fontSize: 12, fontWeight: 600, color: SEC, marginBottom: 8 }}>خریدهای شما</div>
           <div style={{ display: 'grid', gap: 7 }}>
             {paid.slice(0, 5).map(o => (
               <div key={o.id} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12.5, color: SEC }}>

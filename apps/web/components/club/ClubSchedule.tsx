@@ -90,7 +90,7 @@ export default function ClubSchedule({ clubId }: { clubId: string }) {
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 9, flexWrap: 'wrap' }}>
           <CalendarDays size={17} style={{ color: GOLD_D }} />
-          <span style={{ fontSize: 14.5, fontWeight: 900, color: INK }}>گزارش فردا</span>
+          <span style={{ fontSize: 14.5, fontWeight: 700, color: INK }}>گزارش فردا</span>
           {tomorrow ? (
             <span style={{ fontSize: 12, color: MUT }}>
               {weekdayOf(tomorrow.date)} · {faDate(tomorrow.date)}
@@ -118,7 +118,7 @@ export default function ClubSchedule({ clubId }: { clubId: string }) {
 
       {/* ── تقویم دو هفته ── */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10, flexWrap: 'wrap' }}>
-        <h3 style={{ fontSize: 14, fontWeight: 900, color: INK, margin: 0 }}>تقویم رزرو</h3>
+        <h3 style={{ fontSize: 14, fontWeight: 700, color: INK, margin: 0 }}>تقویم رزرو</h3>
         <span style={{ fontSize: 11.5, color: MUT }}>
           {toFaDigits(data.horizonDays)} روز آینده — رزرو بیش از این بازه ممکن نیست
         </span>
@@ -142,11 +142,11 @@ export default function ClubSchedule({ clubId }: { clubId: string }) {
               <div style={{ fontSize: 10.5, color: MUT }}>
                 {i === 0 ? 'امروز' : i === 1 ? 'فردا' : weekdayOf(d.date)}
               </div>
-              <div style={{ fontSize: 12.5, fontWeight: 800, color: INK }}>
+              <div style={{ fontSize: 12.5, fontWeight: 600, color: INK }}>
                 {toFaDigits(new Date(`${d.date}T12:00:00`).toLocaleDateString('fa-IR', { day: 'numeric', month: 'short' }))}
               </div>
               <div style={{
-                fontSize: 11, fontWeight: 800, marginTop: 2,
+                fontSize: 11, fontWeight: 600, marginTop: 2,
                 color: busy ? FELT : 'rgba(0,0,0,0.22)',
               }}>
                 {busy ? `${toFaDigits(d.count)} رزرو` : 'خالی'}
@@ -163,7 +163,7 @@ export default function ClubSchedule({ clubId }: { clubId: string }) {
       {selected && selected.date !== tomorrow?.date ? (
         <div style={{ border: `1px solid ${LINE}`, borderRadius: 15, padding: '14px 16px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 9, marginBottom: 11, flexWrap: 'wrap' }}>
-            <span style={{ fontSize: 13.5, fontWeight: 900, color: INK }}>
+            <span style={{ fontSize: 13.5, fontWeight: 700, color: INK }}>
               {weekdayOf(selected.date)} · {faDate(selected.date)}
             </span>
             {selected.count ? (
@@ -205,7 +205,7 @@ function Row({ b }: { b: Booking }) {
       border: `1px solid ${LINE}`, borderRadius: 12, padding: '9px 13px', background: '#fff',
     }}>
       <span style={{
-        fontSize: 12.5, fontWeight: 900, color: GOLD_D, whiteSpace: 'nowrap',
+        fontSize: 12.5, fontWeight: 700, color: GOLD_D, whiteSpace: 'nowrap',
         fontVariantNumeric: 'tabular-nums',
       }}>{hh(b.from)} – {hh(b.to)}</span>
 
@@ -213,7 +213,7 @@ function Row({ b }: { b: Booking }) {
         {b.table}
       </span>
 
-      <span style={{ fontSize: 12.5, fontWeight: 700, color: INK }}>{b.customer}</span>
+      <span style={{ fontSize: 12.5, fontWeight: 600, color: INK }}>{b.customer}</span>
 
       {/* شماره‌ی مشتری — باشگاه‌دار باید بتواند تماس بگیرد */}
       {b.phone ? (

@@ -66,7 +66,7 @@ export default function TournamentPoster({ clubId, discipline, value, onChange }
   return (
     <div style={{ minWidth: 0 }}>
       <label style={{
-        display: 'block', fontSize: 12.5, fontWeight: 700,
+        display: 'block', fontSize: 12.5, fontWeight: 600,
         color: '#6F6A5C', marginBottom: 6,
       }}>پوستر مسابقه</label>
 
@@ -83,7 +83,7 @@ export default function TournamentPoster({ clubId, discipline, value, onChange }
         {isDefault && (
           <span style={{
             position: 'absolute', top: 8, insetInlineStart: 8,
-            fontSize: 10.5, fontWeight: 800, borderRadius: 20, padding: '3px 9px',
+            fontSize: 10.5, fontWeight: 600, borderRadius: 20, padding: '3px 9px',
             background: 'rgba(0,0,0,0.55)', color: '#fff', backdropFilter: 'blur(6px)',
           }}>پوستر پیش‌فرض</span>
         )}
@@ -105,7 +105,7 @@ export default function TournamentPoster({ clubId, discipline, value, onChange }
           style={{
             display: 'inline-flex', alignItems: 'center', gap: 6, flex: '1 1 auto',
             justifyContent: 'center',
-            padding: '9px 14px', borderRadius: 10, fontSize: 12.5, fontWeight: 700,
+            padding: '9px 14px', borderRadius: 10, fontSize: 12.5, fontWeight: 600,
             border: `1px solid ${GOLD}`, background: '#FFFBF0', color: '#0A66C2',
             cursor: busy ? 'not-allowed' : 'pointer', fontFamily: 'var(--font-base)',
             opacity: busy ? 0.6 : 1,
@@ -117,7 +117,7 @@ export default function TournamentPoster({ clubId, discipline, value, onChange }
           <button type="button" disabled={busy} onClick={() => onChange('')}
             style={{
               display: 'inline-flex', alignItems: 'center', gap: 5,
-              padding: '9px 14px', borderRadius: 10, fontSize: 12.5, fontWeight: 700,
+              padding: '9px 14px', borderRadius: 10, fontSize: 12.5, fontWeight: 600,
               border: '1px solid rgba(0,0,0,0.12)', background: 'rgba(0,0,0,0.03)',
               color: '#6B7280', cursor: 'pointer', fontFamily: 'var(--font-base)',
             }}><X size={13} /> پیش‌فرض</button>

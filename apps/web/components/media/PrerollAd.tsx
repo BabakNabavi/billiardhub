@@ -134,12 +134,12 @@ export default function PrerollAd({ ad, onFinish }: { ad: PrerollAdData; onFinis
         position: 'absolute', top: 12, insetInlineStart: 12, display: 'flex', alignItems: 'center', gap: 8,
       }}>
         <span style={{
-          fontSize: 11, fontWeight: 900, color: '#FFFFFF', background: '#0A66C2',
+          fontSize: 11, fontWeight: 700, color: '#FFFFFF', background: '#0A66C2',
           borderRadius: 5, padding: '3px 9px', letterSpacing: '0.02em',
         }}>تبلیغ</span>
         {remaining !== null && (
           <span style={{
-            fontSize: 11.5, fontWeight: 700, color: '#fff', background: 'rgba(20,18,14,0.62)',
+            fontSize: 11.5, fontWeight: 600, color: '#fff', background: 'rgba(20,18,14,0.62)',
             borderRadius: 5, padding: '3px 9px', fontVariantNumeric: 'tabular-nums',
           }}>{fa(remaining)} ثانیه</span>
         )}
@@ -151,7 +151,7 @@ export default function PrerollAd({ ad, onFinish }: { ad: PrerollAdData; onFinis
           style={{
             position: 'absolute', bottom: 14, insetInlineStart: 14,
             display: 'inline-flex', alignItems: 'center', gap: 6, height: 36, padding: '0 15px',
-            borderRadius: 10, cursor: 'pointer', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 800,
+            borderRadius: 10, cursor: 'pointer', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 600,
             background: 'rgba(255,255,255,0.94)', border: 'none', color: '#1C1B17',
           }}>
           مشاهده <ExternalLink size={13} />
@@ -168,7 +168,7 @@ export default function PrerollAd({ ad, onFinish }: { ad: PrerollAdData; onFinis
             position: 'absolute', bottom: 14, insetInlineEnd: 14,
             display: 'inline-flex', alignItems: 'center', gap: 6, height: 36, padding: '0 15px',
             borderRadius: 10, cursor: canSkip ? 'pointer' : 'default',
-            fontFamily: 'inherit', fontSize: 12.5, fontWeight: 800,
+            fontFamily: 'inherit', fontSize: 12.5, fontWeight: 600,
             background: canSkip ? 'rgba(255,255,255,0.94)' : 'rgba(20,18,14,0.58)',
             border: canSkip ? 'none' : '1px solid rgba(255,255,255,0.22)',
             color: canSkip ? '#1C1B17' : 'rgba(255,255,255,0.86)',

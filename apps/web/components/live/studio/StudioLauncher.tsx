@@ -25,7 +25,7 @@ export function StudioLaunchButton({ clubId, channelId, disabled, onClosed }: {
   return (
     <>
       <button type="button" disabled={disabled} onClick={() => setOpen(true)}
-        className="flex min-h-14 w-full items-center justify-center gap-2 rounded-card bg-danger px-6 text-body font-bold text-white transition-[background-color,transform] hover:bg-danger-ink active:scale-[.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
+        className="flex min-h-14 w-full items-center justify-center gap-2 rounded-card bg-danger px-6 text-body font-semibold text-white transition-[background-color,transform] hover:bg-danger-ink active:scale-[.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
         <Radio className="h-5 w-5" aria-hidden />
         {liveHere ? 'بازگشت به استودیو (در حال پخش)' : 'شروع پخش زنده'}
       </button>
@@ -68,7 +68,7 @@ export function LiveStudioLauncher({ clubId, fallback }: { clubId: string; fallb
         <div className="flex flex-wrap items-center gap-2 text-sub text-ink-3">
           این کانال هم‌اکنون از دستگاه دیگری در حال پخش است
           {/* اگر آن دستگاه رفته (پخشِ جامانده)، از همین‌جا تمام شود — منتظرِ پاک‌سازیِ خودکار نماند */}
-          <button type="button" className="min-h-11 rounded-field px-3 font-bold text-danger hover:bg-danger/[.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger"
+          <button type="button" className="min-h-11 rounded-field px-3 font-semibold text-danger hover:bg-danger/[.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger"
             onClick={async () => {
               await apiFetch('/api/streams/manage', {
                 method: 'POST', headers: { 'Content-Type': 'application/json' },

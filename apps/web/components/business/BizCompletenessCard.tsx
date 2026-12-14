@@ -47,8 +47,8 @@ export function BizCompletenessCard({ data, subject, onGo }: {
   return (
     <section aria-labelledby="biz-complete-h" className="mb-5 rounded-2xl border border-line/20 bg-white p-4 sm:p-5">
       <div className="mb-2 flex items-baseline justify-between gap-3">
-        <h2 id="biz-complete-h" className="text-base font-bold text-ink">کامل بودن پروفایل {subject}</h2>
-        <span className="text-xl font-bold text-gold-text">{toFaDigits(pct)}٪</span>
+        <h2 id="biz-complete-h" className="text-base font-semibold text-ink">کامل بودن پروفایل {subject}</h2>
+        <span className="text-xl font-semibold text-gold-text">{toFaDigits(pct)}٪</span>
       </div>
       <div className="h-2 overflow-hidden rounded-full bg-line/10" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={`${toFaDigits(pct)} درصد کامل`}>
         <div className="h-full rounded-full bg-gold-deep transition-[width] duration-500" style={{ width: `${pct}%` }} />

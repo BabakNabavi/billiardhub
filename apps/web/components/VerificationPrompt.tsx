@@ -51,7 +51,7 @@ export default function VerificationPrompt({
     <div style={{
       display: 'flex', alignItems: 'center', gap: 9, padding: compact ? '10px 13px' : '13px 16px',
       borderRadius: 13, background: 'rgba(14,122,56,0.07)', border: '1px solid rgba(14,122,56,0.24)',
-      fontSize: compact ? 12 : 12.5, fontWeight: 700, color: FELT, lineHeight: 1.9, ...style,
+      fontSize: compact ? 12 : 12.5, fontWeight: 600, color: FELT, lineHeight: 1.9, ...style,
     }}>
       <ShieldCheck size={16} style={{ flexShrink: 0 }} />
       مدرک شما تأیید شد و تیک تأیید روی پروفایل‌تان قرار گرفت
@@ -63,7 +63,7 @@ export default function VerificationPrompt({
     <div style={{
       display: 'flex', alignItems: 'center', gap: 9, padding: compact ? '10px 13px' : '13px 16px',
       borderRadius: 13, background: 'rgba(10,102,194,0.09)', border: '1px solid rgba(10,102,194,0.32)',
-      fontSize: compact ? 12 : 12.5, fontWeight: 700, color: GOLD_D, lineHeight: 1.9, ...style,
+      fontSize: compact ? 12 : 12.5, fontWeight: 600, color: GOLD_D, lineHeight: 1.9, ...style,
     }}>
       <ShieldCheck size={16} style={{ flexShrink: 0 }} />
       مدرک شما ثبت شد و در انتظار بررسی کارشناسان است، تیک تأیید پس از تأیید آن‌ها می‌آید
@@ -86,7 +86,7 @@ export default function VerificationPrompt({
         {required ? <Upload size={15} /> : <ShieldCheck size={15} />}
       </span>
       <span style={{ minWidth: 0, fontSize: compact ? 12 : 12.5, color: 'rgba(0,0,0,0.62)' }}>
-        <b style={{ color: required ? '#B23B2E' : GOLD_D, fontWeight: 800 }}>{verificationText(role)}</b>
+        <b style={{ color: required ? '#B23B2E' : GOLD_D, fontWeight: 600 }}>{verificationText(role)}</b>
       </span>
     </div>
   )

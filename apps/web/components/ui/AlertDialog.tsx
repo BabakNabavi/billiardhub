@@ -69,7 +69,7 @@ export default function AlertDialog({
           }}>
             {tone === 'success' ? <CheckCircle2 size={16} /> : <AlertCircle size={16} />}
           </span>
-          <span style={{ flex: 1, fontSize: 14.5, fontWeight: 900, color: INK }}>
+          <span style={{ flex: 1, fontSize: 14.5, fontWeight: 700, color: INK }}>
             {title ?? (tone === 'success' ? 'انجام شد' : 'انجام نشد')}
           </span>
           <button type="button" onClick={onClose} aria-label="بستن" style={{
@@ -85,13 +85,13 @@ export default function AlertDialog({
             <button type="button" onClick={onAction} style={{
               flex: 1, border: '1px solid rgba(10,102,194,0.34)', background: 'rgba(10,102,194,0.12)',
               color: GOLD_D, borderRadius: 11, padding: '10px 16px',
-              fontSize: 13, fontWeight: 800, fontFamily: 'inherit', cursor: 'pointer',
+              fontSize: 13, fontWeight: 600, fontFamily: 'inherit', cursor: 'pointer',
             }}>{actionLabel}</button>
           ) : null}
           <button type="button" onClick={onClose} style={{
             flex: actionLabel ? '0 0 auto' : 1,
             border: `1px solid ${LINE}`, background: '#fff', color: SEC, borderRadius: 11,
-            padding: '10px 18px', fontSize: 13, fontWeight: 800, fontFamily: 'inherit', cursor: 'pointer',
+            padding: '10px 18px', fontSize: 13, fontWeight: 600, fontFamily: 'inherit', cursor: 'pointer',
           }}>باشه</button>
         </div>
       </div>

@@ -30,7 +30,7 @@ export function HeroAdsCard({ ads, pos }: { ads: HeroAdItem[]; pos: string }) {
       <Link prefetch={false} href="/shop" className={`${LABEL} ${ROW_LINK} -mx-1 flex items-center gap-1 px-1`}>
         <ShoppingBag size={12} aria-hidden className="hh-c-violet" />
         تازه‌ترین آگهی‌های بیلیارد بازار
-        <span className="ms-auto font-bold text-gold-light">همه</span>
+        <span className="ms-auto font-semibold text-gold-light">همه</span>
       </Link>
       <ul key={page} className={`hh-swap hh-ads mt-1${leaving ? ' hh-leaving' : ''}`}>
         {shown.map(p => (
@@ -43,7 +43,7 @@ export function HeroAdsCard({ ads, pos }: { ads: HeroAdItem[]; pos: string }) {
                 : <img src={p.img} alt="" width={48} height={48} loading="lazy" decoding="async"
                     className="h-12 w-12 shrink-0 rounded-card bg-white/10 object-cover max-[900px]:h-10 max-[900px]:w-10" />}
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-sub font-bold">{p.name}</span>
+                <span className="block truncate text-sub font-semibold">{p.name}</span>
                 {p.meta && <span className={`${LABEL} block truncate`}>{p.meta}</span>}
               </span>
             </Link>

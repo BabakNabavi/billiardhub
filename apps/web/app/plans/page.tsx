@@ -23,13 +23,13 @@ export default function PlansPage() {
 
         <div style={{ textAlign: 'center', marginBottom: 26 }}>
           <span style={{
-            display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5, fontWeight: 800,
+            display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5, fontWeight: 600,
             color: GOLD_D, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.28)',
             borderRadius: 20, padding: '5px 14px', marginBottom: 14,
           }}>
             <Package size={15} /> بسته‌های آگهی
           </span>
-          <h1 style={{ fontSize: 'clamp(22px,3.4vw,30px)', fontWeight: 900, margin: '0 0 10px' }}>
+          <h1 style={{ fontSize: 'clamp(22px,3.4vw,30px)', fontWeight: 700, margin: '0 0 10px' }}>
             بیشتر آگهی بگذارید، بیشتر دیده شوید
           </h1>
           <p style={{ fontSize: 14, color: SEC, lineHeight: 2, margin: 0, maxWidth: 560, marginInline: 'auto' }}>
@@ -47,7 +47,7 @@ export default function PlansPage() {
         }}>
           <Megaphone size={20} style={{ color: GOLD_D }} />
           <div style={{ flex: 1, minWidth: 240 }}>
-            <div style={{ fontSize: 14.5, fontWeight: 900, marginBottom: 5 }}>تبلیغ در بیلیارد هاب</div>
+            <div style={{ fontSize: 14.5, fontWeight: 700, marginBottom: 5 }}>تبلیغ در بیلیارد هاب</div>
             <p style={{ fontSize: 12.5, color: MUT, margin: 0, lineHeight: 2 }}>
               اگر به‌جای آگهی، دنبال بنر تبلیغاتی در صفحه‌ی اصلی یا بیلیارد بازار هستید،
               جایگاه‌ها را در مرکز تبلیغات ببینید و مستقیم بخرید
@@ -56,7 +56,7 @@ export default function PlansPage() {
           <Link href="/advertise" style={{
             display: 'inline-flex', alignItems: 'center', gap: 6, textDecoration: 'none',
             background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: GOLD_D,
-            borderRadius: 10, padding: '10px 18px', fontSize: 13, fontWeight: 800,
+            borderRadius: 10, padding: '10px 18px', fontSize: 13, fontWeight: 600,
           }}>
             مرکز تبلیغات <ArrowLeft size={14} />
           </Link>

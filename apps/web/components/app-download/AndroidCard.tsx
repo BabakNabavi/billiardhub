@@ -40,7 +40,7 @@ export function AndroidCard({ meta }: { meta: ApkMeta }) {
       </div>
 
       <details className="group/apk rounded-card bg-paper">
-        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-card px-4 text-body font-bold transition-colors duration-base hover:bg-line/[.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep [&::-webkit-details-marker]:hidden">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-card px-4 text-body font-semibold transition-colors duration-base hover:bg-line/[.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep [&::-webkit-details-marker]:hidden">
           راهنمای نصب فایل APK
           <ChevronDown size={20} aria-hidden className="shrink-0 text-ink-2 transition-transform duration-base group-open/apk:rotate-180 motion-reduce:transition-none" />
         </summary>

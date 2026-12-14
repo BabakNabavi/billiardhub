@@ -27,7 +27,7 @@ function CountField({ label, value, onChange }: {
 }) {
   return (
     <div>
-      <label style={{ display: 'block', fontSize: 12, fontWeight: 700, color: '#6F6A5C', marginBottom: 5 }}>{label}</label>
+      <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#6F6A5C', marginBottom: 5 }}>{label}</label>
       <input
         type="text" inputMode="numeric"
         value={value ? String(value).replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[+d]!) : ''}
@@ -40,7 +40,7 @@ function CountField({ label, value, onChange }: {
         placeholder="۰"
         style={{
           width: '100%', boxSizing: 'border-box', border: '1px solid #E7E2D6', borderRadius: 10,
-          padding: '10px 12px', fontSize: 15, fontWeight: 700, textAlign: 'center',
+          padding: '10px 12px', fontSize: 15, fontWeight: 600, textAlign: 'center',
           background: '#FAFAF7', color: '#1C1B17', outline: 'none', fontFamily: 'inherit',
         }}
       />
@@ -251,8 +251,8 @@ export default function NewClubPage() {
   const lockedStyle: React.CSSProperties = { ...inputStyle, background: '#F1EFE9', color: '#5B564B', cursor: 'not-allowed' };
   const sectionStyle: React.CSSProperties = { background: '#fff', border: '1px solid #E7E2D6', borderRadius: '16px', padding: '24px', marginBottom: '20px' };
   const labelCls = 'block text-xs font-medium mb-1';
-  const labelStyle: React.CSSProperties = { color: '#6F6A5C', fontWeight: 700 };
-  const headingStyle: React.CSSProperties = { fontSize: '17px', fontWeight: 800, color: '#0A66C2', marginBottom: '16px' };
+  const labelStyle: React.CSSProperties = { color: '#6F6A5C', fontWeight: 600 };
+  const headingStyle: React.CSSProperties = { fontSize: '17px', fontWeight: 600, color: '#0A66C2', marginBottom: '16px' };
 
   return (
     <>
@@ -299,11 +299,11 @@ export default function NewClubPage() {
             }}>
               <AlertCircle size={22} />
             </span>
-            <p style={{ fontSize: 13.5, fontWeight: 700, color: '#1C1B17', lineHeight: 2, margin: '12px 0 16px' }}>{error}</p>
+            <p style={{ fontSize: 13.5, fontWeight: 600, color: '#1C1B17', lineHeight: 2, margin: '12px 0 16px' }}>{error}</p>
             <button type="button" onClick={() => setError('')}
               style={{
                 width: '100%', padding: 11, borderRadius: 11, cursor: 'pointer', fontFamily: 'inherit',
-                fontSize: 13, fontWeight: 800, color: '#B23B2E',
+                fontSize: 13, fontWeight: 600, color: '#B23B2E',
                 background: 'rgba(178,59,46,0.06)', border: '1px solid rgba(178,59,46,0.3)',
               }}>
               متوجه شدم
@@ -316,7 +316,7 @@ export default function NewClubPage() {
         <div style={{ maxWidth: '720px', margin: '0 auto', padding: '32px clamp(16px,4vw,32px) 0' }}>
 
           <div style={{ marginBottom: '28px' }}>
-            <h1 style={{ fontSize: 'clamp(24px,4.4vw,35px)', fontWeight: 900, color: '#1C1B17', margin: 0, letterSpacing: '-0.02em' }}>ثبت باشگاه جدید</h1>
+            <h1 style={{ fontSize: 'clamp(24px,4.4vw,35px)', fontWeight: 700, color: '#1C1B17', margin: 0, letterSpacing: '-0.02em' }}>ثبت باشگاه جدید</h1>
             {/* ثبت‌نامِ کوتاه (آذرِ ۱۴۰۵): فقط چهار مورد لازم است؛ بقیه زیرِ «اطلاعات تکمیلی» بسته‌اند
                 و پنلِ باشگاه بعد از ثبت، فهرستِ کارهای باقی‌مانده را نشان می‌دهد */}
             <p style={{ fontSize: 14, color: '#5B564B', lineHeight: 1.9, margin: '10px 0 0' }}>
@@ -367,7 +367,7 @@ export default function NewClubPage() {
                     display: 'inline-flex', alignItems: 'center', padding: '0 12px',
                     borderRadius: 10, border: '1px solid rgba(255,255,255,0.14)',
                     background: 'rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.68)',
-                    fontSize: 14, fontWeight: 700, whiteSpace: 'nowrap',
+                    fontSize: 14, fontWeight: 600, whiteSpace: 'nowrap',
                   }}>{phoneArea || '—'}</span>
                   <input id="club-phone" type="tel" name="phone" value={form.phone} onChange={handleChange}
                     className={`${inputCls} dark-input`} style={{ ...inputStyle, flex: 1 }}
@@ -432,7 +432,7 @@ export default function NewClubPage() {
                   display: 'inline-flex', alignItems: 'center', gap: 6,
                   background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.32)',
                   color: '#0A66C2', padding: '9px 18px', borderRadius: '10px',
-                  fontSize: '14px', fontWeight: 700,
+                  fontSize: '14px', fontWeight: 600,
                   cursor: locationLoading ? 'not-allowed' : 'pointer',
                   fontFamily: 'inherit', opacity: locationLoading ? 0.5 : 1,
                 }}>
@@ -455,7 +455,7 @@ export default function NewClubPage() {
             <summary style={{
               listStyle: 'none', cursor: 'pointer', minHeight: 48, display: 'flex', alignItems: 'center', justifyContent: 'space-between',
               gap: 12, padding: '12px 18px', borderRadius: 14, background: '#fff', border: '1px solid #E7E2D6',
-              fontSize: 15, fontWeight: 800, color: '#1C1B17',
+              fontSize: 15, fontWeight: 600, color: '#1C1B17',
             }}>
               <span>اطلاعات تکمیلی <span style={{ fontWeight: 600, fontSize: 13, color: '#6F6A5C' }}>(اختیاری: جواز، میزها، امکانات، ساعت کاری، عکس و حساب بانکی)</span></span>
               <span aria-hidden className="club-more-chev" style={{ fontSize: 18, color: '#0A66C2' }}>▾</span>
@@ -480,13 +480,13 @@ export default function NewClubPage() {
                   <div style={{ width: 56, height: 56, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(10,102,194,0.14)', borderRadius: 8, fontSize: 24, flexShrink: 0 }}>📄</div>
                 )}
                 <div style={{ minWidth: 0 }}>
-                  <div style={{ fontSize: 13, fontWeight: 700, color: '#1C1B17', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{licenseFile.name}</div>
+                  <div style={{ fontSize: 13, fontWeight: 600, color: '#1C1B17', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{licenseFile.name}</div>
                   <div style={{ fontSize: 12, color: '#6F6A5C' }}>پس از ثبت، مدرک بررسی می‌شود و نتیجه اعلام خواهد شد</div>
                 </div>
                 <button type="button" onClick={() => { setLicenseFile(null); setLicensePreview(null); }}
                   style={{
                     marginRight: 'auto', background: 'rgba(178,59,46,0.08)', border: '1px solid rgba(178,59,46,0.25)',
-                    color: '#B23B2E', borderRadius: 8, padding: '5px 14px', fontSize: 13, fontWeight: 700,
+                    color: '#B23B2E', borderRadius: 8, padding: '5px 14px', fontSize: 13, fontWeight: 600,
                     cursor: 'pointer', fontFamily: 'inherit', flexShrink: 0,
                   }}>
                   حذف
@@ -580,7 +580,7 @@ export default function NewClubPage() {
           {/* ویدیو */}
           <div style={sectionStyle}>
             <h2 style={headingStyle}>ویدیوی باشگاه</h2>
-            <p style={{ fontSize: '13px', color: '#6F6A5C', marginBottom: '12px' }}>یک ویدیوی معرفی — حداکثر ۲۵ مگابایت</p>
+            <p style={{ fontSize: '13px', color: '#6F6A5C', marginBottom: '12px' }}>یک ویدیوی معرفی — حداکثر ۲۵۰ مگابایت</p>
             <input type="file" accept="video/mp4,video/*" onChange={e => setVideoFile(e.target.files?.[0] ?? null)}
               className="dark-file w-full text-sm" style={{ color: 'rgba(0,0,0,0.45)' }} />
             {videoFile && <p style={{ fontSize: '13px', color: '#0E7A38', marginTop: '8px' }}>{videoFile.name} انتخاب شد</p>}
@@ -612,7 +612,7 @@ export default function NewClubPage() {
           <button onClick={handleSubmit} disabled={loading}
             style={{
               width: '100%', padding: '16px', borderRadius: '14px',
-              fontSize: '17px', fontWeight: 800, border: 'none',
+              fontSize: '17px', fontWeight: 600, border: 'none',
               cursor: loading ? 'not-allowed' : 'pointer',
               fontFamily: 'inherit', transition: 'all 0.25s',
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 9,

@@ -57,7 +57,7 @@ export default function HomeMediaBand() {
         .hm-perf { position: absolute; inset-inline: 0; height: 7px; z-index: 6; opacity: .95; pointer-events: none;
           background: repeating-linear-gradient(90deg, rgba(183,156,255,0.4) 0 14px, transparent 14px 32px); }
         .hm-perf-t { top: 5px; } .hm-perf-b { bottom: 5px; }
-        .hm-word { position: absolute; bottom: -6px; inset-inline-start: -4px; font-weight: 700; z-index: 1;
+        .hm-word { position: absolute; bottom: -6px; inset-inline-start: -4px; font-weight: 600; z-index: 1;
           font-size: clamp(48px, 7.6vw, 104px); line-height: 1; letter-spacing: .04em;
           color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.06); user-select: none; pointer-events: none; direction: ltr; }
         .hm-poster { position: absolute; top: 0; bottom: 0; left: 0; width: 52%; z-index: 0; overflow: hidden;
@@ -108,7 +108,7 @@ export default function HomeMediaBand() {
           letter-spacing: 0.26em; color: #B79CFF; border: 1px solid rgba(167,139,250,0.45);
           background: rgba(139,92,246,0.12); border-radius: 999px; padding: 4px 12px; }
         @keyframes hmIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-        .hm-title { font-size: clamp(22px, 2.9vw, 38px); font-weight: 700; line-height: 1.25; margin: 0;
+        .hm-title { font-size: clamp(22px, 2.9vw, 38px); font-weight: 600; line-height: 1.25; margin: 0;
           letter-spacing: -0.02em; color: #fff; }
         .hm-title b { color: #fff; }
         .hm-tag { font-size: clamp(11.5px, 1.2vw, 13px); color: rgba(242,239,233,0.55); line-height: 1.9; margin: 0; }
@@ -122,7 +122,7 @@ export default function HomeMediaBand() {
           background: rgba(139,92,246,0.14); border: 1px solid rgba(167,139,250,0.45);
           transition: transform .25s cubic-bezier(.22,1,.36,1), background .2s, box-shadow .25s; }
         .hm-cta:hover { transform: translateY(-2px); background: rgba(139,92,246,0.22); box-shadow: 0 8px 22px rgba(139,92,246,0.26); }
-        .hm-all { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700;
+        .hm-all { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600;
           color: #B79CFF; text-decoration: none; background: rgba(139,92,246,0.14);
           border: 1px solid rgba(167,139,250,0.4); border-radius: 10px; padding: 9px 16px;
           transition: transform .25s cubic-bezier(.22,1,.36,1), background .2s, box-shadow .25s; }

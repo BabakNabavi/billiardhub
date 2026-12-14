@@ -137,9 +137,9 @@ export default function AdminErrorsPage() {
 
         {!loading && err && (
           <div className={`${CARD} p-6 text-center`}>
-            <p className="text-[13.5px] font-bold text-[#B23B2E]">{err}</p>
+            <p className="text-[13.5px] font-semibold text-[#B23B2E]">{err}</p>
             <button type="button" onClick={() => void load()}
-              className={`mt-3 rounded-[10px] border border-[#E7E2D6] bg-white px-4 py-2 text-[12.5px] font-bold text-[#5B564B] transition hover:border-[#0A66C2] ${RING}`}>
+              className={`mt-3 rounded-[10px] border border-[#E7E2D6] bg-white px-4 py-2 text-[12.5px] font-semibold text-[#5B564B] transition hover:border-[#0A66C2] ${RING}`}>
               تلاش دوباره
             </button>
           </div>
@@ -148,7 +148,7 @@ export default function AdminErrorsPage() {
         {!loading && !err && rows.length === 0 && (
           <div className={`${CARD} p-10 text-center`}>
             <Check size={26} className="mx-auto mb-3 text-[#0E7A38]" aria-hidden />
-            <p className="text-[13.5px] font-bold">هیچ خطای رسیدگی‌نشده‌ای نیست</p>
+            <p className="text-[13.5px] font-semibold">هیچ خطای رسیدگی‌نشده‌ای نیست</p>
             <p className="mt-1 text-[12px] text-[#6F6A5C]">اگر تازه راه افتاده، چند ساعت طول می‌کشد تا چیزی جمع شود</p>
           </div>
         )}
@@ -166,9 +166,9 @@ export default function AdminErrorsPage() {
                   </span>
 
                   <div className="min-w-0 basis-48 flex-1">
-                    <p className="break-words text-[13.5px] font-bold leading-relaxed">{r.message}</p>
+                    <p className="break-words text-[13.5px] font-semibold leading-relaxed">{r.message}</p>
                     <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-[#6F6A5C]">
-                      <span className="font-bold text-[#B23B2E]">
+                      <span className="font-semibold text-[#B23B2E]">
                         {toFaDigits(String(r.hits))} بار
                       </span>
                       <span>آخرین: {ago(r.last_seen)}</span>
@@ -184,12 +184,12 @@ export default function AdminErrorsPage() {
                     {(
                       <button type="button" onClick={() => void toggleStack(r.id)}
                         aria-expanded={expanded === r.id}
-                        className={`rounded-lg border border-[#E7E2D6] px-3 py-2 text-[11.5px] font-bold text-[#5B564B] transition hover:border-[#0A66C2] ${RING}`}>
+                        className={`rounded-lg border border-[#E7E2D6] px-3 py-2 text-[11.5px] font-semibold text-[#5B564B] transition hover:border-[#0A66C2] ${RING}`}>
                         {expanded === r.id ? 'بستن' : 'پشته'}
                       </button>
                     )}
                     <button type="button" onClick={() => void resolve(r.id, !r.resolved)} disabled={busyId === r.id}
-                      className={`rounded-lg border border-[rgba(14,122,56,0.22)] bg-[rgba(14,122,56,0.08)] px-3 py-2 text-[11.5px] font-bold text-[#0E7A38] transition hover:bg-[rgba(14,122,56,0.14)] disabled:cursor-not-allowed disabled:opacity-50 ${RING}`}>
+                      className={`rounded-lg border border-[rgba(14,122,56,0.22)] bg-[rgba(14,122,56,0.08)] px-3 py-2 text-[11.5px] font-semibold text-[#0E7A38] transition hover:bg-[rgba(14,122,56,0.14)] disabled:cursor-not-allowed disabled:opacity-50 ${RING}`}>
                       {busyId === r.id
                         ? <Loader2 size={13} className="animate-spin" />
                         : r.resolved ? 'بازکردن' : 'رسیدگی شد'}

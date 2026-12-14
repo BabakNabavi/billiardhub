@@ -72,7 +72,7 @@ export default function FaTimeSelect({
         options={hourList.map(x => ({ value: x, label: toFa(x) }))}
         onChange={v => onChange(v === '24' ? '24:00' : `${v}:${endOfDay ? '00' : m}`)}
       />
-      <span style={{ color: '#6F6A5C', fontWeight: 800, flexShrink: 0 }}>:</span>
+      <span style={{ color: '#6F6A5C', fontWeight: 600, flexShrink: 0 }}>:</span>
       <Select
         value={endOfDay ? '00' : m} compact={compact} disabled={disabled || endOfDay} style={box} noChevron center
         ariaLabel={ariaLabel ? `دقیقه‌ی ${ariaLabel}` : 'دقیقه'}

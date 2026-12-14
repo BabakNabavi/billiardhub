@@ -152,7 +152,7 @@ export default function BracketTree({
     return (
       <div key={`${side}${round}`} style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
         <div style={{
-          fontSize: stage ? 12 : 10, fontWeight: 800, letterSpacing: '0.06em',
+          fontSize: stage ? 12 : 10, fontWeight: 600, letterSpacing: '0.06em',
           color: '#A9A294',
           textAlign: 'center', padding: '0 6px', marginBottom: 8, whiteSpace: 'nowrap',
         }}>{roundLabel(round)}</div>
@@ -216,7 +216,7 @@ export default function BracketTree({
           {finalMatch && (
             <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
               <div style={{
-                fontSize: stage ? 13 : 11, fontWeight: 900, color: GOLD,
+                fontSize: stage ? 13 : 11, fontWeight: 700, color: GOLD,
                 textAlign: 'center', marginBottom: 8, whiteSpace: 'nowrap',
                 display: 'inline-flex', alignItems: 'center', gap: 4, justifyContent: 'center',
               }}><Trophy size={stage ? 14 : 12} /> فینال</div>
@@ -241,11 +241,11 @@ export default function BracketTree({
                   border: '1px solid rgba(139,92,246,0.3)',
                   whiteSpace: 'nowrap',
                 }}>
-                  <span style={{ fontSize: stage ? 11 : 9.5, fontWeight: 800, color: '#6D28D9' }}>
+                  <span style={{ fontSize: stage ? 11 : 9.5, fontWeight: 600, color: '#6D28D9' }}>
                     بالاترین برک
                   </span>
                   <span style={{
-                    fontSize: stage ? 16 : 13, fontWeight: 900, color: INK,
+                    fontSize: stage ? 16 : 13, fontWeight: 700, color: INK,
                     fontVariantNumeric: 'tabular-nums',
                   }}>{faDigits(highBreak.value)}</span>
                   <span style={{
@@ -344,14 +344,14 @@ function MatchBox({ m, stage, isFinal, active, mirror = false, onPick }: {
           {live && (
             <span style={{
               display: 'inline-flex', alignItems: 'center', gap: 3,
-              fontSize: 9, fontWeight: 800, color: RED,
+              fontSize: 9, fontWeight: 600, color: RED,
               background: 'rgba(178,59,46,0.12)', borderRadius: 999, padding: '1px 6px',
             }}><Radio size={8} /> زنده</span>
           )}
           {m.table_number != null && (
             <span style={{
               marginInlineStart: 'auto', display: 'inline-flex', alignItems: 'center', gap: 4,
-              fontSize: stage ? 13 : 10.5, fontWeight: 900, color: GOLD_D,
+              fontSize: stage ? 13 : 10.5, fontWeight: 700, color: GOLD_D,
               background: 'rgba(10,102,194,0.14)', border: '1px solid rgba(10,102,194,0.32)',
               borderRadius: 8, padding: stage ? '2px 9px' : '1px 7px', whiteSpace: 'nowrap',
             }}>میز {faDigits(m.table_number)}</span>
@@ -404,7 +404,7 @@ function PlayerRow({ name, score, win, known, show, stage, mirror = false }: {
       }}>{name}</span>
       {show && known && (
         <span style={{
-          fontSize: stage ? 15 : 12.5, fontWeight: 900,
+          fontSize: stage ? 15 : 12.5, fontWeight: 700,
           fontVariantNumeric: 'tabular-nums',
           color: win ? winner : dim, minWidth: 14, textAlign: 'center',
         }}>{faDigits(score)}</span>

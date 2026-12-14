@@ -135,7 +135,7 @@ export default function WorkingHours({ value, onChange }: {
                     transition: 'inset-inline-start .2s',
                   }} />
                 </span>
-                <span className="wh-day" style={{ fontSize: 13.5, fontWeight: 800, color: INK, minWidth: 62, textAlign: 'start' }}>
+                <span className="wh-day" style={{ fontSize: 13.5, fontWeight: 600, color: INK, minWidth: 62, textAlign: 'start' }}>
                   {d.label}
                 </span>
               </button>
@@ -150,7 +150,7 @@ export default function WorkingHours({ value, onChange }: {
                   <span className="wh-span" style={{
                     fontSize: 11.5, color: FELT, background: 'rgba(14,122,56,0.08)',
                     border: '1px solid rgba(14,122,56,0.2)', borderRadius: 20, padding: '3px 10px',
-                    fontWeight: 700, whiteSpace: 'nowrap',
+                    fontWeight: 600, whiteSpace: 'nowrap',
                   }}>
                     {toFa(span(v.open, v.close))} ساعت
                   </span>
@@ -160,7 +160,7 @@ export default function WorkingHours({ value, onChange }: {
                 <span style={{
                   fontSize: 12, color: RED, background: 'rgba(178,59,46,0.07)',
                   border: '1px solid rgba(178,59,46,0.2)', borderRadius: 20,
-                  padding: '3px 12px', fontWeight: 700,
+                  padding: '3px 12px', fontWeight: 600,
                 }}>
                   تعطیل
                 </span>

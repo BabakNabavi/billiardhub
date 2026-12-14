@@ -172,7 +172,7 @@ export default function SiteAddressField({
             onClick={() => onChange(suggestion)}
             style={{
               flexShrink: 0, padding: '0 12px', borderRadius: 8, cursor: 'pointer',
-              fontSize: 12, fontWeight: 700, whiteSpace: 'nowrap', fontFamily: 'var(--font-base)',
+              fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap', fontFamily: 'var(--font-base)',
               background: 'rgba(10,102,194,0.12)', border: `1px solid ${GOLD}55`, color: GOLD_D,
             }}>
             پیشنهاد
@@ -188,7 +188,7 @@ export default function SiteAddressField({
       }}>
         <div className="bh-latin" style={{
           flex: 1, minWidth: 0, direction: 'ltr', textAlign: 'left',
-          fontSize: 13, fontWeight: 700, lineHeight: 1.8,
+          fontSize: 13, fontWeight: 600, lineHeight: 1.8,
           color: value ? '#1C1B17' : 'rgba(0,0,0,0.32)',
           background: value ? 'rgba(10,102,194,0.08)' : 'rgba(0,0,0,0.03)',
           border: `1px solid ${value ? 'rgba(10,102,194,0.22)' : 'rgba(0,0,0,0.07)'}`,
@@ -223,7 +223,7 @@ export default function SiteAddressField({
           }}
           style={{
             flexShrink: 0, width: 40, borderRadius: 9, cursor: value ? 'pointer' : 'not-allowed',
-            fontFamily: 'inherit', fontSize: 11, fontWeight: 800,
+            fontFamily: 'inherit', fontSize: 11, fontWeight: 600,
             color: copied ? OK : GOLD_D,
             background: copied ? 'rgba(14,122,56,0.10)' : 'rgba(10,102,194,0.12)',
             border: `1px solid ${copied ? 'rgba(14,122,56,0.34)' : 'rgba(10,102,194,0.34)'}`,

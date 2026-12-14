@@ -38,7 +38,7 @@ const INPUT: React.CSSProperties = {
 const BTN: React.CSSProperties = {
   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
   borderRadius: 10, border: '1px solid rgba(10,102,194,0.34)', background: 'rgba(10,102,194,0.12)',
-  color: GOLD_D, fontSize: 13, fontWeight: 800, fontFamily: 'inherit', padding: '10px 16px', cursor: 'pointer',
+  color: GOLD_D, fontSize: 13, fontWeight: 600, fontFamily: 'inherit', padding: '10px 16px', cursor: 'pointer',
 }
 
 function Secret({ value, onChange, placeholder, autoFocus, onEnter, onCaps }: {
@@ -165,7 +165,7 @@ export default function ChangePassword({ onChanged }: { onChanged?: () => void }
         border: `1px solid ${LINE}`, borderRadius: 13, padding: '11px 14px', background: '#FAFAF7',
       }}>
         <Lock size={15} style={{ color: MUT, flexShrink: 0 }} />
-        <span style={{ fontSize: 13, fontWeight: 700, color: INK }}>
+        <span style={{ fontSize: 13, fontWeight: 600, color: INK }}>
           {hasPassword === false ? 'برای حسابتان رمز تعیین نشده است' : 'رمز عبور'}
         </span>
         {hasPassword !== false && (
@@ -184,7 +184,7 @@ export default function ChangePassword({ onChanged }: { onChanged?: () => void }
           خروج از همه‌ی دستگاه‌ها
         </button>
         {msg && (
-          <span style={{ flexBasis: '100%', fontSize: 12, fontWeight: 700, color: msg.bad ? RED : FELT }}>
+          <span style={{ flexBasis: '100%', fontSize: 12, fontWeight: 600, color: msg.bad ? RED : FELT }}>
             {msg.text}
           </span>
         )}
@@ -196,7 +196,7 @@ export default function ChangePassword({ onChanged }: { onChanged?: () => void }
   return (
     <div style={{ border: `1px solid ${LINE}`, borderRadius: 13, padding: 14, background: '#FAFAF7' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
-        <span style={{ fontSize: 13.5, fontWeight: 900, color: INK }}>{verb} عبور</span>
+        <span style={{ fontSize: 13.5, fontWeight: 700, color: INK }}>{verb} عبور</span>
         <button type="button" onClick={reset} aria-label="بستن"
           style={{ marginInlineStart: 'auto', background: 'none', border: 'none', cursor: 'pointer', color: MUT, display: 'flex' }}>
           <X size={15} />
@@ -224,7 +224,7 @@ export default function ChangePassword({ onChanged }: { onChanged?: () => void }
             padding: '9px 11px', borderRadius: 10, lineHeight: 1.9,
             background: hint.persian ? 'rgba(178,59,46,0.07)' : 'rgba(10,102,194,0.10)',
             border: `1px solid ${hint.persian ? 'rgba(178,59,46,0.28)' : 'rgba(10,102,194,0.32)'}`,
-            fontSize: 12, fontWeight: 700,
+            fontSize: 12, fontWeight: 600,
             color: hint.persian ? '#B23B2E' : '#0A66C2',
           }}>
             <AlertCircle size={14} style={{ flexShrink: 0, marginTop: 2 }} />
@@ -263,7 +263,7 @@ export default function ChangePassword({ onChanged }: { onChanged?: () => void }
         </div>
 
         {msg && (
-          <p style={{ fontSize: 12, fontWeight: 700, color: msg.bad ? RED : FELT, margin: 0, lineHeight: 1.9 }}>
+          <p style={{ fontSize: 12, fontWeight: 600, color: msg.bad ? RED : FELT, margin: 0, lineHeight: 1.9 }}>
             {msg.text}
           </p>
         )}

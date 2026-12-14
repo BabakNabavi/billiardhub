@@ -20,7 +20,7 @@ export function ClubLocationNotice() {
         <MapPin size={16} />
       </span>
       <p className="text-sm leading-7 text-amber-900">
-        <strong className="font-bold">باشگاه‌دار گرامی،</strong>{' '}
+        <strong className="font-semibold">باشگاه‌دار گرامی،</strong>{' '}
         یکی از مهم‌ترین بخش‌های این پلتفرم برای باشگاه شما، تعیینِ محلِ دقیقِ باشگاه است تا کاربران بتوانند
         نزدیک‌ترین باشگاه را بر اساس موقعیت مکانی‌شان پیدا کنند.
       </p>
@@ -36,7 +36,7 @@ export function ClubLocationCard({ headingId, className = '', children }: {
 }) {
   return (
     <section aria-labelledby={headingId} className={`flex flex-col gap-3 rounded-xl border border-gold/40 bg-gold/5 p-4 ${className}`}>
-      <h3 id={headingId} className="m-0 flex items-center gap-2 text-sm font-bold text-ink">
+      <h3 id={headingId} className="m-0 flex items-center gap-2 text-sm font-semibold text-ink">
         <MapPin size={16} aria-hidden className="text-gold-text" /> محل باشگاه
       </h3>
       <ClubLocationNotice />

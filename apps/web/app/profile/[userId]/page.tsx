@@ -261,7 +261,7 @@ function RoleForm({ role, onSaved }: { role: RoleMeta; onSaved: () => void }) {
       <div style={{ marginBottom: 20 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
           <span style={{ fontSize: 13, color: 'rgba(0,0,0,0.45)' }}>تکمیل پروفایل</span>
-          <span style={{ fontSize: 14, fontWeight: 700, color: role.color }}>{toFarsiDigits(pct)}٪</span>
+          <span style={{ fontSize: 14, fontWeight: 600, color: role.color }}>{toFarsiDigits(pct)}٪</span>
         </div>
         <div style={{ height: 4, background: 'rgba(0,0,0,0.05)', borderRadius: 4 }}>
           <div style={{ height: '100%', borderRadius: 4, background: role.color, width: `${pct}%`, transition: 'width 0.3s' }} />
@@ -296,7 +296,7 @@ function RoleForm({ role, onSaved }: { role: RoleMeta; onSaved: () => void }) {
         style={{
           width: '100%', padding: '13px', borderRadius: 12, border: 'none',
           background: saved ? '#0A66C2' : saving ? 'rgba(0,0,0,0.04)' : role.color,
-          color: '#FFFFFF', fontSize: 15, fontWeight: 700, fontFamily: 'inherit',
+          color: '#FFFFFF', fontSize: 15, fontWeight: 600, fontFamily: 'inherit',
           cursor: saving ? 'not-allowed' : 'pointer', transition: 'all 0.2s',
           display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
         }}
@@ -379,7 +379,7 @@ function ProfileSetupInner() {
               <Ti name="arrow-right" size={20} />
             </button>
             <div>
-              <div style={{ fontSize: 20, fontWeight: 700, color: '#111111' }}>پروفایل کاری</div>
+              <div style={{ fontSize: 20, fontWeight: 600, color: '#111111' }}>پروفایل کاری</div>
               <div style={{ fontSize: 13, color: 'rgba(0,0,0,0.45)' }}>{toFarsiDigits(userRoles.length)} نقش تأیید‌شده</div>
             </div>
           </div>
@@ -407,7 +407,7 @@ function ProfileSetupInner() {
                   <Ti name={activeMeta.icon} size={20} color={activeMeta.color} />
                 </span>
                 <div>
-                  <div style={{ fontSize: 16, fontWeight: 700, color: '#111111' }}>{activeMeta.label}</div>
+                  <div style={{ fontSize: 16, fontWeight: 600, color: '#111111' }}>{activeMeta.label}</div>
                   <div style={{ fontSize: 12, color: 'rgba(0,0,0,0.45)' }}>{activeMeta.description}</div>
                 </div>
                 <button onClick={() => router.push(`/profile/${activeTab}`)} style={{ marginRight: 'auto', display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12, color: activeMeta.color, background: hexToRgba(activeMeta.color, 0.1), border: `1px solid ${hexToRgba(activeMeta.color, 0.3)}`, borderRadius: 8, padding: '5px 10px', cursor: 'pointer', fontFamily: 'inherit' }}>
@@ -421,7 +421,7 @@ function ProfileSetupInner() {
         </div>
 
         {toast && (
-          <div style={{ position: 'fixed', bottom: `calc(32px + env(safe-area-inset-bottom))`, left: '50%', transform: 'translateX(-50%)', background: '#0A66C2', color: '#FFFFFF', fontSize: 14, fontWeight: 700, fontFamily: 'Vazirmatn, Tahoma, sans-serif', padding: '10px 24px', borderRadius: 24, zIndex: 100, whiteSpace: 'nowrap' }}>
+          <div style={{ position: 'fixed', bottom: `calc(32px + env(safe-area-inset-bottom))`, left: '50%', transform: 'translateX(-50%)', background: '#0A66C2', color: '#FFFFFF', fontSize: 14, fontWeight: 600, fontFamily: 'Vazirmatn, Tahoma, sans-serif', padding: '10px 24px', borderRadius: 24, zIndex: 100, whiteSpace: 'nowrap' }}>
             ✓ {toast}
           </div>
         )}

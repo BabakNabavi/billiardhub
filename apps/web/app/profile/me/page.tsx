@@ -93,7 +93,7 @@ function Section({ title, icon, color = '#0A66C2', children }: {
         <span style={{ width: 34, height: 34, borderRadius: 10, background: hexToRgba(color, 0.12), display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <span style={{ color, display: 'flex' }}>{icon}</span>
         </span>
-        <span style={{ fontSize: 16, fontWeight: 700, color: '#111111' }}>{title}</span>
+        <span style={{ fontSize: 16, fontWeight: 600, color: '#111111' }}>{title}</span>
       </div>
       {children}
     </div>
@@ -414,7 +414,7 @@ export default function ProfileMePage() {
               style={{ background: '#fff', border: '1px solid rgba(0,0,0,0.08)', borderRadius: 11, width: 40, height: 40, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: 'rgba(0,0,0,0.55)', flexShrink: 0 }}>
               <ArrowRight size={19} />
             </button>
-            <span style={{ fontSize: 15, fontWeight: 800, color: '#111' }}>پروفایل من</span>
+            <span style={{ fontSize: 15, fontWeight: 600, color: '#111' }}>پروفایل من</span>
           </div>
 
           <div style={{ padding: '0 16px' }}>
@@ -484,7 +484,7 @@ export default function ProfileMePage() {
               </div>
 
               <div style={{ paddingBottom: 4, flex: 1 }}>
-                <div style={{ fontSize: 20, fontWeight: 700, color: '#111111' }}>{fullName}</div>
+                <div style={{ fontSize: 20, fontWeight: 600, color: '#111111' }}>{fullName}</div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 4, flexWrap: 'wrap' }}>
                   <span style={{ fontSize: 12, color: 'rgba(0,0,0,0.45)' }}>{profile.phone}</span>
                   <span style={{ fontSize: 10, color: '#0A66C2', background: 'rgba(10,102,194,0.1)', border: '1px solid rgba(10,102,194,0.25)', borderRadius: 20, padding: '2px 8px', display: 'flex', alignItems: 'center', gap: 4 }}>
@@ -661,12 +661,12 @@ export default function ProfileMePage() {
                   یک‌بار باز می‌کند. */}
               {cardLocked ? (
                 <a href={`/contact?subject=${encodeURIComponent('درخواست ویرایش اطلاعات بانکی')}`}
-                  style={{ display: 'block', textAlign: 'center', width: '100%', padding: '10px', borderRadius: 10, border: '1px solid rgba(0,0,0,0.12)', background: '#fff', color: 'rgba(0,0,0,0.55)', fontSize: 14.5, fontWeight: 700, fontFamily: 'inherit', textDecoration: 'none', boxSizing: 'border-box' }}>
+                  style={{ display: 'block', textAlign: 'center', width: '100%', padding: '10px', borderRadius: 10, border: '1px solid rgba(0,0,0,0.12)', background: '#fff', color: 'rgba(0,0,0,0.55)', fontSize: 14.5, fontWeight: 600, fontFamily: 'inherit', textDecoration: 'none', boxSizing: 'border-box' }}>
                   درخواست تغییر کارت از پشتیبانی
                 </a>
               ) : (
                 <button onClick={handleBankCard} disabled={bankBusy}
-                  style={{ width: '100%', padding: '10px', borderRadius: 10, border: 'none', background: 'rgba(245,158,11,0.12)', color: '#f59e0b', fontSize: 15, fontWeight: 700, fontFamily: 'inherit', cursor: bankBusy ? 'not-allowed' : 'pointer', opacity: bankBusy ? 0.55 : 1 }}>
+                  style={{ width: '100%', padding: '10px', borderRadius: 10, border: 'none', background: 'rgba(245,158,11,0.12)', color: '#f59e0b', fontSize: 15, fontWeight: 600, fontFamily: 'inherit', cursor: bankBusy ? 'not-allowed' : 'pointer', opacity: bankBusy ? 0.55 : 1 }}>
                   {bankBusy ? 'در حال استعلام…' : 'ثبت کارت'}
                 </button>
               )}
@@ -680,7 +680,7 @@ export default function ProfileMePage() {
             <button
               onClick={handleSave}
               disabled={saving}
-              style={{ width: '100%', padding: '14px', borderRadius: 12, border: 'none', background: saving ? 'rgba(10,102,194,0.10)' : 'linear-gradient(135deg,#0A66C2,#0A66C2)', color: saving ? 'rgba(0,0,0,0.35)' : '#FFFFFF', fontSize: 16, fontWeight: 700, fontFamily: 'inherit', cursor: saving ? 'not-allowed' : 'pointer', transition: 'all 0.2s', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, boxShadow: saving ? 'none' : '0 4px 16px rgba(10,102,194,0.3)' }}>
+              style={{ width: '100%', padding: '14px', borderRadius: 12, border: 'none', background: saving ? 'rgba(10,102,194,0.10)' : 'linear-gradient(135deg,#0A66C2,#0A66C2)', color: saving ? 'rgba(0,0,0,0.35)' : '#FFFFFF', fontSize: 16, fontWeight: 600, fontFamily: 'inherit', cursor: saving ? 'not-allowed' : 'pointer', transition: 'all 0.2s', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, boxShadow: saving ? 'none' : '0 4px 16px rgba(10,102,194,0.3)' }}>
               {saving
                 ? <><Loader2 size={17} className="bh-spin" />در حال ذخیره...</>
                 : <><Save size={17} />ذخیره پروفایل</>
@@ -719,7 +719,7 @@ export default function ProfileMePage() {
                   border: '3px solid rgba(0,0,0,0.06)', filter: 'grayscale(0.35)',
                 }} />
               )}
-              <div style={{ fontSize: 16.5, fontWeight: 800, color: '#111', marginBottom: 7 }}>
+              <div style={{ fontSize: 16.5, fontWeight: 600, color: '#111', marginBottom: 7 }}>
                 عکس پروفایل حذف شود؟
               </div>
               <p style={{ fontSize: 13, color: 'rgba(0,0,0,0.5)', lineHeight: 2, margin: '0 0 20px' }}>
@@ -730,7 +730,7 @@ export default function ProfileMePage() {
                   style={{
                     flex: 1, padding: '11px', borderRadius: 12, cursor: 'pointer',
                     border: '1px solid rgba(0,0,0,0.10)', background: '#fff',
-                    color: 'rgba(0,0,0,0.55)', fontSize: 14, fontWeight: 700, fontFamily: 'inherit',
+                    color: 'rgba(0,0,0,0.55)', fontSize: 14, fontWeight: 600, fontFamily: 'inherit',
                   }}>
                   انصراف
                 </button>
@@ -738,7 +738,7 @@ export default function ProfileMePage() {
                   style={{
                     flex: 1, padding: '11px', borderRadius: 12, border: 'none',
                     cursor: avatarBusy ? 'default' : 'pointer',
-                    background: '#ef4444', color: '#fff', fontSize: 14, fontWeight: 800,
+                    background: '#ef4444', color: '#fff', fontSize: 14, fontWeight: 600,
                     fontFamily: 'inherit', display: 'flex', alignItems: 'center',
                     justifyContent: 'center', gap: 6, opacity: avatarBusy ? 0.6 : 1,
                   }}>
@@ -759,7 +759,7 @@ export default function ProfileMePage() {
 
         {/* Toast */}
         {toast && (
-          <div style={{ position: 'fixed', bottom: `calc(32px + env(safe-area-inset-bottom))`, left: '50%', transform: 'translateX(-50%)', background: toast.type === 'success' ? '#0A66C2' : '#ef4444', color: '#FFFFFF', fontSize: 14, fontWeight: 700, fontFamily: 'Vazirmatn, Tahoma, sans-serif', padding: '10px 24px', borderRadius: 24, zIndex: 100, whiteSpace: 'nowrap', boxShadow: '0 4px 24px rgba(0,0,0,0.4)' }}>
+          <div style={{ position: 'fixed', bottom: `calc(32px + env(safe-area-inset-bottom))`, left: '50%', transform: 'translateX(-50%)', background: toast.type === 'success' ? '#0A66C2' : '#ef4444', color: '#FFFFFF', fontSize: 14, fontWeight: 600, fontFamily: 'Vazirmatn, Tahoma, sans-serif', padding: '10px 24px', borderRadius: 24, zIndex: 100, whiteSpace: 'nowrap', boxShadow: '0 4px 24px rgba(0,0,0,0.4)' }}>
             {toast.type === 'success' ? '✓' : '✕'} {toast.msg}
           </div>
         )}

@@ -246,7 +246,7 @@ export function FancySelect({ id, value, onChange, options, placeholder = 'ان�
               return (
                 <div key={o.value}>
                 {head && (
-                  <div style={{ padding: '9px 12px 5px', fontSize: 11, fontWeight: 700, color: GOLD_D, background: 'rgba(10,102,194,0.07)', letterSpacing: '.02em' }}>
+                  <div style={{ padding: '9px 12px 5px', fontSize: 11, fontWeight: 600, color: GOLD_D, background: 'rgba(10,102,194,0.07)', letterSpacing: '.02em' }}>
                     {head}
                   </div>
                 )}
@@ -281,7 +281,7 @@ export function FancySelect({ id, value, onChange, options, placeholder = 'ان�
 /* optional دیگر برچسب «(اختیاری)» نمی‌گذارد — کلمه‌ی «اختیاری» از کل فرم حذف شد */
 export function Label({ children, required, htmlFor, id }: { children: React.ReactNode; required?: boolean; optional?: boolean; htmlFor?: string; id?: string }) {
   return (
-    <label id={id} htmlFor={htmlFor} style={{ display: 'block', fontSize: 13, fontWeight: 700, color: TEXT, marginBottom: 7 }}>
+    <label id={id} htmlFor={htmlFor} style={{ display: 'block', fontSize: 13, fontWeight: 600, color: TEXT, marginBottom: 7 }}>
       {children}
       {required && <span style={{ color: ERR, marginRight: 3 }}>*</span>}
     </label>
@@ -295,7 +295,7 @@ export function ErrMsg({ msg }: { msg?: string }) {
 
 export function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h2 style={{ fontSize: 15, fontWeight: 800, color: TEXT, margin: '0 0 22px', display: 'flex', alignItems: 'center', gap: 9, position: 'relative', zIndex: 1 }}>
+    <h2 style={{ fontSize: 15, fontWeight: 600, color: TEXT, margin: '0 0 22px', display: 'flex', alignItems: 'center', gap: 9, position: 'relative', zIndex: 1 }}>
       {children}
     </h2>
   )
@@ -352,7 +352,7 @@ export function AlertDialog({ open, title, lines, tone = 'error', action, onClos
           </svg>
         </span>
 
-        <h3 style={{ fontSize: 16.5, fontWeight: 900, color: TEXT, margin: '0 0 10px' }}>{title}</h3>
+        <h3 style={{ fontSize: 16.5, fontWeight: 700, color: TEXT, margin: '0 0 10px' }}>{title}</h3>
 
         <div style={{ overflowY: 'auto', minHeight: 0, marginBottom: 18 }}>
           {lines.length === 1 ? (
@@ -373,11 +373,11 @@ export function AlertDialog({ open, title, lines, tone = 'error', action, onClos
           {action && (
             <a href={action.href} style={{
               flex: 1, padding: '12px 0', borderRadius: 13, textDecoration: 'none', textAlign: 'center',
-              fontSize: 14, fontWeight: 800, color: '#fff', background: `linear-gradient(135deg,${GOLD},#0A66C2)`,
+              fontSize: 14, fontWeight: 600, color: '#fff', background: `linear-gradient(135deg,${GOLD},#0A66C2)`,
             }}>{action.label}</a>
           )}
           <button type="button" onClick={onClose} style={{
-            flex: 1, padding: '12px 0', borderRadius: 13, cursor: 'pointer', fontSize: 14, fontWeight: 800,
+            flex: 1, padding: '12px 0', borderRadius: 13, cursor: 'pointer', fontSize: 14, fontWeight: 600,
             fontFamily: 'Vazirmatn,Tahoma,sans-serif',
             border: action ? '1px solid rgba(28,28,26,0.12)' : 'none',
             background: action ? 'rgba(28,28,26,0.04)' : `linear-gradient(135deg,${GOLD},#0A66C2)`,

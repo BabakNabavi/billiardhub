@@ -295,7 +295,7 @@ function Section({ title, children, defaultOpen = true }: { title: string; child
     <div style={{ borderBottom: `1px solid ${LINE}` }}>
       <button type="button" onClick={() => setOpen(p => !p)}
         style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '14px 2px', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit' }}>
-        <span style={{ fontSize: 13.5, fontWeight: 800, color: TEXT }}>{title}</span>
+        <span style={{ fontSize: 13.5, fontWeight: 600, color: TEXT }}>{title}</span>
         <ChevronDown size={14} style={{ color: MUT, transform: open ? 'rotate(180deg)' : 'none', transition: 'transform .3s cubic-bezier(.22,1,.36,1)' }} />
       </button>
       <div style={{ display: 'grid', gridTemplateRows: open ? '1fr' : '0fr', transition: 'grid-template-rows .35s cubic-bezier(.22,1,.36,1)' }}>
@@ -324,7 +324,7 @@ function CityPicker({ value, onToggle, onClear }: {
       {value.length > 0 && (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 8 }}>
           {value.map(c => (
-            <span key={c} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11.5, fontWeight: 800, color: GOLD_D, background: 'rgba(10,102,194,0.1)', border: '1px solid rgba(10,102,194,0.32)', borderRadius: 999, padding: '4px 10px' }}>
+            <span key={c} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11.5, fontWeight: 600, color: GOLD_D, background: 'rgba(10,102,194,0.1)', border: '1px solid rgba(10,102,194,0.32)', borderRadius: 999, padding: '4px 10px' }}>
               {c}
               <button aria-label={`حذف ${c}`} type="button" onClick={() => onToggle(c)}
                 style={{ display: 'flex', background: 'none', border: 'none', cursor: 'pointer', color: 'inherit', padding: 0 }}>
@@ -345,7 +345,7 @@ function CityPicker({ value, onToggle, onClear }: {
         {/* گزینه‌ی اول: کل ایران (حذف همه‌ی شهرها) */}
         <button type="button" onClick={() => { onClear(); setQ('') }}
           className="mk-cityopt"
-          style={{ width: '100%', textAlign: 'right', padding: '8px 12px', background: 'none', border: 'none', borderBottom: `1px solid ${LINE}`, cursor: 'pointer', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 800, color: GOLD_D, display: 'flex', alignItems: 'center', gap: 6 }}>
+          style={{ width: '100%', textAlign: 'right', padding: '8px 12px', background: 'none', border: 'none', borderBottom: `1px solid ${LINE}`, cursor: 'pointer', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 600, color: GOLD_D, display: 'flex', alignItems: 'center', gap: 6 }}>
           <MapPin size={12} style={{ color: PIN_GREEN }} /> کل ایران
         </button>
         {matches.map(c => (
@@ -640,7 +640,7 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
         <button type="button" onClick={() => setOnlyDisc(p => !p)}
           style={{ display: 'flex', alignItems: 'center', gap: 10, background: 'none', border: 'none', cursor: 'pointer', padding: 0, fontFamily: 'inherit' }}>
           <span className={`mk-toggle${onlyDisc ? ' on' : ''}`}><i /></span>
-          <span style={{ fontSize: 12.5, fontWeight: 700, color: onlyDisc ? GOLD_D : SEC }}>نمایش آگهی‌های دارای تخفیف</span>
+          <span style={{ fontSize: 12.5, fontWeight: 600, color: onlyDisc ? GOLD_D : SEC }}>نمایش آگهی‌های دارای تخفیف</span>
         </button>
       </Section>
 
@@ -678,7 +678,7 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
         .mk-ph { display: flex; align-items: center; gap: 4px; }
         .mk-rollwrap { display: inline-flex; overflow: hidden; height: 1.5em; align-items: center; }
         /* «بازار»ِ متحرک قرمز (خواستِ مالک، آذرِ ۱۴۰۵) — #DC2626 روی سفید ۴٫۸:۱ */
-        .mk-roll { display: inline-block; line-height: 1.5; color: #DC2626; font-weight: 800;
+        .mk-roll { display: inline-block; line-height: 1.5; color: #DC2626; font-weight: 600;
           animation: mkWord 3.8s cubic-bezier(.22,1,.36,1) infinite; }
         @media (prefers-reduced-motion: reduce) { .mk-roll { animation: none; } }
 
@@ -693,7 +693,7 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
         /* قاب و نشان‌های عکس از product-media.css می‌آیند — این‌جا فقط بزرگ‌نمایی هاور */
         .mk-card:hover .mk-zoom { transform: scale(1.045); }
         .mk-new { position: absolute; bottom: 8px; left: 8px; z-index: 2; display: inline-flex; align-items: center; gap: 3px;
-          font-size: 9px; font-weight: 800; color: #fff; background: rgba(27,122,75,0.92); border-radius: 999px; padding: 3px 8px; }
+          font-size: 9px; font-weight: 600; color: #fff; background: rgba(27,122,75,0.92); border-radius: 999px; padding: 3px 8px; }
         /* نوار فوری: افقی و کشیدنی، تا تعداد زیاد آن را نشکند */
         /* ── نوار فوری ──
            افقی و کشیدنی، سه چیز این‌جا حیاتی است و یک‌بار با
@@ -724,7 +724,7 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
         @media (max-width: 560px) { .mk-urgcell { width: 144px; } }
 
         .mk-urg { position: absolute; bottom: 8px; left: 8px; z-index: 2; display: inline-flex; align-items: center; gap: 3px;
-          font-size: 9px; font-weight: 800; color: #fff; background: rgba(178,59,46,0.94); border-radius: 999px; padding: 3px 8px; }
+          font-size: 9px; font-weight: 600; color: #fff; background: rgba(178,59,46,0.94); border-radius: 999px; padding: 3px 8px; }
         .mk-body { display: flex; flex-direction: column; gap: 6px; padding: 9px 9px 10px; flex: 1; }
         .mk-name { font-size: var(--ad-title); color: ${TEXT}; line-height: var(--ad-title-lh); min-height: 39px; }
         /* ── دو خط عنوان ──
@@ -740,7 +740,7 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
         .mk-t { display: block; margin-top: 3px; font-size: var(--ad-sub); font-weight: var(--ad-sub-w); color: ${MUT};
           white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .mk-meta { display: flex; align-items: center; gap: 4px; font-size: var(--ad-meta); color: ${MUT}; }
-        .mk-cond { margin-inline-start: auto; background: #F4F3F1; border-radius: 999px; padding: 1.5px 7px; font-weight: 700; }
+        .mk-cond { margin-inline-start: auto; background: #F4F3F1; border-radius: 999px; padding: 1.5px 7px; font-weight: 600; }
         .mk-priceline { margin-top: auto; display: flex; align-items: center; gap: 5px; }
         .mk-pct { background: #b400ae; color: #fff; font-size: var(--ad-pct); font-weight: var(--ad-pct-w); border-radius: 999px;
           padding: 3px 8px 1px; line-height: 1; }
@@ -761,8 +761,8 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
         .mk-catrow.on { background: rgba(10,102,194,0.13); }
         .mk-catrow .ic { width: 30px; height: 30px; border-radius: 9px; overflow: hidden; flex-shrink: 0; background: #F4F3F1; }
         .mk-catrow .ic img { width: 100%; height: 100%; object-fit: contain; }
-        .mk-catrow .lb { font-size: 12.5px; font-weight: 700; color: ${SEC}; flex: 1; }
-        .mk-catrow.on .lb { color: ${GOLD_D}; font-weight: 800; }
+        .mk-catrow .lb { font-size: 12.5px; font-weight: 600; color: ${SEC}; flex: 1; }
+        .mk-catrow.on .lb { color: ${GOLD_D}; font-weight: 600; }
         .mk-catrow .ct { font-size: 10.5px; color: ${MUT}; font-variant-numeric: tabular-nums; font-feature-settings: 'ss03'; }
         .mk-cityopt:hover { background: rgba(10,102,194,0.07) !important; }
         .mk-pricein { flex: 1; min-width: 0; box-sizing: border-box; padding: 9px 10px; border-radius: 10px;
@@ -783,14 +783,14 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
         .mk-toggle.on i { transform: translateX(-17px); }
 
         /* ── چیپ‌های فیلتر فعال ── */
-        .mk-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800;
+        .mk-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600;
           color: ${GOLD_D}; background: rgba(10,102,194,0.12); border: 1px solid rgba(10,102,194,0.34);
           border-radius: 999px; padding: 5px 11px; }
         .mk-chip button { display: flex; background: none; border: none; cursor: pointer; color: inherit; padding: 0; }
 
         /* دکمه‌ی LQ گرد — تینت طلایی، بوردر، هاور لیفت */
         .mk-lqbtn { display: inline-flex; align-items: center; gap: 7px; padding: 10px 22px;
-          border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 800;
+          border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 600;
           /* آبیِ شاد (آذرِ ۱۴۰۵) — کرم کمتر؛ سفید روی #2563EB = ۵٫۲:۱ */
           color: #fff; background: #2563EB; border: 1px solid transparent;
           flex-shrink: 0; transition: transform .25s cubic-bezier(.22,1,.36,1), background .25s, box-shadow .25s; }
@@ -834,8 +834,8 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
         .mk-mcat.on .ic { border-color: rgba(10,102,194,0.55); box-shadow: 0 0 0 3px rgba(10,102,194,0.14); background: rgba(10,102,194,0.08); }
         .mk-mcat:active .ic { transform: scale(0.93); }
         /* ۵٪ بزرگ‌تر از ۱۱px به‌خواست کاربر — ۱۱٫۵۵ گرد شده به ۱۱٫۶ */
-        .mk-mcat .lb { font-size: 11.6px; font-weight: 700; color: ${SEC}; }
-        .mk-mcat.on .lb { color: ${GOLD_D}; font-weight: 800; }
+        .mk-mcat .lb { font-size: 11.6px; font-weight: 600; color: ${SEC}; }
+        .mk-mcat.on .lb { color: ${GOLD_D}; font-weight: 600; }
 
         /* ── ردیف افقی موبایل (به سبک دیوار، با هویت بازار) ── */
         .mk-rows { display: none; flex-direction: column; gap: 10px; }
@@ -912,7 +912,7 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
         .mk-bnav { display: flex; flex-direction: column; align-items: center; gap: 3px; background: none; border: none;
           cursor: pointer; font-family: inherit; text-decoration: none; padding: 2px 0; color: ${MUT}; }
         .mk-bnav .ic { height: 24px; display: flex; align-items: center; justify-content: center; }
-        .mk-bnav .lb { font-size: 11.4px; font-weight: 700; line-height: 1.35; }
+        .mk-bnav .lb { font-size: 11.4px; font-weight: 600; line-height: 1.35; }
         .mk-bnav.on { color: ${GOLD_D}; }
         .mk-bnav.on svg { fill: rgba(10,102,194,0.2); }
 
@@ -926,7 +926,7 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
           flex-shrink: 0; border-radius: 11px; color: ${GOLD_D};
           background: rgba(10,102,194,0.12); border: 1px solid rgba(10,102,194,0.28); }
         .mk-rules .tx { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
-        .mk-rules .tx b { font-size: 13px; font-weight: 800; color: ${TEXT}; }
+        .mk-rules .tx b { font-size: 13px; font-weight: 600; color: ${TEXT}; }
         .mk-rules .tx i { font-size: 11.5px; font-style: normal; font-weight: 500; color: ${MUT}; line-height: 1.8; }
         .mk-rules .ar { color: ${MUT}; flex-shrink: 0; transition: transform .25s, color .25s; }
         .mk-rules:hover .ar { color: ${GOLD_D}; transform: translateX(-3px); }
@@ -962,7 +962,7 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
           .mk-msearch { display: block; }
           /* «همه‌ی آگهی‌ها»: فاصله‌ی بیشتر؛ خطِ کنارِ عنوان برداشته شد (خواستِ مالک) */
           .mk-statusbar { margin: 26px 2px 18px !important; }
-          .mk-stitle { font-size: 14.5px !important; font-weight: 900 !important; }
+          .mk-stitle { font-size: 14.5px !important; font-weight: 700 !important; }
           .mk-mcats { display: grid; }
           .mk-layout { grid-template-columns: minmax(0,1fr); }
           .mk-sidebar { display: none; }
@@ -986,7 +986,7 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
             <span style={{ width: 36, height: 36, borderRadius: 10, overflow: 'hidden', flexShrink: 0, boxShadow: '0 2px 10px rgb(var(--c-ink) / .10)' }}>
               <img loading="lazy" decoding="async" src="/images/Logo/bh-tile-256-v13.webp" alt="بیلیارد هاب" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             </span>
-            <span style={{ fontWeight: 900, fontSize: 17.5, letterSpacing: '-0.02em', color: TEXT, whiteSpace: 'nowrap' }}>
+            <span style={{ fontWeight: 700, fontSize: 17.5, letterSpacing: '-0.02em', color: TEXT, whiteSpace: 'nowrap' }}>
               بیلیارد <span style={{ color: GOLD }}>هاب</span>
             </span>
           </Link>
@@ -994,7 +994,7 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
           {/* شهر */}
           <div ref={cityRef} style={{ position: 'relative', flexShrink: 0 }}>
             <button type="button" onClick={() => setCityOpen(p => !p)}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 13px', borderRadius: 11, border: `1px solid ${LINE}`, background: '#FAFAF7', cursor: 'pointer', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 800, color: cities.length ? GOLD_D : SEC }}>
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 13px', borderRadius: 11, border: `1px solid ${LINE}`, background: '#FAFAF7', cursor: 'pointer', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 600, color: cities.length ? GOLD_D : SEC }}>
               <MapPin size={14} style={{ color: PIN_GREEN }} />
               {cityBtnLabel}
               <ChevronDown size={12} style={{ color: MUT, transform: cityOpen ? 'rotate(180deg)' : 'none', transition: 'transform .3s' }} />
@@ -1023,7 +1023,7 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
 
           {/* نشان‌ها */}
           <button type="button" onClick={() => setShowSaved(p => !p)}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 15px', borderRadius: 11, cursor: 'pointer', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 800, flexShrink: 0,
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 15px', borderRadius: 11, cursor: 'pointer', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 600, flexShrink: 0,
               color: showSaved ? GOLD_D : SEC, background: showSaved ? 'rgba(10,102,194,0.12)' : 'transparent',
               border: showSaved ? '1px solid rgba(10,102,194,0.34)' : `1px solid ${LINE}`, transition: 'all .22s' }}>
             <Bookmark size={15} style={showSaved ? { fill: GOLD_D } : undefined} /> نشان‌ها
@@ -1052,7 +1052,7 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
           </div>
           {/* لوکیشن — سمت چپ باکس */}
           <button type="button" onClick={() => setCityOpen(p => !p)}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '8px 12px', margin: '4px 6px 4px 4px', borderRadius: 10, borderInlineStart: `1px solid ${LINE}`, background: 'none', borderTop: 'none', borderBottom: 'none', borderInlineEnd: 'none', cursor: 'pointer', fontFamily: 'inherit', fontSize: 12, fontWeight: 800, color: cities.length ? GOLD_D : SEC, flexShrink: 0 }}>
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '8px 12px', margin: '4px 6px 4px 4px', borderRadius: 10, borderInlineStart: `1px solid ${LINE}`, background: 'none', borderTop: 'none', borderBottom: 'none', borderInlineEnd: 'none', cursor: 'pointer', fontFamily: 'inherit', fontSize: 12, fontWeight: 600, color: cities.length ? GOLD_D : SEC, flexShrink: 0 }}>
             <MapPin size={13} style={{ color: PIN_GREEN }} />
             {cityBtnLabel}
           </button>
@@ -1090,14 +1090,14 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
           <section ref={gridRef} className="mk-listcol">
             {/* نوار وضعیت: تعداد + مرتب‌سازی + چیپ‌ها */}
             <div className="mk-statusbar" style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 14 }}>
-              <span className="mk-stitle" style={{ fontSize: 13, fontWeight: 800 }}>
+              <span className="mk-stitle" style={{ fontSize: 13, fontWeight: 600 }}>
                 {cat ? catLabel(cat) : 'همه‌ی آگهی‌ها'}
                 {cities.length === 1 ? ` در ${cities[0]}` : cities.length > 1 ? ` در ${toFa(cities.length)} شهر` : ''}
               </span>
               <span style={{ fontSize: 11.5, color: MUT }}>{toFa(filtered.length)} آگهی</span>
               <span className="mk-hr" style={{ flex: 1 }} />
               <div className="mk-desk-sort" style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
-                <span style={{ fontSize: 11, color: MUT, fontWeight: 700 }}>مرتب‌سازی:</span>
+                <span style={{ fontSize: 11, color: MUT, fontWeight: 600 }}>مرتب‌سازی:</span>
                 {SORTS.map(s => (
                   <button key={s.id} type="button" onClick={() => setSort(s.id)}
                     style={{ padding: '6px 12px', borderRadius: 999, cursor: 'pointer', fontFamily: 'inherit', fontSize: 11.5, fontWeight: sort === s.id ? 800 : 600,
@@ -1118,7 +1118,7 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
                   </span>
                 ))}
                 <button type="button" onClick={clearAll}
-                  style={{ fontSize: 11, fontWeight: 800, color: MUT, background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit', textDecoration: 'underline' }}>
+                  style={{ fontSize: 11, fontWeight: 600, color: MUT, background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit', textDecoration: 'underline' }}>
                   حذف همه
                 </button>
               </div>
@@ -1128,9 +1128,9 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
             {ready && matched.length === 0 ? (
               <div style={{ textAlign: 'center', padding: '70px 20px', background: '#fff', border: `1px solid ${LINE}`, borderRadius: 16 }}>
                 <Store size={34} style={{ color: MUT, opacity: 0.4, marginBottom: 12 }} />
-                <p style={{ fontSize: 14.5, fontWeight: 800, margin: '0 0 6px' }}>آگهی‌ای با این فیلترها پیدا نشد</p>
+                <p style={{ fontSize: 14.5, fontWeight: 600, margin: '0 0 6px' }}>آگهی‌ای با این فیلترها پیدا نشد</p>
                 <button type="button" onClick={clearAll}
-                  style={{ marginTop: 10, padding: '9px 20px', borderRadius: 10, cursor: 'pointer', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 800, color: GOLD_D, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)' }}>
+                  style={{ marginTop: 10, padding: '9px 20px', borderRadius: 10, cursor: 'pointer', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 600, color: GOLD_D, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)' }}>
                   حذف فیلترها
                 </button>
               </div>
@@ -1146,7 +1146,7 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
                   <section style={{ marginBottom: 22 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 10 }}>
                       <Zap size={15} className="mk-urgzap" style={{ color: '#B23B2E' }} />
-                      <h2 style={{ fontSize: 14.5, fontWeight: 900, color: TEXT, margin: 0 }}>فوری</h2>
+                      <h2 style={{ fontSize: 14.5, fontWeight: 700, color: TEXT, margin: 0 }}>فوری</h2>
                     </div>
                     <div className="mk-urgrow" ref={urgRef}>
                       {/* یک نسخه، بدون تکرار — نوار دیگر خودکار حرکت

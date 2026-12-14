@@ -53,7 +53,7 @@ const pwOk = (v: string) => PW_RULES.every(r => r.test(v));
 /* لینک‌های حقوقی درون متن پذیرش */
 const legalLink: React.CSSProperties = {
   background: 'none', border: 'none', padding: 0, cursor: 'pointer',
-  fontFamily: 'inherit', fontSize: 'inherit', fontWeight: 800,
+  fontFamily: 'inherit', fontSize: 'inherit', fontWeight: 600,
   color: '#1D4ED8', textDecoration: 'underline', textUnderlineOffset: 3,
 };
 
@@ -324,7 +324,7 @@ export default function RegisterPage() {
       reveal?: { shown: boolean; toggle: () => void } },
   ) => (
     <div style={{ marginBottom: 14 }}>
-      <label htmlFor={`au-${k}`} style={{ display: 'block', fontSize: 12.5, fontWeight: 700, marginBottom: 8 }}>{label}</label>
+      <label htmlFor={`au-${k}`} style={{ display: 'block', fontSize: 12.5, fontWeight: 600, marginBottom: 8 }}>{label}</label>
       <div className={`au-wrap${focusKey === k ? ' on' : ''}`}>
         <span className="au-ic" aria-hidden>{icon}</span>
         <input
@@ -362,9 +362,9 @@ export default function RegisterPage() {
         /* استپر سگمنتی */
         .au-steps { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
         .au-step { flex: 1; }
-        .au-step .t { display: flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 800; margin-bottom: 7px; }
+        .au-step .t { display: flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 600; margin-bottom: 7px; }
         .au-step .n { width: 21px; height: 21px; border-radius: 50%; display: inline-flex; align-items: center;
-          justify-content: center; font-size: 11px; font-weight: 900; transition: all .3s; }
+          justify-content: center; font-size: 11px; font-weight: 700; transition: all .3s; }
         .au-step .b { height: 3px; border-radius: 2px; background: ${LINE}; overflow: hidden; }
         .au-step .b i { display: block; height: 100%; background: var(--brand);
           transition: width .45s cubic-bezier(.22,1,.36,1); }
@@ -431,16 +431,16 @@ export default function RegisterPage() {
               {/* شماره از قبل حساب دارد ⇒ به‌جای ارسال پیامک، مسیر ورود */}
               {phoneTaken && (
                 <div style={{ background: 'rgb(var(--c-gold) / 0.09)', border: '1px solid rgb(var(--c-gold) / 0.34)', borderRadius: 14, padding: '14px 16px', marginBottom: 16 }}>
-                  <div style={{ fontSize: 13, fontWeight: 800, color: TEXT, marginBottom: 6 }}>این شماره قبلا ثبت‌نام کرده است</div>
+                  <div style={{ fontSize: 13, fontWeight: 600, color: TEXT, marginBottom: 6 }}>این شماره قبلا ثبت‌نام کرده است</div>
                   <p style={{ fontSize: 12.5, color: MUT, margin: '0 0 12px', lineHeight: 2 }}>
                     برای ادامه وارد حساب خود شوید، اگر رمز عبورتان را فراموش کرده‌اید، از گزینه‌ی بازیابی استفاده کنید
                   </p>
                   <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                    <Link href="/login" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 18px', borderRadius: 11, textDecoration: 'none', fontSize: 12.5, fontWeight: 800, background: 'rgb(var(--c-gold) / 0.16)', border: '1px solid rgb(var(--c-gold) / 0.45)', color: GOLD_D }}>
+                    <Link href="/login" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 18px', borderRadius: 11, textDecoration: 'none', fontSize: 12.5, fontWeight: 600, background: 'rgb(var(--c-gold) / 0.16)', border: '1px solid rgb(var(--c-gold) / 0.45)', color: GOLD_D }}>
                       ورود به حساب <ArrowLeft size={13} />
                     </Link>
                     <button type="button" onClick={() => { setPhoneTaken(false); setError(''); setForm(f => ({ ...f, phone: '' })); }}
-                      style={{ padding: '9px 16px', borderRadius: 11, cursor: 'pointer', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 700, background: 'transparent', border: `1px solid ${LINE}`, color: SEC }}>
+                      style={{ padding: '9px 16px', borderRadius: 11, cursor: 'pointer', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 600, background: 'transparent', border: `1px solid ${LINE}`, color: SEC }}>
                       شماره‌ی دیگری وارد می‌کنم
                     </button>
                   </div>
@@ -467,19 +467,19 @@ export default function RegisterPage() {
                    جبران فاصله‌ای که CSS پس از آخرین نویسه هم می‌گذارد.
                    با مقدار کامل، همان اندازه به سمت دیگر کج می‌شد. */
                 placeholder="-----"
-                style={{ width: '100%', boxSizing: 'border-box', textAlign: 'center', letterSpacing: '0.5em', textIndent: '0.25em', fontSize: 26, fontWeight: 800, direction: 'ltr', padding: '14px', borderRadius: 14, border: `1px solid ${LINE}`, background: '#fff', color: TEXT, outline: 'none', fontFamily: 'inherit' }}
+                style={{ width: '100%', boxSizing: 'border-box', textAlign: 'center', letterSpacing: '0.5em', textIndent: '0.25em', fontSize: 26, fontWeight: 600, direction: 'ltr', padding: '14px', borderRadius: 14, border: `1px solid ${LINE}`, background: '#fff', color: TEXT, outline: 'none', fontFamily: 'inherit' }}
               />
-              {otpMsg && <p style={{ fontSize: 12, fontWeight: 700, color: otpMsg.includes('ارسال شد') ? '#0E7A38' : '#B23B2E', margin: '10px 0 0', textAlign: 'center' }}>{otpMsg}</p>}
+              {otpMsg && <p style={{ fontSize: 12, fontWeight: 600, color: otpMsg.includes('ارسال شد') ? '#0E7A38' : '#B23B2E', margin: '10px 0 0', textAlign: 'center' }}>{otpMsg}</p>}
               <button className="au-btn" onClick={handleVerify} disabled={otpBusy} style={{ marginTop: 16 }}>
                 {otpBusy ? (<><span style={{ width: 17, height: 17, border: '2px solid rgba(255,255,255,0.32)', borderTop: '2px solid #fff', borderRadius: '50%', animation: 'spin .7s linear infinite', display: 'inline-block' }} /> بررسی…</>) : (<><ShieldCheck size={16} /> تأیید و ادامه</>)}
               </button>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 12 }}>
                 <button onClick={handleResend} disabled={resendIn > 0 || otpBusy}
-                  style={{ background: 'none', border: 'none', cursor: resendIn > 0 ? 'default' : 'pointer', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 700, color: resendIn > 0 ? MUT : GOLD_D, padding: 0 }}>
+                  style={{ background: 'none', border: 'none', cursor: resendIn > 0 ? 'default' : 'pointer', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 600, color: resendIn > 0 ? MUT : GOLD_D, padding: 0 }}>
                   {resendIn > 0 ? `ارسال مجدد تا ${resendIn.toLocaleString('fa-IR')} ثانیه` : 'ارسال مجدد کد'}
                 </button>
                 <button onClick={() => { setOtpOpen(false); setError(''); }} disabled={otpBusy}
-                  style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 700, color: SEC, padding: 0, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                  style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 600, color: SEC, padding: 0, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
                   <ArrowRight size={13} /> ویرایش شماره
                 </button>
               </div>
@@ -488,7 +488,7 @@ export default function RegisterPage() {
                   نمی‌دهد، پس نرسیدن کد از سمت ما قابل تشخیص نیست. تنها
                   کاری که می‌شود کرد این است که کاربر بی‌خبر نماند. */}
               <div style={{ marginTop: 14, padding: '11px 13px', borderRadius: 12, background: 'rgb(var(--c-gold) / 0.07)', border: '1px solid rgb(var(--c-gold) / 0.22)' }}>
-                <div style={{ fontSize: 12.5, fontWeight: 800, color: 'var(--brand)', marginBottom: 6 }}>کد به دستتان نرسید؟</div>
+                <div style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--brand)', marginBottom: 6 }}>کد به دستتان نرسید؟</div>
                 <ul style={{ margin: 0, paddingInlineStart: 16, fontSize: 12, lineHeight: 2, color: 'var(--brand)' }}>
                   <li>چند دقیقه صبر کنید و «ارسال مجدد» را بزنید</li>
                   <li>پوشه‌ی پیام‌های مسدودشده یا فیلترشده‌ی گوشی را ببینید</li>
@@ -537,7 +537,7 @@ export default function RegisterPage() {
               </div>
               {field('password', 'رمز عبور', <Lock size={16} />, { placeholder: 'حداقل ۸ کاراکتر', reveal: { shown: showPw, toggle: () => setShowPw(p => !p) } })}
               {pwWarn && (
-                <p style={{ fontSize: 11.5, fontWeight: 700, color: '#B23B2E', margin: '-6px 0 12px', display: 'flex', alignItems: 'center', gap: 6, lineHeight: 1.8 }}>
+                <p style={{ fontSize: 11.5, fontWeight: 600, color: '#B23B2E', margin: '-6px 0 12px', display: 'flex', alignItems: 'center', gap: 6, lineHeight: 1.8 }}>
                   <AlertCircle size={13} style={{ flexShrink: 0 }} />
                   کیبورد شما فارسی است — لطفا زبان کیبورد را انگلیسی کنید
                 </p>
@@ -573,13 +573,13 @@ export default function RegisterPage() {
 
               {field('confirmPassword', 'تکرار رمز عبور', <Lock size={16} />, { placeholder: 'رمز عبور را تکرار کنید', reveal: { shown: showPw2, toggle: () => setShowPw2(p => !p) } })}
               {form.confirmPassword.length > 0 && form.password !== form.confirmPassword && (
-                <p style={{ fontSize: 11.5, fontWeight: 700, color: '#B23B2E', margin: '-6px 0 12px', display: 'flex', alignItems: 'center', gap: 6, lineHeight: 1.8 }}>
+                <p style={{ fontSize: 11.5, fontWeight: 600, color: '#B23B2E', margin: '-6px 0 12px', display: 'flex', alignItems: 'center', gap: 6, lineHeight: 1.8 }}>
                   <AlertCircle size={13} style={{ flexShrink: 0 }} />
                   رمز عبور و تکرار آن یکسان نیستند
                 </p>
               )}
               {form.confirmPassword.length > 0 && form.password === form.confirmPassword && pwOk(form.password) && (
-                <p style={{ fontSize: 11.5, fontWeight: 800, color: '#0E7A38', margin: '-6px 0 12px', display: 'flex', alignItems: 'center', gap: 6, lineHeight: 1.8 }}>
+                <p style={{ fontSize: 11.5, fontWeight: 600, color: '#0E7A38', margin: '-6px 0 12px', display: 'flex', alignItems: 'center', gap: 6, lineHeight: 1.8 }}>
                   <Check size={13} strokeWidth={3} style={{ flexShrink: 0 }} />
                   رمز عبور تأیید شد
                 </p>
@@ -617,7 +617,7 @@ export default function RegisterPage() {
 
 
               <button onClick={() => { setStep(1); setError(''); }} disabled={loading}
-                style={{ width: '100%', marginTop: 10, padding: '11px', borderRadius: 12, cursor: 'pointer', fontFamily: 'inherit', fontSize: 13, fontWeight: 700, background: 'transparent', border: `1px solid ${LINE}`, color: SEC, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+                style={{ width: '100%', marginTop: 10, padding: '11px', borderRadius: 12, cursor: 'pointer', fontFamily: 'inherit', fontSize: 13, fontWeight: 600, background: 'transparent', border: `1px solid ${LINE}`, color: SEC, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
                 <ArrowRight size={13} /> ویرایش شماره موبایل
               </button>
             </div>

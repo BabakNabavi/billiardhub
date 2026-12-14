@@ -95,7 +95,7 @@ export default function Select<T extends string | number = string>({
           gap: noChevron ? 0 : 8,
           padding: noChevron ? (compact ? '8px 4px' : '10px 6px') : pad,
           borderRadius: 11, fontFamily: 'inherit',
-          fontSize: compact ? 12.5 : 13.5, fontWeight: 700,
+          fontSize: compact ? 12.5 : 13.5, fontWeight: 600,
           textAlign: center ? 'center' : 'right',
           color: current ? INK : MUT,
           background: disabled ? 'rgba(0,0,0,0.03)' : open ? 'rgba(10,102,194,0.08)' : '#fff',

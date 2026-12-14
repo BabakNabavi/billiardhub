@@ -180,7 +180,7 @@ export default function AdminProductsPage() {
   return (
     <main className="adm-page">
       {err && (
-        <div role="alert" className="rounded-card border px-4 py-3 text-sm font-bold"
+        <div role="alert" className="rounded-card border px-4 py-3 text-sm font-semibold"
           style={{ background: 'rgba(178,59,46,0.06)', borderColor: 'rgba(178,59,46,0.28)', color: '#B23B2E' }}>
           {err}
         </div>
@@ -193,7 +193,7 @@ export default function AdminProductsPage() {
         style={{ background: approvalOn ? 'rgba(183,121,31,0.06)' : 'rgba(14,122,56,0.05)',
                  borderColor: approvalOn ? 'rgba(183,121,31,0.25)' : 'rgba(14,122,56,0.22)' }}>
         <button onClick={() => void toggleApproval()} disabled={savingSetting}
-          className="px-3 py-1.5 rounded-lg text-sm font-bold border transition-colors"
+          className="px-3 py-1.5 rounded-lg text-sm font-semibold border transition-colors"
           style={{
             background: approvalOn ? 'rgba(183,121,31,0.12)' : 'rgba(14,122,56,0.10)',
             borderColor: approvalOn ? 'rgba(183,121,31,0.34)' : 'rgba(14,122,56,0.32)',
@@ -394,7 +394,7 @@ export default function AdminProductsPage() {
             border: '1px solid #EAE5DA', padding: 'clamp(18px,4vw,26px)',
             fontFamily: 'var(--font-base)', boxShadow: '0 24px 60px rgba(20,18,14,0.3)',
           }}>
-            <h3 style={{ fontSize: 17, fontWeight: 900, color: '#1C1B17', margin: '0 0 6px' }}>
+            <h3 style={{ fontSize: 17, fontWeight: 700, color: '#1C1B17', margin: '0 0 6px' }}>
               رد کردن آگهی
             </h3>
             <p style={{ fontSize: 12.5, color: '#6F6A5C', margin: '0 0 16px', lineHeight: 1.95 }}>
@@ -412,7 +412,7 @@ export default function AdminProductsPage() {
               <button type="button" onClick={() => setRejectFor(null)} disabled={rejectBusy}
                 style={{
                   flex: 1, padding: 12, borderRadius: 12, border: '1px solid #EAE5DA',
-                  background: '#F4F3F1', color: '#5B564B', fontSize: 13.5, fontWeight: 800,
+                  background: '#F4F3F1', color: '#5B564B', fontSize: 13.5, fontWeight: 600,
                   cursor: 'pointer', fontFamily: 'inherit',
                 }}>انصراف</button>
               <button type="button" disabled={rejectBusy || !rejectNote.trim()}
@@ -426,7 +426,7 @@ export default function AdminProductsPage() {
                   flex: 1, padding: 12, borderRadius: 12, border: 'none',
                   background: rejectNote.trim() ? '#dc2626' : 'rgba(0,0,0,0.12)',
                   color: rejectNote.trim() ? '#fff' : 'rgba(0,0,0,0.35)',
-                  fontSize: 13.5, fontWeight: 800, fontFamily: 'inherit',
+                  fontSize: 13.5, fontWeight: 600, fontFamily: 'inherit',
                   cursor: rejectNote.trim() ? 'pointer' : 'not-allowed',
                 }}>{rejectBusy ? 'در حال ثبت…' : 'رد کردن آگهی'}</button>
             </div>

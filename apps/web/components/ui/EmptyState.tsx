@@ -19,7 +19,7 @@ export function EmptyState({ icon = '🎱', title, desc, action }: EmptyStatePro
         <div style={{ fontSize: '53px', position: 'relative' }}>{icon}</div>
       </div>
 
-      <h3 style={{ fontSize: '20px', fontWeight: 800, color: '#111111', margin: 0, letterSpacing: '-0.02em' }}>
+      <h3 style={{ fontSize: '20px', fontWeight: 600, color: '#111111', margin: 0, letterSpacing: '-0.02em' }}>
         {title}
       </h3>
 
@@ -35,7 +35,7 @@ export function EmptyState({ icon = '🎱', title, desc, action }: EmptyStatePro
             display: 'inline-flex', alignItems: 'center', gap: '8px',
             marginTop: '8px', padding: '11px 24px', borderRadius: '12px',
             background: 'linear-gradient(135deg,#0A66C2,#0A66C2)',
-            color: '#fff', fontSize: '15px', fontWeight: 700,
+            color: '#fff', fontSize: '15px', fontWeight: 600,
             textDecoration: 'none',
             boxShadow: '0 8px 24px rgba(10,102,194,0.25)',
           }}>
@@ -45,7 +45,7 @@ export function EmptyState({ icon = '🎱', title, desc, action }: EmptyStatePro
           <button onClick={action.onClick} style={{
             marginTop: '8px', padding: '11px 24px', borderRadius: '12px',
             background: 'linear-gradient(135deg,#0A66C2,#0A66C2)',
-            color: '#fff', fontSize: '15px', fontWeight: 700,
+            color: '#fff', fontSize: '15px', fontWeight: 600,
             border: 'none', cursor: 'pointer', fontFamily: 'inherit',
             boxShadow: '0 8px 24px rgba(10,102,194,0.25)',
           }}>

@@ -80,14 +80,14 @@
 .au-tabs { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; margin: 0 0 24px;
   border-radius: 14px; background: rgba(28,27,23,.045); box-shadow: inset 0 0 0 1px rgba(28,27,23,.04); }
 .au-tabs a { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; min-height: 40px;
-  border-radius: 11px; font-size: 13.5px; font-weight: 700; color: #6F6A5C; text-decoration: none;
+  border-radius: 11px; font-size: 13.5px; font-weight: 600; color: #6F6A5C; text-decoration: none;
   transition: color .25s; outline: none; }
 .au-tabs a:hover { color: #1C1B17; }
 .au-tabs a:focus-visible { box-shadow: 0 0 0 2px rgb(var(--c-gold) / .6); }
 .au-tabs a[aria-current='page'] { color: #0A66C2; background: #fff;
   box-shadow: 0 0 0 1px rgba(10,102,194,.34), 0 4px 12px -4px rgba(28,27,23,.14); }
 
-.au-title { margin: 0 0 4px; font-size: 22px; font-weight: 800; line-height: 1.5; text-align: center; color: #1C1B17; letter-spacing: -.01em; }
+.au-title { margin: 0 0 4px; font-size: 22px; font-weight: 600; line-height: 1.5; text-align: center; color: #1C1B17; letter-spacing: -.01em; }
 .au-sub { margin: 0 0 24px; font-size: 13px; line-height: 1.9; text-align: center; color: #6F6A5C; }
 
 /* ═══ فیلد ═══ */
@@ -112,7 +112,7 @@
 
 /* ═══ دکمه‌ها ═══ */
 .au-btn { position: relative; overflow: hidden; width: 100%; min-height: 52px; padding: 14px; border: none; border-radius: 14px;
-  cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 700; color: #fff;
+  cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 600; color: #fff;
   background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,0) 60%), var(--brand);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 8px 20px -8px rgba(0,65,130,.55);
   display: flex; align-items: center; justify-content: center; gap: 10px;
@@ -130,13 +130,13 @@
 
 /* دکمه‌ی دوم به طرحِ LQ */
 .au-lq { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; padding: 12px;
-  border-radius: 14px; font-family: inherit; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer;
+  border-radius: 14px; font-family: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer;
   color: #0A66C2; background: rgba(10,102,194,.12); border: 1px solid rgba(10,102,194,.34);
   transition: transform .3s cubic-bezier(.22,1,.36,1), background-color .2s; }
 .au-lq:hover { transform: translateY(-2px); background: rgba(10,102,194,.18); }
 .au-lq:focus-visible { outline: 2px solid rgb(var(--c-gold) / .7); outline-offset: 3px; }
 
-.au-forgot { font-size: 12px; font-weight: 700; color: #0A66C2; text-decoration: none; border-radius: 6px;
+.au-forgot { font-size: 12px; font-weight: 600; color: #0A66C2; text-decoration: none; border-radius: 6px;
   transition: color .2s; }
 .au-forgot:hover { color: var(--brand-dark); }
 .au-forgot:focus-visible { outline: 2px solid rgb(var(--c-gold) / .7); outline-offset: 2px; }
@@ -155,9 +155,9 @@
 .au-erbox .eric { width: 52px; height: 52px; border-radius: 50%; margin: 0 auto 4px;
   display: flex; align-items: center; justify-content: center; color: #B23B2E;
   background: rgba(178,59,46,.08); border: 1px solid rgba(178,59,46,.2); }
-.au-erbox p { font-size: 13.5px; font-weight: 700; color: #1C1B17; line-height: 2; margin: 12px 0 16px; }
+.au-erbox p { font-size: 13.5px; font-weight: 600; color: #1C1B17; line-height: 2; margin: 12px 0 16px; }
 .au-erbox button { width: 100%; min-height: 44px; padding: 11px; border-radius: 12px; cursor: pointer; font-family: inherit;
-  font-size: 13px; font-weight: 800; color: #B23B2E; background: rgba(178,59,46,.06);
+  font-size: 13px; font-weight: 600; color: #B23B2E; background: rgba(178,59,46,.06);
   border: 1px solid rgba(178,59,46,.3); transition: background .2s; }
 .au-erbox button:hover { background: rgba(178,59,46,.11); }
 .au-erbox button:focus-visible { outline: 2px solid #B23B2E; outline-offset: 2px; }

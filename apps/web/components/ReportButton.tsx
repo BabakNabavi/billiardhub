@@ -98,13 +98,13 @@ export default function ReportButton({
       )}
       {variant === 'link' && (
         <button type="button" onClick={openModal} className={className}
-          style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 700, color: MUT, padding: 0, ...style }}>
+          style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 600, color: MUT, padding: 0, ...style }}>
           <Flag size={13} /> گزارش تخلف
         </button>
       )}
       {variant === 'button' && (
         <button type="button" onClick={openModal} className={className}
-          style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 7, padding: '11px 16px', borderRadius: 12, cursor: 'pointer', fontFamily: 'inherit', fontSize: 13, fontWeight: 800, background: '#fff', border: `1px solid ${LINE}`, color: SEC, ...style }}>
+          style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 7, padding: '11px 16px', borderRadius: 12, cursor: 'pointer', fontFamily: 'inherit', fontSize: 13, fontWeight: 600, background: '#fff', border: `1px solid ${LINE}`, color: SEC, ...style }}>
           <Flag size={14} /> گزارش تخلف
         </button>
       )}
@@ -144,7 +144,7 @@ export default function ReportButton({
                 <span style={{ display: 'inline-flex', width: 56, height: 56, borderRadius: 18, background: 'rgba(14,122,56,0.10)', color: FELT, alignItems: 'center', justifyContent: 'center', marginBottom: 14 }}>
                   <CheckCircle2 size={26} />
                 </span>
-                <h3 style={{ fontSize: 16, fontWeight: 900, color: INK, margin: '0 0 8px' }}>گزارش شما ثبت شد</h3>
+                <h3 style={{ fontSize: 16, fontWeight: 700, color: INK, margin: '0 0 8px' }}>گزارش شما ثبت شد</h3>
                 <p style={{ fontSize: 12.5, color: MUT, margin: 0, lineHeight: 2 }}>
                   کارشناسان بیلیارد هاب این مورد را بررسی می‌کنند، از همراهی شما ممنونیم
                 </p>
@@ -155,7 +155,7 @@ export default function ReportButton({
                   <span style={{ display: 'inline-flex', width: 36, height: 36, borderRadius: 11, background: 'rgba(178,59,46,0.08)', color: RED, alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     <Flag size={17} />
                   </span>
-                  <h3 style={{ fontSize: 16, fontWeight: 900, color: INK, margin: 0, flex: 1 }}>گزارش تخلف</h3>
+                  <h3 style={{ fontSize: 16, fontWeight: 700, color: INK, margin: 0, flex: 1 }}>گزارش تخلف</h3>
                   <button onClick={() => setOpen(false)} aria-label="بستن"
                     style={{ background: 'none', border: 'none', cursor: 'pointer', color: MUT, padding: 4, display: 'flex' }}>
                     <X size={17} />
@@ -197,7 +197,7 @@ export default function ReportButton({
                   style={{ width: '100%', boxSizing: 'border-box', padding: '11px 13px', borderRadius: 12, border: `1px solid ${LINE}`, fontSize: 13, fontFamily: 'inherit', outline: 'none', resize: 'vertical', lineHeight: 2, marginBottom: 12, color: INK }} />
 
                 {err && (
-                  <div style={{ fontSize: 12, fontWeight: 700, color: RED, marginBottom: 10, lineHeight: 1.9 }}>{err}</div>
+                  <div style={{ fontSize: 12, fontWeight: 600, color: RED, marginBottom: 10, lineHeight: 1.9 }}>{err}</div>
                 )}
 
                 <div style={{ fontSize: 11, color: MUT, lineHeight: 1.95, marginBottom: 14 }}>
@@ -212,11 +212,11 @@ export default function ReportButton({
 
                 <div style={{ display: 'flex', gap: 10 }}>
                   <button onClick={() => setOpen(false)} disabled={busy}
-                    style={{ flex: 1, padding: 12, borderRadius: 12, border: `1px solid ${LINE}`, background: '#F4F3F1', color: SEC, fontSize: 13.5, fontWeight: 800, cursor: 'pointer', fontFamily: 'inherit' }}>
+                    style={{ flex: 1, padding: 12, borderRadius: 12, border: `1px solid ${LINE}`, background: '#F4F3F1', color: SEC, fontSize: 13.5, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}>
                     انصراف
                   </button>
                   <button onClick={submit} disabled={busy}
-                    style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: 12, borderRadius: 12, border: '1px solid rgba(10,102,194,0.45)', background: 'rgba(10,102,194,0.14)', color: GOLD_D, fontSize: 13.5, fontWeight: 800, cursor: busy ? 'not-allowed' : 'pointer', fontFamily: 'inherit' }}>
+                    style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: 12, borderRadius: 12, border: '1px solid rgba(10,102,194,0.45)', background: 'rgba(10,102,194,0.14)', color: GOLD_D, fontSize: 13.5, fontWeight: 600, cursor: busy ? 'not-allowed' : 'pointer', fontFamily: 'inherit' }}>
                     {busy ? <Loader2 size={15} style={{ animation: 'rbspin 1s linear infinite' }} /> : <Flag size={14} />} ثبت گزارش
                   </button>
                 </div>

@@ -120,7 +120,7 @@ function SellerContent() {
         .prod-row { display:flex; align-items:center; gap:14px; padding:14px 16px; background:#fff;
           border:1px solid ${LINE}; border-radius:14px; transition:border-color .2s, box-shadow .2s; }
         .prod-row:hover { border-color:rgba(10,102,194,0.35); box-shadow:0 4px 14px rgba(0,0,0,0.05); }
-        .filter-pill { min-height:36px; padding:6px 15px; border-radius:20px; font-size:12.5px; font-weight:700;
+        .filter-pill { min-height:36px; padding:6px 15px; border-radius:20px; font-size:12.5px; font-weight:600;
           border:1px solid; cursor:pointer; font-family:inherit; transition:all .2s; white-space:nowrap; }
         .filter-pill.on { background:rgba(10,102,194,0.12); border-color:rgba(10,102,194,0.34); color:${GOLD_D}; }
         .filter-pill:not(.on) { background:rgba(0,0,0,0.03); border-color:${LINE}; color:${SEC}; }
@@ -140,10 +140,10 @@ function SellerContent() {
             <span style={{
               width: 44, height: 44, borderRadius: 13, flexShrink: 0,
               background: 'linear-gradient(135deg,#0A66C2,#0A66C2)', color: '#fff',
-              display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 19, fontWeight: 900,
+              display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 19, fontWeight: 700,
             }}>{user?.firstName?.[0] ?? 'ف'}</span>
             <div style={{ minWidth: 0, flex: 1 }}>
-              <h1 style={{ margin: 0, fontSize: 18, fontWeight: 900, color: '#111' }}>پنل فروشنده</h1>
+              <h1 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: '#111' }}>پنل فروشنده</h1>
               <p style={{ margin: '3px 0 0', fontSize: 12.5, color: SEC }}>
                 مدیریت آگهی‌های شما در بیلیارد بازار
               </p>
@@ -154,7 +154,7 @@ function SellerContent() {
             <Link href="/shop/new" style={{
               display: 'flex', alignItems: 'center', gap: 7, minHeight: 44, padding: '0 18px',
               borderRadius: 12, background: '#2563EB', color: '#fff', textDecoration: 'none',
-              fontSize: 14, fontWeight: 700,
+              fontSize: 14, fontWeight: 600,
             }}>
               <Plus size={16} /> آگهی جدید
             </Link>
@@ -176,9 +176,9 @@ function SellerContent() {
               <div key={s.label} className="s-card" style={{ padding: '16px 17px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 7, color: GOLD_D, marginBottom: 9 }}>
                   {s.icon}
-                  <span style={{ fontSize: 12, fontWeight: 700, color: SEC }}>{s.label}</span>
+                  <span style={{ fontSize: 12, fontWeight: 600, color: SEC }}>{s.label}</span>
                 </div>
-                <div style={{ fontSize: 24, fontWeight: 900, color: '#111', lineHeight: 1.1 }}>
+                <div style={{ fontSize: 24, fontWeight: 700, color: '#111', lineHeight: 1.1 }}>
                   {loading ? '—' : s.value}
                 </div>
                 <div style={{ fontSize: 11.5, color: 'rgba(0,0,0,0.35)', marginTop: 5 }}>{s.sub}</div>
@@ -211,7 +211,7 @@ function SellerContent() {
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.28)', color: GOLD_D,
               }}><Store size={24} /></span>
-              <div style={{ fontSize: 15, fontWeight: 800, color: '#111', marginBottom: 7 }}>
+              <div style={{ fontSize: 15, fontWeight: 600, color: '#111', marginBottom: 7 }}>
                 {all.length === 0 ? 'هنوز آگهی‌ای ثبت نکرده‌اید' : 'آگهی‌ای با این فیلتر نیست'}
               </div>
               <p style={{ margin: '0 0 18px', fontSize: 13, lineHeight: 1.9, color: SEC }}>
@@ -223,7 +223,7 @@ function SellerContent() {
                 <Link href="/shop/new" style={{
                   display: 'inline-flex', alignItems: 'center', gap: 7, minHeight: 44, padding: '0 20px',
                   borderRadius: 12, background: '#2563EB', color: '#fff', textDecoration: 'none',
-                  fontSize: 14, fontWeight: 700,
+                  fontSize: 14, fontWeight: 600,
                 }}><Plus size={16} /> ثبت آگهی</Link>
               )}
             </div>
@@ -246,14 +246,14 @@ function SellerContent() {
 
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 4 }}>
-                        <span style={{ fontSize: 14.5, fontWeight: 700, color: '#111' }}>{p.title}</span>
+                        <span style={{ fontSize: 14.5, fontWeight: 600, color: '#111' }}>{p.title}</span>
                         <span style={{
-                          fontSize: 11, fontWeight: 700, borderRadius: 20, padding: '2px 9px',
+                          fontSize: 11, fontWeight: 600, borderRadius: 20, padding: '2px 9px',
                           color: st.color, background: st.bg,
                         }}>{st.label}</span>
                       </div>
                       <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', fontSize: 12, color: SEC }}>
-                        <span style={{ fontWeight: 700, color: GOLD_D }}>{money(p.price)} تومان</span>
+                        <span style={{ fontWeight: 600, color: GOLD_D }}>{money(p.price)} تومان</span>
                         <span>موجودی: {toFa(p.stock ?? 0)}</span>
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                           <Eye size={12} /> {toFa(p.views ?? 0)}
@@ -278,7 +278,7 @@ function SellerContent() {
             <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
               <BarChart2 size={17} style={{ color: GOLD_D, flexShrink: 0, marginTop: 2 }} />
               <div>
-                <div style={{ fontSize: 13.5, fontWeight: 800, color: '#6B5225', marginBottom: 5 }}>
+                <div style={{ fontSize: 13.5, fontWeight: 600, color: '#6B5225', marginBottom: 5 }}>
                   سفارش‌ها و گزارش درآمد هنوز فعال نیست
                 </div>
                 <p style={{ margin: 0, fontSize: 12.5, lineHeight: 2, color: '#6B5225' }}>

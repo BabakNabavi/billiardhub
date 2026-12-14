@@ -222,11 +222,11 @@ function MfrHeroSlider() {
                 می‌کند. با `left` روی نیمه‌ی روشنِ عکس می‌افتاد و
                 طلاییِ ۸٫۹ پیکسلی آن‌جا خوانده نمی‌شد. */}
             <div style={{ marginBottom: 11 }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 7, background: 'rgba(10,102,194,0.14)', border: '1px solid rgba(10,102,194,0.34)', color: '#D4A843', fontSize: 12, fontWeight: 800, borderRadius: 24, padding: '4px 11px', transform: 'translateY(-13px)', animation: 'softBlink 2.6s .7s ease-in-out infinite' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 7, background: 'rgba(10,102,194,0.14)', border: '1px solid rgba(10,102,194,0.34)', color: '#D4A843', fontSize: 12, fontWeight: 600, borderRadius: 24, padding: '4px 11px', transform: 'translateY(-13px)', animation: 'softBlink 2.6s .7s ease-in-out infinite' }}>
                 سازندگان تجهیزات · بیلیارد هاب
               </div>
             </div>
-            <h1 style={{ fontSize: 'clamp(25px,4vw,50px)', fontWeight: 900, color: '#fff', margin: '0 0 12px', letterSpacing: '-0.03em', lineHeight: 1.08, transform: 'translateY(-6px)' }}>
+            <h1 style={{ fontSize: 'clamp(25px,4vw,50px)', fontWeight: 700, color: '#fff', margin: '0 0 12px', letterSpacing: '-0.03em', lineHeight: 1.08, transform: 'translateY(-6px)' }}>
               {MFR_SLIDES[active]?.title}
             </h1>
             <p style={{ fontSize: 'clamp(12px,1.35vw,17px)', color: '#D4A843', margin: '7px 0 0', fontWeight: 600, textShadow: '0 0 22px rgba(212,168,67,0.55)' }}>
@@ -337,7 +337,7 @@ function MfrCard({ mfr, view }: { mfr: MockManufacturer; view: 'grid' | 'list' }
   )
   const specRow = mfr.specialties.length > 0 && (
     <div className="mfr-spec" style={{ display: 'flex', gap: 4, flexWrap: 'wrap', alignItems: 'center' }}>
-      <span style={{ fontSize: 11.5, fontWeight: 700, color: TEXT_MUT }}>تخصص:</span>
+      <span style={{ fontSize: 11.5, fontWeight: 600, color: TEXT_MUT }}>تخصص:</span>
       {mfr.specialties.slice(0, 3).map(s => (
         <span key={s} style={{ fontSize: 11.5, fontWeight: 600, color: GOLD_D, background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.26)', borderRadius: 20, padding: '2px 9px' }}>{s}</span>
       ))}
@@ -347,7 +347,7 @@ function MfrCard({ mfr, view }: { mfr: MockManufacturer; view: 'grid' | 'list' }
     <Link href={`/manufacturers/${mfr.id}`} onClick={e => e.stopPropagation()} style={{
       padding: '10px 18px', borderRadius: 10, textAlign: 'center', textDecoration: 'none',
       background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: GOLD_D,
-      fontSize: 13, fontWeight: 700, whiteSpace: 'nowrap',
+      fontSize: 13, fontWeight: 600, whiteSpace: 'nowrap',
     }}>
       مشاهده تولیدکننده
     </Link>
@@ -379,7 +379,7 @@ function MfrCard({ mfr, view }: { mfr: MockManufacturer; view: 'grid' | 'list' }
             : <MfrPoster variant={mfr.sinceYear} />}
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to left, rgba(0,0,0,0.05), rgba(0,0,0,0.35))' }} />
           {mfr.elite && (
-            <div style={{ position: 'absolute', top: 10, right: 10, background: 'rgba(10,102,194,0.94)', color: '#ffffff', fontSize: 10.5, fontWeight: 800, borderRadius: 20, padding: '3px 9px', display: 'flex', alignItems: 'center', gap: 4 }}>
+            <div style={{ position: 'absolute', top: 10, right: 10, background: 'rgba(10,102,194,0.94)', color: '#ffffff', fontSize: 10.5, fontWeight: 600, borderRadius: 20, padding: '3px 9px', display: 'flex', alignItems: 'center', gap: 4 }}>
               <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               رسمی
             </div>
@@ -388,7 +388,7 @@ function MfrCard({ mfr, view }: { mfr: MockManufacturer; view: 'grid' | 'list' }
         </div>
         <div className="sel-list-body lc-list-body" style={{ flex: 1, minWidth: 0, padding: '16px 18px', display: 'flex', flexDirection: 'column', gap: 8 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-            <h2 className="lc-title" style={{ fontSize: 16, fontWeight: 800, color: TEXT, margin: 0 }}><Link href={`/manufacturers/${mfr.id}`} className="sel-card-link">{mfr.name}</Link>{mfr.verified && <VerifiedBadge title="تولیدکننده‌ی تأیید شده" />}</h2>
+            <h2 className="lc-title" style={{ fontSize: 16, fontWeight: 600, color: TEXT, margin: 0 }}><Link href={`/manufacturers/${mfr.id}`} className="sel-card-link">{mfr.name}</Link>{mfr.verified && <VerifiedBadge title="تولیدکننده‌ی تأیید شده" />}</h2>
           </div>
           <p className="sel-list-desc" style={{ fontSize: 12.5, color: TEXT_SEC, margin: 0, lineHeight: 1.6, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{mfr.description}</p>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>{metaRow}</div>
@@ -414,7 +414,7 @@ function MfrCard({ mfr, view }: { mfr: MockManufacturer; view: 'grid' | 'list' }
             : <MfrPoster variant={mfr.sinceYear} />}
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(0,0,0,0.10) 0%, rgba(0,0,0,0.45) 100%)' }} />
         {mfr.elite && (
-          <div style={{ position: 'absolute', top: 10, right: 12, background: 'rgba(10,102,194,0.94)', backdropFilter: 'blur(8px)', color: '#ffffff', fontSize: 11, fontWeight: 800, borderRadius: 20, padding: '3px 10px', display: 'flex', alignItems: 'center', gap: 4 }}>
+          <div style={{ position: 'absolute', top: 10, right: 12, background: 'rgba(10,102,194,0.94)', backdropFilter: 'blur(8px)', color: '#ffffff', fontSize: 11, fontWeight: 600, borderRadius: 20, padding: '3px 10px', display: 'flex', alignItems: 'center', gap: 4 }}>
             <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
             تولیدکننده‌ی رسمی
           </div>
@@ -429,7 +429,7 @@ function MfrCard({ mfr, view }: { mfr: MockManufacturer; view: 'grid' | 'list' }
           کارتِ باشگاه هم چنین چیزی ندارد. */}
       <div className="lc-body-center">
         <div>
-          <h2 className="lc-title" style={{ fontSize: 16, fontWeight: 800, color: TEXT, margin: 0, lineHeight: 1.35 }}><Link href={`/manufacturers/${mfr.id}`} className="sel-card-link">{mfr.name}</Link>{mfr.verified && <VerifiedBadge title="تولیدکننده‌ی تأیید شده" />}</h2>
+          <h2 className="lc-title" style={{ fontSize: 16, fontWeight: 600, color: TEXT, margin: 0, lineHeight: 1.35 }}><Link href={`/manufacturers/${mfr.id}`} className="sel-card-link">{mfr.name}</Link>{mfr.verified && <VerifiedBadge title="تولیدکننده‌ی تأیید شده" />}</h2>
         </div>
 
         {mfr.description && (
@@ -447,7 +447,7 @@ function MfrCard({ mfr, view }: { mfr: MockManufacturer; view: 'grid' | 'list' }
             <Link href={`/manufacturers/${mfr.id}`} onClick={e => e.stopPropagation()} style={{
               display: 'block', padding: '10px 0', borderRadius: 10, textAlign: 'center', textDecoration: 'none',
               background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: GOLD_D,
-              fontSize: 13, fontWeight: 700,
+              fontSize: 13, fontWeight: 600,
             }}>
               مشاهده تولیدکننده
             </Link>
@@ -488,7 +488,7 @@ function Dropdown({ label, options, value, onChange, minWidth = 150 }: {
           boxShadow: open ? '0 4px 14px rgba(10,102,194,0.12)' : 'none', transition: 'all .18s',
         }}>
         {label && <span className="dd-label" style={{ color: TEXT_MUT, fontWeight: 500 }}>{label}</span>}
-        <span style={{ fontWeight: 700 }}>{current.label}</span>
+        <span style={{ fontWeight: 600 }}>{current.label}</span>
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={TEXT_MUT} strokeWidth="2.5" style={{ marginRight: 'auto', transition: 'transform .2s', transform: open ? 'rotate(180deg)' : 'none' }}><polyline points="6 9 12 15 18 9"/></svg>
       </button>
       <div role="listbox" aria-label={(label || current.label).replace(/:$/, '')} style={{
@@ -679,7 +679,7 @@ export function ManufacturersClient({ initialProfiles }: { initialProfiles: Remo
         .mfr-tb-btn {
           display: flex; align-items: center; justify-content: center; gap: 7px; flex-shrink: 0;
           height: 44px; padding-inline: 16px; border-radius: 12px; white-space: nowrap;
-          font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
+          font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
           border: 1px solid rgba(0,0,0,0.09); background: #fff; color: rgba(0,0,0,0.55);
           transition: all .2s;
         }
@@ -772,7 +772,7 @@ export function ManufacturersClient({ initialProfiles }: { initialProfiles: Remo
           {filtered.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '64px 0', color: TEXT_MUT }}>
               <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" style={{ margin: '0 auto 16px', display: 'block', opacity: 0.4 }}><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <p style={{ fontSize: 17, fontWeight: 700, color: TEXT_SEC }}>{loadFailed ? 'فهرست بارگذاری نشد' : 'تولیدکننده‌ای یافت نشد'}</p>
+              <p style={{ fontSize: 17, fontWeight: 600, color: TEXT_SEC }}>{loadFailed ? 'فهرست بارگذاری نشد' : 'تولیدکننده‌ای یافت نشد'}</p>
               <p style={{ fontSize: 14 }}>{loadFailed ? 'اتصال اینترنت را بررسی کنید و صفحه را دوباره باز کنید' : 'فیلترها را تغییر دهید یا جستجو را پاک کنید'}</p>
             </div>
           ) : view === 'grid' ? (

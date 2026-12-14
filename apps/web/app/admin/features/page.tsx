@@ -117,7 +117,7 @@ export default function AdminFeaturesPage() {
           <section key={f.key} style={{ background: '#fff', border: `1px solid ${LINE}`, borderRadius: 16, padding: '18px 18px 16px', marginBottom: 16 }}>
             <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start', flexWrap: 'wrap' }}>
               <div style={{ flex: '1 1 260px', minWidth: 0 }}>
-                <h2 style={{ margin: '0 0 6px', fontSize: 15.5, fontWeight: 800, color: '#111' }}>{f.title}</h2>
+                <h2 style={{ margin: '0 0 6px', fontSize: 15.5, fontWeight: 600, color: '#111' }}>{f.title}</h2>
                 <p style={{ margin: 0, fontSize: 13, lineHeight: 1.95, color: SEC }}>{f.desc}</p>
               </div>
 
@@ -130,7 +130,7 @@ export default function AdminFeaturesPage() {
                 style={{
                   display: 'flex', alignItems: 'center', gap: 8,
                   minHeight: 44, padding: '0 18px', borderRadius: 12,
-                  fontSize: 13.5, fontWeight: 700, fontFamily: 'inherit',
+                  fontSize: 13.5, fontWeight: 600, fontFamily: 'inherit',
                   cursor: busy === f.key ? 'wait' : 'pointer',
                   background: on ? 'rgba(14,122,56,0.10)' : 'rgba(0,0,0,0.04)',
                   border: `1px solid ${on ? 'rgba(14,122,56,0.32)' : LINE}`,
@@ -144,7 +144,7 @@ export default function AdminFeaturesPage() {
 
             <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))', marginTop: 16, paddingTop: 15, borderTop: `1px dashed ${LINE}` }}>
               <div>
-                <div style={{ fontSize: 11.5, fontWeight: 800, color: on ? FELT : '#B23B2E', marginBottom: 7 }}>
+                <div style={{ fontSize: 11.5, fontWeight: 600, color: on ? FELT : '#B23B2E', marginBottom: 7 }}>
                   {on ? 'در حال حاضر فعال:' : 'در حال حاضر غیرفعال:'}
                 </div>
                 <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: 5 }}>
@@ -154,7 +154,7 @@ export default function AdminFeaturesPage() {
                 </ul>
               </div>
               <div>
-                <div style={{ fontSize: 11.5, fontWeight: 800, color: FELT, marginBottom: 7 }}>
+                <div style={{ fontSize: 11.5, fontWeight: 600, color: FELT, marginBottom: 7 }}>
                   همیشه فعال (مستقل از این کلید):
                 </div>
                 <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: 5 }}>

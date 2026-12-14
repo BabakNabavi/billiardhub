@@ -43,7 +43,7 @@ export default function AdminBack() {
         display: 'inline-flex', alignItems: 'center', gap: 6,
         padding: '8px 15px', borderRadius: 11, textDecoration: 'none',
         background: '#fff', border: '1px solid #E7E2D6',
-        color: '#5B564B', fontSize: 13, fontWeight: 700,
+        color: '#5B564B', fontSize: 13, fontWeight: 600,
         transition: 'border-color .2s, color .2s',
       }}
         className="admin-back-btn">

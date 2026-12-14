@@ -184,7 +184,7 @@ export default function AdSlot({ slot, className, style, intervalMs = 5000 }: {
         {/* شفافیت با بازدیدکننده: تبلیغ باید تبلیغ به‌نظر برسد */}
         <figcaption style={{
           position: 'absolute', top: 8, insetInlineEnd: 8,
-          fontSize: 10, fontWeight: 800, color: 'rgba(255,255,255,0.92)',
+          fontSize: 10, fontWeight: 600, color: 'rgba(255,255,255,0.92)',
           background: 'rgba(0,0,0,0.42)', borderRadius: 6, padding: '3px 8px',
           backdropFilter: 'blur(4px)', pointerEvents: 'none',
         }}>

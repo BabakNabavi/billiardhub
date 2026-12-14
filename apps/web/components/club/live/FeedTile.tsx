@@ -104,7 +104,7 @@ const chip = (bg?: string): React.CSSProperties => ({
   display: 'inline-flex', alignItems: 'center', gap: 5,
   background: bg ?? 'rgba(0,0,0,0.6)', color: '#fff',
   borderRadius: 999, padding: '3px 9px',
-  fontSize: 10.5, fontWeight: 800,
+  fontSize: 10.5, fontWeight: 600,
   fontVariantNumeric: 'tabular-nums',
   backdropFilter: bg ? undefined : 'blur(8px)',
 });

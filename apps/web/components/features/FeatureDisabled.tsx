@@ -28,7 +28,7 @@ export default function FeatureDisabled({
         <Clock size={26} />
       </span>
 
-      <h1 style={{ margin: 0, fontSize: 17, fontWeight: 800, color: '#111111', lineHeight: 1.7 }}>
+      <h1 style={{ margin: 0, fontSize: 17, fontWeight: 600, color: '#111111', lineHeight: 1.7 }}>
         {title}
       </h1>
       <p style={{ margin: 0, maxWidth: 380, fontSize: 13.5, lineHeight: 2, color: '#5B5B5B' }}>
@@ -39,7 +39,7 @@ export default function FeatureDisabled({
         display: 'inline-flex', alignItems: 'center', gap: 8, marginTop: 6,
         minHeight: 44, padding: '0 20px', borderRadius: 12,
         background: '#141413', color: '#FFFFFF', textDecoration: 'none',
-        fontSize: 14, fontWeight: 700,
+        fontSize: 14, fontWeight: 600,
       }}>
         <ArrowRight size={16} /> بازگشت به صفحه‌ی اصلی
       </Link>

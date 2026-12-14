@@ -46,7 +46,7 @@ export function NewChannelForm({ state, slotsLeft, busy, run, onDone }: {
   return (
     <form onSubmit={e => void submit(e)} className="flex flex-col gap-4 rounded-panel border border-gold/30 bg-gold/[.04] p-4">
       <fieldset className="flex flex-wrap gap-2">
-        <legend className="mb-2 text-sub font-bold text-ink">نوع کانال</legend>
+        <legend className="mb-2 text-sub font-semibold text-ink">نوع کانال</legend>
         {kinds.map(o => (
           <label key={o.k} className={`inline-flex min-h-11 items-center gap-2 rounded-field border px-3 text-sub ${o.off ? 'cursor-not-allowed border-line/10 text-ink-3' : 'cursor-pointer border-line/20 text-ink'} ${kind === o.k ? 'border-gold/60 bg-gold/10' : ''}`}>
             <input type="radio" name="kind" className="accent-gold" disabled={!!o.off} checked={kind === o.k} onChange={() => setKind(o.k)} />

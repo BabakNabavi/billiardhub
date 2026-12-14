@@ -189,7 +189,7 @@ export default function AdminRankingsPage() {
         title="مدیریت رنکینگ" />
 
       {err && (
-        <div className="rounded-card border px-4 py-3 text-sm font-bold"
+        <div className="rounded-card border px-4 py-3 text-sm font-semibold"
           style={{ background: 'rgba(178,59,46,0.06)', borderColor: 'rgba(178,59,46,0.28)', color: '#B23B2E' }}>
           {err}
         </div>
@@ -202,7 +202,7 @@ export default function AdminRankingsPage() {
           بدون این هشدار، تنها نشانه‌ی مشکل «صفحه‌ی رنکینگ خالی» بود
           که هیچ ربطی به این صفحه به نظر نمی‌رسید. */}
       {onServer === false && (
-        <div className="rounded-card border px-4 py-3 text-sm font-bold leading-7"
+        <div className="rounded-card border px-4 py-3 text-sm font-semibold leading-7"
           style={{ background: 'rgba(10,102,194,0.10)', borderColor: 'rgba(10,102,194,0.34)', color: '#0A66C2' }}>
           این جدول هنوز روی سرور ذخیره نشده و فقط روی همین مرورگر است —
           پس در صفحه‌ی رنکینگ سایت چیزی دیده نمی‌شود
@@ -230,7 +230,7 @@ export default function AdminRankingsPage() {
           {['آقایان', 'بانوان'].map(g => (
             <div key={g} className="bg-white rounded-2xl shadow-sm overflow-hidden">
               <button onClick={() => { setGender(g); setCategory(Object.keys(rankings[sport]?.[g] ?? {})[0] ?? 'دسته برتر'); }}
-                className={`w-full text-start px-4 py-3 font-bold text-sm ${gender === g ? 'bg-ink text-white' : 'bg-gray-50 text-gray-700 hover:bg-gray-100'}`}>
+                className={`w-full text-start px-4 py-3 font-semibold text-sm ${gender === g ? 'bg-ink text-white' : 'bg-gray-50 text-gray-700 hover:bg-gray-100'}`}>
                 {g === 'آقایان' ? '👨 آقایان' : '👩 بانوان'}
               </button>
               {gender === g && (
@@ -254,7 +254,7 @@ export default function AdminRankingsPage() {
         {/* جدول */}
         <div className="flex-1 bg-white rounded-2xl shadow-sm overflow-hidden">
           <div className="bg-ink text-white px-5 py-3 flex items-center justify-between">
-            <span className="font-bold">{gender} — {category}</span>
+            <span className="font-semibold">{gender} — {category}</span>
             <span className="text-sm opacity-80">{toFa(categorySize(sport, category, gender))} نفر</span>
           </div>
 
@@ -273,7 +273,7 @@ export default function AdminRankingsPage() {
             {players.map((player, index) => (
               <div key={index} className={`grid grid-cols-6 sm:grid-cols-12 items-center gap-x-2 gap-y-2 px-3 sm:gap-x-0 sm:px-4 py-3 sm:py-2 ${index < 16 ? 'bg-gold/10' : ''}`}>
                 <div className="col-span-1 text-center">
-                  <span className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold mx-auto ${index === 0 ? 'bg-yellow-400 text-white' :
+                  <span className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold mx-auto ${index === 0 ? 'bg-yellow-400 text-white' :
                       index === 1 ? 'bg-gray-400 text-white' :
                         index === 2 ? 'bg-amber-600 text-white' :
                           index < 16 ? 'bg-gold/25 text-gold-text' :

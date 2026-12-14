@@ -34,7 +34,7 @@ const INPUT: React.CSSProperties = {
 const BTN: React.CSSProperties = {
   display: 'inline-flex', alignItems: 'center', gap: 7, borderRadius: 10, cursor: 'pointer',
   border: '1px solid rgba(10,102,194,0.34)', background: 'rgba(10,102,194,0.12)', color: GOLD_D,
-  fontSize: 13, fontWeight: 800, fontFamily: 'inherit', padding: '9px 15px',
+  fontSize: 13, fontWeight: 600, fontFamily: 'inherit', padding: '9px 15px',
 }
 
 interface Brand {
@@ -127,7 +127,7 @@ export default function AdminBrandsPage() {
         description="فروشنده می‌تواند برندی بنویسد که در فهرست نیست؛ آن برند این‌جا «پیشنهاد تازه» می‌شود تا وقتی فعالش نکنید، در کشوی ثبت آگهی به کسی نشان داده نمی‌شود — ولی آگهی ثبت‌شده برندش را از دست نمی‌دهد" />
 
       {err && (
-        <div style={{ ...CARD, background: 'rgba(178,59,46,0.05)', borderColor: 'rgba(178,59,46,0.24)', color: RED, fontSize: 13, fontWeight: 700, padding: '12px 16px' }}>
+        <div style={{ ...CARD, background: 'rgba(178,59,46,0.05)', borderColor: 'rgba(178,59,46,0.24)', color: RED, fontSize: 13, fontWeight: 600, padding: '12px 16px' }}>
           {err}
         </div>
       )}
@@ -151,7 +151,7 @@ export default function AdminBrandsPage() {
         <>
           {suggested.length > 0 && (
             <section style={CARD}>
-              <h2 style={{ fontSize: 14.5, fontWeight: 900, color: INK, margin: '0 0 12px' }}>
+              <h2 style={{ fontSize: 14.5, fontWeight: 700, color: INK, margin: '0 0 12px' }}>
                 پیشنهادهای فروشنده‌ها
               </h2>
               <div style={{ display: 'grid', gap: 8 }}>
@@ -163,7 +163,7 @@ export default function AdminBrandsPage() {
           )}
 
           <section style={CARD}>
-            <h2 style={{ fontSize: 14.5, fontWeight: 900, color: INK, margin: '0 0 12px' }}>
+            <h2 style={{ fontSize: 14.5, fontWeight: 700, color: INK, margin: '0 0 12px' }}>
               برندهای فعال ({toFaDigits(active.length)})
             </h2>
             {active.length === 0 ? (
@@ -183,7 +183,7 @@ export default function AdminBrandsPage() {
         <div style={{
           position: 'fixed', insetInlineStart: 20, bottom: `calc(20px + env(safe-area-inset-bottom))`, zIndex: 60,
           background: INK, color: '#fff', borderRadius: 12, padding: '11px 18px',
-          fontSize: 13, fontWeight: 700,
+          fontSize: 13, fontWeight: 600,
         }}>{toast}</div>
       )}
     </main>

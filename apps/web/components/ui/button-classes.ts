@@ -35,7 +35,7 @@ const VARIANT: Record<ButtonVariant, string> = {
 
 const BASE = [
   'inline-flex items-center justify-center gap-2 rounded-field',
-  'font-bold leading-none whitespace-nowrap no-underline select-none',
+  'font-semibold leading-none whitespace-nowrap no-underline select-none',
   'transition-[background-color,border-color,color,transform] duration-base ease-smooth',
   /* بازخورد روی فشردن، نه روی رهاکردن — فشردگیِ کوچک، بدونِ پرش */
   'active:translate-y-0 active:scale-[.98]',

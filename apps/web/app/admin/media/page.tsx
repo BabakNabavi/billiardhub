@@ -121,7 +121,7 @@ export default function AdminMediaPage() {
 
   const btn: React.CSSProperties = {
     display: 'inline-flex', alignItems: 'center', gap: 4, height: 44, minWidth: 44, padding: '0 10px',
-    borderRadius: 8, cursor: 'pointer', fontSize: 11.5, fontWeight: 800, fontFamily: 'inherit',
+    borderRadius: 8, cursor: 'pointer', fontSize: 11.5, fontWeight: 600, fontFamily: 'inherit',
     background: '#FAFAF7', border: `1px solid ${LINE}`, color: SEC,
   };
 
@@ -149,7 +149,7 @@ export default function AdminMediaPage() {
       </div>
 
       {err && (
-        <div style={{ color: RED, fontSize: 12.5, fontWeight: 700, padding: '10px 12px', marginBottom: 12,
+        <div style={{ color: RED, fontSize: 12.5, fontWeight: 600, padding: '10px 12px', marginBottom: 12,
           border: '1px solid rgba(178,59,46,0.28)', borderRadius: 10, background: 'rgba(178,59,46,0.05)' }}>{err}</div>
       )}
 
@@ -176,19 +176,19 @@ export default function AdminMediaPage() {
                   borderRadius: 8, overflow: 'hidden', background: '#EDE9E1' }}>
                   {v.thumb && <img src={v.thumb} alt="" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />}
                   {dur(v.duration_sec) && (
-                    <span style={{ position: 'absolute', bottom: 4, insetInlineStart: 4, fontSize: 9.5, fontWeight: 800,
+                    <span style={{ position: 'absolute', bottom: 4, insetInlineStart: 4, fontSize: 9.5, fontWeight: 600,
                       color: '#fff', background: 'rgba(20,18,14,0.72)', borderRadius: 5, padding: '1px 5px' }}>{dur(v.duration_sec)}</span>
                   )}
                 </div>
 
                 <div style={{ flex: 1, minWidth: 170 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                    <span style={{ fontSize: 13, fontWeight: 800, color: TEXT }}>{v.title}</span>
+                    <span style={{ fontSize: 13, fontWeight: 600, color: TEXT }}>{v.title}</span>
                     {v.featured && <Star size={13} style={{ color: GOLD_D, fill: GOLD_D }} />}
-                    <span style={{ fontSize: 10.5, fontWeight: 800, color: st.color,
+                    <span style={{ fontSize: 10.5, fontWeight: 600, color: st.color,
                       background: st.color + '18', borderRadius: 20, padding: '2px 8px' }}>{st.label}</span>
                     {v.visibility !== 'public' && (
-                      <span style={{ fontSize: 10.5, fontWeight: 800, color: MUT, background: '#F3F0E9', borderRadius: 20, padding: '2px 8px' }}>
+                      <span style={{ fontSize: 10.5, fontWeight: 600, color: MUT, background: '#F3F0E9', borderRadius: 20, padding: '2px 8px' }}>
                         {v.visibility === 'private' ? 'خصوصی' : 'فقط با لینک'}
                       </span>
                     )}

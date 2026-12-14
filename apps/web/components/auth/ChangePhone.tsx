@@ -27,7 +27,7 @@ const INPUT: React.CSSProperties = {
 const BTN: React.CSSProperties = {
   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
   borderRadius: 10, border: '1px solid rgba(10,102,194,0.34)', background: 'rgba(10,102,194,0.12)',
-  color: GOLD_D, fontSize: 13, fontWeight: 800, fontFamily: 'inherit', padding: '10px 16px', cursor: 'pointer',
+  color: GOLD_D, fontSize: 13, fontWeight: 600, fontFamily: 'inherit', padding: '10px 16px', cursor: 'pointer',
 }
 
 export default function ChangePhone({ current, onChanged }: {
@@ -88,13 +88,13 @@ export default function ChangePhone({ current, onChanged }: {
     return (
       <div style={{ display: 'flex', gap: 11, alignItems: 'center', flexWrap: 'wrap' }}>
         <span style={{
-          display: 'inline-flex', alignItems: 'center', gap: 7, fontSize: 13.5, fontWeight: 800, color: INK,
+          display: 'inline-flex', alignItems: 'center', gap: 7, fontSize: 13.5, fontWeight: 600, color: INK,
           direction: 'ltr',
         }}>
           <Phone size={15} style={{ color: GOLD_D }} />{toFa(current || '—')}
         </span>
         <span style={{
-          display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11, fontWeight: 800, color: FELT,
+          display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11, fontWeight: 600, color: FELT,
           background: 'rgba(14,122,56,0.09)', border: '1px solid rgba(14,122,56,0.26)',
           borderRadius: 20, padding: '2px 9px',
         }}>
@@ -111,7 +111,7 @@ export default function ChangePhone({ current, onChanged }: {
   return (
     <div style={{ border: `1px solid ${LINE}`, borderRadius: 13, padding: 14, background: '#FAFAF7' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
-        <span style={{ fontSize: 13.5, fontWeight: 900, color: INK }}>تغییر شماره‌ی موبایل</span>
+        <span style={{ fontSize: 13.5, fontWeight: 700, color: INK }}>تغییر شماره‌ی موبایل</span>
         <button type="button" onClick={reset} aria-label="بستن"
           style={{ marginInlineStart: 'auto', background: 'none', border: 'none', cursor: 'pointer', color: MUT, display: 'flex' }}>
           <X size={15} />
@@ -158,7 +158,7 @@ export default function ChangePhone({ current, onChanged }: {
         </div>
 
         {msg && (
-          <p style={{ fontSize: 12, fontWeight: 700, color: msg.bad ? RED : FELT, margin: 0, lineHeight: 1.9 }}>
+          <p style={{ fontSize: 12, fontWeight: 600, color: msg.bad ? RED : FELT, margin: 0, lineHeight: 1.9 }}>
             {msg.text}
           </p>
         )}

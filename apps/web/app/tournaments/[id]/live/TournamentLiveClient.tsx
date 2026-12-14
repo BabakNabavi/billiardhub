@@ -59,7 +59,7 @@ export function TournamentLiveClient({ initial }: { initial: Bracket | null }) {
   }, [hasLive, load]);
 
   if (loading) return <Center><Loader2 size={28} style={{ animation: 'lvspin 1s linear infinite' }} /></Center>;
-  if (!b) return <Center><p style={{ fontWeight: 800, color: INK }}>این مسابقه پیدا نشد</p></Center>;
+  if (!b) return <Center><p style={{ fontWeight: 600, color: INK }}>این مسابقه پیدا نشد</p></Center>;
 
   /* بازی بعدی: هر دو بازیکنش معلوم است ولی هنوز شروع نشده */
   const upNext = b.matches.filter(m => m.winner === null && m.status === 'waiting' && m.p1_name && m.p2_name);
@@ -78,7 +78,7 @@ export function TournamentLiveClient({ initial }: { initial: Bracket | null }) {
           <ChevronRight size={14} /> صفحه‌ی مسابقه
         </Link>
         <span style={{ color: LINE }}>/</span>
-        <h1 style={{ fontSize: 17, fontWeight: 900, color: INK, margin: 0 }}>پخش زنده</h1>
+        <h1 style={{ fontSize: 17, fontWeight: 700, color: INK, margin: 0 }}>پخش زنده</h1>
       </div>
       <p style={{ fontSize: 13, color: MUT, margin: '0 0 18px' }}>
         {b.tournament.title}
@@ -96,7 +96,7 @@ export function TournamentLiveClient({ initial }: { initial: Bracket | null }) {
       ) : (
         <div style={{ ...card, textAlign: 'center', padding: '50px 20px', marginBottom: 24 }}>
           <Radio size={32} style={{ color: MUT, opacity: 0.4, marginBottom: 11 }} />
-          <p style={{ fontSize: 15, fontWeight: 800, color: INK, margin: '0 0 6px' }}>الان بازی زنده‌ای نیست</p>
+          <p style={{ fontSize: 15, fontWeight: 600, color: INK, margin: '0 0 6px' }}>الان بازی زنده‌ای نیست</p>
           <p style={{ fontSize: 12.5, color: MUT, margin: 0, lineHeight: 2 }}>
             {b.matches.length === 0
               ? 'هنوز قرعه‌کشی نشده است'
@@ -113,8 +113,8 @@ export function TournamentLiveClient({ initial }: { initial: Bracket | null }) {
             {upNext.slice(0, 8).map(m => (
               <div key={m.id} style={{ ...card, padding: '10px 13px', display: 'flex', alignItems: 'center', gap: 9, flexWrap: 'wrap' }}>
                 <span style={{ fontSize: 11, color: MUT }}>{roundName(m.round, b.totalRounds)}</span>
-                <span style={{ fontSize: 13, fontWeight: 700, color: INK }}>
-                  {slotLabel(m, 1)} <span style={{ color: MUT, fontWeight: 800 }}>—</span> {slotLabel(m, 2)}
+                <span style={{ fontSize: 13, fontWeight: 600, color: INK }}>
+                  {slotLabel(m, 1)} <span style={{ color: MUT, fontWeight: 600 }}>—</span> {slotLabel(m, 2)}
                 </span>
                 {m.table_number != null && (
                   <span style={{ marginInlineStart: 'auto', display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11, color: MUT }}>
@@ -141,7 +141,7 @@ export function TournamentLiveClient({ initial }: { initial: Bracket | null }) {
                 <span style={{ fontSize: 13, fontWeight: m.winner === 1 ? 900 : 700, color: m.winner === 1 ? FELT : INK }}>
                   {slotLabel(m, 1)}
                 </span>
-                <span style={{ fontSize: 13.5, fontWeight: 900, color: INK, fontVariantNumeric: 'tabular-nums' }}>
+                <span style={{ fontSize: 13.5, fontWeight: 700, color: INK, fontVariantNumeric: 'tabular-nums' }}>
                   {faDigits(m.score1)} – {faDigits(m.score2)}
                 </span>
                 <span style={{ fontSize: 13, fontWeight: m.winner === 2 ? 900 : 700, color: m.winner === 2 ? FELT : INK }}>
@@ -171,7 +171,7 @@ function LiveCard({ m, rounds, target }: { m: Match; rounds: number; target: num
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12, flexWrap: 'wrap' }}>
         <span style={{
-          display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11, fontWeight: 800, color: RED,
+          display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11, fontWeight: 600, color: RED,
           background: 'rgba(178,59,46,0.10)', border: '1px solid rgba(178,59,46,0.3)',
           borderRadius: 999, padding: '3px 10px', animation: 'lvpulse 2s ease-in-out infinite',
         }}>
@@ -187,7 +187,7 @@ function LiveCard({ m, rounds, target }: { m: Match; rounds: number; target: num
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
         <PlayerBig name={slotLabel(m, 1)} score={m.score1} lead={m.score1 > m.score2} target={target} />
-        <span style={{ fontSize: 15, fontWeight: 900, color: MUT }}>–</span>
+        <span style={{ fontSize: 15, fontWeight: 700, color: MUT }}>–</span>
         <PlayerBig name={slotLabel(m, 2)} score={m.score2} lead={m.score2 > m.score1} target={target} />
       </div>
     </div>
@@ -201,7 +201,7 @@ function PlayerBig({ name, score, lead, target }: { name: string; score: number;
         fontSize: 14, fontWeight: lead ? 900 : 700, color: lead ? FELT : INK,
         overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', marginBottom: 4,
       }}>{name}</div>
-      <div style={{ fontSize: 30, fontWeight: 900, color: lead ? FELT : INK, fontVariantNumeric: 'tabular-nums', lineHeight: 1 }}>
+      <div style={{ fontSize: 30, fontWeight: 700, color: lead ? FELT : INK, fontVariantNumeric: 'tabular-nums', lineHeight: 1 }}>
         {faDigits(score)}
       </div>
       {target > 0 && (
@@ -219,7 +219,7 @@ function roundName(round: number, total: number): string {
 function Head({ icon, title }: { icon: React.ReactNode; title: string }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 11 }}>
-      {icon}<h2 style={{ fontSize: 14.5, fontWeight: 900, color: INK, margin: 0 }}>{title}</h2>
+      {icon}<h2 style={{ fontSize: 14.5, fontWeight: 700, color: INK, margin: 0 }}>{title}</h2>
     </div>
   );
 }
@@ -237,5 +237,5 @@ const card: React.CSSProperties = { background: '#fff', border: `1px solid ${LIN
 const btnGhost: React.CSSProperties = {
   display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 15px', borderRadius: 10,
   border: `1px solid ${LINE}`, background: '#fff', color: GOLD_D,
-  fontSize: 12.5, fontWeight: 800, textDecoration: 'none',
+  fontSize: 12.5, fontWeight: 600, textDecoration: 'none',
 };

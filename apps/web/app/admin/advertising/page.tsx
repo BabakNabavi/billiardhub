@@ -78,7 +78,7 @@ export default function AdminAdvertising() {
       {err && (
         <div style={{ ...CARD, borderColor: 'rgba(178,59,46,0.3)', display: 'flex', gap: 9, alignItems: 'center' }}>
           <AlertCircle size={17} style={{ color: RED }} />
-          <span style={{ fontSize: 13, fontWeight: 700, color: RED }}>{err}</span>
+          <span style={{ fontSize: 13, fontWeight: 600, color: RED }}>{err}</span>
         </div>
       )}
 
@@ -94,7 +94,7 @@ export default function AdminAdvertising() {
         <section style={CARD}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
             <LayoutGrid size={17} style={{ color: GOLD_D }} />
-            <h2 style={{ fontSize: 15, fontWeight: 900, color: INK, margin: 0 }}>جایگاه‌ها</h2>
+            <h2 style={{ fontSize: 15, fontWeight: 700, color: INK, margin: 0 }}>جایگاه‌ها</h2>
           </div>
           <div style={{ display: 'grid', gap: 12 }}>
             {placements.map(p => (
@@ -119,7 +119,7 @@ export default function AdminAdvertising() {
       <section style={CARD}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
           <Inbox size={17} style={{ color: GOLD_D }} />
-          <h2 style={{ fontSize: 15, fontWeight: 900, color: INK, margin: 0 }}>درخواست‌های تبلیغ</h2>
+          <h2 style={{ fontSize: 15, fontWeight: 700, color: INK, margin: 0 }}>درخواست‌های تبلیغ</h2>
         </div>
         {requests.length === 0 ? (
           <p style={{ fontSize: 13, color: MUT, margin: 0, textAlign: 'center', padding: 20 }}>هنوز درخواستی ثبت نشده است</p>
@@ -128,7 +128,7 @@ export default function AdminAdvertising() {
             {requests.map(r => (
               <div key={r.id} style={{ border: `1px solid ${LINE}`, borderRadius: 13, padding: '13px 15px', opacity: r.status === 'CLOSED' ? 0.55 : 1 }}>
                 <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', marginBottom: 6 }}>
-                  <span style={{ fontSize: 13.5, fontWeight: 900, color: INK }}>{r.name}</span>
+                  <span style={{ fontSize: 13.5, fontWeight: 700, color: INK }}>{r.name}</span>
                   {r.company && <span style={{ fontSize: 12, color: MUT }}>· {r.company}</span>}
                   <a href={`tel:${r.phone}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12.5, color: GOLD_D, textDecoration: 'none', direction: 'ltr' }}>
                     <Phone size={13} />{toFaDigits(r.phone)}
@@ -155,7 +155,7 @@ export default function AdminAdvertising() {
       {toast && (
         <div style={{
           position: 'fixed', bottom: `calc(26px + env(safe-area-inset-bottom))`, insetInline: 0, margin: '0 auto', width: 'fit-content', zIndex: 60,
-          background: INK, color: '#fff', fontSize: 13, fontWeight: 800, padding: '10px 20px', borderRadius: 22,
+          background: INK, color: '#fff', fontSize: 13, fontWeight: 600, padding: '10px 20px', borderRadius: 22,
         }}>{toast}</div>
       )}
     </main>

@@ -33,14 +33,14 @@
   margin-block-end: 14px;
   border-block-end: 1px solid #E7E2D6;
 }
-.tsp-cat { font-size: 1.0625rem; font-weight: 800; color: #1C1B17; }
-.tsp-count { font-size: .78rem; font-weight: 700; color: var(--gold-ink, #7A5427); }
+.tsp-cat { font-size: 1.0625rem; font-weight: 600; color: #1C1B17; }
+.tsp-count { font-size: .78rem; font-weight: 600; color: var(--gold-ink, #7A5427); }
 .tsp-count.is-zero { color: #8A8474; font-weight: 600; }
 
 .tsp-all {
   margin-inline-start: auto;
   background: none; border: none; padding: 0 4px;
-  font: inherit; font-size: .78rem; font-weight: 700;
+  font: inherit; font-size: .78rem; font-weight: 600;
   color: #514C42; cursor: pointer;
   text-decoration: underline; text-underline-offset: 4px;
   /* هدف لمس ۴۴ پیکسل؛ ارتفاع *دیداری* همان یک خط می‌ماند */
@@ -109,7 +109,7 @@
 .tsp-tile.is-on .tsp-mark { background: var(--gold-ink, #7A5427); border-color: var(--gold-ink, #7A5427); color: #fff; }
 
 .tsp-txt { display: grid; gap: 3px; min-inline-size: 0; }
-.tsp-name { font-size: .875rem; font-weight: 700; color: #2B2822; line-height: 1.7; }
+.tsp-name { font-size: .875rem; font-weight: 600; color: #2B2822; line-height: 1.7; }
 .tsp-desc { font-size: .75rem; line-height: 1.9; color: #6F6A5C; }
 
 /* ── خلاصه‌ی زنده ──
@@ -125,10 +125,10 @@
   display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px;
   margin-block-end: 12px;
 }
-.tsp-sum-head h4 { font-size: .875rem; font-weight: 800; color: #1C1B17; margin: 0; }
-.tsp-sum-head span { font-size: .78rem; font-weight: 700; color: var(--gold-ink, #7A5427); }
+.tsp-sum-head h4 { font-size: .875rem; font-weight: 600; color: #1C1B17; margin: 0; }
+.tsp-sum-head span { font-size: .78rem; font-weight: 600; color: var(--gold-ink, #7A5427); }
 
-.tsp-sum-cat { font-size: .75rem; font-weight: 700; color: #6F6A5C; margin: 12px 0 6px; }
+.tsp-sum-cat { font-size: .75rem; font-weight: 600; color: #6F6A5C; margin: 12px 0 6px; }
 .tsp-sum-cat:first-of-type { margin-block-start: 0; }
 .tsp-sum-list {
   list-style: none; margin: 0; padding: 0;

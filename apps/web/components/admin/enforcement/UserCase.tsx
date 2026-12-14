@@ -60,7 +60,7 @@ export function UserCase({ userId, onChanged }: { userId: string; onChanged: () 
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="m-0 text-xl font-semibold text-ink">{name}</h2>
           <StatusBadge status={u.account_status} />
-          {u.is_platform_owner && <span className="inline-flex items-center gap-1 text-xs font-bold text-gold-text"><Crown size={14} aria-hidden /> مالک پلتفرم</span>}
+          {u.is_platform_owner && <span className="inline-flex items-center gap-1 text-xs font-semibold text-gold-text"><Crown size={14} aria-hidden /> مالک پلتفرم</span>}
         </div>
         <p className="m-0 text-xs text-ink-2">
           <span dir="ltr">{toFaDigits(u.phone)}</span> · نقش: {ROLE_FA[u.primaryRole ?? ''] ?? u.primaryRole ?? '—'} · عضویت: {u.createdAt ? faDateTime(u.createdAt) : '—'}
@@ -82,14 +82,14 @@ export function UserCase({ userId, onChanged }: { userId: string; onChanged: () 
         <p className="m-0 text-sm text-ink-2">مالک پلتفرم هدف هیچ اقدامی نیست — این را دیتابیس هم تضمین می‌کند</p>
       ) : (
         <section aria-labelledby="enf-act" className="lq-pcard flex flex-col gap-4 p-4">
-          <h3 id="enf-act" className="m-0 text-sm font-bold text-ink">اقدام تازه</h3>
+          <h3 id="enf-act" className="m-0 text-sm font-semibold text-ink">اقدام تازه</h3>
           <ActionForm userId={u.id} products={a.products} videos={a.videos}
             onDone={msg => { setNotice(msg); void load(); onChanged() }} />
         </section>
       )}
 
       <section aria-labelledby="enf-hist" className="flex flex-col gap-3">
-        <h3 id="enf-hist" className="m-0 text-sm font-bold text-ink">تاریخچه‌ی اقدام‌ها</h3>
+        <h3 id="enf-hist" className="m-0 text-sm font-semibold text-ink">تاریخچه‌ی اقدام‌ها</h3>
         <HistoryList rows={data.history} actors={data.actors} />
       </section>
     </div>

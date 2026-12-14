@@ -38,20 +38,20 @@ export function ClaimsPanel({ claims, onDone }: { claims: ClaimRow[]; onDone: ()
 
   return (
     <section className="adm-card grid gap-3" aria-labelledby="claims-h">
-      <h2 id="claims-h" className="text-base font-bold text-ink">درخواست‌های مالکیت ({fa(claims.length)})</h2>
+      <h2 id="claims-h" className="text-base font-semibold text-ink">درخواست‌های مالکیت ({fa(claims.length)})</h2>
       {claims.map(c => (
         <div key={c.id} className="grid gap-2 rounded-field border border-line/20 p-3">
           <p className="text-sm text-ink">
             <b>{c.person?.name ?? 'کاربر'}</b>
-            {c.person?.phone && <a href={`tel:${c.person.phone}`} dir="ltr" className="ms-2 font-bold text-[#0A66C2] hover:underline">{fa(c.person.phone)}</a>}
+            {c.person?.phone && <a href={`tel:${c.person.phone}`} dir="ltr" className="ms-2 font-semibold text-[#0A66C2] hover:underline">{fa(c.person.phone)}</a>}
             {' '}مالکیتِ {KIND_FA[c.kind]}{' '}
-            {c.page ? <Link href={c.page.href} target="_blank" className="font-bold text-[#0A66C2] hover:underline">{c.page.name}</Link> : 'صفحه‌ی حذف‌شده'}
+            {c.page ? <Link href={c.page.href} target="_blank" className="font-semibold text-[#0A66C2] hover:underline">{c.page.name}</Link> : 'صفحه‌ی حذف‌شده'}
             {c.page?.city ? ` (${c.page.city})` : ''} را خواسته است · {dateFa(c.createdAt)}
           </p>
           {c.note && <p className="rounded-field bg-black/[.03] p-2 text-sm leading-7 text-ink-2">{c.note}</p>}
           {c.conflict && (
             <p role="note" className="rounded-field border border-danger/30 bg-danger/5 p-2 text-sm leading-7 text-danger-ink">
-              این کاربر از قبل <Link href={c.conflict.href} target="_blank" className="font-bold underline">پروفایل {KIND_FA[c.kind]} خودش</Link> را دارد ({c.conflict.status}). هر حساب فقط یک پروفایل از هر نوع می‌تواند داشته باشد، پس تأیید ممکن نیست؛ درخواست را رد کنید یا اول پروفایل قبلی را تعیین تکلیف کنید
+              این کاربر از قبل <Link href={c.conflict.href} target="_blank" className="font-semibold underline">پروفایل {KIND_FA[c.kind]} خودش</Link> را دارد ({c.conflict.status}). هر حساب فقط یک پروفایل از هر نوع می‌تواند داشته باشد، پس تأیید ممکن نیست؛ درخواست را رد کنید یا اول پروفایل قبلی را تعیین تکلیف کنید
             </p>
           )}
           <div className="adm-actions">

@@ -159,7 +159,7 @@ export default function ImageLightbox({
           }}>
           <X size={24} strokeWidth={2.2} />
         </button>
-        <span style={{ fontSize: 15, fontWeight: 800, color: INK }}>{title}</span>
+        <span style={{ fontSize: 15, fontWeight: 600, color: INK }}>{title}</span>
 
         {/* ── حذف از داخل نما ──
             در RTL «گوشه‌ی سمت راست» انتهای همین ردیف است، روبه‌روی
@@ -216,7 +216,7 @@ export default function ImageLightbox({
       {/* شمارنده و بندانگشتی‌ها */}
       {total > 1 && (
         <div style={{ flexShrink: 0, padding: '0 14px 18px' }}>
-          <div style={{ textAlign: 'center', fontSize: 13, fontWeight: 800, color: GOLD_D, marginBottom: 10 }}>
+          <div style={{ textAlign: 'center', fontSize: 13, fontWeight: 600, color: GOLD_D, marginBottom: 10 }}>
             تصویر {toFa(at + 1)} از {toFa(total)}
           </div>
           <div style={{

@@ -45,7 +45,7 @@ export function ResultsClient({ initial }: { initial: Bracket | null }) {
   }, [id, initial]);
 
   if (loading) return <Center><Loader2 size={28} style={{ animation: 'rsspin 1s linear infinite' }} /></Center>;
-  if (!b) return <Center><p style={{ fontWeight: 800, color: INK }}>این مسابقه پیدا نشد</p></Center>;
+  if (!b) return <Center><p style={{ fontWeight: 600, color: INK }}>این مسابقه پیدا نشد</p></Center>;
 
   const played = b.matches.filter(m => m.winner !== null && m.p1_name && m.p2_name);
   const finished = !!b.champion;
@@ -66,14 +66,14 @@ export function ResultsClient({ initial }: { initial: Bracket | null }) {
           <ChevronRight size={14} /> صفحه‌ی مسابقه
         </Link>
         <span style={{ color: LINE }}>/</span>
-        <h1 style={{ fontSize: 17, fontWeight: 900, color: INK, margin: 0 }}>نتایج</h1>
+        <h1 style={{ fontSize: 17, fontWeight: 700, color: INK, margin: 0 }}>نتایج</h1>
       </div>
       <p style={{ fontSize: 13, color: MUT, margin: '0 0 18px' }}>{b.tournament.title}</p>
 
       {!finished ? (
         <div style={{ ...card, textAlign: 'center', padding: '55px 20px' }}>
           <Trophy size={34} style={{ color: MUT, opacity: 0.4, marginBottom: 12 }} />
-          <p style={{ fontSize: 15, fontWeight: 800, color: INK, margin: '0 0 6px' }}>
+          <p style={{ fontSize: 15, fontWeight: 600, color: INK, margin: '0 0 6px' }}>
             {b.matches.length === 0 ? 'هنوز قرعه‌کشی نشده' : 'مسابقه هنوز تمام نشده'}
           </p>
           <p style={{ fontSize: 12.5, color: MUT, margin: '0 0 16px', lineHeight: 2 }}>
@@ -104,14 +104,14 @@ export function ResultsClient({ initial }: { initial: Bracket | null }) {
           )}
 
           {/* ── همه‌ی نتایج به تفکیک دور ── */}
-          <h2 style={{ fontSize: 15, fontWeight: 900, color: INK, margin: '0 0 12px' }}>همه‌ی بازی‌ها</h2>
+          <h2 style={{ fontSize: 15, fontWeight: 700, color: INK, margin: '0 0 12px' }}>همه‌ی بازی‌ها</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             {[...b.rounds].reverse().map(r => {
               const done = r.matches.filter(m => m.winner !== null && m.p1_name && m.p2_name);
               if (done.length === 0) return null;
               return (
                 <section key={r.round}>
-                  <h3 style={{ fontSize: 13, fontWeight: 900, color: GOLD_D, margin: '0 0 8px' }}>{r.label}</h3>
+                  <h3 style={{ fontSize: 13, fontWeight: 700, color: GOLD_D, margin: '0 0 8px' }}>{r.label}</h3>
                   <div style={{ ...card, padding: 0, overflow: 'hidden' }}>
                     {done.map((m, i) => <ResultRow key={m.id} m={m} first={i === 0} />)}
                   </div>
@@ -142,8 +142,8 @@ function PodiumRow({ place, label, name }: { place: 1 | 2 | 3; label: string; na
     }}>
       {place === 1 ? <Trophy size={24} style={{ color: style.color }} /> : <Medal size={19} style={{ color: style.color }} />}
       <div style={{ minWidth: 0 }}>
-        <div style={{ fontSize: 10.5, fontWeight: 800, color: style.color, letterSpacing: '0.1em' }}>{label}</div>
-        <div style={{ fontSize: place === 1 ? 19 : 15, fontWeight: 900, color: INK, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+        <div style={{ fontSize: 10.5, fontWeight: 600, color: style.color, letterSpacing: '0.1em' }}>{label}</div>
+        <div style={{ fontSize: place === 1 ? 19 : 15, fontWeight: 700, color: INK, overflow: 'hidden', textOverflow: 'ellipsis' }}>
           {name}
         </div>
       </div>
@@ -163,7 +163,7 @@ function ResultRow({ m, first }: { m: Match; first: boolean }) {
         overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
       }}>{slotLabel(m, 1)}</span>
 
-      <span style={{ fontSize: 14, fontWeight: 900, color: INK, fontVariantNumeric: 'tabular-nums', flexShrink: 0 }}>
+      <span style={{ fontSize: 14, fontWeight: 700, color: INK, fontVariantNumeric: 'tabular-nums', flexShrink: 0 }}>
         {faDigits(m.score1)} – {faDigits(m.score2)}
       </span>
 
@@ -189,5 +189,5 @@ const card: React.CSSProperties = { background: '#fff', border: `1px solid ${LIN
 const btnGhost: React.CSSProperties = {
   display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 15px', borderRadius: 10,
   border: `1px solid ${LINE}`, background: '#fff', color: GOLD_D,
-  fontSize: 12.5, fontWeight: 800, textDecoration: 'none',
+  fontSize: 12.5, fontWeight: 600, textDecoration: 'none',
 };

@@ -22,6 +22,8 @@ interface SStory {
   avatar: string; logoUrl?: string; mediaUrl: string; caption: string; createdAt: number
   /** از چه راهی حقِ انتشار داشت (lib/stories/visibility) — استوریِ پیش از آبانِ ۱۴۰۵ ندارد */
   via?: StoryVia
+  /** آذرِ ۱۴۰۵: استوریِ ویدیویی؛ نبودنش یعنی عکس */
+  mediaType?: 'image' | 'video'
 }
 
 /* بدنه‌ی انتشار در مرز: فقط فیلدهایی که خوانده می‌شوند. کپشن بر حسبِ
@@ -35,6 +37,8 @@ const PostZ = z.object({
   userName: z.string().max(200).optional(),
   avatar: z.string().max(16).optional(),
   logoUrl: z.string().optional(),
+  /* استوریِ ویدیویی (آذرِ ۱۴۰۵) — فقط اگر نشانی واقعاً ویدیو باشد (پایین سنجیده می‌شود) */
+  mediaType: z.enum(['image', 'video']).optional(),
 })
 
 export function OPTIONS() { return new NextResponse(null, { status: 204, headers: CORS }) }
@@ -129,6 +133,8 @@ async function publish(
     /* کپشن متنِ آزاد است و لینک‌هایش در نمایش ساخته می‌شوند (فقط http/https)؛
        سقفِ طول در PostZ — فرم ۳۰۰ می‌گذارد، ۵۰۰ برای کلاینت‌های قدیمی */
     caption: s.caption, createdAt: now,
+    /* «ویدیو» فقط برای فایلی که از مسیرِ آپلودِ خودمان با پسوندِ ویدیو آمده */
+    mediaType: s.mediaType === 'video' && /\/social\/stories\/vid\/[^?#]+\.(mp4|webm|mov)(\?|#|$)/i.test(s.mediaUrl) ? 'video' : 'image',
     via: quota.via,
   }
   live.unshift(story)

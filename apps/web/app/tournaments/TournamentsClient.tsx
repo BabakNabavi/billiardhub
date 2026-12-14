@@ -61,7 +61,7 @@ function StatusChipLQ({ t }: { t: Tournament }) {
   return (
     <span style={{
       display: 'inline-flex', alignItems: 'center', gap: 6, flexShrink: 0,
-      fontSize: 11.5, fontWeight: 800, color: '#0A66C2',
+      fontSize: 11.5, fontWeight: 600, color: '#0A66C2',
       background: 'rgba(10,102,194,0.12)',
       border: '1px solid rgba(10,102,194,0.34)',
       borderRadius: 10, padding: '6px 12px', whiteSpace: 'nowrap',
@@ -76,7 +76,7 @@ function StatusChipLQ({ t }: { t: Tournament }) {
 function StatusPill({ t }: { t: Tournament }) {
   const c = STATUS_COLORS[t.status]
   return (
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11, fontWeight: 800, color: '#fff', background: 'rgba(10,9,7,0.55)', border: `1px solid ${c}66`, borderRadius: 999, padding: '4px 11px', backdropFilter: 'blur(8px)' }}>
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11, fontWeight: 600, color: '#fff', background: 'rgba(10,9,7,0.55)', border: `1px solid ${c}66`, borderRadius: 999, padding: '4px 11px', backdropFilter: 'blur(8px)' }}>
       {(t.status === 'live' || t.status === 'registration_open') && (
         <span style={{ width: 6, height: 6, borderRadius: '50%', background: c, animation: 'tnPulse 1.8s ease-out infinite' }} />
       )}
@@ -98,7 +98,7 @@ function TournamentCard({ t, i }: { t: Tournament; i: number }) {
         <img src={t.banner} alt={t.name} loading="lazy" />
         <div className="tn-thumb-grade" />
         <div style={{ position: 'absolute', top: 12, right: 12 }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11, fontWeight: 800, color: '#fff', background: 'rgba(10,9,7,0.55)', border: '1px solid rgba(255,255,255,0.2)', borderRadius: 999, padding: '4px 11px', backdropFilter: 'blur(8px)' }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11, fontWeight: 600, color: '#fff', background: 'rgba(10,9,7,0.55)', border: '1px solid rgba(255,255,255,0.2)', borderRadius: 999, padding: '4px 11px', backdropFilter: 'blur(8px)' }}>
             <span style={{ width: 6, height: 6, borderRadius: '50%', background: gameColor, boxShadow: `0 0 6px ${gameColor}99` }} />
             {GAME_TYPE_LABELS[t.gameType]}
           </span>
@@ -113,7 +113,7 @@ function TournamentCard({ t, i }: { t: Tournament; i: number }) {
         {/* ⚠️ نامِ باشگاهِ برگزارکننده پیش‌تر ۱۱٫۵ پیکسلِ سفیدِ کم‌رنگ روی پوستر
             بود و روی تصویرِ روشن عملاً خوانده نمی‌شد. حالا در بدنه، درشت‌تر و تیره. */}
         {t.clubName && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 800, color: TEXT, minWidth: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 600, color: TEXT, minWidth: 0 }}>
             <MapPin size={13} style={{ color: GOLD_D, flexShrink: 0 }} />
             <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.clubName}</span>
           </div>
@@ -134,7 +134,7 @@ function TournamentCard({ t, i }: { t: Tournament; i: number }) {
         {t.status === 'upcoming' && t.regOpenDate && (
           <div style={{
             display: 'flex', alignItems: 'center', gap: 7, fontSize: 12,
-            fontWeight: 700, color: '#0A66C2',
+            fontWeight: 600, color: '#0A66C2',
             background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.26)',
             borderRadius: 9, padding: '6px 10px',
           }}>
@@ -148,13 +148,13 @@ function TournamentCard({ t, i }: { t: Tournament; i: number }) {
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'rgba(10,102,194,0.08)', border: '1px solid rgba(10,102,194,0.24)', borderRadius: 11, padding: '8px 12px' }}>
             <Crown size={14} style={{ color: GOLD_D }} />
             <span style={{ fontSize: 12, color: MUT }}>قهرمان:</span>
-            <span style={{ fontSize: 12.5, fontWeight: 900, color: TEXT }}>{t.champion}</span>
+            <span style={{ fontSize: 12.5, fontWeight: 700, color: TEXT }}>{t.champion}</span>
           </div>
         ) : t.status !== 'finished' && (
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
               <span style={{ fontSize: 11.5, color: MUT, display: 'inline-flex', alignItems: 'center', gap: 5 }}><Users size={11} /> ظرفیت</span>
-              <span style={{ fontSize: 12, fontWeight: 800, color: full ? '#B23B2E' : TEXT, fontVariantNumeric: 'tabular-nums' }}>
+              <span style={{ fontSize: 12, fontWeight: 600, color: full ? '#B23B2E' : TEXT, fontVariantNumeric: 'tabular-nums' }}>
                 {toFa(t.registeredCount)} از {toFa(t.maxPlayers)}
               </span>
             </div>
@@ -180,7 +180,7 @@ function TournamentCard({ t, i }: { t: Tournament; i: number }) {
 
         {/* فوتر */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 'auto', paddingTop: 9, borderTop: '1px solid #F0EDE5' }}>
-          <span style={{ fontSize: 14.5, fontWeight: 900, color: GOLD_D }}>{formatFee(t.entryFee)}</span>
+          <span style={{ fontSize: 14.5, fontWeight: 700, color: GOLD_D }}>{formatFee(t.entryFee)}</span>
           <span className="tn-cta">
             {t.status === 'registration_open' && !full ? 'ثبت‌نام' : t.status === 'live' ? 'مشاهده زنده' : 'جزئیات'}
             <ChevronLeft size={14} className="ar" />
@@ -276,12 +276,12 @@ export function TournamentsClient({ initialRows }: { initialRows?: Tournament[] 
         .tn-hero::after { content: ''; position: absolute; top: -30%; bottom: -30%; width: 30%;
           background: linear-gradient(105deg, transparent, rgba(255,244,222,0.05), transparent);
           animation: tnSweep 8s cubic-bezier(.4,0,.2,1) infinite; pointer-events: none; }
-        .tn-hero-word { position: absolute; bottom: -8px; inset-inline-start: -6px; font-weight: 900;
+        .tn-hero-word { position: absolute; bottom: -8px; inset-inline-start: -6px; font-weight: 700;
           font-size: clamp(58px, 10.5vw, 140px); line-height: 1; letter-spacing: .02em;
           color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.08); user-select: none; pointer-events: none; direction: ltr; }
         .tn-stat { text-align: center; }
-        .tn-stat b { display: block; font-size: clamp(21px,2.4vw,28.5px); font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; font-feature-settings: 'ss03'; }
-        .tn-stat span { font-size: 11.5px; color: rgba(255,255,255,0.55); font-weight: 700; }
+        .tn-stat b { display: block; font-size: clamp(21px,2.4vw,28.5px); font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; font-feature-settings: 'ss03'; }
+        .tn-stat span { font-size: 11.5px; color: rgba(255,255,255,0.55); font-weight: 600; }
         .tn-stat-sep { width: 1px; align-self: stretch; background: linear-gradient(180deg,transparent,rgba(10,102,194,0.4),transparent); }
         @keyframes tnBlink { 0%,100% { opacity: 1; } 50% { opacity: .2; } }
 
@@ -307,7 +307,7 @@ export function TournamentsClient({ initialRows }: { initialRows?: Tournament[] 
         .tn-tabs { flex: 1; min-width: 0; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
         .tn-tabs::-webkit-scrollbar { display: none; }
         .tn-tab { flex-shrink: 0; display: inline-flex; align-items: center; gap: 7px; border: none; cursor: pointer;
-          font-family: inherit; font-size: 12.5px; font-weight: 700; color: ${SEC}; background: transparent;
+          font-family: inherit; font-size: 12.5px; font-weight: 600; color: ${SEC}; background: transparent;
           padding: 9px 11px; border-radius: 10px; transition: all .22s ease; white-space: nowrap; }
         .tn-tab:hover { color: ${GOLD_D}; }
         /* داخلِ ظرفِ اسکرولی حلقه‌ی بیرونی بریده می‌شود — حلقه داخلِ دکمه */
@@ -355,10 +355,10 @@ export function TournamentsClient({ initialRows }: { initialRows?: Tournament[] 
           background: linear-gradient(90deg, transparent, ${GOLD}, transparent);
           transform: scaleX(0); transition: transform .4s cubic-bezier(.22,1,.36,1); }
         .tn-card:hover .tn-line { transform: scaleX(1); }
-        .tn-title { font-size: 14.5px; font-weight: 900; line-height: 1.45; margin: 0; color: ${TEXT};
+        .tn-title { font-size: 14.5px; font-weight: 700; line-height: 1.45; margin: 0; color: ${TEXT};
           display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; transition: color .2s; }
         .tn-card:hover .tn-title { color: ${GOLD_D}; }
-        .tn-cta { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 800; color: ${GOLD_D}; }
+        .tn-cta { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; color: ${GOLD_D}; }
         .tn-cta .ar { transition: transform .25s; }
         .tn-card:hover .tn-cta .ar { transform: translateX(-3px); }
 
@@ -384,10 +384,10 @@ export function TournamentsClient({ initialRows }: { initialRows?: Tournament[] 
         <div className="tn-hero-word">CHAMPIONSHIP</div>
         <div className="tn-wrap" style={{ position: 'relative', padding: 'clamp(36px,5.4vw,70px) clamp(16px,3vw,28px) clamp(30px,4.6vw,54px)', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '20px 32px', flexWrap: 'wrap' }}>
           <div style={{ minWidth: 0 }}>
-            <span style={{ position: 'absolute', top: 'clamp(14px,2vw,24px)', insetInlineEnd: 'clamp(16px,3vw,28px)', display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11, fontWeight: 800, color: GOLD, border: '1px solid rgba(10,102,194,0.4)', background: 'rgba(10,102,194,0.10)', borderRadius: 999, padding: '4px 11px', }}>
+            <span style={{ position: 'absolute', top: 'clamp(14px,2vw,24px)', insetInlineEnd: 'clamp(16px,3vw,28px)', display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11, fontWeight: 600, color: GOLD, border: '1px solid rgba(10,102,194,0.4)', background: 'rgba(10,102,194,0.10)', borderRadius: 999, padding: '4px 11px', }}>
               <Trophy size={9} /> رویدادهای رسمی
             </span>
-            <h1 style={{ fontSize: 'clamp(30px,5vw,54px)', fontWeight: 900, margin: 0, lineHeight: 1.2, letterSpacing: '-0.02em' }}>
+            <h1 style={{ fontSize: 'clamp(30px,5vw,54px)', fontWeight: 700, margin: 0, lineHeight: 1.2, letterSpacing: '-0.02em' }}>
               مسابقات <span style={{ background: `linear-gradient(135deg,#378FE9,${GOLD} 50%,#004182)`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>بیلیارد</span>
             </h1>
             <p style={{ margin: '14px 0 0', fontSize: 'clamp(12px,1.4vw,14px)', color: 'rgba(255,255,255,0.6)', maxWidth: 470, lineHeight: 2, animation: 'tnFadeUp .5s .35s ease both' }}>
@@ -428,7 +428,7 @@ export function TournamentsClient({ initialRows }: { initialRows?: Tournament[] 
                   )}
                   {t.label}
                   {t.key !== 'all' && (
-                    <span style={{ fontSize: 10.5, fontWeight: 800, color: tab === t.key ? GOLD_D : MUT, fontVariantNumeric: 'tabular-nums' }}>
+                    <span style={{ fontSize: 10.5, fontWeight: 600, color: tab === t.key ? GOLD_D : MUT, fontVariantNumeric: 'tabular-nums' }}>
                       {toFa(all.filter(x => x.status === t.key).length)}
                     </span>
                   )}
@@ -450,18 +450,18 @@ export function TournamentsClient({ initialRows }: { initialRows?: Tournament[] 
         {isBrowsing && mainEvent && (
           <section style={{ marginBottom: 'clamp(26px,3.8vw,40px)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
-              <h2 style={{ fontSize: 16.5, fontWeight: 900, margin: 0 }}>رویداد اصلی</h2>
-              <span style={{ fontSize: 9.5, fontWeight: 800, letterSpacing: '0.24em', color: MUT }}>MAIN EVENT</span>
+              <h2 style={{ fontSize: 16.5, fontWeight: 700, margin: 0 }}>رویداد اصلی</h2>
+              <span style={{ fontSize: 9.5, fontWeight: 600, letterSpacing: '0.24em', color: MUT }}>MAIN EVENT</span>
             </div>
             <Link href={`/tournaments/${mainEvent.id}`} className="tn-main">
               <div className="tn-main-body">
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                   <StatusPill t={mainEvent} />
-                  <span style={{ fontSize: 11, fontWeight: 800, color: 'rgba(255,255,255,0.75)', border: '1px solid rgba(255,255,255,0.2)', borderRadius: 999, padding: '4px 11px' }}>
+                  <span style={{ fontSize: 11, fontWeight: 600, color: 'rgba(255,255,255,0.75)', border: '1px solid rgba(255,255,255,0.2)', borderRadius: 999, padding: '4px 11px' }}>
                     {GAME_TYPE_LABELS[mainEvent.gameType]}
                   </span>
                 </div>
-                <h3 style={{ fontSize: 'clamp(18px,2.6vw,26px)', fontWeight: 900, margin: 0, lineHeight: 1.55 }}>{mainEvent.name}</h3>
+                <h3 style={{ fontSize: 'clamp(18px,2.6vw,26px)', fontWeight: 700, margin: 0, lineHeight: 1.55 }}>{mainEvent.name}</h3>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12.5, color: 'rgba(255,255,255,0.72)' }}>
                   <MapPin size={13} style={{ color: GOLD }} /> {mainEvent.clubName}
                   <span style={{ width: 4, height: 4, borderRadius: '50%', background: 'rgba(255,255,255,0.35)' }} />
@@ -471,13 +471,13 @@ export function TournamentsClient({ initialRows }: { initialRows?: Tournament[] 
                   {mainEvent.description}
                 </p>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', marginTop: 'auto', paddingTop: 6 }}>
-                  <span style={{ fontSize: 14, fontWeight: 900, color: '#F3E7CF', background: 'rgba(10,102,194,0.16)', border: '1px solid rgba(10,102,194,0.4)', borderRadius: 10, padding: '7px 15px' }}>
+                  <span style={{ fontSize: 14, fontWeight: 700, color: '#F3E7CF', background: 'rgba(10,102,194,0.16)', border: '1px solid rgba(10,102,194,0.4)', borderRadius: 10, padding: '7px 15px' }}>
                     ورودی: {formatFee(mainEvent.entryFee)}
                   </span>
                   <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.65)', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
                     <Users size={13} /> {toFa(mainEvent.registeredCount)} از {toFa(mainEvent.maxPlayers)} نفر
                   </span>
-                  <span style={{ marginInlineStart: 'auto', display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 800, color: GOLD }}>
+                  <span style={{ marginInlineStart: 'auto', display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 600, color: GOLD }}>
                     ثبت‌نام و جزئیات <ArrowLeft size={14} />
                   </span>
                 </div>
@@ -490,7 +490,7 @@ export function TournamentsClient({ initialRows }: { initialRows?: Tournament[] 
         {/* ═══ گرید مسابقات ═══ */}
         <section>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
-            <h2 style={{ fontSize: 16.5, fontWeight: 900, margin: 0 }}>
+            <h2 style={{ fontSize: 16.5, fontWeight: 700, margin: 0 }}>
               {tab === 'all' ? (search ? 'نتایج جستجو' : 'همه‌ی رویدادها') : TABS.find(x => x.key === tab)?.label}
             </h2>
             <span style={{ fontSize: 12, color: MUT }}>{toFa(gridItems.length)} رویداد</span>
@@ -499,10 +499,10 @@ export function TournamentsClient({ initialRows }: { initialRows?: Tournament[] 
           {gridItems.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '70px 20px', background: 'rgba(255,255,255,0.78)', border: `1px solid ${LINE}`, borderRadius: 18 }}>
               <Trophy size={38} style={{ color: MUT, opacity: 0.4, marginBottom: 12 }} />
-              <p style={{ fontSize: 15, fontWeight: 800, margin: '0 0 6px' }}>مسابقه‌ای یافت نشد</p>
+              <p style={{ fontSize: 15, fontWeight: 600, margin: '0 0 6px' }}>مسابقه‌ای یافت نشد</p>
               <p style={{ fontSize: 12.5, color: MUT, margin: '0 0 18px' }}>عبارت دیگری جستجو کنید یا وضعیت را تغییر دهید</p>
               <button onClick={() => { setSearch(''); setTab('all') }}
-                style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 18px', borderRadius: 10, cursor: 'pointer', fontFamily: 'inherit', fontSize: 13, fontWeight: 700, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: GOLD_D }}>
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 18px', borderRadius: 10, cursor: 'pointer', fontFamily: 'inherit', fontSize: 13, fontWeight: 600, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: GOLD_D }}>
                 نمایش همه مسابقات
               </button>
             </div>
@@ -525,10 +525,10 @@ export function TournamentsClient({ initialRows }: { initialRows?: Tournament[] 
                     <img src={t.banner} alt={t.name} loading="lazy" />
                   </span>
                   <div style={{ minWidth: 0, flex: 1 }}>
-                    <div style={{ fontSize: 13.5, fontWeight: 900, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.name}</div>
+                    <div style={{ fontSize: 13.5, fontWeight: 700, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.name}</div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11.5, color: MUT, marginTop: 4, minWidth: 0 }}>
                       <MapPin size={11} style={{ color: '#14532D', flexShrink: 0 }} />
-                      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontSize: 12.5, fontWeight: 800, color: TEXT }}>{t.clubName}</span>
+                      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontSize: 12.5, fontWeight: 600, color: TEXT }}>{t.clubName}</span>
                       <span style={{ width: 3.5, height: 3.5, borderRadius: '50%', background: '#D8D2C4', flexShrink: 0 }} />
                       <span style={{ flexShrink: 0 }}>{t.date}</span>
                     </div>
@@ -538,7 +538,7 @@ export function TournamentsClient({ initialRows }: { initialRows?: Tournament[] 
                       کاری می‌شود کرد» می‌گردد. فلش انتهای ردیف هم
                       برداشته شد — کل ردیف لینک است و فلش چیزی به
                       آن اضافه نمی‌کرد. */}
-                  <span className="lr-fee" style={{ fontSize: 13, fontWeight: 900, color: GOLD_D, whiteSpace: 'nowrap' }}>{formatFee(t.entryFee)}</span>
+                  <span className="lr-fee" style={{ fontSize: 13, fontWeight: 700, color: GOLD_D, whiteSpace: 'nowrap' }}>{formatFee(t.entryFee)}</span>
                   <StatusChipLQ t={t} />
                 </Link>
               ))}

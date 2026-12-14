@@ -166,7 +166,7 @@
 @media (min-width: 768px) { .adm-form { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--ad-space-5); } }
 .adm-form > .adm-wide { grid-column: 1 / -1; }
 .adm-field { display: grid; gap: var(--ad-space-2); min-width: 0; }
-.adm-field > label { font-size: 13px; font-weight: 700; color: #1C1B17; }
+.adm-field > label { font-size: 13px; font-weight: 600; color: #1C1B17; }
 
 /* دکمه‌ی ذخیره‌ی فرمِ بلند: چسبیده به پایینِ دید (با حاشیه‌ی امنِ آیفون) */
 .adm-sticky-actions {
@@ -179,7 +179,7 @@
 /* جدول: کادرِ اسکرولِ افقی + هدرِ چسبان + ستونِ عملیاتِ هم‌تراز */
 .adm-table-wrap { overflow: auto; max-width: 100%; max-height: min(70vh, 720px); border: 1px solid #EFEBE1; border-radius: var(--r3, 14px); background: #fff; }
 .adm-table { width: 100%; border-collapse: separate; border-spacing: 0; }
-.adm-table th { position: sticky; top: 0; z-index: 1; background: #FBFAF7; text-align: start; font-size: 12px; font-weight: 800; color: #6F6A5C; padding: var(--ad-space-3); border-block-end: 1px solid #EFEBE1; white-space: nowrap; }
+.adm-table th { position: sticky; top: 0; z-index: 1; background: #FBFAF7; text-align: start; font-size: 12px; font-weight: 600; color: #6F6A5C; padding: var(--ad-space-3); border-block-end: 1px solid #EFEBE1; white-space: nowrap; }
 .adm-table td { padding: var(--ad-space-3); border-block-end: 1px solid #F3F0E8; font-size: 13px; vertical-align: middle; }
 .adm-table .adm-col-actions { text-align: end; white-space: nowrap; width: 1%; }
 

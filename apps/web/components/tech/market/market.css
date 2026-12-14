@@ -58,7 +58,7 @@
 
 /* عنوان بخش — یک اندازه، همه‌جا */
 .tm-h2 {
-  font-size: 20px; font-weight: 700; line-height: 1.4;
+  font-size: 20px; font-weight: 600; line-height: 1.4;
   letter-spacing: -0.01em; margin: 0; color: var(--ink);
 }
 @media (min-width: 768px) { .tm-h2 { font-size: 24px; } }
@@ -138,7 +138,7 @@
 /* ⚠️ `.tm-eyebrow` حذف شد: برچسبِ «خدمات فنی بیلیارد» از سرلوحه
    برداشته شد و دیگر هیچ مارک‌آپی این کلاس را ندارد. */
 .tm-hero h1 {
-  font-size: 26px; font-weight: 700; line-height: 1.45;
+  font-size: 26px; font-weight: 600; line-height: 1.45;
   letter-spacing: -0.015em; margin: 0 0 12px; color: var(--ink);
   text-wrap: pretty;
 }
@@ -241,7 +241,7 @@
 @media (min-width: 1024px) { .tm-filters { display: block; } }
 .tm-fgroup + .tm-fgroup { margin-block-start: 24px; padding-block-start: 16px; border-block-start: 1px solid var(--line); }
 .tm-fgroup > legend, .tm-fgroup > .tm-fhead {
-  font-size: 13px; font-weight: 700; color: var(--ink); margin-block-end: 8px; padding: 0;
+  font-size: 13px; font-weight: 600; color: var(--ink); margin-block-end: 8px; padding: 0;
 }
 .tm-fgroup fieldset { border: 0; margin: 0; padding: 0; }
 
@@ -281,7 +281,7 @@
   inline-size: 56px; block-size: 56px; border-radius: 50%;
   object-fit: cover; background: var(--neutral); flex: none;
   display: grid; place-items: center;
-  font-size: 20px; font-weight: 700; color: var(--gold-ink);
+  font-size: 20px; font-weight: 600; color: var(--gold-ink);
   overflow: hidden;
 }
 .tm-ava img { inline-size: 100%; block-size: 100%; object-fit: cover; }
@@ -290,7 +290,7 @@
 .tm-card-b { display: grid; gap: 6px; min-inline-size: 0; }
 .tm-card-name {
   display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-  font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.4;
+  font-size: 16px; font-weight: 600; color: var(--ink); line-height: 1.4;
 }
 .tm-card-name a { color: inherit; text-decoration: none; }
 .tm-card-name a:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -336,7 +336,7 @@
   padding: 48px 24px;
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card);
 }
-.tm-empty h3 { font-size: 16px; font-weight: 700; margin: 0; }
+.tm-empty h3 { font-size: 16px; font-weight: 600; margin: 0; }
 .tm-empty p { font-size: 14px; color: var(--ink-2); margin: 0; max-inline-size: 44ch; line-height: 1.8; }
 
 /* ═══════════════ ۵ — بندهای کنش ═══════════════ */
@@ -350,7 +350,7 @@
 @media (min-width: 768px) {
   .tm-cta { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: 32px; }
 }
-.tm-cta h2 { font-size: 18px; font-weight: 700; margin: 0 0 6px; }
+.tm-cta h2 { font-size: 18px; font-weight: 600; margin: 0 0 6px; }
 .tm-cta p { font-size: 14px; color: var(--ink-2); margin: 0; line-height: 1.8; max-inline-size: 60ch; }
 .tm-cta--dark { background: var(--ink); border-color: var(--ink); color: #fff; }
 .tm-cta--dark p { color: rgb(255 255 255 / .74); }
@@ -475,7 +475,7 @@
   font-family: inherit; font-size: 14px; color: var(--ink);
 }
 .tm-cityopt:hover, .tm-cityopt.is-active { background: var(--bg); }
-.tm-cityopt.is-sel { color: var(--gold-ink); font-weight: 700; }
+.tm-cityopt.is-sel { color: var(--gold-ink); font-weight: 600; }
 .tm-cityname { flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tm-cityprov { font-size: 11.5px; color: var(--ink-3); flex-shrink: 0; }
 /* شهری که واقعا متخصص دارد */

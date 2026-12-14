@@ -134,7 +134,7 @@ export default function AdminClubsPage() {
         description="هر دو «تأیید» باشگاه را در سایت منتشر می‌کنند؛ تفاوتشان فقط تیک آبی است، رد یعنی برداشتن از فهرست" />
 
       {err && (
-        <div style={{ marginBottom: 16, padding: '11px 14px', borderRadius: 12, fontSize: 13, fontWeight: 700,
+        <div style={{ marginBottom: 16, padding: '11px 14px', borderRadius: 12, fontSize: 13, fontWeight: 600,
           background: '#FEE2E2', border: '1px solid rgba(220,38,38,0.28)', color: '#991B1B' }}>
           {err}
         </div>
@@ -161,7 +161,7 @@ export default function AdminClubsPage() {
                   {/* اطلاعات */}
                   <div style={{ flex: 1, minWidth: 200 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-                      <span style={{ fontSize: 16, fontWeight: 700, color: '#111' }}>{club.name}</span>
+                      <span style={{ fontSize: 16, fontWeight: 600, color: '#111' }}>{club.name}</span>
                       {club.verificationStatus === 'verified' && (
                         <div style={{ width: 20, height: 20, borderRadius: '50%', background: '#1d9bf0', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                           <Check size={12} color="#fff" strokeWidth={3} />
@@ -223,7 +223,7 @@ export default function AdminClubsPage() {
                     <button
                       disabled={!!actionLoading}
                       onClick={() => setStatus(club.id, 'verified')}
-                      style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#16a34a', color: '#fff', border: 'none', borderRadius: 10, padding: '8px 18px', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: 'var(--font-base)', opacity: actionLoading === club.id + 'verified' ? 0.6 : 1 }}>
+                      style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#16a34a', color: '#fff', border: 'none', borderRadius: 10, padding: '8px 18px', fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'var(--font-base)', opacity: actionLoading === club.id + 'verified' ? 0.6 : 1 }}>
                       <Check size={14} /> تأیید و اعطای تیک
                     </button>
                     {/* انتشار بدون تیک — برای باشگاهی که مدرکی آپلود نکرده
@@ -234,7 +234,7 @@ export default function AdminClubsPage() {
                         disabled={!!actionLoading}
                         onClick={() => setStatus(club.id, 'approved')}
                         title="باشگاه در فهرست منتشر می‌شود ولی تیک آبی نمی‌گیرد"
-                        style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#1D4ED8', color: '#fff', border: 'none', borderRadius: 10, padding: '8px 18px', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: 'var(--font-base)', opacity: actionLoading === club.id + 'approved' ? 0.6 : 1 }}>
+                        style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#1D4ED8', color: '#fff', border: 'none', borderRadius: 10, padding: '8px 18px', fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'var(--font-base)', opacity: actionLoading === club.id + 'approved' ? 0.6 : 1 }}>
                         <Eye size={14} /> تأیید بدون تیک آبی
                       </button>
                     )}
@@ -242,7 +242,7 @@ export default function AdminClubsPage() {
                       <button
                         disabled={!!actionLoading}
                         onClick={() => setStatus(club.id, 'rejected')}
-                        style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#dc2626', color: '#fff', border: 'none', borderRadius: 10, padding: '8px 18px', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: 'var(--font-base)', opacity: actionLoading === club.id + 'rejected' ? 0.6 : 1 }}>
+                        style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#dc2626', color: '#fff', border: 'none', borderRadius: 10, padding: '8px 18px', fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'var(--font-base)', opacity: actionLoading === club.id + 'rejected' ? 0.6 : 1 }}>
                         <X size={14} /> رد
                       </button>
                     )}
@@ -291,7 +291,7 @@ export default function AdminClubsPage() {
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
               <X size={16} style={{ color: '#dc2626' }} />
-              <span style={{ fontSize: 15, fontWeight: 900, color: '#1C1B17' }}>رد ثبت باشگاه</span>
+              <span style={{ fontSize: 15, fontWeight: 700, color: '#1C1B17' }}>رد ثبت باشگاه</span>
             </div>
             <p style={{ fontSize: 12, color: '#6F6A5C', lineHeight: 1.95, margin: '0 0 14px' }}>
               علت برای مالک باشگاه پیامک می‌شود تا بداند چه را اصلاح کند
@@ -323,7 +323,7 @@ export default function AdminClubsPage() {
                   flex: 1, border: 'none', borderRadius: 10, padding: '10px 16px',
                   background: rejectCode ? '#dc2626' : 'rgba(0,0,0,0.12)',
                   color: rejectCode ? '#fff' : 'rgba(0,0,0,0.35)',
-                  fontSize: 13, fontWeight: 700, fontFamily: 'inherit',
+                  fontSize: 13, fontWeight: 600, fontFamily: 'inherit',
                   cursor: rejectCode ? 'pointer' : 'not-allowed',
                 }}>
                 رد کن و پیامک بفرست
@@ -331,7 +331,7 @@ export default function AdminClubsPage() {
               <button onClick={() => setRejectFor(null)} style={{
                 border: '1px solid rgba(0,0,0,0.08)', background: 'transparent',
                 color: 'rgba(0,0,0,0.5)', borderRadius: 10, padding: '10px 16px',
-                fontSize: 13, fontWeight: 700, fontFamily: 'inherit', cursor: 'pointer',
+                fontSize: 13, fontWeight: 600, fontFamily: 'inherit', cursor: 'pointer',
               }}>انصراف</button>
             </div>
           </div>

@@ -68,7 +68,7 @@ export function BracketClient({ initial }: { initial: Bracket | null }) {
   }, [hasLive, load]);
 
   if (loading) return <Center><Loader2 size={28} style={{ animation: 'bkspin 1s linear infinite' }} /></Center>;
-  if (!b) return <Center><p style={{ fontWeight: 800, color: INK }}>این مسابقه پیدا نشد</p></Center>;
+  if (!b) return <Center><p style={{ fontWeight: 600, color: INK }}>این مسابقه پیدا نشد</p></Center>;
 
   const empty = b.matches.length === 0;
 
@@ -92,7 +92,7 @@ export function BracketClient({ initial }: { initial: Bracket | null }) {
           <ChevronRight size={14} /> بازگشت
         </button>
         <span style={{ color: LINE }}>/</span>
-        <h1 style={{ fontSize: 17, fontWeight: 900, color: INK, margin: 0 }}>براکت</h1>
+        <h1 style={{ fontSize: 17, fontWeight: 700, color: INK, margin: 0 }}>براکت</h1>
         {hasLive && (
           <span style={liveDot}>
             <Radio size={11} /> در حال پخش
@@ -105,7 +105,7 @@ export function BracketClient({ initial }: { initial: Bracket | null }) {
       {empty ? (
         <div style={{ ...card, textAlign: 'center', padding: '60px 20px' }}>
           <GitBranch size={34} style={{ color: MUT, opacity: 0.4, marginBottom: 12 }} />
-          <p style={{ fontSize: 15, fontWeight: 800, color: INK, margin: '0 0 6px' }}>هنوز قرعه‌کشی نشده</p>
+          <p style={{ fontSize: 15, fontWeight: 600, color: INK, margin: '0 0 6px' }}>هنوز قرعه‌کشی نشده</p>
           <p style={{ fontSize: 12.5, color: MUT, margin: 0, lineHeight: 2 }}>
             براکت پس از بسته‌شدن ثبت‌نام و قرعه‌کشی برگزارکننده اینجا نمایش داده می‌شود
           </p>
@@ -120,13 +120,13 @@ export function BracketClient({ initial }: { initial: Bracket | null }) {
             }}>
               <Trophy size={24} style={{ color: GOLD_D }} />
               <div style={{ minWidth: 0 }}>
-                <div style={{ fontSize: 11, color: GOLD_D, fontWeight: 800, letterSpacing: '0.1em' }}>قهرمان</div>
-                <div style={{ fontSize: 18, fontWeight: 900, color: INK }}>{b.champion.name}</div>
+                <div style={{ fontSize: 11, color: GOLD_D, fontWeight: 600, letterSpacing: '0.1em' }}>قهرمان</div>
+                <div style={{ fontSize: 18, fontWeight: 700, color: INK }}>{b.champion.name}</div>
               </div>
               {b.runnerUp && (
                 <div style={{ marginInlineStart: 'auto' }}>
-                  <div style={{ fontSize: 11, color: MUT, fontWeight: 700 }}>نایب‌قهرمان</div>
-                  <div style={{ fontSize: 14, fontWeight: 800, color: INK }}>{b.runnerUp.name}</div>
+                  <div style={{ fontSize: 11, color: MUT, fontWeight: 600 }}>نایب‌قهرمان</div>
+                  <div style={{ fontSize: 14, fontWeight: 600, color: INK }}>{b.runnerUp.name}</div>
                 </div>
               )}
             </div>
@@ -163,7 +163,7 @@ function Center({ children }: { children: React.ReactNode }) {
 const card: React.CSSProperties = { background: '#fff', border: `1px solid ${LINE}`, borderRadius: 14, padding: 14 };
 const liveDot: React.CSSProperties = {
   display: 'inline-flex', alignItems: 'center', gap: 4,
-  fontSize: 11, fontWeight: 800, color: RED,
+  fontSize: 11, fontWeight: 600, color: RED,
   background: 'rgba(178,59,46,0.09)', border: '1px solid rgba(178,59,46,0.28)',
   borderRadius: 999, padding: '3px 9px',
 };

@@ -39,7 +39,7 @@ function MetaRow({ c, center }: { c: CoachCardData; center?: boolean }) {
         <span className="inline-flex items-center gap-1"
           aria-label={`امتیاز ${faRating(c.ratingAvg)} از ۵، از ${toFaDigits(c.ratingCount)} نظر`}>
           <Star size={12} aria-hidden className="fill-gold text-gold" />
-          <b className="font-bold text-ink" aria-hidden>{faRating(c.ratingAvg)}</b>
+          <b className="font-semibold text-ink" aria-hidden>{faRating(c.ratingAvg)}</b>
           <span aria-hidden>({toFaDigits(c.ratingCount)})</span>
         </span>
       )}
@@ -90,7 +90,7 @@ export function CoachCard({ coach, view, idx }: { coach: CoachCardData; view: 'g
         </div>
         <div style={{ flex:1, minWidth:0 }}>
           <div style={{ display:'flex', alignItems:'center', gap:5, marginBottom:2, minWidth:0 }}>
-            <h2 style={{ fontSize:15, fontWeight:800, color:TEXT, lineHeight:1.2, letterSpacing:'-0.02em', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>{coach.name}</h2>
+            <h2 style={{ fontSize:15, fontWeight:600, color:TEXT, lineHeight:1.2, letterSpacing:'-0.02em', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>{coach.name}</h2>
             {coach.verified && <VerifiedBadge title="مربی تأیید شده" style={{ marginInlineStart: 0 }} />}
           </div>
           <p style={{ fontSize:12, color:TEXT_S, marginBottom:5 }}>{specText}</p>
@@ -100,7 +100,7 @@ export function CoachCard({ coach, view, idx }: { coach: CoachCardData; view: 'g
           </div>
           <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
             <MetaRow c={coach} />
-            <p className="m-0 text-xs font-bold text-ink"><PriceText c={coach} /></p>
+            <p className="m-0 text-xs font-semibold text-ink"><PriceText c={coach} /></p>
           </div>
         </div>
         <Link href={href} className="btnConnect" aria-label={`مشاهده پروفایل ${coach.name}`} style={{
@@ -137,7 +137,7 @@ export function CoachCard({ coach, view, idx }: { coach: CoachCardData; view: 'g
       {/* body */}
       <div style={{ padding:'12px 14px 18px', flex:1, display:'flex', flexDirection:'column', alignItems:'center', textAlign:'center' }}>
         <div style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:5, marginBottom:4 }}>
-          <h2 style={{ fontSize:16, fontWeight:800, color:TEXT, lineHeight:1.2, letterSpacing:'-0.02em' }}>{coach.name}</h2>
+          <h2 style={{ fontSize:16, fontWeight:600, color:TEXT, lineHeight:1.2, letterSpacing:'-0.02em' }}>{coach.name}</h2>
           {coach.verified && <VerifiedBadge title="مربی تأیید شده" style={{ marginInlineStart: 0 }} />}
         </div>
         <p style={{ fontSize:12.5, color:TEXT_S, lineHeight:1.35, marginBottom:9, minHeight:'2.7em', display:'-webkit-box', WebkitLineClamp:2, WebkitBoxOrient:'vertical', overflow:'hidden' }}>{specText}</p>
@@ -147,10 +147,10 @@ export function CoachCard({ coach, view, idx }: { coach: CoachCardData; view: 'g
         </div>
         <div className="mb-3 flex flex-col items-center gap-1">
           <MetaRow c={coach} center />
-          <p className="m-0 text-xs font-bold text-ink"><PriceText c={coach} /></p>
+          <p className="m-0 text-xs font-semibold text-ink"><PriceText c={coach} /></p>
         </div>
         <div style={{ flex:1 }}/>
-        <Link href={href} className="btnConnect" style={{ alignSelf:'stretch', textDecoration:'none', display:'flex', alignItems:'center', justifyContent:'center', gap:7, padding:'9px 12px', border:'1px solid rgba(10,102,194,0.34)', borderRadius:10, fontSize:13, fontWeight:700, color:'#0A66C2', background:'rgba(10,102,194,0.12)' }}>
+        <Link href={href} className="btnConnect" style={{ alignSelf:'stretch', textDecoration:'none', display:'flex', alignItems:'center', justifyContent:'center', gap:7, padding:'9px 12px', border:'1px solid rgba(10,102,194,0.34)', borderRadius:10, fontSize:13, fontWeight:600, color:'#0A66C2', background:'rgba(10,102,194,0.12)' }}>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
           مشاهده پروفایل
         </Link>

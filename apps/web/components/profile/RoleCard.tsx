@@ -98,7 +98,7 @@ export function RoleCard({ role, state, isQueued, blocked, selected = false, loa
           <span style={{ width: 5, height: 5, borderRadius: '50%', background: '#f59e0b' }} />
         )}
         {(status === 'rejected' || locked) && !isQueued && !held && (
-          <span style={{ fontSize: 10, color: '#B23B2E', fontWeight: 700 }}>✕</span>
+          <span style={{ fontSize: 10, color: '#B23B2E', fontWeight: 600 }}>✕</span>
         )}
       </span>
 
@@ -122,7 +122,7 @@ export function RoleCard({ role, state, isQueued, blocked, selected = false, loa
 
       {/* برچسب — فقط وقتی کارت برای افزودن انتخاب شده کم‌رنگ می‌شود؛ نقشِ دارنده خوانا می‌ماند */}
       <span style={{
-        fontSize: 12, fontWeight: 700, textAlign: 'center', lineHeight: 1.3, whiteSpace: 'nowrap',
+        fontSize: 12, fontWeight: 600, textAlign: 'center', lineHeight: 1.3, whiteSpace: 'nowrap',
         color: '#334155', position: 'relative', zIndex: 1,
         opacity: isQueued ? 0.26 : 1,
         transition: 'opacity 0.26s ease',

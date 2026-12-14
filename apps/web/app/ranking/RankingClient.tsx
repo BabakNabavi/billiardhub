@@ -81,12 +81,12 @@ const RANK_PAGE = 50
 /* چیپ تغییر رتبه — همان منطق قبلی (previousRank - rank) */
 function TrendChip({ diff, onDark = false }: { diff: number; onDark?: boolean }) {
   if (diff > 0) return (
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3, fontSize: 11, fontWeight: 800, color: '#22B45A', background: onDark ? 'rgba(34,180,90,0.16)' : 'rgba(34,180,90,0.10)', border: '1px solid rgba(34,180,90,0.3)', borderRadius: 999, padding: '2.5px 8px', fontVariantNumeric: 'tabular-nums' }}>
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3, fontSize: 11, fontWeight: 600, color: '#22B45A', background: onDark ? 'rgba(34,180,90,0.16)' : 'rgba(34,180,90,0.10)', border: '1px solid rgba(34,180,90,0.3)', borderRadius: 999, padding: '2.5px 8px', fontVariantNumeric: 'tabular-nums' }}>
       <TrendingUp size={11} /> {faDigits(diff)}
     </span>
   )
   if (diff < 0) return (
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3, fontSize: 11, fontWeight: 800, color: '#E05252', background: onDark ? 'rgba(224,82,82,0.16)' : 'rgba(224,82,82,0.09)', border: '1px solid rgba(224,82,82,0.3)', borderRadius: 999, padding: '2.5px 8px', fontVariantNumeric: 'tabular-nums' }}>
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3, fontSize: 11, fontWeight: 600, color: '#E05252', background: onDark ? 'rgba(224,82,82,0.16)' : 'rgba(224,82,82,0.09)', border: '1px solid rgba(224,82,82,0.3)', borderRadius: 999, padding: '2.5px 8px', fontVariantNumeric: 'tabular-nums' }}>
       <TrendingDown size={11} /> {faDigits(Math.abs(diff))}
     </span>
   )
@@ -331,7 +331,7 @@ export function RankingClient({ initial }: { initial?: { board: RankingsStructur
         /* مربع رتبه — لیکویید گلس کریستالی (iOS): هایلایت شیشه‌ای + عدد نورانی */
         .rk-row .chip { align-self: stretch; width: 42px; flex-shrink: 0; position: relative;
           display: flex; align-items: center; justify-content: center; gap: 1px; direction: ltr;
-          color: #fff; font-weight: 900; font-size: 16.5px; font-variant-numeric: tabular-nums; font-feature-settings: 'ss03';
+          color: #fff; font-weight: 700; font-size: 16.5px; font-variant-numeric: tabular-nums; font-feature-settings: 'ss03';
           background-image:
             radial-gradient(130% 62% at 50% 0%, rgba(255,255,255,0.34), transparent 62%),
             linear-gradient(160deg, rgba(255,255,255,0.38), rgba(255,255,255,0.08) 40%, rgba(255,255,255,0) 58%, rgba(0,0,0,0.14));
@@ -385,7 +385,7 @@ export function RankingClient({ initial }: { initial?: { board: RankingsStructur
           .rk-grid.has-stages { grid-template-columns: minmax(0, 1fr); }
           .rk-stgs { display: flex; flex-shrink: 0; align-self: stretch; }
           .rk-stg { width: 76px; display: flex; align-items: center; justify-content: center;
-            border-inline-start: 1px solid ${LINE}; font-size: 14px; font-weight: 700; color: ${SEC};
+            border-inline-start: 1px solid ${LINE}; font-size: 14px; font-weight: 600; color: ${SEC};
             font-variant-numeric: tabular-nums; font-feature-settings: 'ss03'; }
           .rk-stg.is-zero { color: rgba(28,27,23,0.32); font-weight: 600; }
           .rk-grid.has-stages .rk-pts { min-width: 88px; text-align: center; }
@@ -394,7 +394,7 @@ export function RankingClient({ initial }: { initial?: { board: RankingsStructur
              بیفتند؛ پیش‌تر جای شهر به پهنای نام و چیپ بستگی داشت. */
           .rk-grid.has-stages .rk-name { flex: 1 1 auto; min-width: 0; display: flex; justify-content: center;
             align-items: baseline; gap: 6px; white-space: nowrap; overflow: hidden; }
-          .rk-grid.has-stages .rk-fn { font-size: 15.5px !important; font-weight: 900 !important; color: ${TEXT} !important; }
+          .rk-grid.has-stages .rk-fn { font-size: 15.5px !important; font-weight: 700 !important; color: ${TEXT} !important; }
           .rk-grid.has-stages .rk-ln { margin-top: 0 !important; }
           .rk-grid.has-stages .rk-spacer { display: none; }
           .rk-grid.has-stages .rk-city { flex: 0 0 84px; width: 84px; margin-inline-end: 0; text-align: center; }
@@ -411,7 +411,7 @@ export function RankingClient({ initial }: { initial?: { board: RankingsStructur
           /* عرض‌ها = ردیف: چیپ ۴۲، عکس ۴۶، نام flex، شهر ۸۴، صعود ۵۶ — «رتبه»،
              «بازیکن» و «شهر» دقیقا بالای ستون خودشان (خواست مالک؛ خط طلایی حذف شد) */
           .rk-head-rank, .rk-head-lbl, .rk-head-city { display: flex; align-items: center; justify-content: center;
-            font-size: 12px; font-weight: 800; color: rgba(255,255,255,0.74); }
+            font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.74); }
           .rk-head-rank { width: 42px; flex-shrink: 0; }
           .rk-head-lbl { flex: 1 1 auto; min-width: 0; }
           .rk-head-gap { flex-shrink: 0; }
@@ -421,12 +421,12 @@ export function RankingClient({ initial }: { initial?: { board: RankingsStructur
           ${TRENDS_ENABLED ? '' : '.rk-head-trend { display: none; }'}
           .rk-stg-h { flex-direction: column; gap: 2px; text-align: center; line-height: 1.35;
             border-inline-start: 1px solid rgba(255,255,255,0.09); }
-          .rk-stg-t { font-size: 12px; font-weight: 800; color: #fff; }
-          .rk-stg-c { font-size: 11px; font-weight: 700; color: ${GOLD}; white-space: nowrap; }
+          .rk-stg-t { font-size: 12px; font-weight: 600; color: #fff; }
+          .rk-stg-c { font-size: 11px; font-weight: 600; color: ${GOLD}; white-space: nowrap; }
           .rk-stg-d { font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.52); }
           /* هم‌شکل تب امتیاز ردیف‌ها، روی تیره */
           .rk-head-total { width: 88px; flex-shrink: 0; align-self: center; display: flex; align-items: center; justify-content: center;
-            min-height: 40px; border-radius: 10px; font-size: 12px; font-weight: 900; color: #378FE9;
+            min-height: 40px; border-radius: 10px; font-size: 12px; font-weight: 700; color: #378FE9;
             background: rgba(10,102,194,0.16); border: 1px solid rgba(10,102,194,0.42); }
         }
         /* دو بازیکن در هر سطر یعنی هر کارت نصف عرض است — بلوک نام و
@@ -535,7 +535,7 @@ export function RankingClient({ initial }: { initial?: { board: RankingsStructur
                حالت یک متن می‌دیدند و لحظه‌ی اول به‌غلط «اعلام نشده» بود. */
             <div style={{ textAlign: 'center', padding: '70px 20px', background: 'rgba(255,255,255,0.78)', border: `1px solid ${LINE}`, borderRadius: 18 }}>
               <Trophy size={38} style={{ color: MUT, opacity: 0.4, marginBottom: 12 }} />
-              <p style={{ fontSize: 15.5, fontWeight: 800, margin: 0 }}>
+              <p style={{ fontSize: 15.5, fontWeight: 600, margin: 0 }}>
                 {loaded ? 'رنکینگ این دسته هنوز اعلام نشده' : 'در حال دریافت رنکینگ…'}
               </p>
             </div>
@@ -543,7 +543,7 @@ export function RankingClient({ initial }: { initial?: { board: RankingsStructur
             <>
               {/* سربرگ لیست + راهنما */}
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 18, flexWrap: 'wrap' }}>
-                <h2 style={{ fontSize: 16.5, fontWeight: 900, margin: 0 }}>{gender} — {category}</h2>
+                <h2 style={{ fontSize: 16.5, fontWeight: 700, margin: 0 }}>{gender} — {category}</h2>
                 <span style={{ fontSize: 12, color: MUT }}>{/* بدونِ «از N»: ظرفیت (۵۱۲ / ۶۴) جای خالیِ ذخیره است، نه اندازه‌ی جدول */}
                   {faDigits(players.length)} بازیکن</span>
                 {TRENDS_ENABLED && (
@@ -577,18 +577,18 @@ export function RankingClient({ initial }: { initial?: { board: RankingsStructur
                         <div className="rk-name">
                           {lastName ? (
                             <>
-                              <div className="rk-fn" style={{ fontSize: 11.5, fontWeight: 700, color: GOLD_D, whiteSpace: 'nowrap' }}>{firstName}</div>
-                              <div className="rk-ln" style={{ fontSize: 15.5, fontWeight: 900, marginTop: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{lastName}</div>
+                              <div className="rk-fn" style={{ fontSize: 11.5, fontWeight: 600, color: GOLD_D, whiteSpace: 'nowrap' }}>{firstName}</div>
+                              <div className="rk-ln" style={{ fontSize: 15.5, fontWeight: 700, marginTop: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{lastName}</div>
                             </>
                           ) : (
-                            <div style={{ fontSize: 15.5, fontWeight: 900, whiteSpace: 'nowrap' }}>{firstName}</div>
+                            <div style={{ fontSize: 15.5, fontWeight: 700, whiteSpace: 'nowrap' }}>{firstName}</div>
                           )}
                         </div>
                         <span className="rk-city">{p.city || '—'}</span>
                         <span className="rk-spacer" style={{ flex: 1 }} aria-hidden />
                         {TRENDS_ENABLED && <span className="rk-trend" style={{ display: 'inline-flex', flexShrink: 0 }}><TrendChip diff={diff} /></span>}
                         {withStages && <StageCells stages={stages} values={p.stages} />}
-                        <span className="rk-pts" style={{ fontSize: 14, fontWeight: 900, color: GOLD_D, fontVariantNumeric: 'tabular-nums', background: 'rgba(10,102,194,0.09)', border: '1px solid rgba(10,102,194,0.24)', borderRadius: 10, padding: '5px 13px', whiteSpace: 'nowrap', marginLeft: 4, flexShrink: 0 }}>
+                        <span className="rk-pts" style={{ fontSize: 14, fontWeight: 700, color: GOLD_D, fontVariantNumeric: 'tabular-nums', background: 'rgba(10,102,194,0.09)', border: '1px solid rgba(10,102,194,0.24)', borderRadius: 10, padding: '5px 13px', whiteSpace: 'nowrap', marginLeft: 4, flexShrink: 0 }}>
                           {withStages && <span className="sr-only">جمع امتیازات: </span>}
                           {p.points.toLocaleString('fa-IR')}
                         </span>
@@ -635,7 +635,7 @@ export function RankingClient({ initial }: { initial?: { board: RankingsStructur
             <span style={{ display: 'inline-flex', width: 62, height: 62, borderRadius: 18, background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.3)', alignItems: 'center', justifyContent: 'center', color: GOLD_D, marginBottom: 16 }}>
               <Trophy size={26} />
             </span>
-            <h2 style={{ fontSize: 20, fontWeight: 900, margin: '0 0 8px' }}>رنکینگ هی‌بال</h2>
+            <h2 style={{ fontSize: 20, fontWeight: 700, margin: '0 0 8px' }}>رنکینگ هی‌بال</h2>
             <p style={{ fontSize: 13.5, color: MUT, margin: 0 }}>به زودی راه‌اندازی می‌شود</p>
           </div>
         )}

@@ -24,7 +24,7 @@ interface Props {
   onHold: () => void
 }
 
-const CHIP = 'mx-1 inline-flex max-w-full items-center gap-1 rounded-full bg-white/90 px-3 py-1 align-middle text-sm font-bold text-ink no-underline ' +
+const CHIP = 'mx-1 inline-flex max-w-full items-center gap-1 rounded-full bg-white/90 px-3 py-1 align-middle text-sm font-semibold text-ink no-underline ' +
   'shadow-sm hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/40'
 
 export function StoryCaption({ text, onInternal, onHold }: Props) {

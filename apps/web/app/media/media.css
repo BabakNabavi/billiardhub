@@ -90,7 +90,7 @@
 
 .mx-brand {
   display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0;
-  font-size: 15px; font-weight: 800;
+  font-size: 15px; font-weight: 600;
 }
 .mx-brand i {
   display: inline-flex; align-items: center; justify-content: center;
@@ -135,7 +135,7 @@
   min-block-size: 40px; padding-inline: 14px;
   border: 1px solid var(--line-2); border-radius: 999px;
   background: var(--paper); color: var(--ink); cursor: pointer;
-  font-family: inherit; font-size: 13px; font-weight: 700;
+  font-family: inherit; font-size: 13px; font-weight: 600;
 }
 .mx-iconbtn:hover { background: var(--soft); }
 .mx-iconbtn--plain { border: 0; inline-size: 40px; padding: 0; border-radius: 50%; }
@@ -156,7 +156,7 @@
 }
 .mx-rail-g + .mx-rail-g { margin-block-start: 10px; padding-block-start: 10px; border-block-start: 1px solid var(--line); }
 .mx-rail-t {
-  font-size: 11.5px; font-weight: 800; color: var(--ink-3);
+  font-size: 11.5px; font-weight: 600; color: var(--ink-3);
   padding: 8px 12px 4px; margin: 0;
 }
 .mx-rail a {
@@ -165,7 +165,7 @@
   font-size: 13.5px; font-weight: 600; color: var(--ink-2);
 }
 .mx-rail a:hover { background: var(--soft); color: var(--ink); }
-.mx-rail a[aria-current='page'] { background: var(--soft-2); color: var(--ink); font-weight: 800; }
+.mx-rail a[aria-current='page'] { background: var(--soft-2); color: var(--ink); font-weight: 600; }
 .mx-rail a svg { flex-shrink: 0; }
 
 /* حالت باریک — فقط آیکن، با برچسب زیرش */
@@ -209,10 +209,10 @@
   display: flex; align-items: baseline; gap: 12px;
   margin-block-end: 12px;
 }
-.mx-sec-hd :is(h1, h2) { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.4; }
+.mx-sec-hd :is(h1, h2) { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.4; }
 .mx-sec-hd p { margin: 0; font-size: 12.5px; color: var(--ink-3); }
 .mx-sec-hd .mx-all {
-  margin-inline-start: auto; font-size: 12.5px; font-weight: 700; color: var(--gold-ink);
+  margin-inline-start: auto; font-size: 12.5px; font-weight: 600; color: var(--gold-ink);
   white-space: nowrap; padding-block: 8px;
 }
 .mx-sec-hd .mx-all:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -271,7 +271,7 @@
   position: absolute; inset-block-end: 6px; inset-inline-end: 6px;
   padding: 1px 5px; border-radius: 4px;
   background: rgb(0 0 0 / .82); color: #fff;
-  font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; font-feature-settings: 'ss03';
+  font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; font-feature-settings: 'ss03';
 }
 /* نوار پیشرفت تماشا — داده‌ی واقعی همین دستگاه */
 .mx-prog {
@@ -285,11 +285,11 @@
 .mx-ava {
   inline-size: 34px; block-size: 34px; border-radius: 50%; overflow: hidden;
   background: var(--soft-2); display: flex; align-items: center; justify-content: center;
-  font-size: 13px; font-weight: 800; color: var(--ink-3);
+  font-size: 13px; font-weight: 600; color: var(--ink-3);
 }
 .mx-ava img { inline-size: 100%; block-size: 100%; object-fit: cover; }
 .mx-ttl {
-  margin: 0 0 4px; font-size: 14.5px; font-weight: 700; line-height: 1.55; color: var(--ink);
+  margin: 0 0 4px; font-size: 14.5px; font-weight: 600; line-height: 1.55; color: var(--ink);
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .mx-by { font-size: 12.5px; color: var(--ink-3); line-height: 1.6; }
@@ -310,7 +310,7 @@
 }
 .mx-short-tn img { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
 .mx-short h3 {
-  margin: 8px 0 2px; font-size: 13px; font-weight: 700; line-height: 1.5;
+  margin: 8px 0 2px; font-size: 13px; font-weight: 600; line-height: 1.5;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .mx-short p { margin: 0; font-size: 11.5px; color: var(--ink-3); }
@@ -324,7 +324,7 @@
 }
 .mx-feat-main .mx-tn { border-radius: 12px; }
 .mx-feat-main h2 {
-  margin: 12px 0 6px; font-size: clamp(18px, 2.2vw, 24px); font-weight: 800; line-height: 1.4;
+  margin: 12px 0 6px; font-size: clamp(18px, 2.2vw, 24px); font-weight: 600; line-height: 1.4;
 }
 .mx-feat-main p {
   margin: 0 0 12px; font-size: 13.5px; line-height: 1.85; color: var(--ink-2);
@@ -334,14 +334,14 @@
 .mx-watch {
   display: inline-flex; align-items: center; gap: 7px; min-block-size: 44px;
   padding-inline: 20px; border-radius: 999px;
-  background: var(--ink); color: #fff; font-size: 14px; font-weight: 700;
+  background: var(--ink); color: #fff; font-size: 14px; font-weight: 600;
 }
 .mx-watch:hover { background: #000; }
 .mx-side { display: grid; gap: 12px; align-content: start; }
 .mx-mini { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 12px; align-items: start; }
 .mx-mini .mx-tn { border-radius: 8px; }
 .mx-mini h3 {
-  margin: 0 0 5px; font-size: 13.5px; font-weight: 700; line-height: 1.55;
+  margin: 0 0 5px; font-size: 13.5px; font-weight: 600; line-height: 1.55;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 @media (max-width: 479px) { .mx-mini { grid-template-columns: 124px minmax(0, 1fr); gap: 10px; } }
@@ -354,13 +354,13 @@
 }
 .mx-chan:hover { border-color: var(--line-2); background: var(--soft); }
 .mx-chan .mx-ava { inline-size: 64px; block-size: 64px; font-size: 22px; }
-.mx-chan h3 { margin: 2px 0 0; font-size: 14px; font-weight: 700; line-height: 1.5; }
+.mx-chan h3 { margin: 2px 0 0; font-size: 14px; font-weight: 600; line-height: 1.5; }
 .mx-chan p { margin: 0; font-size: 12px; color: var(--ink-3); line-height: 1.6; }
 
 /* ═══════════════ نشان‌ها ═══════════════ */
 .mx-tag {
   display: inline-flex; align-items: center; gap: 5px;
-  font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px;
+  font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px;
   background: var(--soft-2); color: var(--ink-2);
 }
 .mx-tag--gold { background: rgb(10 102 194 / .16); color: var(--gold-ink); }
@@ -370,7 +370,7 @@
   border: 1px solid var(--line); border-radius: 14px; background: var(--soft);
   padding: clamp(26px, 6vw, 48px); margin-block: 24px 32px; max-inline-size: 660px;
 }
-.mx-empty :is(h1, h2) { margin: 0 0 8px; font-size: clamp(17px, 2.4vw, 21px); font-weight: 800; line-height: 1.45; }
+.mx-empty :is(h1, h2) { margin: 0 0 8px; font-size: clamp(17px, 2.4vw, 21px); font-weight: 600; line-height: 1.45; }
 .mx-empty p { margin: 0 0 6px; font-size: 13.5px; line-height: 1.9; color: var(--ink-2); max-inline-size: 52ch; }
 .mx-empty-act { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 18px; }
 
@@ -401,7 +401,7 @@
   gap: 3px; min-block-size: 56px; border: 0; background: transparent; cursor: pointer;
   font-family: inherit; font-size: 10.5px; font-weight: 600; color: var(--ink-3);
 }
-.mx-bottom a[aria-current='page'] { color: var(--ink); font-weight: 800; }
+.mx-bottom a[aria-current='page'] { color: var(--ink); font-weight: 600; }
 .mx-bottom .mx-plus { color: var(--ink); }
 .mx-bottom .mx-plus i {
   display: inline-flex; align-items: center; justify-content: center;
@@ -425,7 +425,7 @@
 /* ⚠️ دکمه‌ها `aria-pressed` می‌گیرند نه `aria-selected` (نقش tab
    بدون tabpanel برداشته شد)، پس انتخابگر هم باید همان باشد — وگرنه
    تب فعال هیچ نشانه‌ی بصری‌ای ندارد. */
-.mx-tabs button[aria-pressed='true'] { color: var(--ink); font-weight: 800; border-block-end-color: var(--ink); }
+.mx-tabs button[aria-pressed='true'] { color: var(--ink); font-weight: 600; border-block-end-color: var(--ink); }
 
 /* ═══════════════ نمایشگر Shorts ═══════════════
    ⚠️ تنها جای تمام‌تیره‌ی این محصول. ویدیوی عمودی روی زمینه‌ی روشن
@@ -467,7 +467,7 @@
   background: linear-gradient(to top, rgb(0 0 0 / .78), transparent);
   color: #fff;
 }
-.mx-sv-meta h2 { margin: 0 0 6px; font-size: 15px; font-weight: 700; line-height: 1.55; }
+.mx-sv-meta h2 { margin: 0 0 6px; font-size: 15px; font-weight: 600; line-height: 1.55; }
 .mx-sv-meta p { margin: 0; font-size: 12.5px; color: rgb(255 255 255 / .74); }
 
 /* ═══════════════ صفحه‌ی تماشا ═══════════════ */
@@ -485,7 +485,7 @@
   .mx-player { border-radius: 0; margin-inline: calc(var(--gut) * -1); }
 }
 .mx-player video { inline-size: 100%; block-size: 100%; display: block; object-fit: contain; background: #000; }
-.mx-watch-h { margin: 14px 0 10px; font-size: clamp(17px, 2.2vw, 21px); font-weight: 800; line-height: 1.5; }
+.mx-watch-h { margin: 14px 0 10px; font-size: clamp(17px, 2.2vw, 21px); font-weight: 600; line-height: 1.5; }
 .mx-owner {
   display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
   padding-block: 12px; border-block: 1px solid var(--line);
@@ -495,7 +495,7 @@
   display: inline-flex; align-items: center; gap: 6px;
   min-block-size: 40px; padding-inline: 14px; border-radius: 999px;
   border: 0; background: var(--soft-2); color: var(--ink);
-  font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
 }
 .mx-act:hover { background: var(--line); }
 @media (max-width: 1023px) { .mx-act { min-block-size: 44px; } }
@@ -506,13 +506,13 @@
 .mx-desc p { margin: 0 0 10px; }
 .mx-desc p:last-child { margin: 0; }
 /* سرِ جعبه‌ی توضیحات، مثلِ یوتیوب: بازدید و تاریخ پررنگ */
-.mx-desc .mx-desc-hd { font-weight: 800; color: var(--ink); }
+.mx-desc .mx-desc-hd { font-weight: 600; color: var(--ink); }
 .mx-upnext { display: grid; gap: 12px; align-content: start; }
 
 /* ═══════════════ سربرگ کانال ═══════════════ */
 .mx-chead { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-block: 20px; }
 .mx-chead .mx-ava { inline-size: 84px; block-size: 84px; font-size: 30px; }
-.mx-chead h1 { margin: 0 0 4px; font-size: clamp(19px, 2.6vw, 25px); font-weight: 800; line-height: 1.3; }
+.mx-chead h1 { margin: 0 0 4px; font-size: clamp(19px, 2.6vw, 25px); font-weight: 600; line-height: 1.3; }
 .mx-chead p { margin: 0; font-size: 13px; color: var(--ink-3); line-height: 1.7; }
 
 /* ردیف تک‌دکمه‌ای (مثلا «ویدیوهای بیشتر») */
@@ -544,7 +544,7 @@
 
 /* صاحب ویدیو: نام پررنگ، متادیتا زیرش، کنش‌ها ته خط */
 .mx-owner > div:nth-child(2) { min-inline-size: 0; }
-.mx-owner strong { font-size: 14px; font-weight: 800; color: var(--ink); }
+.mx-owner strong { font-size: 14px; font-weight: 600; color: var(--ink); }
 @media (max-width: 639px) {
   .mx-acts { margin-inline-start: 0; inline-size: 100%; }
 }
@@ -578,18 +578,18 @@
   display: inline-flex; align-items: center; gap: 7px;
   min-block-size: 40px; padding-inline: 18px; border-radius: 999px;
   border: 0; background: var(--ink); color: #fff; cursor: pointer;
-  font-family: inherit; font-size: 13px; font-weight: 700;
+  font-family: inherit; font-size: 13px; font-weight: 600;
 }
 .mx-sub-btn:hover:not(:disabled) { background: #000; }
 .mx-sub-btn.on { background: var(--soft-2); color: var(--ink); }
 .mx-sub-btn.on:hover:not(:disabled) { background: var(--line); }
 .mx-sub-btn:disabled { opacity: .6; cursor: not-allowed; }
-.mx-sub-btn b { font-weight: 800; font-variant-numeric: tabular-nums; font-feature-settings: 'ss03'; }
+.mx-sub-btn b { font-weight: 600; font-variant-numeric: tabular-nums; font-feature-settings: 'ss03'; }
 .mx-act.on { background: var(--ink); color: #fff; }
 .mx-act:disabled { opacity: .6; cursor: not-allowed; }
 @media (max-width: 1023px) { .mx-sub-btn { min-block-size: 44px; } }
 
-.mx-err { font-size: 12px; font-weight: 700; color: var(--danger); }
+.mx-err { font-size: 12px; font-weight: 600; color: var(--danger); }
 
 .mx-spin { animation: mxspin .9s linear infinite; }
 @keyframes mxspin { to { transform: rotate(360deg); } }
@@ -607,19 +607,19 @@
 .mx-cm-reply { margin: 0 0 8px; font-size: 12.5px; color: var(--ink-3); }
 .mx-cm-reply button {
   border: 0; background: transparent; color: var(--gold-ink); cursor: pointer;
-  font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 4px;
+  font-family: inherit; font-size: 12.5px; font-weight: 600; padding: 4px;
 }
 
 .mx-cm-list { list-style: none; margin: 0; padding: 0; }
 .mx-cm { padding-block: 14px; border-block-start: 1px solid var(--line); }
 .mx-cm-h { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-3); }
-.mx-cm-h strong { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+.mx-cm-h strong { font-size: 13.5px; font-weight: 600; color: var(--ink); }
 .mx-cm p { margin: 6px 0 0; font-size: 14px; line-height: 1.95; color: var(--ink-2); white-space: pre-wrap; }
 .mx-cm-a { display: flex; gap: 4px; margin-block-start: 6px; }
 .mx-cm-a button {
   display: inline-flex; align-items: center; gap: 4px;
   border: 0; background: transparent; color: var(--ink-3); cursor: pointer;
-  font-family: inherit; font-size: 12.5px; font-weight: 700;
+  font-family: inherit; font-size: 12.5px; font-weight: 600;
   min-block-size: 34px; padding-inline: 8px; border-radius: 8px;
 }
 .mx-cm-a button:hover:not(:disabled) { background: var(--soft-2); color: var(--ink); }
@@ -658,10 +658,10 @@
 .mx-livecard:hover { border-color: var(--line-2); background: var(--soft); }
 .mx-livebadge {
   display: inline-flex; align-items: center; gap: 5px;
-  font-size: 10.5px; font-weight: 800; color: #fff; background: #C0392B;
+  font-size: 10.5px; font-weight: 600; color: #fff; background: #C0392B;
   padding: 3px 8px; border-radius: 6px;
 }
-.mx-livecard h3 { margin: 10px 0 4px; font-size: 15px; font-weight: 700; line-height: 1.55; }
+.mx-livecard h3 { margin: 10px 0 4px; font-size: 15px; font-weight: 600; line-height: 1.55; }
 .mx-livecard p { margin: 0; font-size: 12.5px; color: var(--ink-3); }
 .mx-liveviewers { margin-block-start: 4px; font-variant-numeric: tabular-nums; font-feature-settings: 'ss03'; }
 
@@ -682,9 +682,9 @@
 .mx-pl-count {
   position: absolute; inset-block-end: 6px; inset-inline-end: 6px;
   padding: 2px 7px; border-radius: 5px; background: rgb(0 0 0 / .82);
-  color: #fff; font-size: 11.5px; font-weight: 700;
+  color: #fff; font-size: 11.5px; font-weight: 600;
 }
-.mx-pl h3 { margin: 10px 0 3px; font-size: 14.5px; font-weight: 700; line-height: 1.55; }
+.mx-pl h3 { margin: 10px 0 3px; font-size: 14.5px; font-weight: 600; line-height: 1.55; }
 .mx-pl p {
   margin: 0; font-size: 12.5px; color: var(--ink-3); line-height: 1.7;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
@@ -699,13 +699,13 @@
 .mx-plhead { display: grid; gap: 20px; padding-block: 20px; align-items: start; }
 @media (min-width: 760px) { .mx-plhead { grid-template-columns: 300px minmax(0, 1fr); } }
 .mx-pl-stack--lg { aspect-ratio: 16 / 9; }
-.mx-plhead h1 { margin: 0 0 8px; font-size: clamp(20px, 2.8vw, 27px); font-weight: 800; line-height: 1.35; }
+.mx-plhead h1 { margin: 0 0 8px; font-size: clamp(20px, 2.8vw, 27px); font-weight: 600; line-height: 1.35; }
 .mx-plhead p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.85; color: var(--ink-2); max-inline-size: 60ch; }
 
 .mx-plitems { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .mx-plitems li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; }
 .mx-plnum {
-  font-size: 13px; font-weight: 700; color: var(--ink-3);
+  font-size: 13px; font-weight: 600; color: var(--ink-3);
   padding-block-start: 6px; font-variant-numeric: tabular-nums; font-feature-settings: 'ss03';
 }
 
@@ -739,22 +739,22 @@
 .mx-sg svg { color: var(--ink-3); flex-shrink: 0; }
 .mx-sg-t { flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* بخش تایپ‌شده پررنگ می‌شود — بقیه عبارت عادی می‌ماند */
-.mx-sg-t b { font-weight: 800; }
+.mx-sg-t b { font-weight: 600; }
 .mx-sg-k {
-  font-size: 11px; font-weight: 700; color: var(--ink-3);
+  font-size: 11px; font-weight: 600; color: var(--ink-3);
   background: var(--soft-2); border-radius: 5px; padding: 2px 7px; flex-shrink: 0;
 }
 .mx-sg-clear {
   inline-size: 100%; min-block-size: 40px; border: 0; border-radius: 10px;
   border-block-start: 1px solid var(--line); margin-block-start: 4px;
   background: transparent; cursor: pointer;
-  font-family: inherit; font-size: 12.5px; font-weight: 700; color: var(--gold-ink);
+  font-family: inherit; font-size: 12.5px; font-weight: 600; color: var(--gold-ink);
 }
 .mx-sg-clear:hover { background: var(--soft); }
 @media (max-width: 1023px) { .mx-sg { min-block-size: 46px; } }
 
 /* ═══════════════ «شما» ═══════════════ */
-.mx-you-h { margin: 18px 0 8px; font-size: 22px; font-weight: 800; color: var(--ink); }
+.mx-you-h { margin: 18px 0 8px; font-size: 22px; font-weight: 600; color: var(--ink); }
 .mx-you-links { display: flex; flex-wrap: wrap; gap: 8px; margin-block-end: 8px; }
 .mx-sec-hd h2 { display: inline-flex; align-items: center; gap: 8px; }
 button.mx-all { background: none; border: 0; cursor: pointer; font: inherit; display: inline-flex; align-items: center; gap: 4px; }

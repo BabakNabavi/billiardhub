@@ -102,7 +102,7 @@ export default function BankCardVerify({ clubId, value, onChange }: {
 
   return (
     <div>
-      <label style={{ display: 'block', fontSize: 12.5, fontWeight: 700, color: MUT, marginBottom: 6 }}>
+      <label style={{ display: 'block', fontSize: 12.5, fontWeight: 600, color: MUT, marginBottom: 6 }}>
         شماره کارت صاحب باشگاه
       </label>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -126,7 +126,7 @@ export default function BankCardVerify({ clubId, value, onChange }: {
           style={{
             display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
             padding: '11px 20px', borderRadius: 10, cursor: busy ? 'default' : 'pointer',
-            fontFamily: 'inherit', fontSize: 13.5, fontWeight: 800, color: GOLD_D,
+            fontFamily: 'inherit', fontSize: 13.5, fontWeight: 600, color: GOLD_D,
             background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.4)',
             opacity: busy || digits.length !== 16 ? 0.55 : 1, whiteSpace: 'nowrap',
           }}>
@@ -150,14 +150,14 @@ export default function BankCardVerify({ clubId, value, onChange }: {
           marginTop: 12, background: 'rgba(14,122,56,0.04)',
           border: '1px solid rgba(14,122,56,0.25)', borderRadius: 12, padding: '12px 14px',
         }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6, color: FELT, fontSize: 12.5, fontWeight: 800 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6, color: FELT, fontSize: 12.5, fontWeight: 600 }}>
             <ShieldCheck size={14} /> کارت تأیید شد و به نام شماست
           </div>
 
           {/* هر سه از سرویس آمده‌اند — قابل ویرایش نیستند */}
           <div style={box}>
             <span style={{ fontSize: 12.5, color: MUT }}>نام صاحب حساب</span>
-            <span style={{ fontSize: 13, fontWeight: 700, color: INK }}>{value.ownerName || '—'}</span>
+            <span style={{ fontSize: 13, fontWeight: 600, color: INK }}>{value.ownerName || '—'}</span>
           </div>
 
           {/* ── تطبیق نام ──
@@ -181,13 +181,13 @@ export default function BankCardVerify({ clubId, value, onChange }: {
           )}
           <div style={box}>
             <span style={{ fontSize: 12.5, color: MUT }}>بانک</span>
-            <span style={{ fontSize: 13, fontWeight: 700, color: INK }}>{value.bankName || '—'}</span>
+            <span style={{ fontSize: 13, fontWeight: 600, color: INK }}>{value.bankName || '—'}</span>
           </div>
           <div style={{ ...box, borderBottom: 'none' }}>
             <span style={{ fontSize: 12.5, color: MUT, display: 'flex', alignItems: 'center', gap: 5 }}>
               <CreditCard size={12} /> شبا
             </span>
-            <span className="bh-latin" style={{ fontSize: 12.5, fontWeight: 700, color: INK, direction: 'ltr', fontFamily: 'monospace' }}>
+            <span className="bh-latin" style={{ fontSize: 12.5, fontWeight: 600, color: INK, direction: 'ltr', fontFamily: 'monospace' }}>
               {value.iban}
             </span>
           </div>

@@ -70,7 +70,7 @@ export function UserSearch({ selected, onSelect, refreshKey }: {
               <button type="button" onClick={() => onSelect(u)} aria-pressed={selected === u.id}
                 className={`flex w-full items-center gap-3 rounded-card border p-3 text-start hover:bg-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep ${selected === u.id ? 'border-gold-deep bg-gold/[.06]' : 'border-line/10 bg-surface'}`}>
                 <span className="flex min-w-0 flex-1 flex-col gap-1">
-                  <span className="flex items-center gap-1 truncate text-sm font-bold text-ink">
+                  <span className="flex items-center gap-1 truncate text-sm font-semibold text-ink">
                     {u.is_platform_owner && <Crown size={14} className="text-gold-text" aria-label="مالک پلتفرم" />}
                     {[u.firstName, u.lastName].filter(Boolean).join(' ') || 'بی‌نام'}
                   </span>

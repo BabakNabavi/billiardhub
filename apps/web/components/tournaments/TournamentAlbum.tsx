@@ -40,12 +40,12 @@ export function TournamentAlbum({ tournamentId, clubId, title, initial }: {
       <div className="rounded-panel border border-line/10 bg-white p-6">
         <div className="mb-4 flex items-center justify-between gap-3">
           <div>
-            <h2 id="t-album" className="text-base font-extrabold text-ink">آلبوم عکس مسابقه</h2>
+            <h2 id="t-album" className="text-base font-semibold text-ink">آلبوم عکس مسابقه</h2>
             {photos.length > 0 && <p className="mt-1 text-xs text-ink-3">{faNum(photos.length)} عکس</p>}
           </div>
           {canEdit && (
             <button type="button" disabled={!!busy} onClick={() => fileRef.current?.click()}
-              className={`inline-flex items-center gap-2 rounded-field border border-gold/40 bg-gold/10 px-4 py-2 text-sm font-bold text-gold-text transition-colors hover:bg-gold/20 disabled:cursor-wait disabled:opacity-60 ${FOCUS}`}>
+              className={`inline-flex items-center gap-2 rounded-field border border-gold/40 bg-gold/10 px-4 py-2 text-sm font-semibold text-gold-text transition-colors hover:bg-gold/20 disabled:cursor-wait disabled:opacity-60 ${FOCUS}`}>
               {busy
                 ? <><Loader2 size={16} className="animate-spin" aria-hidden /> {faNum(busy.done)} از {faNum(busy.total)}</>
                 : <><ImagePlus size={16} aria-hidden /> افزودن عکس</>}
@@ -65,7 +65,7 @@ export function TournamentAlbum({ tournamentId, clubId, title, initial }: {
           <p className="text-sm text-ink-2">
             آلبوم بارگذاری نشد.{' '}
             <button type="button" onClick={retry}
-              className={`font-bold text-gold-text underline ${FOCUS}`}>تلاش دوباره</button>
+              className={`font-semibold text-gold-text underline ${FOCUS}`}>تلاش دوباره</button>
           </p>
         )}
 

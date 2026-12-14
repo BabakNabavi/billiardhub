@@ -27,7 +27,7 @@ export const inp: CSSProperties = {
 export function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <label style={{ display: 'block' }}>
-      <span style={{ display: 'block', fontSize: 11.5, fontWeight: 800, color: SEC, marginBottom: 6 }}>{label}</span>
+      <span style={{ display: 'block', fontSize: 11.5, fontWeight: 600, color: SEC, marginBottom: 6 }}>{label}</span>
       {children}
     </label>
   )

@@ -197,7 +197,7 @@ function SellerCard({ seller, view, eager = false }: { seller: typeof SELLERS[0]
   )
   const brandsRow = seller.brands.length > 0 && (
     <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', alignItems: 'center' }}>
-      <span style={{ fontSize: 11.5, fontWeight: 700, color: TEXT_MUT }}>نمایندگی:</span>
+      <span style={{ fontSize: 11.5, fontWeight: 600, color: TEXT_MUT }}>نمایندگی:</span>
       {seller.brands.map(b => (
         <span key={b} style={{ fontSize: 11.5, fontWeight: 600, color: GOLD_D, background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.26)', borderRadius: 20, padding: '2px 9px' }}>{b}</span>
       ))}
@@ -207,7 +207,7 @@ function SellerCard({ seller, view, eager = false }: { seller: typeof SELLERS[0]
     <Link href={`/sellers/${seller.id}`} style={{
       padding: '10px 18px', borderRadius: 10, textAlign: 'center', textDecoration: 'none',
       background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: GOLD_D,
-      fontSize: 13, fontWeight: 700, whiteSpace: 'nowrap',
+      fontSize: 13, fontWeight: 600, whiteSpace: 'nowrap',
     }}>
       مشاهده فروشگاه
     </Link>
@@ -238,7 +238,7 @@ function SellerCard({ seller, view, eager = false }: { seller: typeof SELLERS[0]
         <div className="sel-list-img lc-list-img" style={{ position: 'relative', flexShrink: 0, overflow: 'hidden' }}>
           <CoverArt seller={seller} eager={eager} />
           {seller.elite && (
-            <div style={{ position: 'absolute', top: 10, right: 10, background: 'rgba(10,102,194,0.94)', color: '#ffffff', fontSize: 10.5, fontWeight: 800, borderRadius: 20, padding: '3px 9px', display: 'flex', alignItems: 'center', gap: 4 }}>
+            <div style={{ position: 'absolute', top: 10, right: 10, background: 'rgba(10,102,194,0.94)', color: '#ffffff', fontSize: 10.5, fontWeight: 600, borderRadius: 20, padding: '3px 9px', display: 'flex', alignItems: 'center', gap: 4 }}>
               <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               رسمی
             </div>
@@ -247,7 +247,7 @@ function SellerCard({ seller, view, eager = false }: { seller: typeof SELLERS[0]
         {/* info */}
         <div className="sel-list-body lc-list-body" style={{ flex: 1, minWidth: 0, padding: '16px 18px', display: 'flex', flexDirection: 'column', gap: 8 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-            <h2 style={{ fontSize: 16, fontWeight: 800, color: TEXT, margin: 0 }}>
+            <h2 style={{ fontSize: 16, fontWeight: 600, color: TEXT, margin: 0 }}>
               <Link href={`/sellers/${seller.id}`} className="sel-card-link">{seller.name}</Link>
               {seller.verified && <VerifiedBadge title="فروشگاه تأیید شده" />}
             </h2>
@@ -362,7 +362,7 @@ function Dropdown({ label, options, value, onChange, minWidth = 150 }: {
           boxShadow: open ? '0 4px 14px rgba(10,102,194,0.12)' : 'none', transition: 'all .18s',
         }}>
         {label && <span className="dd-label" style={{ color: TEXT_MUT, fontWeight: 500 }}>{label}</span>}
-        <span style={{ fontWeight: 700 }}>{current.label}</span>
+        <span style={{ fontWeight: 600 }}>{current.label}</span>
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={TEXT_MUT} strokeWidth="2.5" style={{ marginRight: 'auto', transition: 'transform .2s', transform: open ? 'rotate(180deg)' : 'none' }}><polyline points="6 9 12 15 18 9"/></svg>
       </button>
       <div role="listbox" aria-label={(label || current.label).replace(/:$/, '')} style={{
@@ -564,7 +564,7 @@ export function SellersClient({ initialProfiles }: { initialProfiles: RemoteProf
         .scard-elite {
           position: absolute; top: 8px; inset-inline-start: 8px; z-index: 1;
           display: flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 20px;
-          background: rgba(10,102,194,0.94); color: #ffffff; font-size: 11px; font-weight: 800;
+          background: rgba(10,102,194,0.94); color: #ffffff; font-size: 11px; font-weight: 600;
         }
         .scard-avatar { position: relative; display: flex; justify-content: center; margin-top: -26%; }
         .scard-avatar .slogo { transition: transform .35s cubic-bezier(.4,0,.2,1); }
@@ -572,7 +572,7 @@ export function SellersClient({ initialProfiles }: { initialProfiles: RemoteProf
         .scard-body { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 12px 12px 16px; }
         .scard-name {
           display: flex; align-items: center; justify-content: center; gap: 4px; margin: 0 0 4px; max-width: 100%; overflow-wrap: anywhere;
-          font-size: 16px; font-weight: 800; line-height: 1.25; color: ${TEXT};
+          font-size: 16px; font-weight: 600; line-height: 1.25; color: ${TEXT};
         }
         .scard-tag {
           margin: 0 0 8px; min-height: 2.7em; font-size: 12.5px; line-height: 1.35; color: ${TEXT_SEC};
@@ -585,7 +585,7 @@ export function SellersClient({ initialProfiles }: { initialProfiles: RemoteProf
         .scard-btn {
           flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
           padding: 8px 12px; border-radius: 10px; text-decoration: none;
-          font-size: 13px; font-weight: 700; color: ${GOLD_D};
+          font-size: 13px; font-weight: 600; color: ${GOLD_D};
           background: rgba(10,102,194,0.12); border: 1px solid rgba(10,102,194,0.34);
           transition: transform .3s cubic-bezier(.22,1,.36,1), background .3s, box-shadow .3s;
         }
@@ -674,7 +674,7 @@ export function SellersClient({ initialProfiles }: { initialProfiles: RemoteProf
 
             {/* ۴ نزدیک من */}
             <button onClick={getLocation} title={locError ? 'دسترسی به موقعیت رد شد' : 'نزدیک‌ترین فروشگاه‌ها'} style={{
-              display: 'flex', alignItems: 'center', gap: 7, padding: '9px 15px', borderRadius: 12, cursor: 'pointer', fontFamily: 'Vazirmatn,Tahoma,sans-serif', fontSize: 12.5, fontWeight: 700,
+              display: 'flex', alignItems: 'center', gap: 7, padding: '9px 15px', borderRadius: 12, cursor: 'pointer', fontFamily: 'Vazirmatn,Tahoma,sans-serif', fontSize: 12.5, fontWeight: 600,
               border: nearMe ? `1.5px solid ${GOLD}` : locError ? '1px solid rgba(239,68,68,0.4)' : '1px solid rgba(28,28,26,0.1)',
               background: nearMe ? 'rgba(10,102,194,0.14)' : 'rgba(255,255,255,0.7)', color: nearMe ? GOLD_D : locError ? '#ef4444' : TEXT_SEC, transition: 'all .2s',
             }}>
@@ -701,7 +701,7 @@ export function SellersClient({ initialProfiles }: { initialProfiles: RemoteProf
           {filtered.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '64px 0', color: TEXT_MUT }}>
               <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" style={{ margin: '0 auto 16px', display: 'block', opacity: 0.4 }}><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <p style={{ fontSize: 17, fontWeight: 700, color: TEXT_SEC }}>{loadFailed ? 'فهرست بارگذاری نشد' : 'فروشگاهی یافت نشد'}</p>
+              <p style={{ fontSize: 17, fontWeight: 600, color: TEXT_SEC }}>{loadFailed ? 'فهرست بارگذاری نشد' : 'فروشگاهی یافت نشد'}</p>
               <p style={{ fontSize: 14 }}>{loadFailed ? 'اتصال اینترنت را بررسی کنید و صفحه را دوباره باز کنید' : 'فیلترها را تغییر دهید یا جستجو را پاک کنید'}</p>
             </div>
           ) : view === 'grid' ? (

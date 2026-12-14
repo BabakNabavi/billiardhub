@@ -132,7 +132,7 @@ export default function DialogHost() {
                 color: toneOf(s.ask.tone ?? 'danger').fg,
               }}><AlertTriangle size={18} /></span>
               <div style={{ flex: 1, minWidth: 0 }}>
-                <h3 style={{ fontSize: 15.5, fontWeight: 900, color: INK, margin: 0, lineHeight: 1.75 }}>
+                <h3 style={{ fontSize: 15.5, fontWeight: 700, color: INK, margin: 0, lineHeight: 1.75 }}>
                   {s.ask.title}
                 </h3>
                 {s.ask.body && (
@@ -147,13 +147,13 @@ export default function DialogHost() {
             <div style={{ display: 'flex', gap: 10 }}>
               <button type="button" onClick={() => resolveAsk(false)} style={{
                 flex: 1, padding: 12, borderRadius: 12, border: `1px solid ${LINE}`,
-                background: '#F4F3F1', color: SEC, fontSize: 13.5, fontWeight: 800,
+                background: '#F4F3F1', color: SEC, fontSize: 13.5, fontWeight: 600,
                 cursor: 'pointer', fontFamily: 'inherit',
               }}>انصراف</button>
               <button type="button" onClick={() => resolveAsk(true)} style={{
                 flex: 1, padding: 12, borderRadius: 12, border: 'none',
                 background: toneOf(s.ask.tone ?? 'danger').solid, color: '#fff',
-                fontSize: 13.5, fontWeight: 800, cursor: 'pointer', fontFamily: 'inherit',
+                fontSize: 13.5, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit',
               }}>{s.ask.confirmLabel ?? 'تأیید'}</button>
             </div>
           </div>
@@ -176,7 +176,7 @@ export default function DialogHost() {
             border: `1px solid ${LINE}`, padding: 'clamp(20px,4vw,26px)',
             fontFamily: 'var(--font-base)', boxShadow: '0 24px 60px rgba(20,18,14,0.3)',
           }}>
-            <h3 style={{ fontSize: 15.5, fontWeight: 900, color: INK, margin: '0 0 6px', lineHeight: 1.75 }}>
+            <h3 style={{ fontSize: 15.5, fontWeight: 700, color: INK, margin: '0 0 6px', lineHeight: 1.75 }}>
               {s.text.title}
             </h3>
             {s.text.body && (
@@ -192,7 +192,7 @@ export default function DialogHost() {
             <div style={{ display: 'flex', gap: 10, marginTop: 14 }}>
               <button type="button" onClick={() => { setDraft(''); resolveText(null) }} style={{
                 flex: 1, padding: 12, borderRadius: 12, border: `1px solid ${LINE}`,
-                background: '#F4F3F1', color: SEC, fontSize: 13.5, fontWeight: 800,
+                background: '#F4F3F1', color: SEC, fontSize: 13.5, fontWeight: 600,
                 cursor: 'pointer', fontFamily: 'inherit',
               }}>انصراف</button>
               {/* ⚠️ ‏با `allowEmpty` مقدارِ خالی هم نتیجه است. بدونِ آن،
@@ -209,7 +209,7 @@ export default function DialogHost() {
                       flex: 1, padding: 12, borderRadius: 12, border: 'none',
                       background: ready ? (danger ? '#dc2626' : '#0A66C2') : 'rgba(0,0,0,0.12)',
                       color: ready ? (danger ? '#fff' : '#1A1408') : 'rgba(0,0,0,0.35)',
-                      fontSize: 13.5, fontWeight: 800, fontFamily: 'inherit',
+                      fontSize: 13.5, fontWeight: 600, fontFamily: 'inherit',
                       cursor: ready ? 'pointer' : 'not-allowed',
                     }}>{s.text!.confirmLabel}</button>
                 )
@@ -255,7 +255,7 @@ export default function DialogHost() {
                   : <AlertTriangle size={24} />}
               </span>
               <h3 id="bh-alert-title" style={{
-                fontSize: 16, fontWeight: 900, color: INK, margin: 0, lineHeight: 1.85,
+                fontSize: 16, fontWeight: 700, color: INK, margin: 0, lineHeight: 1.85,
               }}>{s.alert.title}</h3>
               {s.alert.body && (
                 <p id="bh-alert-body" style={{
@@ -271,7 +271,7 @@ export default function DialogHost() {
                 width: '100%', marginTop: 22, padding: '13px 16px', borderRadius: 13,
                 border: 'none', outline: 'none',
                 background: toneOf(s.alert.tone).solid, color: '#fff',
-                fontSize: 14, fontWeight: 800, cursor: 'pointer', fontFamily: 'inherit',
+                fontSize: 14, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit',
                 '--bh-ring': toneOf(s.alert.tone).ring,
               } as React.CSSProperties & Record<'--bh-ring', string>}>{s.alert.okLabel}</button>
             </div>
@@ -286,7 +286,7 @@ export default function DialogHost() {
           width: 'fit-content', maxWidth: 'calc(100% - 32px)', direction: 'rtl',
           display: 'flex', alignItems: 'center', gap: 9,
           background: '#1A1A18', color: '#fff', borderRadius: 12,
-          padding: '11px 16px', fontSize: 13, fontWeight: 700,
+          padding: '11px 16px', fontSize: 13, fontWeight: 600,
           fontFamily: 'var(--font-base)', boxShadow: '0 10px 30px rgba(0,0,0,0.25)',
         }}>
           {s.toast.tone === 'ok' ? <CheckCircle2 size={15} color="#7ED9A0" />

@@ -337,7 +337,7 @@ export default function Footer() {
                 style={{ width: '40px', height: '40px', objectFit: 'contain', flexShrink: 0, borderRadius: '10px' }}
               />
               <div>
-                <div className="ft-word" style={{ fontWeight: 700, fontSize: '20px', letterSpacing: '-0.02em', lineHeight: 1.1 }}>
+                <div className="ft-word" style={{ fontWeight: 600, fontSize: '20px', letterSpacing: '-0.02em', lineHeight: 1.1 }}>
                   <span style={{ color: TEXT }}>بیلیارد </span>
                   <span style={{ color: GOLD_TXT }}>هاب</span>
                 </div>

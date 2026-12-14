@@ -33,7 +33,7 @@ export function ArchiveList({ items }: { items: ArchiveEntry[] }) {
             >
               <PlayCircle className="h-5 w-5 shrink-0 text-gold-text" aria-hidden />
               <span className="min-w-0">
-                <span className="block truncate text-sub font-bold text-ink">{it.title}</span>
+                <span className="block truncate text-sub font-semibold text-ink">{it.title}</span>
                 <span className="block text-meta text-ink-3">{faDateTime(it.startedAt)}</span>
               </span>
             </button>

@@ -22,7 +22,7 @@ export default function MyBookingsPage() {
         <div style={{ maxWidth: 760, margin: '0 auto' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
             <CalendarDays size={22} style={{ color: GOLD_D }} />
-            <h1 style={{ fontSize: 'clamp(20px,3.4vw,27px)', fontWeight: 900, color: INK, margin: 0, letterSpacing: '-0.02em' }}>
+            <h1 style={{ fontSize: 'clamp(20px,3.4vw,27px)', fontWeight: 700, color: INK, margin: 0, letterSpacing: '-0.02em' }}>
               رزروهای من
             </h1>
           </div>
@@ -38,7 +38,7 @@ export default function MyBookingsPage() {
             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
             marginTop: 14, padding: 13, borderRadius: 13, textDecoration: 'none',
             background: 'rgba(10,102,194,0.08)', border: '1px dashed rgba(10,102,194,0.32)',
-            color: GOLD_D, fontSize: 14.5, fontWeight: 700,
+            color: GOLD_D, fontSize: 14.5, fontWeight: 600,
           }}>
             <Plus size={15} /> رزرو جدید
           </Link>

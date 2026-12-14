@@ -21,7 +21,7 @@ import type { CoachCardData } from '@/lib/coach/list-card'
 
 const pill = (on: boolean) =>
   `min-h-11 rounded-chip border px-3 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep ${
-    on ? 'border-gold/50 bg-gold/[.12] font-bold text-gold-text' : 'border-line/[.12] bg-surface font-semibold text-ink-2 hover:border-gold/40'
+    on ? 'border-gold/50 bg-gold/[.12] font-semibold text-gold-text' : 'border-line/[.12] bg-surface font-semibold text-ink-2 hover:border-gold/40'
   }`
 
 const selectCls = 'min-h-11 w-full rounded-field border border-line/[.14] bg-surface px-3 text-sm text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep disabled:opacity-50'
@@ -70,7 +70,7 @@ export function CoachFilterPanel({ filters, onChange, onClear, cards }: {
         }`}>
         <SlidersHorizontal size={14} aria-hidden /> فیلتر
         {count > 0 && (
-          <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-xs font-bold text-white">
+          <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-xs font-semibold text-white">
             {toFaDigits(count)}<span className="sr-only"> فیلتر فعال</span>
           </span>
         )}
@@ -80,7 +80,7 @@ export function CoachFilterPanel({ filters, onChange, onClear, cards }: {
         <div id="coach-filters" role="group" aria-label="فیلترهای مربیان"
           className="absolute inset-x-4 top-full z-50 mt-2 max-h-[70vh] overflow-y-auto sm:inset-x-auto sm:end-0 sm:w-80 overscroll-contain rounded-panel border border-line/10 bg-surface p-4 shadow-e2">
           <div className="mb-4 flex items-center justify-between gap-2">
-            <span className="text-sm font-bold text-ink">فیلترها</span>
+            <span className="text-sm font-semibold text-ink">فیلترها</span>
             <span className="flex gap-2">
               {count > 0 && (
                 <button type="button" onClick={onClear}
@@ -97,7 +97,7 @@ export function CoachFilterPanel({ filters, onChange, onClear, cards }: {
 
           <div className="flex flex-col gap-4">
             <div className="grid grid-cols-2 gap-2">
-              <label className="flex flex-col gap-1 text-xs font-bold text-ink-2">
+              <label className="flex flex-col gap-1 text-xs font-semibold text-ink-2">
                 استان
                 <select className={selectCls} value={filters.province}
                   onChange={e => onChange({ province: e.target.value, city: '' })}>
@@ -105,7 +105,7 @@ export function CoachFilterPanel({ filters, onChange, onClear, cards }: {
                   {provinces.map(p => <option key={p} value={p}>{p}</option>)}
                 </select>
               </label>
-              <label className="flex flex-col gap-1 text-xs font-bold text-ink-2">
+              <label className="flex flex-col gap-1 text-xs font-semibold text-ink-2">
                 شهر
                 <select className={selectCls} value={filters.city} disabled={cities.length === 0}
                   onChange={e => onChange({ city: e.target.value })}>
@@ -116,7 +116,7 @@ export function CoachFilterPanel({ filters, onChange, onClear, cards }: {
             </div>
 
             <fieldset className="m-0 border-0 p-0">
-              <legend className="mb-2 p-0 text-xs font-bold text-ink-2">امتیاز</legend>
+              <legend className="mb-2 p-0 text-xs font-semibold text-ink-2">امتیاز</legend>
               <div className="flex flex-wrap gap-2">
                 {RATING_STEPS.map(r => (
                   <button key={r.value} type="button" aria-pressed={filters.minRating === r.value}
@@ -128,7 +128,7 @@ export function CoachFilterPanel({ filters, onChange, onClear, cards }: {
             </fieldset>
 
             <fieldset className="m-0 border-0 p-0">
-              <legend className="mb-2 p-0 text-xs font-bold text-ink-2">جنسیت مربی</legend>
+              <legend className="mb-2 p-0 text-xs font-semibold text-ink-2">جنسیت مربی</legend>
               <div className="flex flex-wrap gap-2">
                 <button type="button" aria-pressed={!filters.gender} onClick={() => onChange({ gender: '' })} className={pill(!filters.gender)}>همه</button>
                 {COACH_GENDERS.map(g => (
@@ -141,7 +141,7 @@ export function CoachFilterPanel({ filters, onChange, onClear, cards }: {
             </fieldset>
 
             <fieldset className="m-0 border-0 p-0">
-              <legend className="mb-2 p-0 text-xs font-bold text-ink-2">سطح شاگرد</legend>
+              <legend className="mb-2 p-0 text-xs font-semibold text-ink-2">سطح شاگرد</legend>
               <div className="flex flex-wrap gap-2">
                 <button type="button" aria-pressed={!filters.level} onClick={() => onChange({ level: '' })} className={pill(!filters.level)}>همه</button>
                 {REQUEST_LEVELS.map(l => (

@@ -118,7 +118,7 @@ export default function AdminReports() {
         border: `1px solid ${LINE}`, borderRadius: 14, padding: '12px 15px', marginBottom: 16,
         background: alertPhone ? 'rgba(14,122,56,0.04)' : '#FAFAF7',
       }}>
-        <span style={{ fontSize: 12.5, fontWeight: 800, color: SEC, whiteSpace: 'nowrap' }}>
+        <span style={{ fontSize: 12.5, fontWeight: 600, color: SEC, whiteSpace: 'nowrap' }}>
           پیامک هشدار به:
         </span>
         <input value={phoneDraft} onChange={e => setPhoneDraft(e.target.value.replace(/[^0-9]/g, '').slice(0, 15))}
@@ -133,7 +133,7 @@ export default function AdminReports() {
             style={{
               display: 'inline-flex', alignItems: 'center', gap: 6, borderRadius: 10, cursor: 'pointer',
               border: '1px solid rgba(10,102,194,0.34)', background: 'rgba(10,102,194,0.12)',
-              color: GOLD_D, fontSize: 12.5, fontWeight: 800, fontFamily: 'inherit', padding: '8px 14px',
+              color: GOLD_D, fontSize: 12.5, fontWeight: 600, fontFamily: 'inherit', padding: '8px 14px',
             }}>
             {savingPhone ? <Loader2 size={13} className="animate-spin" /> : null} ذخیره
           </button>
@@ -149,7 +149,7 @@ export default function AdminReports() {
         tabs={FILTERS.map(([k, label]) => ({ key: k, label }))} />
 
       {pending && (
-        <div style={{ padding: '12px 15px', borderRadius: 13, background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.30)', color: GOLD_D, fontSize: 12.5, fontWeight: 700, marginBottom: 14, lineHeight: 1.9 }}>
+        <div style={{ padding: '12px 15px', borderRadius: 13, background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.30)', color: GOLD_D, fontSize: 12.5, fontWeight: 600, marginBottom: 14, lineHeight: 1.9 }}>
           جدول گزارش‌ها هنوز در دیتابیس ساخته نشده است (مایگریشن ۰۰۳ اجرا نشده)
         </div>
       )}
@@ -171,7 +171,7 @@ export default function AdminReports() {
       {rows && rows.length === 0 && !err && (
         <div style={{ textAlign: 'center', padding: '46px 20px', background: '#fff', border: `1px solid ${LINE}`, borderRadius: 16 }}>
           <Flag size={28} style={{ color: MUT, opacity: 0.4, marginBottom: 10 }} />
-          <p style={{ fontSize: 14.5, fontWeight: 800, color: INK, margin: 0 }}>گزارشی در این وضعیت وجود ندارد</p>
+          <p style={{ fontSize: 14.5, fontWeight: 600, color: INK, margin: 0 }}>گزارشی در این وضعیت وجود ندارد</p>
         </div>
       )}
 
@@ -182,8 +182,8 @@ export default function AdminReports() {
             return (
               <div key={r.id} style={{ background: '#fff', border: `1px solid ${LINE}`, borderRadius: 16, padding: '15px 16px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 8 }}>
-                  <span style={{ fontSize: 14.5, fontWeight: 800, color: INK }}>{r.reason_label}</span>
-                  <span style={{ fontSize: 10.5, color: st.color, background: st.bg, borderRadius: 20, padding: '3px 10px', fontWeight: 800 }}>{st.label}</span>
+                  <span style={{ fontSize: 14.5, fontWeight: 600, color: INK }}>{r.reason_label}</span>
+                  <span style={{ fontSize: 10.5, color: st.color, background: st.bg, borderRadius: 20, padding: '3px 10px', fontWeight: 600 }}>{st.label}</span>
                   <span style={{ fontSize: 11, color: MUT }}>{TARGET_LABEL[r.target_type] ?? r.target_type}</span>
                   <span style={{ marginInlineStart: 'auto', fontSize: 11, color: MUT }}>{faDateTime(r.created_at)}</span>
                 </div>
@@ -200,25 +200,25 @@ export default function AdminReports() {
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
                   {r.target_type === 'product' && (
                     <Link href={`/shop/${r.target_id}`} target="_blank"
-                      style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '7px 13px', borderRadius: 10, textDecoration: 'none', fontSize: 11.5, fontWeight: 800, background: '#FAF8F3', border: `1px solid ${LINE}`, color: SEC }}>
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '7px 13px', borderRadius: 10, textDecoration: 'none', fontSize: 11.5, fontWeight: 600, background: '#FAF8F3', border: `1px solid ${LINE}`, color: SEC }}>
                       <ExternalLink size={12} /> دیدن آگهی
                     </Link>
                   )}
                   {r.status !== 'REVIEWING' && (
                     <button onClick={() => update(r.id, 'REVIEWING')} disabled={busy === r.id}
-                      style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '7px 13px', borderRadius: 10, cursor: 'pointer', fontFamily: 'inherit', fontSize: 11.5, fontWeight: 800, background: '#fff', border: `1px solid ${LINE}`, color: GOLD_D }}>
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '7px 13px', borderRadius: 10, cursor: 'pointer', fontFamily: 'inherit', fontSize: 11.5, fontWeight: 600, background: '#fff', border: `1px solid ${LINE}`, color: GOLD_D }}>
                       <Eye size={12} /> در حال بررسی
                     </button>
                   )}
                   {r.status !== 'RESOLVED' && (
                     <button onClick={() => update(r.id, 'RESOLVED')} disabled={busy === r.id}
-                      style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '7px 13px', borderRadius: 10, cursor: 'pointer', fontFamily: 'inherit', fontSize: 11.5, fontWeight: 800, background: 'rgba(14,122,56,0.08)', border: '1px solid rgba(14,122,56,0.24)', color: FELT }}>
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '7px 13px', borderRadius: 10, cursor: 'pointer', fontFamily: 'inherit', fontSize: 11.5, fontWeight: 600, background: 'rgba(14,122,56,0.08)', border: '1px solid rgba(14,122,56,0.24)', color: FELT }}>
                       {busy === r.id ? <Loader2 size={12} style={{ animation: 'arspin 1s linear infinite' }} /> : <CheckCircle2 size={12} />} رسیدگی شد
                     </button>
                   )}
                   {r.status !== 'REJECTED' && (
                     <button onClick={() => update(r.id, 'REJECTED')} disabled={busy === r.id}
-                      style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '7px 13px', borderRadius: 10, cursor: 'pointer', fontFamily: 'inherit', fontSize: 11.5, fontWeight: 800, background: '#fff', border: `1px solid ${LINE}`, color: MUT }}>
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '7px 13px', borderRadius: 10, cursor: 'pointer', fontFamily: 'inherit', fontSize: 11.5, fontWeight: 600, background: '#fff', border: `1px solid ${LINE}`, color: MUT }}>
                       <XCircle size={12} /> رد گزارش
                     </button>
                   )}

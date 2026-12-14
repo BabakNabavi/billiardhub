@@ -274,7 +274,7 @@ export function SpecFieldRow({
         node: (
           <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <span aria-hidden style={{ width: 18, textAlign: 'center', color: GOLD, fontSize: 15 }}>+</span>
-            <span style={{ color: GOLD_D, fontWeight: 700 }}>سایر</span>
+            <span style={{ color: GOLD_D, fontWeight: 600 }}>سایر</span>
           </span>
         ),
       }]
@@ -329,7 +329,7 @@ export function SpecFieldRow({
 export function SpecProgress({ filled, total }: { filled: number; total: number }) {
   return (
     <div style={{ marginTop: 4, paddingTop: 14, borderTop: '1px solid rgba(28,28,26,0.07)' }}>
-      <p style={{ margin: 0, fontSize: 13, fontWeight: 700, color: TEXT_SEC }}>
+      <p style={{ margin: 0, fontSize: 13, fontWeight: 600, color: TEXT_SEC }}>
         {toFa(filled)} فیلد از {toFa(total)} تکمیل شد
       </p>
       <p style={{ margin: '3px 0 0', fontSize: 11.5, color: TEXT_MUT }}>

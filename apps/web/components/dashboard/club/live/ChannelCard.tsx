@@ -44,7 +44,7 @@ export function ChannelCard({ ch, clubId, busy, run, connected = true, onChanged
           </p>
         </div>
         {ch.isLive
-          ? <span className="rounded-chip bg-danger/10 px-2 py-1 text-meta font-bold text-danger">● زنده · {faNum(ch.viewers)} بیننده</span>
+          ? <span className="rounded-chip bg-danger/10 px-2 py-1 text-meta font-semibold text-danger">● زنده · {faNum(ch.viewers)} بیننده</span>
           : <span className="rounded-chip bg-ink/[.05] px-2 py-1 text-meta text-ink-3">خاموش</span>}
       </header>
 

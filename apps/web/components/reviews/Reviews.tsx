@@ -98,7 +98,7 @@ export default function Reviews({ endpoint, subject }: {
       <p style={{ fontSize: 13, color: MUT, margin: 0 }}>
         نظرها بارگذاری نشد{' '}
         <button onClick={() => { setState('loading'); void load() }}
-          style={{ background: 'none', border: 'none', padding: 0, color: GOLD_D, fontWeight: 800, cursor: 'pointer', fontFamily: 'inherit', fontSize: 13 }}>
+          style={{ background: 'none', border: 'none', padding: 0, color: GOLD_D, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit', fontSize: 13 }}>
           تلاش دوباره
         </button>
       </p>
@@ -111,7 +111,7 @@ export default function Reviews({ endpoint, subject }: {
   return (
     <section style={{ marginTop: 8 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14, flexWrap: 'wrap' }}>
-        <h3 style={{ fontSize: 17, fontWeight: 800, color: INK, margin: 0 }}>امتیاز و نظرها</h3>
+        <h3 style={{ fontSize: 17, fontWeight: 600, color: INK, margin: 0 }}>امتیاز و نظرها</h3>
         {summary.count > 0 && (
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 13, color: MUT }}>
             <Star size={13} style={{ color: '#F5A623', fill: '#F5A623' }} />
@@ -164,7 +164,7 @@ export default function Reviews({ endpoint, subject }: {
                 border: `1px solid ${LINE}`, background: '#FAF8F3', fontSize: 13.5,
                 fontFamily: 'inherit', color: INK, resize: 'vertical',
               }} />
-            {err && <p style={{ fontSize: 12.5, color: RED, fontWeight: 700, margin: '8px 0 0' }}>{err}</p>}
+            {err && <p style={{ fontSize: 12.5, color: RED, fontWeight: 600, margin: '8px 0 0' }}>{err}</p>}
             <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
               <button onClick={submit} disabled={busy} style={{ ...btn, background: GOLD, color: '#FFFFFF', border: 'none' }}>
                 {busy ? <Loader2 size={13} /> : <Star size={13} />} ثبت
@@ -201,7 +201,7 @@ export default function Reviews({ endpoint, subject }: {
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6, flexWrap: 'wrap' }}>
                 <b style={{ fontSize: 13.5, color: INK }}>{r.author}</b>
-                {r.isMine && <span style={{ fontSize: 10.5, fontWeight: 800, color: GOLD_D, background: 'rgba(10,102,194,0.13)', borderRadius: 999, padding: '2px 8px' }}>نظر شما</span>}
+                {r.isMine && <span style={{ fontSize: 10.5, fontWeight: 600, color: GOLD_D, background: 'rgba(10,102,194,0.13)', borderRadius: 999, padding: '2px 8px' }}>نظر شما</span>}
                 <span style={{ marginInlineStart: 'auto', display: 'inline-flex', gap: 1, direction: 'ltr' }}>
                   {[1, 2, 3, 4, 5].map(s => (
                     <Star key={s} size={12} style={{ color: '#F5A623' }} fill={s <= r.rating ? '#F5A623' : 'none'} />
@@ -220,5 +220,5 @@ export default function Reviews({ endpoint, subject }: {
 const btn: React.CSSProperties = {
   display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 16px', borderRadius: 11,
   border: `1px solid ${LINE}`, background: '#fff', color: GOLD_D,
-  fontSize: 13, fontWeight: 800, cursor: 'pointer', fontFamily: 'inherit', marginBottom: 14,
+  fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit', marginBottom: 14,
 }

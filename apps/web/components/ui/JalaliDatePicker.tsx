@@ -90,7 +90,7 @@ function Picker({ value, options, onChange, ariaLabel, width }: {
         style={{
           width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6,
           padding: '9px 12px', borderRadius: 11, cursor: 'pointer', fontFamily: 'inherit',
-          fontSize: 13.5, fontWeight: 700, color: INK, textAlign: 'right',
+          fontSize: 13.5, fontWeight: 600, color: INK, textAlign: 'right',
           background: open ? 'rgba(10,102,194,0.08)' : '#FAFAF7',
           border: `1px solid ${open ? 'rgba(10,102,194,0.55)' : LINE}`,
           boxShadow: open ? '0 0 0 3px rgba(10,102,194,0.13)' : 'none',
@@ -302,7 +302,7 @@ export default function JalaliDatePicker({
         animation: 'jdpIn .22s cubic-bezier(.22,1,.36,1) both',
       }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
-        <span style={{ fontSize: 13.5, fontWeight: 900, color: INK }}>انتخاب تاریخ</span>
+        <span style={{ fontSize: 13.5, fontWeight: 700, color: INK }}>انتخاب تاریخ</span>
         <button type="button" onClick={() => setOpen(false)} aria-label="بستن"
           style={{ background: 'none', border: 'none', cursor: 'pointer', color: MUT, display: 'flex', padding: 2 }}>
           <X size={16} />
@@ -317,7 +317,7 @@ export default function JalaliDatePicker({
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', gap: 3, marginBottom: 4 }}>
         {WD.map(d => (
-          <div key={d} style={{ textAlign: 'center', fontSize: 11.5, fontWeight: 700, color: MUT, padding: '4px 0' }}>{d}</div>
+          <div key={d} style={{ textAlign: 'center', fontSize: 11.5, fontWeight: 600, color: MUT, padding: '4px 0' }}>{d}</div>
         ))}
       </div>
 
@@ -350,7 +350,7 @@ export default function JalaliDatePicker({
       <style>{`@keyframes jdpIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; } }`}</style>
 
       {label && (
-        <label htmlFor={id} style={{ display: 'block', fontSize: 12.5, fontWeight: 700, color: MUT, marginBottom: 6 }}>
+        <label htmlFor={id} style={{ display: 'block', fontSize: 12.5, fontWeight: 600, color: MUT, marginBottom: 6 }}>
           {label}
         </label>
       )}
@@ -377,7 +377,7 @@ export default function JalaliDatePicker({
         )}
       </button>
 
-      {error && <div style={{ fontSize: 11.5, fontWeight: 700, color: '#B23B2E', marginTop: 5 }}>{error}</div>}
+      {error && <div style={{ fontSize: 11.5, fontWeight: 600, color: '#B23B2E', marginTop: 5 }}>{error}</div>}
 
       {/* روی <body> رندر می‌شود تا overflow: hidden هیچ والدی نبردش */}
       {open && mounted && createPortal(panel, document.body)}

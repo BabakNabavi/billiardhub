@@ -33,7 +33,7 @@ const ANCHOR: Record<Exclude<CompletenessPlace, 'media'>, string> = {
 /* همان سقفِ آپلودِ ویدیو در components/profile/ProfileGallery و
    app/coaches/[id]/CoachProfileClient (`MAX_VIDEO_MB`). فشرده‌سازی‌ای پیش از
    آپلود نیست، پس راهنما باید با همین سقف بخواند — ۳۰ ثانیه‌ی 720p نزدیکِ آن است. */
-const VIDEO_MAX_MB = 25
+const VIDEO_MAX_MB = 250
 
 const ROW = 'flex min-h-11 items-center gap-3 rounded-field px-3 text-sm'
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep'

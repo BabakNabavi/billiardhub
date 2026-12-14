@@ -288,9 +288,9 @@ function Total({ label, value, hint, tone, big }: {
       background: '#fff', border: `1px solid ${tone === 'bad' ? 'rgba(178,59,46,0.3)' : LINE}`,
       borderRadius: 14, padding: '14px 16px',
     }}>
-      <div style={{ fontSize: 11.5, color: SEC, fontWeight: 700, marginBottom: 6 }}>{label}</div>
+      <div style={{ fontSize: 11.5, color: SEC, fontWeight: 600, marginBottom: 6 }}>{label}</div>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, flexWrap: 'wrap' }}>
-        <span style={{ fontSize: big ? 22 : 18, fontWeight: 900, color, fontVariantNumeric: 'tabular-nums' }}>{fa(value)}</span>
+        <span style={{ fontSize: big ? 22 : 18, fontWeight: 700, color, fontVariantNumeric: 'tabular-nums' }}>{fa(value)}</span>
         <span style={{ fontSize: 11, color: MUT }}>تومان</span>
         {hint && <span style={{ fontSize: 11, color: MUT, marginRight: 'auto' }}>{hint}</span>}
       </div>
@@ -305,8 +305,8 @@ function Section({ icon, title, sum, children }: {
     <div style={{ marginBottom: 24 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10, flexWrap: 'wrap' }}>
         <span style={{ color: GOLD_D, display: 'flex' }}>{icon}</span>
-        <h3 style={{ fontSize: 14.5, fontWeight: 900, color: INK, margin: 0 }}>{title}</h3>
-        <span style={{ fontSize: 12, fontWeight: 800, color: GOLD_D, marginRight: 'auto', fontVariantNumeric: 'tabular-nums' }}>
+        <h3 style={{ fontSize: 14.5, fontWeight: 700, color: INK, margin: 0 }}>{title}</h3>
+        <span style={{ fontSize: 12, fontWeight: 600, color: GOLD_D, marginRight: 'auto', fontVariantNumeric: 'tabular-nums' }}>
           {fa(sum)} تومان
         </span>
       </div>
@@ -335,15 +335,15 @@ function Head({ name, sub, amount, badge }: {
   return (
     <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, flexWrap: 'wrap', marginBottom: 12 }}>
       <div style={{ minWidth: 0, flex: 1 }}>
-        <div style={{ fontSize: 15, fontWeight: 900, color: INK }}>{name}</div>
+        <div style={{ fontSize: 15, fontWeight: 700, color: INK }}>{name}</div>
         {sub && <div style={{ fontSize: 12, color: SEC, marginTop: 3, lineHeight: 1.8 }}>{sub}</div>}
       </div>
       <span style={{
-        fontSize: 10.5, fontWeight: 800, padding: '3px 9px', borderRadius: 999,
+        fontSize: 10.5, fontWeight: 600, padding: '3px 9px', borderRadius: 999,
         background: c.bg, color: c.fg, border: `1px solid ${c.bd}`, whiteSpace: 'nowrap',
       }}>{badge.text}</span>
       <div style={{ textAlign: 'left', direction: 'ltr' }}>
-        <span style={{ fontSize: 19, fontWeight: 900, color: INK, fontVariantNumeric: 'tabular-nums' }}>{fa(amount)}</span>
+        <span style={{ fontSize: 19, fontWeight: 700, color: INK, fontVariantNumeric: 'tabular-nums' }}>{fa(amount)}</span>
         <span style={{ fontSize: 11, color: MUT, marginInlineStart: 4 }}>تومان</span>
       </div>
     </div>
@@ -367,16 +367,16 @@ function Dest({ rows, copyLabel, copyValue, raw }: {
   return (
     <div style={{ background: '#FAF8F3', border: `1px solid ${LINE}`, borderRadius: 11, padding: '11px 13px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8, flexWrap: 'wrap' }}>
-        <span style={{ fontSize: 11.5, color: SEC, fontWeight: 700, flexShrink: 0 }}>{copyLabel}</span>
+        <span style={{ fontSize: 11.5, color: SEC, fontWeight: 600, flexShrink: 0 }}>{copyLabel}</span>
         <code style={{
-          fontFamily: '"Courier New", monospace', fontSize: 14, fontWeight: 700, color: INK,
+          fontFamily: '"Courier New", monospace', fontSize: 14, fontWeight: 600, color: INK,
           direction: 'ltr', letterSpacing: '0.04em', wordBreak: 'break-all', flex: 1, minWidth: 0,
         }}>{copyValue || '—'}</code>
         <button type="button" onClick={copy} title="کپی"
           style={{
             flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: 5,
             padding: '5px 10px', borderRadius: 8, cursor: 'pointer', fontFamily: 'inherit',
-            fontSize: 11.5, fontWeight: 700,
+            fontSize: 11.5, fontWeight: 600,
             background: done ? 'rgba(14,122,56,0.10)' : 'rgba(10,102,194,0.12)',
             border: `1px solid ${done ? 'rgba(14,122,56,0.32)' : 'rgba(10,102,194,0.32)'}`,
             color: done ? FELT : GOLD_D,
@@ -387,7 +387,7 @@ function Dest({ rows, copyLabel, copyValue, raw }: {
       <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
         {rows.map(([k, v]) => (
           <span key={k} style={{ fontSize: 12, color: SEC }}>
-            {k}: <b style={{ color: INK, fontWeight: 700 }}>{v}</b>
+            {k}: <b style={{ color: INK, fontWeight: 600 }}>{v}</b>
           </span>
         ))}
       </div>
@@ -400,7 +400,7 @@ function Blocked({ text }: { text: string }) {
     <div style={{
       display: 'flex', alignItems: 'flex-start', gap: 7,
       background: 'rgba(178,59,46,0.06)', border: '1px solid rgba(178,59,46,0.26)',
-      borderRadius: 11, padding: '10px 12px', fontSize: 12.5, fontWeight: 700,
+      borderRadius: 11, padding: '10px 12px', fontSize: 12.5, fontWeight: 600,
       color: RED, lineHeight: 1.9,
     }}>
       <AlertCircle size={14} style={{ flexShrink: 0, marginTop: 2 }} />
@@ -416,7 +416,7 @@ function Warn({ text }: { text: string }) {
     <div style={{
       display: 'flex', alignItems: 'flex-start', gap: 7, marginTop: 8,
       background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.28)',
-      borderRadius: 11, padding: '9px 12px', fontSize: 12, fontWeight: 700,
+      borderRadius: 11, padding: '9px 12px', fontSize: 12, fontWeight: 600,
       color: '#B45309', lineHeight: 1.9,
     }}>
       <AlertCircle size={13} style={{ flexShrink: 0, marginTop: 2 }} />
@@ -432,7 +432,7 @@ function Note({ tone, children }: { tone: 'ok' | 'bad'; children: React.ReactNod
       display: 'flex', alignItems: 'center', gap: 8, padding: '14px 16px', borderRadius: 13,
       background: ok ? 'rgba(14,122,56,0.06)' : 'rgba(178,59,46,0.06)',
       border: `1px solid ${ok ? 'rgba(14,122,56,0.26)' : 'rgba(178,59,46,0.26)'}`,
-      fontSize: 13, fontWeight: 700, color: ok ? FELT : RED, lineHeight: 1.9,
+      fontSize: 13, fontWeight: 600, color: ok ? FELT : RED, lineHeight: 1.9,
     }}>
       {ok ? <CircleDollarSign size={16} /> : <AlertCircle size={16} />}
       {children}
@@ -443,7 +443,7 @@ function Note({ tone, children }: { tone: 'ok' | 'bad'; children: React.ReactNod
 function btn(enabled: boolean, primary = false): React.CSSProperties {
   return {
     display: 'inline-flex', alignItems: 'center', gap: 6,
-    padding: '8px 16px', borderRadius: 10, fontSize: 12.5, fontWeight: 800,
+    padding: '8px 16px', borderRadius: 10, fontSize: 12.5, fontWeight: 600,
     fontFamily: 'inherit', cursor: enabled ? 'pointer' : 'not-allowed', opacity: enabled ? 1 : 0.45,
     background: primary ? 'rgba(10,102,194,0.16)' : '#fff',
     border: `1px solid ${primary ? 'rgba(10,102,194,0.45)' : LINE}`,
@@ -469,11 +469,11 @@ function RefModal({ amount, to, onClose, onSubmit }: {
   return (
     <div onClick={onClose} className="adm-modal-backdrop">
       <div onClick={e => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="po-ref-title" className="adm-modal">
-        <h3 id="po-ref-title" style={{ fontSize: 16, fontWeight: 900, color: INK, margin: '0 0 4px' }}>ثبت واریز</h3>
+        <h3 id="po-ref-title" style={{ fontSize: 16, fontWeight: 700, color: INK, margin: '0 0 4px' }}>ثبت واریز</h3>
         <p style={{ fontSize: 12.5, color: SEC, margin: '0 0 16px', lineHeight: 1.9 }}>
           <b style={{ color: INK }}>{fa(amount)}</b> تومان به <b style={{ color: INK }}>{to}</b>
         </p>
-        <label htmlFor="po-ref" style={{ display: 'block', fontSize: 12, fontWeight: 700, color: SEC, marginBottom: 6 }}>
+        <label htmlFor="po-ref" style={{ display: 'block', fontSize: 12, fontWeight: 600, color: SEC, marginBottom: 6 }}>
           شماره پیگیری بانک
         </label>
         <p style={{ fontSize: 11.5, color: MUT, margin: '0 0 8px', lineHeight: 1.9 }}>

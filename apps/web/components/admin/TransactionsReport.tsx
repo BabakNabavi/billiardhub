@@ -174,7 +174,7 @@ export default function TransactionsReport({ from, to }: { from: string; to: str
                   <td><b>{LEDGER_SHORT[t.type] ?? t.type}</b></td>
                   <td>{t.source === 'tournament' ? 'مسابقه' : t.source === 'reservation' ? 'رزرو' : t.source}</td>
                   <td>{t.club_name ?? '—'}</td>
-                  <td style={{ color: Number(t.amount) < 0 ? '#991B1B' : INK, fontWeight: 800 }}>{fa(t.amount)}</td>
+                  <td style={{ color: Number(t.amount) < 0 ? '#991B1B' : INK, fontWeight: 600 }}>{fa(t.amount)}</td>
                   <td style={{ color: GOLD_D }}>{Number(t.platform_revenue) ? fa(t.platform_revenue) : '—'}</td>
                   <td style={{ color: FELT }}>{Number(t.club_share) ? fa(t.club_share) : '—'}</td>
                   <td>
@@ -203,24 +203,24 @@ export default function TransactionsReport({ from, to }: { from: string; to: str
       <style>{`
         @keyframes trspin{to{transform:rotate(360deg)}}
         .tr-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
-        .tr-sel{font-family:inherit;font-size:12.5px;font-weight:700;color:${SEC};
+        .tr-sel{font-family:inherit;font-size:12.5px;font-weight:600;color:${SEC};
           background:#fff;border:1px solid ${LINE};border-radius:10px;padding:8px 12px;cursor:pointer}
         .tr-csv{display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-size:12.5px;
-          font-weight:800;color:#fff;background:${INK};border:1px solid ${INK};border-radius:10px;
+          font-weight:600;color:#fff;background:${INK};border:1px solid ${INK};border-radius:10px;
           padding:8px 14px;cursor:pointer}
         .tr-csv:hover{opacity:.88}
         .tr-csv:disabled{opacity:.5;cursor:not-allowed}
         .tr-sel:focus-visible,.tr-csv:focus-visible,.tr-tl:focus-visible,
         .tr-pg button:focus-visible{outline:2px solid ${GOLD_D};outline-offset:2px}
         .tr-count{font-size:12px;color:${MUT};margin-inline-start:auto}
-        .tr-note{font-size:12px;font-weight:700;color:#004182;background:rgba(10,102,194,.12);
+        .tr-note{font-size:12px;font-weight:600;color:#004182;background:rgba(10,102,194,.12);
           border:1px solid rgba(10,102,194,.34);border-radius:10px;padding:9px 12px;margin:0 0 12px}
         .tr-sums{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:11px 14px;
           background:${GROUND};border:1px solid ${LINE};border-radius:12px;margin-bottom:12px}
         .tr-sums-n{font-size:11px;color:${MUT};margin-inline-start:auto}
         .tr-wrap{overflow-x:auto;border:1px solid ${LINE};border-radius:12px;background:#fff}
         .tr-t{width:100%;border-collapse:collapse;font-size:12.5px}
-        .tr-t th{text-align:start;font-weight:800;color:${SEC};padding:10px 12px;
+        .tr-t th{text-align:start;font-weight:600;color:${SEC};padding:10px 12px;
           border-bottom:1px solid ${LINE};white-space:nowrap;background:${GROUND}}
         .tr-t td{padding:10px 12px;border-bottom:1px solid ${LINE};color:${INK};white-space:nowrap}
         .tr-t tr:last-child td{border-bottom:0}
@@ -229,7 +229,7 @@ export default function TransactionsReport({ from, to }: { from: string; to: str
         .tr-tl:hover{background:${GROUND}}
         .tr-pg{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px;
           font-size:12.5px;color:${SEC}}
-        .tr-pg button{font-family:inherit;font-size:12.5px;font-weight:700;color:${SEC};background:#fff;
+        .tr-pg button{font-family:inherit;font-size:12.5px;font-weight:600;color:${SEC};background:#fff;
           border:1px solid ${LINE};border-radius:9px;padding:7px 14px;cursor:pointer}
         .tr-pg button:disabled{opacity:.42;cursor:not-allowed}
       `}</style>

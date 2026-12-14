@@ -90,7 +90,7 @@ export function DirectionsMenu({ target, children, className, style, ariaLabel, 
             className={sheet
               ? 'fixed inset-x-0 bottom-0 z-[1000] rounded-t-2xl border border-line/[.10] bg-surface p-3 pb-[max(12px,env(safe-area-inset-bottom))] shadow-xl'
               : 'fixed z-[1000] w-56 rounded-2xl border border-line/[.10] bg-surface p-2 shadow-xl'}>
-            <p className="px-3 pb-2 pt-1 text-xs font-bold text-ink-3">مسیریابی با</p>
+            <p className="px-3 pb-2 pt-1 text-xs font-semibold text-ink-3">مسیریابی با</p>
             {links.map(l => (
               <a key={l.app} role="menuitem" href={l.href} target="_blank" rel="noopener noreferrer"
                 className={ITEM} onClick={() => setPos(null)}>

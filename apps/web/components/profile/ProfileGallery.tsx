@@ -39,7 +39,7 @@ export interface GalleryImage { id: string; url: string; caption: string; album?
 export interface GalleryVideo { id: string; url?: string; thumbnail: string; title: string; duration: string; album?: string }
 
 /* همان سقفی که صفحه‌های نقش اعمال می‌کنند */
-const MAX_VIDEO_MB = 25
+const MAX_VIDEO_MB = 250
 
 const TABS = ['photos', 'videos', 'albums'] as const
 type Tab = typeof TABS[number]

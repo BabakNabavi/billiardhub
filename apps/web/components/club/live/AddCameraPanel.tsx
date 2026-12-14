@@ -54,7 +54,7 @@ export default function AddCameraPanel({
       background: GROUND, border: `1px solid ${LINE}`, borderRadius: 14, padding: 16,
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <span style={{ fontSize: 13, fontWeight: 800, color: INK, flex: 1 }}>افزودن دوربین</span>
+        <span style={{ fontSize: 13, fontWeight: 600, color: INK, flex: 1 }}>افزودن دوربین</span>
         <button type="button" onClick={onCancel} aria-label="انصراف" className="acp-x"
           style={{ width: 32, height: 32, borderRadius: 8, border: 'none', background: 'transparent', color: SEC, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <X size={16} />
@@ -79,7 +79,7 @@ export default function AddCameraPanel({
             options={free.map(c => ({ value: c.deviceId, label: c.label }))} />
 
           <label style={{ display: 'block' }}>
-            <span style={{ display: 'block', fontSize: 11.5, fontWeight: 800, color: SEC, marginBottom: 6 }}>
+            <span style={{ display: 'block', fontSize: 11.5, fontWeight: 600, color: SEC, marginBottom: 6 }}>
               نام این دوربین (برای بیننده دیده می‌شود)
             </span>
             {/* outline حذف نشده: حلقه‌ی فوکوس روی همه‌ی المان‌های
@@ -95,7 +95,7 @@ export default function AddCameraPanel({
             style={{
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
               padding: '12px', borderRadius: 12, border: 'none', cursor: 'pointer',
-              fontFamily: 'inherit', fontSize: 13.5, fontWeight: 800,
+              fontFamily: 'inherit', fontSize: 13.5, fontWeight: 600,
               background: GOLD_D, color: '#fff', opacity: busy || !selected ? 0.7 : 1,
             }}>
             {busy ? <Loader2 size={16} className="gl-spin" aria-hidden /> : <Plus size={16} aria-hidden />}

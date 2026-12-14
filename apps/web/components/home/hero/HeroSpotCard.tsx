@@ -70,7 +70,7 @@ export function HeroSpotCard({ items, pos, label, hrefBase, fit, everyMs, classN
         )}
       </p>
       <div key={`t-${c.id}`} className={`hh-swap${fade}`}>
-        <p className="truncate text-sub font-bold">{c.name}</p>
+        <p className="truncate text-sub font-semibold">{c.name}</p>
         {c.meta && <p className={`${LABEL} flex items-center gap-1`}>{c.pin && <MapPin size={12} aria-hidden />}<span className="truncate">{c.meta}</span></p>}
       </div>
     </Link>

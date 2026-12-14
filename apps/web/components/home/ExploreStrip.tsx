@@ -33,7 +33,7 @@ const STATS_CSS = `
     display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
   .hm-stats > li { flex: 0 1 260px; min-width: 0; }
   .hm-stat { height: 100%; }
-  .hm-stat-n { font-size: clamp(24px,2.4vw,32px); font-weight: 900; line-height: 1.1; color: rgb(var(--rgb)); }
+  .hm-stat-n { font-size: clamp(24px,2.4vw,32px); font-weight: 700; line-height: 1.1; color: rgb(var(--rgb)); }
   @media (max-width: 600px) { .hm-stats > li { flex: 1 1 0; } }
 `
 
@@ -56,7 +56,7 @@ export default async function ExploreStrip() {
       <div style={{ maxWidth: 1340, margin: '0 auto', position: 'relative', zIndex: 1 }}>
         <div style={{ textAlign: 'center', marginBottom: 'clamp(20px,2.4vw,32px)' }}>
           {/* خواستِ مالک (آبانِ ۱۴۰۵): برچسبِ «بیشتر ببینید» و «… کاوش کن» رفتند */}
-          <h3 style={{ fontSize: 'clamp(17px,1.9vw,24px)', fontWeight: 800, color: TEXT, letterSpacing: '-0.03em', margin: 0 }}>
+          <h3 style={{ fontSize: 'clamp(17px,1.9vw,24px)', fontWeight: 600, color: TEXT, letterSpacing: '-0.03em', margin: 0 }}>
             بیلیارد هاب در یک نگاه
           </h3>
         </div>

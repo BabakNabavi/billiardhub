@@ -65,7 +65,7 @@ export default function ProfileAdmin({
     display: 'inline-flex', alignItems: 'center', gap: 6,
     minHeight: 44, padding: '0 12px', borderRadius: 10,
     border: `1px solid ${LINE}`, background: '#FAFAF7', cursor: 'pointer',
-    fontFamily: 'inherit', fontSize: 12, fontWeight: 800, whiteSpace: 'nowrap',
+    fontFamily: 'inherit', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap',
     textDecoration: 'none', ...extra,
   });
   const router = useRouter();
@@ -109,13 +109,13 @@ export default function ProfileAdmin({
     <main className="adm-page">
       <AdminHeader title={title} description={desc} />
         {toast && (
-          <div role="status" style={{ marginBottom: 12, background: toastBad ? 'rgba(178,59,46,0.08)' : 'rgba(14,122,56,0.08)', border: `1px solid ${toastBad ? 'rgba(178,59,46,0.25)' : 'rgba(14,122,56,0.25)'}`, color: toastBad ? '#B23B2E' : '#0E7A38', borderRadius: 12, padding: '10px 14px', fontSize: 12.5, fontWeight: 700 }}>
+          <div role="status" style={{ marginBottom: 12, background: toastBad ? 'rgba(178,59,46,0.08)' : 'rgba(14,122,56,0.08)', border: `1px solid ${toastBad ? 'rgba(178,59,46,0.25)' : 'rgba(14,122,56,0.25)'}`, color: toastBad ? '#B23B2E' : '#0E7A38', borderRadius: 12, padding: '10px 14px', fontSize: 12.5, fontWeight: 600 }}>
             {toast}
           </div>
         )}
 
         {loadErr && (
-          <div role="alert" style={{ marginBottom: 12, background: 'rgba(178,59,46,0.08)', border: '1px solid rgba(178,59,46,0.25)', color: '#B23B2E', borderRadius: 12, padding: '10px 14px', fontSize: 12.5, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+          <div role="alert" style={{ marginBottom: 12, background: 'rgba(178,59,46,0.08)', border: '1px solid rgba(178,59,46,0.25)', color: '#B23B2E', borderRadius: 12, padding: '10px 14px', fontSize: 12.5, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
             <span>فهرست خوانده نشد: {loadErr}</span>
             <button type="button" onClick={() => void refresh()} style={actBtn({ color: '#B23B2E' })}>تلاش دوباره</button>
           </div>
@@ -145,7 +145,7 @@ export default function ProfileAdmin({
         {rows.length === 0 && loadErr ? null : rows.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '56px 20px', background: '#fff', border: `1px solid ${LINE}`, borderRadius: 18 }}>
             <Inbox size={34} style={{ color: MUT, opacity: 0.5, marginBottom: 10 }} />
-            <p style={{ fontSize: 14.5, fontWeight: 800, margin: '0 0 6px' }}>هنوز پروفایلی ثبت نشده</p>
+            <p style={{ fontSize: 14.5, fontWeight: 600, margin: '0 0 6px' }}>هنوز پروفایلی ثبت نشده</p>
             <p style={{ fontSize: 12.5, color: MUT, margin: 0, lineHeight: 1.9 }}>{panelHint}</p>
           </div>
         ) : (
@@ -156,16 +156,16 @@ export default function ProfileAdmin({
               .map(r => (
               <div key={r.slug} style={{ background: '#fff', border: `1px solid ${LINE}`, borderRadius: 14 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', padding: '12px 16px' }}>
-                <span style={{ width: 40, height: 40, borderRadius: '50%', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, fontWeight: 900, color: '#fff', background: 'linear-gradient(135deg,#0A66C2,#004182)' }}>
+                <span style={{ width: 40, height: 40, borderRadius: '50%', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, fontWeight: 700, color: '#fff', background: 'linear-gradient(135deg,#0A66C2,#004182)' }}>
                   {r.title.slice(0, 1)}
                 </span>
                 <div style={{ minWidth: 0, flex: 1 }}>
-                  <div style={{ fontSize: 13.5, fontWeight: 900, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <div style={{ fontSize: 13.5, fontWeight: 700, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {r.title}{r.verified && <VerifiedBadge title="تیک آبی دارد" />}
                   </div>
                   <div style={{ fontSize: 11.5, color: MUT, marginTop: 3, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.subtitle}</div>
                 </div>
-                <span style={{ fontSize: 11, fontWeight: 800, borderRadius: 999, padding: '4px 12px', flexShrink: 0,
+                <span style={{ fontSize: 11, fontWeight: 600, borderRadius: 999, padding: '4px 12px', flexShrink: 0,
                   color: r.status === 'approved' ? '#0E7A38' : r.status === 'pending' ? '#0A66C2' : '#B23B2E',
                   background: r.status === 'approved' ? 'rgba(14,122,56,0.08)' : r.status === 'pending' ? 'rgba(10,102,194,0.16)' : 'rgba(178,59,46,0.08)',
                   border: `1px solid ${r.status === 'approved' ? 'rgba(14,122,56,0.25)' : r.status === 'pending' ? 'rgba(10,102,194,0.45)' : 'rgba(178,59,46,0.25)'}` }}>
@@ -187,7 +187,7 @@ export default function ProfileAdmin({
                         background: open === r.slug ? 'rgba(10,102,194,0.12)' : '#FAFAF7',
                         color: open === r.slug ? GOLD_D : SEC, cursor: 'pointer',
                         display: 'flex', alignItems: 'center', gap: 5,
-                        fontSize: 12, fontWeight: 800, fontFamily: 'inherit',
+                        fontSize: 12, fontWeight: 600, fontFamily: 'inherit',
                       }}>
                       <FileSearch size={14} />{open === r.slug ? 'بستن' : 'جزئیات'}
                     </button>

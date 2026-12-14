@@ -62,14 +62,14 @@ export function LiveChannelsGrid({ clubId, tournamentId, hideEmpty = false, head
               className="flex min-h-11 flex-col gap-2 rounded-card border border-line/10 bg-surface p-4 shadow-e0 transition-[border-color,transform] hover:-translate-y-px hover:border-gold/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep motion-reduce:hover:translate-y-0"
             >
               <span className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1 rounded-chip bg-danger/10 px-2 py-1 text-meta font-bold text-danger">
+                <span className="inline-flex items-center gap-1 rounded-chip bg-danger/10 px-2 py-1 text-meta font-semibold text-danger">
                   <RadioTower className="h-3 w-3" aria-hidden /> زنده
                 </span>
                 <span className="inline-flex items-center gap-1 text-meta text-ink-3">
                   <Eye className="h-3 w-3" aria-hidden /> {faNum(c.viewers)}
                 </span>
               </span>
-              <span className="truncate text-sub font-bold text-ink">{c.title}</span>
+              <span className="truncate text-sub font-semibold text-ink">{c.title}</span>
               <span className="truncate text-meta text-ink-3">
                 {c.club.name} · {KIND_LABEL[c.kind]}{c.tableLabel ? ` — ${c.tableLabel}` : ''}
               </span>

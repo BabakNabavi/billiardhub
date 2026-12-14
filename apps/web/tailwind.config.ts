@@ -108,9 +108,9 @@ const config: Config = {
          تراکم حروف خودش را دارد، چون فارسی با line-height پیش‌فرض
          Tailwind فشرده می‌شود. */
       fontSize: {
-        'display': ['clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem)', { lineHeight: '1.35', letterSpacing: '-0.01em', fontWeight: '800' }],
-        'title': ['clamp(1.25rem, 1.05rem + 0.9vw, 1.6rem)', { lineHeight: '1.5', letterSpacing: '-0.005em', fontWeight: '800' }],
-        'section': ['1.0625rem', { lineHeight: '1.6', fontWeight: '800' }],
+        'display': ['clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem)', { lineHeight: '1.35', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title': ['clamp(1.25rem, 1.05rem + 0.9vw, 1.6rem)', { lineHeight: '1.5', letterSpacing: '-0.005em', fontWeight: '700' }],
+        'section': ['1.0625rem', { lineHeight: '1.6', fontWeight: '600' }],
         'body': ['0.9375rem', { lineHeight: '1.9' }],
         'sub': ['0.8125rem', { lineHeight: '1.85' }],
         'meta': ['0.75rem', { lineHeight: '1.7' }],

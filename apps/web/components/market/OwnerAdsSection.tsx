@@ -183,9 +183,9 @@ export default function OwnerAdsSection({
         }
         .oa-ic img { width: 30px; height: 30px; object-fit: contain; }
         .oa-all { color: #0A66C2; background: radial-gradient(circle at 34% 28%, #FFF6E4, #F3E6CB); }
-        .oa-lb { font-size: 11px; font-weight: 700; color: #3E3A32; white-space: nowrap; }
+        .oa-lb { font-size: 11px; font-weight: 600; color: #3E3A32; white-space: nowrap; }
         .oa-chip.on .oa-lb { color: #7A5626; }
-        .oa-ct { font-size: 10px; font-weight: 700; color: #A69F8E; font-variant-numeric: tabular-nums; font-feature-settings: 'ss03'; }
+        .oa-ct { font-size: 10px; font-weight: 600; color: #A69F8E; font-variant-numeric: tabular-nums; font-feature-settings: 'ss03'; }
         .oa-chip.on .oa-ct { color: #0A66C2; }
         .oa-ct-0 { opacity: .65; }
 
@@ -204,7 +204,7 @@ export default function OwnerAdsSection({
         <div>
           <div className="flex items-center gap-2">
             <span className="h-5 w-[3px] rounded bg-gradient-to-b from-[#0A66C2] to-[#004182]" />
-            <h2 className="text-xl font-bold text-[#1C1B17] sm:text-2xl">{title}</h2>
+            <h2 className="text-xl font-semibold text-[#1C1B17] sm:text-2xl">{title}</h2>
           </div>
           <span className="ms-3 text-[12.5px] text-[#6F6A5C]">
             {loading ? 'در حال بارگذاری…' : error ? 'خطا در بارگذاری' : `${faNum(visible.length)} آگهی`}
@@ -271,7 +271,7 @@ export default function OwnerAdsSection({
               <button
                 type="button"
                 onClick={onRetry}
-                className="ms-2 font-bold text-[#0A66C2] transition hover:opacity-70"
+                className="ms-2 font-semibold text-[#0A66C2] transition hover:opacity-70"
               >
                 تلاش دوباره
               </button>
@@ -321,7 +321,7 @@ export default function OwnerAdsSection({
               <button
                 type="button"
                 onClick={() => { setCat('all'); setQuery('') }}
-                className="ms-2 font-bold text-[#0A66C2] transition hover:opacity-70"
+                className="ms-2 font-semibold text-[#0A66C2] transition hover:opacity-70"
               >
                 نمایش همه آگهی‌ها
               </button>
@@ -358,7 +358,7 @@ export default function OwnerAdsSection({
                   aria-label={`صفحه‌ی ${toFa(n)}`}
                   aria-current={safePage === n ? 'page' : undefined}
                   className={`${LQ} flex h-9 w-9 items-center justify-center rounded-xl text-[13px] ${
-                    safePage === n ? `${LQ_FELT_ON} font-bold` : `${LQ_NEUTRAL} text-[#5B564B]`
+                    safePage === n ? `${LQ_FELT_ON} font-semibold` : `${LQ_NEUTRAL} text-[#5B564B]`
                   } ${MONO}`}
                 >
                   {toFa(n)}

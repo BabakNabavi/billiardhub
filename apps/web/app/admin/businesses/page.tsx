@@ -99,7 +99,7 @@ export default function AdminBusinesses() {
           <FunnelCards funnel={data.funnel} months={data.months} />
 
           <section className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3" aria-labelledby="list-h">
-            <h2 id="list-h" className="text-base font-bold text-ink">کسب‌وکارها ({fa(data.rows.length)})</h2>
+            <h2 id="list-h" className="text-base font-semibold text-ink">کسب‌وکارها ({fa(data.rows.length)})</h2>
             <div className="adm-toolbar">
               <input type="search" aria-label="جست‌وجوی نام یا شهر" placeholder="جست‌وجوی نام یا شهر" value={q} onChange={e => setQ(e.target.value)}
                 className="min-h-11 rounded-field border border-line/20 bg-white px-3 text-base text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep" />
@@ -121,14 +121,14 @@ export default function AdminBusinesses() {
 
           {data.noPage.length > 0 && (
             <section className="adm-card grid gap-2" aria-labelledby="nopage-h">
-              <h2 id="nopage-h" className="text-base font-bold text-ink">نقش گرفته ولی صفحه نساخته ({fa(data.noPage.length)})</h2>
+              <h2 id="nopage-h" className="text-base font-semibold text-ink">نقش گرفته ولی صفحه نساخته ({fa(data.noPage.length)})</h2>
               <p className="text-sm text-ink-2">این‌ها ثبت‌نام کرده‌اند و نقش کسب‌وکار را انتخاب کرده‌اند، اما هنوز صفحه‌ای نساخته‌اند؛ مناسب پیگیری تلفنی</p>
               <ul className="grid gap-1">
                 {data.noPage.map(n => (
                   <li key={`${n.kind}-${n.userId}`} className="flex flex-wrap items-center gap-2 border-b border-line/10 py-2 text-sm last:border-0">
-                    <span className="rounded-full bg-black/5 px-2 py-0.5 text-xs font-bold text-ink-2">{KIND_FA[n.kind]}</span>
+                    <span className="rounded-full bg-black/5 px-2 py-0.5 text-xs font-semibold text-ink-2">{KIND_FA[n.kind]}</span>
                     <b className="text-ink">{n.person?.name ?? 'کاربر'}</b>
-                    {n.person?.phone && <a href={`tel:${n.person.phone}`} dir="ltr" className="inline-flex items-center gap-1 font-bold text-[#0A66C2] hover:underline"><Phone size={13} aria-hidden />{fa(n.person.phone)}</a>}
+                    {n.person?.phone && <a href={`tel:${n.person.phone}`} dir="ltr" className="inline-flex items-center gap-1 font-semibold text-[#0A66C2] hover:underline"><Phone size={13} aria-hidden />{fa(n.person.phone)}</a>}
                     <span className="ms-auto text-xs text-ink-3">{dateFa(n.at)}</span>
                   </li>
                 ))}

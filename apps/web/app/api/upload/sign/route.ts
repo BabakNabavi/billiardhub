@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getSupabaseServer } from '@/lib/supabase-server'
 import { actorOf, UNAUTHENTICATED } from '@/lib/auth/ownership'
 import { hitRateLimit, tooMany } from '@/lib/auth/rate-limit'
+import { SUPABASE_URL } from '@/lib/supabase-config'
 import {
   ALLOWED_TYPES, capFor, rateOpts, resolvePath, sniff,
 } from '@/lib/upload/policy'
@@ -99,6 +100,35 @@ export async function POST(req: NextRequest) {
   )
 }
 
+/** ۶۴ بایتِ اول و اندازه‌ی کلِ شیء با درخواستِ Range؛ اگر سرور Range را نادیده گرفت،
+ *  جریان پس از ۶۴ بایت بسته می‌شود و اندازه از Content-Length می‌آید. */
+async function headOf(bucket: string, path: string): Promise<{ head: Buffer; size: number } | null> {
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY
+  if (!key) return null
+  const url = `${SUPABASE_URL}/storage/v1/object/authenticated/${bucket}/${path.split('/').map(encodeURIComponent).join('/')}`
+  try {
+    const r = await fetch(url, { headers: { Authorization: `Bearer ${key}`, apikey: key, Range: 'bytes=0-63' }, cache: 'no-store' })
+    if (!(r.status === 206 || r.status === 200) || !r.body) return null
+    const total = r.status === 206
+      ? Number((r.headers.get('content-range') ?? '').split('/')[1])
+      : Number(r.headers.get('content-length'))
+    const reader = r.body.getReader()
+    const parts: Uint8Array[] = []
+    let got = 0
+    while (got < 64) {
+      const { value, done } = await reader.read()
+      if (done || !value) break
+      parts.push(value); got += value.length
+    }
+    void reader.cancel().catch(() => {})
+    if (!Number.isFinite(total) || total <= 0) return null
+    return { head: Buffer.concat(parts.map(p => Buffer.from(p))).subarray(0, 64), size: total }
+  } catch (e) {
+    console.error('[upload/sign] head:', e instanceof Error ? e.message : e)
+    return null
+  }
+}
+
 /* ── بررسی پس از آپلود ──
 
    کلاینت بعد از تمام‌شدن آپلود این را صدا می‌زند. سرور چند کیلوبایت
@@ -122,14 +152,17 @@ export async function PUT(req: NextRequest) {
   const sb = getSupabaseServer()
   const path = String(rawPath).split('/').filter(Boolean).join('/')
 
-  const { data: blob, error } = await sb.storage.from(v.bucket!).download(path)
-  if (error || !blob) {
+  /* ⚠️ فقط ۶۴ بایتِ اول و اندازه — نه کلِ فایل (آذرِ ۱۴۰۵).
+     پیش‌تر download() کلِ شیء را در حافظه‌ی همین پروسه می‌آورد تا ۶۴ بایتش خوانده شود؛
+     با سقفِ ۲۵۰ مگابایتیِ ویدیو، چند آپلودِ هم‌زمان حافظه‌ی سرور را پر می‌کرد. */
+  const probe = await headOf(v.bucket!, path)
+  if (!probe) {
     return NextResponse.json({ message: 'فایل پیدا نشد' }, { status: 404 })
   }
 
-  const head = Buffer.from(await blob.slice(0, 64).arrayBuffer())
+  const head = probe.head
   const kind = sniff(head)
-  const okSize = blob.size <= capFor(kind?.mime ?? 'image/jpeg')
+  const okSize = probe.size <= capFor(kind?.mime ?? 'image/jpeg')
 
   if (!kind || !okSize) {
     await sb.storage.from(v.bucket!).remove([path])

@@ -156,14 +156,14 @@ export default function ForgotPasswordPage() {
            جبرانش **نصف** letter-spacing است، نه تمامش، مقدار قبلی
            تمام ۸px بود، یعنی ۴px به سمت دیگر کج می‌کرد — همان کجی که
            دیده می‌شد. */
-        .au-inp.otp { text-align: center; letter-spacing: 8px; text-indent: 4px; font-size: 19px; font-weight: 800; padding-inline: 8px; }
+        .au-inp.otp { text-align: center; letter-spacing: 8px; text-indent: 4px; font-size: 19px; font-weight: 600; padding-inline: 8px; }
         /* جای‌نگهدار همان قاعده را می‌خواهد، وگرنه قاعده‌ی عمومی بالا
            letter-spacing را normal می‌کند و خط‌تیره‌ها با تورفتگی
            جبران‌نشده کج می‌نشینند. */
         .au-inp.otp::placeholder { letter-spacing: inherit; font-size: inherit; direction: ltr; }
 
         .au-ghost { width: 100%; margin-top: 10px; padding: 12px; border-radius: 12px; cursor: pointer;
-          font-family: inherit; font-size: 13px; font-weight: 700; color: ${SEC};
+          font-family: inherit; font-size: 13px; font-weight: 600; color: ${SEC};
           background: transparent; border: 1px solid ${LINE}; transition: background .2s, color .2s; }
         .au-ghost:not(:disabled):hover { background: #FAFAF7; color: ${GOLD_D}; }
         .au-ghost:disabled { color: ${MUT}; cursor: not-allowed; }
@@ -209,7 +209,7 @@ export default function ForgotPasswordPage() {
         {/* ── گام ۱: شماره موبایل ── */}
         {step === 'phone' && (
           <div style={{ marginBottom: 22 }}>
-            <label htmlFor="fp-phone" style={{ display: 'block', fontSize: 12.5, fontWeight: 700, marginBottom: 8 }}>شماره موبایل</label>
+            <label htmlFor="fp-phone" style={{ display: 'block', fontSize: 12.5, fontWeight: 600, marginBottom: 8 }}>شماره موبایل</label>
             <div className={`au-wrap${focus === 'phone' ? ' on' : ''}`}>
               <span className="au-ic"><Phone size={16} /></span>
               <input id="fp-phone"
@@ -237,7 +237,7 @@ export default function ForgotPasswordPage() {
         {/* ── گام ۲: کد تأیید ── */}
         {step === 'code' && (
           <div style={{ marginBottom: 22 }}>
-            <label htmlFor="fp-code" style={{ display: 'block', fontSize: 12.5, fontWeight: 700, marginBottom: 8 }}>کد تأیید</label>
+            <label htmlFor="fp-code" style={{ display: 'block', fontSize: 12.5, fontWeight: 600, marginBottom: 8 }}>کد تأیید</label>
             <div className={`au-wrap${focus === 'code' ? ' on' : ''}`}>
               <span className="au-ic"><ShieldCheck size={16} /></span>
               <input id="fp-code"
@@ -274,7 +274,7 @@ export default function ForgotPasswordPage() {
               marginTop: 14, padding: '11px 13px', borderRadius: 12,
               background: 'rgb(var(--c-gold) / 0.07)', border: '1px solid rgb(var(--c-gold) / 0.22)',
             }}>
-              <div style={{ fontSize: 12.5, fontWeight: 800, color: 'var(--brand)', marginBottom: 6 }}>
+              <div style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--brand)', marginBottom: 6 }}>
                 کد به دستتان نرسید؟
               </div>
               <ul style={{ margin: 0, paddingInlineStart: 16, fontSize: 12, lineHeight: 2, color: 'var(--brand)' }}>
@@ -284,7 +284,7 @@ export default function ForgotPasswordPage() {
               </ul>
               <Link href="/contact" style={{
                 display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 9,
-                fontSize: 12.5, fontWeight: 700, color: 'var(--brand)', textDecoration: 'none',
+                fontSize: 12.5, fontWeight: 600, color: 'var(--brand)', textDecoration: 'none',
               }}>
                 تماس با پشتیبانی ←
               </Link>
@@ -295,7 +295,7 @@ export default function ForgotPasswordPage() {
         {/* ── گام ۳: رمز جدید ── */}
         {step === 'password' && (
           <div style={{ marginBottom: 6 }}>
-            <label htmlFor="fp-p1" style={{ display: 'block', fontSize: 12.5, fontWeight: 700, marginBottom: 8 }}>رمز جدید</label>
+            <label htmlFor="fp-p1" style={{ display: 'block', fontSize: 12.5, fontWeight: 600, marginBottom: 8 }}>رمز جدید</label>
             <div className={`au-wrap${focus === 'p1' ? ' on' : ''}`}>
               <span className="au-ic"><Lock size={16} /></span>
               <input id="fp-p1"
@@ -321,7 +321,7 @@ export default function ForgotPasswordPage() {
               </button>
             </div>
 
-            <label htmlFor="fp-p2" style={{ display: 'block', fontSize: 12.5, fontWeight: 700, margin: '14px 0 8px' }}>تکرار رمز جدید</label>
+            <label htmlFor="fp-p2" style={{ display: 'block', fontSize: 12.5, fontWeight: 600, margin: '14px 0 8px' }}>تکرار رمز جدید</label>
             <div className={`au-wrap${focus === 'p2' ? ' on' : ''}`}>
               <span className="au-ic"><Lock size={16} /></span>
               <input id="fp-p2"
@@ -348,7 +348,7 @@ export default function ForgotPasswordPage() {
                 padding: '9px 11px', borderRadius: 10, lineHeight: 1.9,
                 background: hint.persian ? 'rgba(178,59,46,0.07)' : 'rgb(var(--c-gold) / 0.10)',
                 border: `1px solid ${hint.persian ? 'rgba(178,59,46,0.28)' : 'rgb(var(--c-gold) / 0.32)'}`,
-                fontSize: 12, fontWeight: 700,
+                fontSize: 12, fontWeight: 600,
                 color: hint.persian ? '#B23B2E' : 'var(--brand)',
               }}>
                 <AlertCircle size={14} style={{ flexShrink: 0, marginTop: 2 }} />

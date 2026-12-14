@@ -262,7 +262,7 @@ export default function CatalogSelector({
       node: (
         <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <span style={{ width: 21, textAlign: 'center', color: GOLD, fontSize: 16 }}>+</span>
-          <span style={{ color: GOLD_D, fontWeight: 700 }}>سایر</span>
+          <span style={{ color: GOLD_D, fontWeight: 600 }}>سایر</span>
           <span style={{ fontSize: 12, color: TEXT_MUT }}>برند در فهرست نیست</span>
         </span>
       ),
@@ -300,7 +300,7 @@ export default function CatalogSelector({
       node: (
         <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <span style={{ width: 21, textAlign: 'center', color: GOLD, fontSize: 16 }}>+</span>
-          <span style={{ color: GOLD_D, fontWeight: 700 }}>سایر</span>
+          <span style={{ color: GOLD_D, fontWeight: 600 }}>سایر</span>
           <span style={{ fontSize: 12, color: TEXT_MUT }}>مدل در فهرست نیست</span>
         </span>
       ),
@@ -427,7 +427,7 @@ export default function CatalogSelector({
       {(brand || value.brandCustom.trim()) && (
         <div style={{ padding: '11px 14px', borderRadius: 12, background: 'rgba(10,102,194,0.07)', border: '1px solid rgba(10,102,194,0.22)' }}>
           <div style={{ fontSize: 11, color: TEXT_MUT, marginBottom: 4 }}>ثبت می‌شود</div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 14, fontWeight: 700 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 14, fontWeight: 600 }}>
             {brand && data && <Flag code={brand.country} countries={data.countries} />}
             <span style={{ color: TEXT_SEC }}>
               {brandText(value, brand)}

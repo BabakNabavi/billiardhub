@@ -17,7 +17,7 @@ const GOLD_D = '#0A66C2', FELT = '#0E7A38', RED = '#B23B2E'
 const BTN: React.CSSProperties = {
   display: 'inline-flex', alignItems: 'center', gap: 7, textDecoration: 'none',
   background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: GOLD_D,
-  borderRadius: 10, padding: '11px 20px', fontSize: 13.5, fontWeight: 800,
+  borderRadius: 10, padding: '11px 20px', fontSize: 13.5, fontWeight: 600,
 }
 
 interface Quota {
@@ -57,7 +57,7 @@ function Result() {
         {ok ? <CheckCircle2 size={40} style={{ color: FELT, marginBottom: 12 }} />
             : <XCircle size={40} style={{ color: RED, marginBottom: 12 }} />}
 
-        <h1 style={{ fontSize: 19, fontWeight: 900, margin: '0 0 10px' }}>
+        <h1 style={{ fontSize: 19, fontWeight: 700, margin: '0 0 10px' }}>
           {ok ? 'بسته‌ی شما فعال شد' : 'پرداخت انجام نشد'}
         </h1>
 
@@ -78,7 +78,7 @@ function Result() {
               padding: '14px 16px', marginBottom: 20, textAlign: 'right',
             }}>
               {quota.planName && (
-                <div style={{ fontSize: 13.5, fontWeight: 800, marginBottom: 6 }}>{quota.planName}</div>
+                <div style={{ fontSize: 13.5, fontWeight: 600, marginBottom: 6 }}>{quota.planName}</div>
               )}
               <div style={{ fontSize: 12.5, color: MUT, lineHeight: 2 }}>
                 {quota.limit === 0

@@ -85,7 +85,7 @@ export default function UserProfilePage() {
       {/* هدر پروفایل */}
       <div className="bg-white p-6 rounded-xl shadow mb-6">
         <div className="flex items-start gap-6">
-          <div className="w-24 h-24 bg-green-700 rounded-full flex items-center justify-center text-white text-3xl font-bold flex-shrink-0">
+          <div className="w-24 h-24 bg-green-700 rounded-full flex items-center justify-center text-white text-3xl font-semibold flex-shrink-0">
             {profile.avatar ? (
               <button type="button" onClick={() => openImage(profile.avatar ?? '', { title: 'عکس پروفایل' })}
                 aria-label="بزرگ‌نمایی عکس پروفایل" className="w-full h-full cursor-zoom-in">
@@ -95,7 +95,7 @@ export default function UserProfilePage() {
           </div>
           <div className="flex-1">
             <div className="flex items-center gap-2 mb-1">
-              <h1 className="text-2xl font-bold text-gray-800">
+              <h1 className="text-2xl font-semibold text-gray-800">
                 {profile.firstName} {profile.lastName}
               </h1>
               {profile.verificationStatus === 'verified' && (
@@ -138,13 +138,13 @@ export default function UserProfilePage() {
       {/* پروفایل بازیکن */}
       {profile.playerProfile && (
         <div className="bg-white p-6 rounded-xl shadow mb-6">
-          <h2 className="text-lg font-bold text-green-700 mb-4">🎱 اطلاعات بازیکن</h2>
+          <h2 className="text-lg font-semibold text-green-700 mb-4">🎱 اطلاعات بازیکن</h2>
           {profile.playerProfile.specialties?.length > 0 ? (
             <div className="space-y-3">
               {profile.playerProfile.specialties.map((specialty: string) => (
                 <div key={specialty} className="border rounded-lg p-4">
                   <div className="flex items-center justify-between">
-                    <div className="font-bold text-gray-800">
+                    <div className="font-semibold text-gray-800">
                       {specialtyLabels[specialty] || specialty}
                     </div>
                     <div className="flex gap-2">
@@ -154,7 +154,7 @@ export default function UserProfilePage() {
                         </span>
                       )}
                       {profile.playerProfile.rankings?.[specialty] && (
-                        <span className="bg-yellow-50 text-yellow-700 text-xs px-2 py-1 rounded-full font-bold">
+                        <span className="bg-yellow-50 text-yellow-700 text-xs px-2 py-1 rounded-full font-semibold">
                           رنک {profile.playerProfile.rankings[specialty]}
                         </span>
                       )}
@@ -189,7 +189,7 @@ export default function UserProfilePage() {
       {/* پروفایل مربی */}
       {profile.coachProfile && (
         <div className="bg-white p-6 rounded-xl shadow mb-6">
-          <h2 className="text-lg font-bold text-green-700 mb-4">👨‍🏫 اطلاعات مربی</h2>
+          <h2 className="text-lg font-semibold text-green-700 mb-4">👨‍🏫 اطلاعات مربی</h2>
           <div className="space-y-3">
             {profile.coachProfile.specialties?.length > 0 && (
               <div className="flex flex-wrap gap-2">
@@ -226,7 +226,7 @@ export default function UserProfilePage() {
       {/* پروفایل داور */}
       {profile.refereeProfile && (
         <div className="bg-white p-6 rounded-xl shadow mb-6">
-          <h2 className="text-lg font-bold text-green-700 mb-4">🏁 اطلاعات داور</h2>
+          <h2 className="text-lg font-semibold text-green-700 mb-4">🏁 اطلاعات داور</h2>
           <div className="space-y-3">
             {profile.refereeProfile.degree && (
               <div className="flex justify-between text-sm">
@@ -256,7 +256,7 @@ export default function UserProfilePage() {
       {/* پروفایل تولیدکننده */}
       {profile.manufacturerProfile && (
         <div className="bg-white p-6 rounded-xl shadow mb-6">
-          <h2 className="text-lg font-bold text-green-700 mb-4">🏭 اطلاعات تولیدکننده</h2>
+          <h2 className="text-lg font-semibold text-green-700 mb-4">🏭 اطلاعات تولیدکننده</h2>
           <div className="space-y-3">
             {profile.manufacturerProfile.companyName && (
               <div className="flex justify-between text-sm">
@@ -292,7 +292,7 @@ export default function UserProfilePage() {
       {/* پروفایل متخصص نصب و مونتاژ */}
       {profile.installerProfile && (
         <div className="bg-white p-6 rounded-xl shadow mb-6">
-          <h2 className="text-lg font-bold text-green-700 mb-4">🔧 اطلاعات متخصص نصب و مونتاژ</h2>
+          <h2 className="text-lg font-semibold text-green-700 mb-4">🔧 اطلاعات متخصص نصب و مونتاژ</h2>
           <div className="space-y-3">
             {profile.installerProfile.specialties?.length > 0 && (
               <div>
@@ -323,7 +323,7 @@ export default function UserProfilePage() {
       {/* پروفایل فروشنده */}
       {profile.sellerProfile && (
         <div className="bg-white p-6 rounded-xl shadow mb-6">
-          <h2 className="text-lg font-bold text-green-700 mb-4">🛍️ اطلاعات فروشنده</h2>
+          <h2 className="text-lg font-semibold text-green-700 mb-4">🛍️ اطلاعات فروشنده</h2>
           <div className="space-y-3">
             {profile.sellerProfile.shopName && (
               <div className="flex justify-between text-sm">

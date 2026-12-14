@@ -617,18 +617,18 @@ export default function NewProductPage() {
             <path d="M5 13l4 4L19 7" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
         </div>
-        <h2 style={{ fontSize: 24, fontWeight: 900, color: TEXT, marginBottom: 10 }}>آگهی شما ثبت شد!</h2>
+        <h2 style={{ fontSize: 24, fontWeight: 700, color: TEXT, marginBottom: 10 }}>آگهی شما ثبت شد!</h2>
         <p style={{ fontSize: 14.5, color: TEXT_SEC, marginBottom: 22, lineHeight: 1.9 }}>
           ویرایش، حذف و ارتقای آگهی از «آگهی‌های من» انجام می‌شود
         </p>
         <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
           <Link href="/dashboard/shop" style={{
-            padding: '11px 20px', borderRadius: 12, fontSize: 13.5, fontWeight: 700,
+            padding: '11px 20px', borderRadius: 12, fontSize: 13.5, fontWeight: 600,
             textDecoration: 'none', color: '#0A66C2',
             background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)',
           }}>آگهی‌های من</Link>
           <Link href="/shop" style={{
-            padding: '11px 20px', borderRadius: 12, fontSize: 13.5, fontWeight: 700,
+            padding: '11px 20px', borderRadius: 12, fontSize: 13.5, fontWeight: 600,
             textDecoration: 'none', color: TEXT_SEC,
             background: 'rgba(28,28,26,0.04)', border: '1px solid rgba(28,28,26,0.10)',
           }}>دیدن در بازار</Link>
@@ -697,8 +697,8 @@ export default function NewProductPage() {
           <div style={{ display: 'flex', gap: 6, marginBottom: 20, flexWrap: 'nowrap', animation: 'fadeUp 0.45s ease both' }}>
             {[{ n: '۱', t: 'اطلاعات محصول' }, { n: '۲', t: 'اطلاعات فروشنده' }, { n: '۳', t: 'ثبت نهایی' }].map((s, i) => (
               <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '5px 9px', borderRadius: 16, minWidth: 0, background: i < 2 ? `rgba(10,102,194,0.10)` : 'rgba(28,28,26,0.05)', border: `1px solid ${i < 2 ? 'rgba(10,102,194,0.28)' : 'rgba(28,28,26,0.08)'}` }}>
-                <span style={{ width: 18, height: 18, borderRadius: '50%', background: i < 2 ? `linear-gradient(135deg,${GOLD},#0A66C2)` : 'rgba(28,28,26,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 9.5, fontWeight: 800, color: i < 2 ? '#fff' : TEXT_MUT, flexShrink: 0 }}>{s.n}</span>
-                <span style={{ fontSize: 10.8, fontWeight: 700, color: i < 2 ? GOLD : TEXT_MUT, whiteSpace: 'nowrap' }}>{s.t}</span>
+                <span style={{ width: 18, height: 18, borderRadius: '50%', background: i < 2 ? `linear-gradient(135deg,${GOLD},#0A66C2)` : 'rgba(28,28,26,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 9.5, fontWeight: 600, color: i < 2 ? '#fff' : TEXT_MUT, flexShrink: 0 }}>{s.n}</span>
+                <span style={{ fontSize: 10.8, fontWeight: 600, color: i < 2 ? GOLD : TEXT_MUT, whiteSpace: 'nowrap' }}>{s.t}</span>
               </div>
             ))}
           </div>
@@ -887,8 +887,8 @@ export default function NewProductPage() {
                             </svg>
                           </div>
                           <div>
-                            <p style={{ fontSize: 10.5, color: GOLD, letterSpacing: '0.18em', fontWeight: 700, margin: '0 0 1px' }}>SPECIFICATIONS</p>
-                            <h3 style={{ fontSize: 15, fontWeight: 800, color: TEXT, margin: 0 }}>
+                            <p style={{ fontSize: 10.5, color: GOLD, letterSpacing: '0.18em', fontWeight: 600, margin: '0 0 1px' }}>SPECIFICATIONS</p>
+                            <h3 style={{ fontSize: 15, fontWeight: 600, color: TEXT, margin: 0 }}>
                               {form.category ? `مشخصات فنی — ${catLabel}` : 'مشخصات و وضعیت محصول'}
                             </h3>
                           </div>
@@ -990,7 +990,7 @@ export default function NewProductPage() {
                   <div style={{ position: 'relative', zIndex: 1 }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
                       <SectionTitle>تصاویر محصول</SectionTitle>
-                      <span style={{ fontSize: 12, fontWeight: 700, color: images.length >= 5 ? GOLD : TEXT_MUT, padding: '4px 10px', background: 'rgba(10,102,194,0.08)', border: '1px solid rgba(10,102,194,0.2)', borderRadius: 20 }}>
+                      <span style={{ fontSize: 12, fontWeight: 600, color: images.length >= 5 ? GOLD : TEXT_MUT, padding: '4px 10px', background: 'rgba(10,102,194,0.08)', border: '1px solid rgba(10,102,194,0.2)', borderRadius: 20 }}>
                         {images.length}/۵ تصویر
                       </span>
                     </div>
@@ -1004,7 +1004,7 @@ export default function NewProductPage() {
                           <div key={i} className="img-thumb" style={{ position: 'relative', borderRadius: 10, overflow: 'hidden', aspectRatio: '1', border: i === 0 ? `2px solid ${GOLD}` : '1.5px solid rgba(28,28,26,0.1)' }}>
                             <img loading="lazy" decoding="async" src={img.data} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                             {i === 0 && (
-                              <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: `linear-gradient(to top,rgba(10,102,194,0.85),transparent)`, padding: '10px 4px 4px', textAlign: 'center', fontSize: 10, fontWeight: 800, color: '#fff' }}>اصلی</div>
+                              <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: `linear-gradient(to top,rgba(10,102,194,0.85),transparent)`, padding: '10px 4px 4px', textAlign: 'center', fontSize: 10, fontWeight: 600, color: '#fff' }}>اصلی</div>
                             )}
                             <button type="button" onClick={() => removeImage(i)} style={{ position: 'absolute', top: 4, left: 4, width: 22, height: 22, borderRadius: '50%', background: 'rgba(0,0,0,0.65)', border: 'none', color: '#fff', fontSize: 14, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', lineHeight: 1, padding: 0 }}>×</button>
                           </div>
@@ -1050,7 +1050,7 @@ export default function NewProductPage() {
                         <input type="checkbox" checked={form.negotiable}
                           onChange={e => set('negotiable', e.target.checked)}
                           style={{ width: 17, height: 17, accentColor: '#0A66C2' }} />
-                        <span style={{ fontSize: 13.5, fontWeight: 700, color: '#1C1B17' }}>قیمت توافقی است</span>
+                        <span style={{ fontSize: 13.5, fontWeight: 600, color: '#1C1B17' }}>قیمت توافقی است</span>
                         <span style={{ fontSize: 11.5, color: '#6F6A5C' }}>— روی آگهی «توافقی» نوشته می‌شود</span>
                       </label>
 
@@ -1075,7 +1075,7 @@ export default function NewProductPage() {
                           const d = Math.round((1 - p/o)*100)
                           return (
                             <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 14px', background: 'rgba(220,38,38,0.07)', border: '1px solid rgba(220,38,38,0.22)', borderRadius: 10 }}>
-                              <span style={{ width: 28, height: 28, borderRadius: '50%', background: 'linear-gradient(135deg,#dc2626,#ea580c)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 900, color: '#fff' }}>{d}٪</span>
+                              <span style={{ width: 28, height: 28, borderRadius: '50%', background: 'linear-gradient(135deg,#dc2626,#ea580c)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 700, color: '#fff' }}>{d}٪</span>
                               <span style={{ fontSize: 13, color: '#dc2626', fontWeight: 600 }}>تخفیف {d}٪ اعمال می‌شود</span>
                             </div>
                           )
@@ -1098,11 +1098,11 @@ export default function NewProductPage() {
                     قابل تغییر است. */}
                 {storeSlug && (
                 <fieldset style={{ background: LQ_BG, backdropFilter: 'blur(40px) saturate(220%)', WebkitBackdropFilter: 'blur(40px) saturate(220%)', border: LQ_BOR, borderRadius: 20, boxShadow: LQ_SHAD, padding: '20px 24px', margin: 0 }}>
-                  <legend style={{ float: 'right', width: '100%', padding: 0, marginBottom: 12, fontSize: 14, fontWeight: 800 }}>این آگهی به نام</legend>
+                  <legend style={{ float: 'right', width: '100%', padding: 0, marginBottom: 12, fontSize: 14, fontWeight: 600 }}>این آگهی به نام</legend>
                   <div role="radiogroup" aria-label="ثبت آگهی به نام" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
                     {([['store', `فروشگاه${storeTitle ? ` «${storeTitle}»` : ''}`], ['personal', `شخصی${personalName ? ` (${personalName})` : ''}`]] as const).map(([v, label]) => (
                       <button key={v} type="button" role="radio" aria-checked={postAs === v} onClick={() => pickPostAs(v)}
-                        style={{ padding: '11px 12px', borderRadius: 12, fontFamily: 'inherit', fontSize: 13, fontWeight: 700, cursor: 'pointer',
+                        style={{ padding: '11px 12px', borderRadius: 12, fontFamily: 'inherit', fontSize: 13, fontWeight: 600, cursor: 'pointer',
                           border: postAs === v ? '1px solid rgba(10,102,194,0.55)' : '1px solid rgba(28,27,23,0.12)',
                           background: postAs === v ? 'rgba(10,102,194,0.14)' : 'rgba(255,255,255,0.7)',
                           color: postAs === v ? GOLD_D : '#5B564B' }}>
@@ -1215,7 +1215,7 @@ export default function NewProductPage() {
                 {/* live preview */}
                 {(previewName || images.length > 0) && (
                   <div style={{ background: LQ_BG, backdropFilter: 'blur(40px)', WebkitBackdropFilter: 'blur(40px)', border: LQ_BOR, borderRadius: 16, padding: '16px', boxShadow: LQ_SHAD, animation: 'fadeIn 0.3s ease both' }}>
-                    <p style={{ fontSize: 11.5, color: TEXT_MUT, marginBottom: 12, fontWeight: 700, letterSpacing: '0.1em' }}>پیش‌نمایش محصول</p>
+                    <p style={{ fontSize: 11.5, color: TEXT_MUT, marginBottom: 12, fontWeight: 600, letterSpacing: '0.1em' }}>پیش‌نمایش محصول</p>
                     <div style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '10px', background: '#fff', borderRadius: 12, border: '1.5px solid rgba(28,28,26,0.08)' }}>
                       <div style={{ width: 64, height: 64, borderRadius: 10, overflow: 'hidden', background: '#F4F3F1', flexShrink: 0 }}>
                         {images.length > 0 && images[0]
@@ -1226,7 +1226,7 @@ export default function NewProductPage() {
                       <div style={{ flex: 1, minWidth: 0 }}>
                         {/* همان دو خطی که کارت بازار نشان می‌دهد:
                             بولد بالا، برند و مدل با وزن معمولی پایینش */}
-                        <p style={{ fontSize: 13.5, fontWeight: 800, color: TEXT, margin: '0 0 3px', lineHeight: 1.4, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        <p style={{ fontSize: 13.5, fontWeight: 600, color: TEXT, margin: '0 0 3px', lineHeight: 1.4, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           {previewParts.head}
                         </p>
                         {previewParts.tail && (
@@ -1239,7 +1239,7 @@ export default function NewProductPage() {
                           {effCondition !== 'new' && <span style={{ fontSize: 11, color: '#B45309', fontWeight: 600, background: 'rgba(180,83,9,0.08)', padding: '1px 7px', borderRadius: 10 }}>{conditionLabel(effCondition)}</span>}
                         </div>
                         {form.price && (
-                          <p style={{ fontSize: 14, fontWeight: 800, color: GOLD, margin: '5px 0 0' }}>
+                          <p style={{ fontSize: 14, fontWeight: 600, color: GOLD, margin: '5px 0 0' }}>
                             {form.price} <span style={{ fontSize: 11, fontWeight: 400, color: TEXT_MUT }}>تومان</span>
                           </p>
                         )}
@@ -1261,14 +1261,14 @@ export default function NewProductPage() {
                   style={{ width: 17, height: 17, marginTop: 2, accentColor: GOLD, cursor: 'pointer', flexShrink: 0 }} />
                 <span style={{ fontSize: 13, lineHeight: 2, color: 'rgba(28,27,23,0.66)' }}>
                   با ثبت این آگهی،{' '}
-                  <a href="/terms#market" target="_blank" rel="noopener noreferrer" style={{ color: GOLD_D, fontWeight: 800, textDecoration: 'none' }}>
+                  <a href="/terms#market" target="_blank" rel="noopener noreferrer" style={{ color: GOLD_D, fontWeight: 600, textDecoration: 'none' }}>
                     قوانین و مقررات بیلیارد بازار
                   </a>
                   {' '}را مطالعه و می‌پذیرم
                 </span>
               </label>
               {errors.acceptRules && (
-                <div style={{ marginTop: 8, fontSize: 12, fontWeight: 700, color: '#C0392B', paddingRight: 27 }}>{errors.acceptRules}</div>
+                <div style={{ marginTop: 8, fontSize: 12, fontWeight: 600, color: '#C0392B', paddingRight: 27 }}>{errors.acceptRules}</div>
               )}
             </div>
 
@@ -1279,7 +1279,7 @@ export default function NewProductPage() {
             <div className="span-all" style={{ background: LQ_BG, backdropFilter: 'blur(40px)', WebkitBackdropFilter: 'blur(40px)', border: LQ_BOR, borderRadius: 20, boxShadow: LQ_SHAD, padding: '14px 16px', display: 'flex', gap: 10, alignItems: 'stretch', animation: 'fadeUp 0.6s ease both', position: 'relative', overflow: 'hidden' }}>
               <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '46%', background: 'linear-gradient(180deg,rgba(255,255,255,0.55) 0%,transparent 100%)', pointerEvents: 'none' }} />
 
-              <button type="submit" disabled={submitting} style={{ flex: 1, minWidth: 0, padding: '12px 10px', borderRadius: 13, border: `1.5px solid ${GOLD}`, cursor: submitting ? 'not-allowed' : 'pointer', background: 'rgba(10,102,194,0.14)', backdropFilter: 'blur(24px) saturate(180%)', WebkitBackdropFilter: 'blur(24px) saturate(180%)', color: GOLD_D, fontSize: 14, fontWeight: 800, fontFamily: 'Vazirmatn,Tahoma,sans-serif', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, boxShadow: '0 5px 18px rgba(10,102,194,0.20), inset 0 1px 0 rgba(255,255,255,0.55)', transition: 'opacity 0.2s, transform 0.15s, box-shadow 0.2s', opacity: submitting ? 0.65 : 1, position: 'relative', zIndex: 1 }}
+              <button type="submit" disabled={submitting} style={{ flex: 1, minWidth: 0, padding: '12px 10px', borderRadius: 13, border: `1.5px solid ${GOLD}`, cursor: submitting ? 'not-allowed' : 'pointer', background: 'rgba(10,102,194,0.14)', backdropFilter: 'blur(24px) saturate(180%)', WebkitBackdropFilter: 'blur(24px) saturate(180%)', color: GOLD_D, fontSize: 14, fontWeight: 600, fontFamily: 'Vazirmatn,Tahoma,sans-serif', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, boxShadow: '0 5px 18px rgba(10,102,194,0.20), inset 0 1px 0 rgba(255,255,255,0.55)', transition: 'opacity 0.2s, transform 0.15s, box-shadow 0.2s', opacity: submitting ? 0.65 : 1, position: 'relative', zIndex: 1 }}
                 onMouseEnter={e => { if (!submitting) { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = `0 7px 22px rgba(10,102,194,0.32), inset 0 1px 0 rgba(255,255,255,0.55)`; } }}
                 onMouseLeave={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = '0 5px 18px rgba(10,102,194,0.20), inset 0 1px 0 rgba(255,255,255,0.55)'; }}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0 }}>
@@ -1288,7 +1288,7 @@ export default function NewProductPage() {
                 ثبت محصول
               </button>
 
-              <Link href="/shop" style={{ flex: 1, minWidth: 0, padding: '12px 10px', borderRadius: 13, border: '1px solid rgba(255,255,255,0.88)', background: 'rgba(255,255,255,0.78)', backdropFilter: 'blur(20px) saturate(200%)', WebkitBackdropFilter: 'blur(20px) saturate(200%)', color: TEXT_SEC, fontSize: 14, fontWeight: 700, textDecoration: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', whiteSpace: 'nowrap', boxShadow: 'inset 0 1.5px 0 rgba(255,255,255,0.95), 0 4px 14px rgba(0,0,0,0.06)', transition: 'color 0.2s', position: 'relative', zIndex: 1 }}
+              <Link href="/shop" style={{ flex: 1, minWidth: 0, padding: '12px 10px', borderRadius: 13, border: '1px solid rgba(255,255,255,0.88)', background: 'rgba(255,255,255,0.78)', backdropFilter: 'blur(20px) saturate(200%)', WebkitBackdropFilter: 'blur(20px) saturate(200%)', color: TEXT_SEC, fontSize: 14, fontWeight: 600, textDecoration: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', whiteSpace: 'nowrap', boxShadow: 'inset 0 1.5px 0 rgba(255,255,255,0.95), 0 4px 14px rgba(0,0,0,0.06)', transition: 'color 0.2s', position: 'relative', zIndex: 1 }}
                 onMouseEnter={e => (e.currentTarget.style.color = TEXT)}
                 onMouseLeave={e => (e.currentTarget.style.color = TEXT_SEC)}>
                 انصراف

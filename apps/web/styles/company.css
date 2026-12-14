@@ -33,11 +33,11 @@
 .co-mist { background: var(--co-mist); }
 
 /* ── تایپوگرافی ── تیتر حداکثر ۵۲px (سلیقه‌ی مالک: «فونتِ معقول») */
-.co-eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; font-weight: 700; color: var(--co-gold-text); }
+.co-eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; font-weight: 600; color: var(--co-gold-text); }
 .co-eyebrow::before { content: ''; width: 24px; height: 2px; border-radius: 2px; background: var(--co-gold); }
-.co-h1 { margin: 0; font-size: clamp(32px, 4.4vw, 52px); font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; }
-.co-h2 { margin: 0; font-size: clamp(24px, 3vw, 36px); font-weight: 800; line-height: 1.3; }
-.co-h3 { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.5; }
+.co-h1 { margin: 0; font-size: clamp(32px, 4.4vw, 52px); font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
+.co-h2 { margin: 0; font-size: clamp(24px, 3vw, 36px); font-weight: 600; line-height: 1.3; }
+.co-h3 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.5; }
 .co-lead { margin: 0; font-size: clamp(15px, 1.5vw, 18px); line-height: 2; color: var(--co-ink-2); }
 .co-text { margin: 0; font-size: 14px; line-height: 2; color: var(--co-ink-2); }
 .co-head { display: flex; flex-direction: column; gap: 12px; max-width: 720px; margin-bottom: 32px; }
@@ -47,7 +47,7 @@
 .co-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 48px; padding-inline: 24px; border-radius: 12px;
-  font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap;
+  font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap;
   transition: transform .2s cubic-bezier(.22,.61,.36,1), background .2s, box-shadow .2s, border-color .2s;
 }
 .co-btn:focus-visible { outline: 2px solid var(--co-gold-text); outline-offset: 3px; }
@@ -61,7 +61,7 @@
 .co-btn-ghost:hover { background: rgba(255,255,255,0.08); }
 .co-link {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
-  font-size: 14px; font-weight: 700; color: var(--co-gold-text); text-decoration: none;
+  font-size: 14px; font-weight: 600; color: var(--co-gold-text); text-decoration: none;
 }
 .co-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .co-link:focus-visible { outline: 2px solid var(--co-gold-text); outline-offset: 2px; border-radius: 4px; }
@@ -79,7 +79,7 @@
 .co-hero-media { position: relative; overflow: hidden; border-radius: 24px; aspect-ratio: 3 / 2; background: #0c0b08; box-shadow: 0 32px 64px -32px rgba(20,19,15,.55); }
 .co-hero-tag {
   position: absolute; inset-inline-start: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 8px;
-  padding: 8px 12px; border-radius: 999px; background: rgba(12,11,8,0.62); color: #fff; font-size: 12px; font-weight: 700;
+  padding: 8px 12px; border-radius: 999px; background: rgba(12,11,8,0.62); color: #fff; font-size: 12px; font-weight: 600;
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
 }
 .co-hero-tag img { width: 20px; height: 20px; border-radius: 6px; }
@@ -91,7 +91,7 @@
 .co-fact:nth-child(odd) { border-inline-start: 0; }
 @media (min-width: 900px) { .co-fact:nth-child(odd) { border-inline-start: 1px solid var(--co-line); } .co-fact:first-child { border-inline-start: 0; } }
 @media (max-width: 899px) { .co-fact:nth-child(n+3) { border-top: 1px solid var(--co-line); } }
-.co-fact-n { font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; line-height: 1.1; color: var(--co-ink); font-feature-settings: 'ss03'; }
+.co-fact-n { font-size: clamp(28px, 3.4vw, 40px); font-weight: 600; line-height: 1.1; color: var(--co-ink); font-feature-settings: 'ss03'; }
 .co-fact-l { font-size: 13px; line-height: 1.8; color: var(--co-ink-2); }
 .co-facts-note { margin: 12px 0 0; font-size: 12px; color: var(--co-ink-3); }
 
@@ -99,7 +99,7 @@
 .co-story { display: grid; gap: 32px; align-items: center; }
 @media (min-width: 1024px) { .co-story { grid-template-columns: 1fr 1fr; gap: 64px; } }
 .co-story-copy { display: flex; flex-direction: column; gap: 16px; }
-.co-story-quote { margin: 8px 0 0; padding-inline-start: 16px; border-inline-start: 3px solid var(--co-gold); font-size: 16px; font-weight: 700; line-height: 1.9; color: var(--co-ink); }
+.co-story-quote { margin: 8px 0 0; padding-inline-start: 16px; border-inline-start: 3px solid var(--co-gold); font-size: 16px; font-weight: 600; line-height: 1.9; color: var(--co-ink); }
 .co-story-media { display: grid; grid-template-columns: 3fr 2fr; gap: 12px; }
 .co-story-media figure { margin: 0; overflow: hidden; border-radius: 16px; background: #0c0b08; }
 .co-story-media figure:first-child { grid-row: span 2; aspect-ratio: 4 / 5; }
@@ -150,7 +150,7 @@
 .co-pcard:focus-visible { outline: 2px solid #E2C58F; outline-offset: 3px; }
 .co-pcard-ic { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; background: rgba(226,197,143,0.16); color: #E2C58F; }
 .co-pcard .co-text { color: rgba(255,255,255,0.74); }
-.co-pcard-go { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; font-size: 13px; font-weight: 700; color: #E2C58F; }
+.co-pcard-go { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; font-size: 13px; font-weight: 600; color: #E2C58F; }
 @media (prefers-reduced-motion: reduce) { .co-pcard { transition: none; } .co-pcard:hover { transform: none; } }
 
 /* ── اعتماد و شفافیت ── */
@@ -161,9 +161,9 @@
 .co-dl { margin: 0; border-top: 1px solid var(--co-line); }
 .co-dl-row { display: grid; grid-template-columns: 9rem 1fr; gap: 16px; padding-block: 16px; border-bottom: 1px solid var(--co-line); }
 @media (max-width: 639px) { .co-dl-row { grid-template-columns: 1fr; gap: 4px; } }
-.co-dl dt { font-size: 13px; font-weight: 700; color: var(--co-ink-3); }
+.co-dl dt { font-size: 13px; font-weight: 600; color: var(--co-ink-3); }
 .co-dl dd { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.9; color: var(--co-ink); }
-.co-dl a { color: var(--co-gold-text); text-decoration: none; font-weight: 700; }
+.co-dl a { color: var(--co-gold-text); text-decoration: none; font-weight: 600; }
 .co-dl a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* ── دعوتِ پایانی ── */
@@ -197,7 +197,7 @@
 @media (min-width: 900px) { .co-channels { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
 .co-channel { display: flex; align-items: flex-start; gap: 16px; padding: 24px; border-radius: 16px; background: #fff; border: 1px solid var(--co-line); }
 .co-channel-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.co-channel-v { font-size: 15px; font-weight: 700; color: var(--co-ink); text-decoration: none; overflow-wrap: anywhere; }
+.co-channel-v { font-size: 15px; font-weight: 600; color: var(--co-ink); text-decoration: none; overflow-wrap: anywhere; }
 a.co-channel-v:hover { color: var(--co-gold-text); }
 .co-head.co-head-flush { margin-bottom: 0; }
 .co-block { display: block; }

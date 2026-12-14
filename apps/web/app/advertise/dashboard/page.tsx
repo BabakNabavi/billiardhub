@@ -87,11 +87,11 @@ export default function AdvertiserDashboard() {
     <div dir="rtl" style={{ fontFamily: 'var(--font-base)', padding: 'clamp(14px,2.5vw,28px)', maxWidth: 1100, margin: '0 auto', minHeight: '70vh' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6, flexWrap: 'wrap' }}>
         <Megaphone size={21} style={{ color: GOLD_D }} />
-        <h1 style={{ fontSize: 21, fontWeight: 900, color: INK, margin: 0 }}>تبلیغات من</h1>
+        <h1 style={{ fontSize: 21, fontWeight: 700, color: INK, margin: 0 }}>تبلیغات من</h1>
         <Link href="/advertise" style={{
           marginInlineStart: 'auto', display: 'inline-flex', alignItems: 'center', gap: 6,
           background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)',
-          color: GOLD_D, borderRadius: 10, padding: '8px 14px', fontSize: 13, fontWeight: 800, textDecoration: 'none',
+          color: GOLD_D, borderRadius: 10, padding: '8px 14px', fontSize: 13, fontWeight: 600, textDecoration: 'none',
         }}>
           <Plus size={14} /> تبلیغ تازه
         </Link>
@@ -103,7 +103,7 @@ export default function AdvertiserDashboard() {
       {err && (
         <div style={{ ...CARD, borderColor: 'rgba(178,59,46,0.3)', display: 'flex', gap: 9, alignItems: 'center' }}>
           <AlertCircle size={17} style={{ color: RED }} />
-          <span style={{ fontSize: 13, fontWeight: 700, color: RED }}>{err}</span>
+          <span style={{ fontSize: 13, fontWeight: 600, color: RED }}>{err}</span>
         </div>
       )}
 
@@ -124,9 +124,9 @@ export default function AdvertiserDashboard() {
               ].map(k => (
                 <div key={k.label} style={{ border: `1px solid ${LINE}`, borderRadius: 14, padding: '13px 15px', background: '#FAFAF7' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 7, color: k.color ?? MUT }}>
-                    {k.icon}<span style={{ fontSize: 11.5, fontWeight: 800, color: SEC }}>{k.label}</span>
+                    {k.icon}<span style={{ fontSize: 11.5, fontWeight: 600, color: SEC }}>{k.label}</span>
                   </div>
-                  <div style={{ fontSize: 18, fontWeight: 900, color: k.color ?? INK, fontVariantNumeric: 'tabular-nums' }}>{k.value}</div>
+                  <div style={{ fontSize: 18, fontWeight: 700, color: k.color ?? INK, fontVariantNumeric: 'tabular-nums' }}>{k.value}</div>
                   {k.hint && <div style={{ fontSize: 11, color: MUT, marginTop: 3 }}>{k.hint}</div>}
                 </div>
               ))}
@@ -141,7 +141,7 @@ export default function AdvertiserDashboard() {
                   border: `1px solid ${filter === t.key ? 'rgba(10,102,194,0.45)' : LINE}`,
                   background: filter === t.key ? 'rgba(10,102,194,0.13)' : '#fff',
                   color: filter === t.key ? GOLD_D : SEC,
-                  borderRadius: 20, padding: '6px 13px', fontSize: 12, fontWeight: 800,
+                  borderRadius: 20, padding: '6px 13px', fontSize: 12, fontWeight: 600,
                   cursor: 'pointer', fontFamily: 'inherit',
                 }}>
                   {t.label}{t.n !== undefined && t.n > 0 ? ` (${toFaDigits(t.n)})` : ''}
@@ -159,7 +159,7 @@ export default function AdvertiserDashboard() {
               <Link href="/advertise" style={{
                 display: 'inline-flex', alignItems: 'center', gap: 6, textDecoration: 'none',
                 background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)',
-                color: GOLD_D, borderRadius: 10, padding: '10px 18px', fontSize: 13, fontWeight: 800,
+                color: GOLD_D, borderRadius: 10, padding: '10px 18px', fontSize: 13, fontWeight: 600,
               }}>
                 شروع تبلیغ <ArrowLeft size={14} />
               </Link>
@@ -173,14 +173,14 @@ export default function AdvertiserDashboard() {
                 return (
                   <div key={c.id} style={{ ...CARD, marginBottom: 0, padding: '14px 16px' }}>
                     <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap', marginBottom: 8 }}>
-                      <span style={{ fontSize: 13.5, fontWeight: 900, color: INK }}>{c.title || c.placementTitle}</span>
+                      <span style={{ fontSize: 13.5, fontWeight: 700, color: INK }}>{c.title || c.placementTitle}</span>
                       <span style={{ fontSize: 11.5, color: MUT }}>· {c.placementTitle}</span>
                       {c.planName && (
-                        <span style={{ fontSize: 10.5, fontWeight: 800, color: GOLD_D, background: 'rgba(10,102,194,0.13)', borderRadius: 20, padding: '2px 8px' }}>
+                        <span style={{ fontSize: 10.5, fontWeight: 600, color: GOLD_D, background: 'rgba(10,102,194,0.13)', borderRadius: 20, padding: '2px 8px' }}>
                           {c.planName}
                         </span>
                       )}
-                      <span style={{ marginInlineStart: 'auto', fontSize: 11, fontWeight: 800, color: st.color, background: st.bg, borderRadius: 20, padding: '4px 11px' }}>
+                      <span style={{ marginInlineStart: 'auto', fontSize: 11, fontWeight: 600, color: st.color, background: st.bg, borderRadius: 20, padding: '4px 11px' }}>
                         {st.label}
                       </span>
                     </div>
@@ -212,7 +212,7 @@ export default function AdvertiserDashboard() {
                         <div style={{ fontVariantNumeric: 'tabular-nums' }}>
                           <span style={{ color: MUT }}>مبلغ: </span>{fa(c.amount)} تومان
                           {c.paymentStatus && (
-                            <span style={{ color: c.paymentStatus === 'PAID' ? FELT : MUT, fontWeight: 700 }}>
+                            <span style={{ color: c.paymentStatus === 'PAID' ? FELT : MUT, fontWeight: 600 }}>
                               {' '}({PAY_FA[c.paymentStatus] ?? c.paymentStatus})
                             </span>
                           )}

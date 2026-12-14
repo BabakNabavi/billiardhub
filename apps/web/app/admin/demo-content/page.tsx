@@ -68,7 +68,7 @@ const box: React.CSSProperties = {
   width: '100%', border: `1px solid ${LINE}`, borderRadius: 9, padding: '8px 11px',
   fontSize: 13, color: INK, fontWeight: 600, fontFamily: 'inherit', background: '#fff',
 }
-const label: React.CSSProperties = { fontSize: 11.5, color: MUT, fontWeight: 700, display: 'block', marginBottom: 5 }
+const label: React.CSSProperties = { fontSize: 11.5, color: MUT, fontWeight: 600, display: 'block', marginBottom: 5 }
 
 export default function DemoContentPage() {
   const router = useRouter()
@@ -243,7 +243,7 @@ export default function DemoContentPage() {
         tabs={KINDS.map(k => ({ key: k.key, label: k.fa }))} />
 
       {err && (
-        <div style={{ color: RED, fontSize: 12.5, fontWeight: 700, padding: '10px 12px', marginBottom: 14,
+        <div style={{ color: RED, fontSize: 12.5, fontWeight: 600, padding: '10px 12px', marginBottom: 14,
           border: `1px solid rgba(178,59,46,0.28)`, borderRadius: 10, background: 'rgba(178,59,46,0.05)' }}>
           {err}
         </div>
@@ -251,7 +251,7 @@ export default function DemoContentPage() {
 
       {/* فرم ساخت */}
       <div style={{ border: `1px solid ${LINE}`, borderRadius: 14, padding: 16, marginBottom: 22, background: '#FEFEFC' }}>
-        <div style={{ fontSize: 13, fontWeight: 900, color: GOLD_D, marginBottom: 12 }}>
+        <div style={{ fontSize: 13, fontWeight: 700, color: GOLD_D, marginBottom: 12 }}>
           افزودن {cur.fa} نمایشی
         </div>
 
@@ -308,7 +308,7 @@ export default function DemoContentPage() {
                     <button key={a.key} type="button"
                       onClick={() => setAmen(s => on ? s.filter(x => x !== a.key) : [...s, a.key])}
                       style={{
-                        padding: '6px 12px', borderRadius: 8, cursor: 'pointer', fontSize: 12, fontWeight: 700,
+                        padding: '6px 12px', borderRadius: 8, cursor: 'pointer', fontSize: 12, fontWeight: 600,
                         fontFamily: 'inherit',
                         background: on ? 'rgba(10,102,194,0.14)' : '#fff',
                         border: `1px solid ${on ? 'rgba(10,102,194,0.40)' : LINE}`,
@@ -331,7 +331,7 @@ export default function DemoContentPage() {
                   <button key={d.key} type="button"
                     onClick={() => setDisc(s => on ? s.filter(x => x !== d.key) : [...s, d.key])}
                     style={{
-                      padding: '6px 12px', borderRadius: 8, cursor: 'pointer', fontSize: 12, fontWeight: 700,
+                      padding: '6px 12px', borderRadius: 8, cursor: 'pointer', fontSize: 12, fontWeight: 600,
                       fontFamily: 'inherit',
                       background: on ? 'rgba(10,102,194,0.14)' : '#fff',
                       border: `1px solid ${on ? 'rgba(10,102,194,0.40)' : LINE}`,
@@ -363,7 +363,7 @@ export default function DemoContentPage() {
           height: 38, padding: '0 18px', borderRadius: 10,
           cursor: saving ? 'default' : 'pointer', opacity: saving ? 0.6 : 1,
           background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)',
-          color: GOLD_D, fontSize: 13, fontWeight: 800, fontFamily: 'inherit',
+          color: GOLD_D, fontSize: 13, fontWeight: 600, fontFamily: 'inherit',
           display: 'flex', alignItems: 'center', gap: 6,
         }}>
           {saving ? <Loader2 size={14} style={{ animation: 'spin 1s linear infinite' }} /> : <Plus size={15} />}
@@ -374,11 +374,11 @@ export default function DemoContentPage() {
 
       {/* فهرست */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
-        <span style={{ fontSize: 13, fontWeight: 900, color: INK }}>
+        <span style={{ fontSize: 13, fontWeight: 700, color: INK }}>
           {cur.fa}‌های نمایشی ({rows.length})
         </span>
         <a href={cur.page} target="_blank" rel="noopener noreferrer"
-          style={{ fontSize: 12, fontWeight: 700, color: GOLD_D, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 4, minHeight: 44 }}>
+          style={{ fontSize: 12, fontWeight: 600, color: GOLD_D, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 4, minHeight: 44 }}>
           دیدن صفحه‌ی عمومی <ExternalLink size={12} />
         </a>
       </div>
@@ -404,13 +404,13 @@ export default function DemoContentPage() {
                 <div style={{ width: 38, height: 38, borderRadius: '50%', background: '#F3F0E9', flexShrink: 0 }} />
               )}
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontSize: 13, fontWeight: 800, color: INK }}>{nameOf(r)}</div>
+                <div style={{ fontSize: 13, fontWeight: 600, color: INK }}>{nameOf(r)}</div>
                 <div style={{ fontSize: 11.5, color: MUT, marginTop: 2 }}>
                   {String(r.data.city || '—')} · <span className="bh-latin">{r.slug}</span>
                 </div>
               </div>
               <span style={{
-                fontSize: 10.5, fontWeight: 800, color: SEC, background: '#F5F3EE',
+                fontSize: 10.5, fontWeight: 600, color: SEC, background: '#F5F3EE',
                 borderRadius: 20, padding: '3px 9px', flexShrink: 0,
               }}>نمایشی</span>
               <button onClick={() => void remove(r.id, nameOf(r))} title="حذف" style={{

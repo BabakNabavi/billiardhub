@@ -72,7 +72,7 @@ export function CampaignsSection({ placements, campaigns, orders, onChanged, fla
 
   return (
     <section style={CARD}>
-      <h2 style={{ fontSize: 15, fontWeight: 900, color: INK, margin: '0 0 14px' }}>کمپین‌ها</h2>
+      <h2 style={{ fontSize: 15, fontWeight: 700, color: INK, margin: '0 0 14px' }}>کمپین‌ها</h2>
 
       {/* ساخت */}
       <div style={{ border: `1px dashed ${LINE}`, borderRadius: 14, padding: 15, marginBottom: 16 }}>
@@ -134,13 +134,13 @@ export function CampaignsSection({ placements, campaigns, orders, onChanged, fla
                 {banner
                   ? /* eslint-disable-next-line @next/next/no-img-element */
                     <img loading="lazy" decoding="async" src={banner} alt="" style={{ width: 68, height: 40, objectFit: 'cover', borderRadius: 8, border: `1px solid ${LINE}`, flexShrink: 0 }} />
-                  : <span style={{ width: 68, height: 40, borderRadius: 8, background: 'rgba(10,102,194,0.10)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 10, fontWeight: 800, color: GOLD_D, flexShrink: 0 }}>
+                  : <span style={{ width: 68, height: 40, borderRadius: 8, background: 'rgba(10,102,194,0.10)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 10, fontWeight: 600, color: GOLD_D, flexShrink: 0 }}>
                       {p?.contentKind === 'video'
                         ? 'ویدیو'
                         : String(c.content?.ref ?? '').slice(0, 8) || '—'}
                     </span>}
                 <div style={{ flex: 1, minWidth: 170 }}>
-                  <div style={{ fontSize: 12.5, fontWeight: 800, color: INK }}>
+                  <div style={{ fontSize: 12.5, fontWeight: 600, color: INK }}>
                     {c.title || c.advertiser || 'کمپین'} <span style={{ fontWeight: 600, color: MUT }}>· {p?.title ?? c.placementKey}</span>
                   </div>
                   <div style={{ fontSize: 11, color: MUT, marginTop: 3 }}>
@@ -159,7 +159,7 @@ export function CampaignsSection({ placements, campaigns, orders, onChanged, fla
                     </div>
                   )}
                 </div>
-                <span style={{ fontSize: 11, fontWeight: 800, color: st.color, background: st.bg, borderRadius: 20, padding: '4px 11px' }}>{st.label}</span>
+                <span style={{ fontSize: 11, fontWeight: 600, color: st.color, background: st.bg, borderRadius: 20, padding: '4px 11px' }}>{st.label}</span>
                 <div style={{ width: 150 }}>
                   <Select compact value={c.status} options={STATUS_OPTS} ariaLabel="تغییر وضعیت"
                     onChange={v => void setStatus(c.id, v)} />
@@ -172,7 +172,7 @@ export function CampaignsSection({ placements, campaigns, orders, onChanged, fla
                   if (o.status === 'REFUNDED') {
                     return (
                       <span title={o.refund_reason ?? ''} style={{
-                        fontSize: 11, fontWeight: 800, color: MUT, background: 'rgba(0,0,0,0.05)',
+                        fontSize: 11, fontWeight: 600, color: MUT, background: 'rgba(0,0,0,0.05)',
                         borderRadius: 20, padding: '4px 11px', whiteSpace: 'nowrap',
                       }}>
                         بازپرداخت {fa(o.refund_amount ?? o.amount)}

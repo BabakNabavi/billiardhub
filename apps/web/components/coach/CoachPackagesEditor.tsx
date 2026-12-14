@@ -18,7 +18,7 @@ import { priceShort } from '../../lib/coach/list-card'
 import { PACKAGES_MAX, PACKAGE_TITLE_MAX, PACKAGE_TOPICS_MAX, PACKAGE_TOPIC_MAX, packageUnit, type CoachPackage } from '../../lib/coach/offerings'
 import { FIELD, NumField, priceHint } from './CoachOfferingsEditor'
 
-const LABEL = 'mb-2 block text-xs font-bold text-ink-2'
+const LABEL = 'mb-2 block text-xs font-semibold text-ink-2'
 
 export function CoachPackagesEditor({ value, onChange, singlePrice }: {
   value: CoachPackage[]; onChange: (v: CoachPackage[]) => void

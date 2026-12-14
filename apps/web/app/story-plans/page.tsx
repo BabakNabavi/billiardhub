@@ -80,13 +80,13 @@ export default function StoryPlansPage() {
 
         <div style={{ textAlign: 'center', marginBottom: 26 }}>
           <span style={{
-            display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5, fontWeight: 800,
+            display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5, fontWeight: 600,
             color: GOLD_D, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.28)',
             borderRadius: 20, padding: '5px 14px', marginBottom: 14,
           }}>
             <Package size={15} /> بسته‌های استوری
           </span>
-          <h1 style={{ fontSize: 'clamp(22px,3.4vw,30px)', fontWeight: 900, margin: '0 0 10px' }}>
+          <h1 style={{ fontSize: 'clamp(22px,3.4vw,30px)', fontWeight: 700, margin: '0 0 10px' }}>
             بیشتر استوری بگذارید، بیشتر دیده شوید
           </h1>
           <p style={{ fontSize: 14, color: SEC, lineHeight: 2, margin: 0, maxWidth: 560, marginInline: 'auto' }}>
@@ -103,7 +103,7 @@ export default function StoryPlansPage() {
           }}>
             <Sparkles size={18} style={{ color: GOLD_D }} />
             <div style={{ flex: 1, minWidth: 220 }}>
-              <div style={{ fontSize: 13.5, fontWeight: 800 }}>
+              <div style={{ fontSize: 13.5, fontWeight: 600 }}>
                 {mine.planName ? `بسته‌ی فعال شما: ${mine.planName}` : 'شما بسته‌ی فعالی ندارید'}
               </div>
               <div style={{ fontSize: 12.5, color: MUT, marginTop: 4, lineHeight: 1.9 }}>
@@ -113,7 +113,7 @@ export default function StoryPlansPage() {
                 {mine.planExpiresAt ? ` · اعتبار تا ${faDate(mine.planExpiresAt)}` : ''}
               </div>
             </div>
-            <Link href="/dashboard" style={{ fontSize: 12.5, fontWeight: 800, color: GOLD_D, textDecoration: 'none' }}>
+            <Link href="/dashboard" style={{ fontSize: 12.5, fontWeight: 600, color: GOLD_D, textDecoration: 'none' }}>
               پنل من ←
             </Link>
           </div>
@@ -142,7 +142,7 @@ export default function StoryPlansPage() {
         )}
 
         {err && (
-          <div style={{ background: 'rgba(178,59,46,0.07)', border: '1px solid rgba(178,59,46,0.25)', borderRadius: 14, padding: '12px 16px', marginBottom: 18, fontSize: 13, fontWeight: 700, color: '#B23B2E' }}>
+          <div style={{ background: 'rgba(178,59,46,0.07)', border: '1px solid rgba(178,59,46,0.25)', borderRadius: 14, padding: '12px 16px', marginBottom: 18, fontSize: 13, fontWeight: 600, color: '#B23B2E' }}>
             {err}
           </div>
         )}
@@ -156,14 +156,14 @@ export default function StoryPlansPage() {
             background: 'rgba(255,255,255,0.78)', border: `1px solid ${LINE}`, borderRadius: 18, padding: '40px 26px', textAlign: 'center',
           }}>
             <Package size={28} style={{ color: MUT, opacity: 0.6, marginBottom: 10 }} />
-            <p style={{ fontSize: 14.5, fontWeight: 800, margin: '0 0 8px' }}>هنوز بسته‌ای برای فروش تعریف نشده است</p>
+            <p style={{ fontSize: 14.5, fontWeight: 600, margin: '0 0 8px' }}>هنوز بسته‌ای برای فروش تعریف نشده است</p>
             <p style={{ fontSize: 13, color: MUT, margin: 0, lineHeight: 2 }}>
               تا آن موقع، سهمیه‌ی رایگان نقشتان برقرار است
             </p>
             <Link href="/dashboard" style={{
               display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 16, textDecoration: 'none',
               background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: GOLD_D,
-              borderRadius: 10, padding: '10px 18px', fontSize: 13, fontWeight: 800,
+              borderRadius: 10, padding: '10px 18px', fontSize: 13, fontWeight: 600,
             }}>
               پنل من <ArrowLeft size={14} />
             </Link>
@@ -179,19 +179,19 @@ export default function StoryPlansPage() {
               }}>
                 {p.badge && (
                   <span style={{
-                    position: 'absolute', top: -11, insetInlineStart: 20, fontSize: 11, fontWeight: 800,
+                    position: 'absolute', top: -11, insetInlineStart: 20, fontSize: 11, fontWeight: 600,
                     color: '#fff', background: `linear-gradient(135deg,${GOLD},#004182)`,
                     borderRadius: 20, padding: '4px 12px',
                   }}>{p.badge}</span>
                 )}
 
-                <h2 style={{ fontSize: 17, fontWeight: 900, margin: '0 0 6px' }}>{p.name}</h2>
+                <h2 style={{ fontSize: 17, fontWeight: 700, margin: '0 0 6px' }}>{p.name}</h2>
                 {p.description && (
                   <p style={{ fontSize: 12.5, color: MUT, margin: '0 0 14px', lineHeight: 1.9 }}>{p.description}</p>
                 )}
 
                 <div style={{ margin: '6px 0 16px' }}>
-                  <span style={{ fontSize: 26, fontWeight: 900, color: INK, fontVariantNumeric: 'tabular-nums' }}>{fa(p.price)}</span>
+                  <span style={{ fontSize: 26, fontWeight: 700, color: INK, fontVariantNumeric: 'tabular-nums' }}>{fa(p.price)}</span>
                   <span style={{ fontSize: 12.5, color: MUT, marginInlineStart: 6 }}>تومان</span>
                 </div>
 
@@ -211,7 +211,7 @@ export default function StoryPlansPage() {
                   style={{
                     marginTop: 'auto', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7,
                     background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: GOLD_D,
-                    borderRadius: 10, padding: '12px', fontSize: 14, fontWeight: 800, fontFamily: 'inherit',
+                    borderRadius: 10, padding: '12px', fontSize: 14, fontWeight: 600, fontFamily: 'inherit',
                     cursor: buying ? 'not-allowed' : 'pointer', opacity: buying && buying !== p.id ? 0.55 : 1,
                     transition: 'transform .2s',
                   }}>
@@ -229,7 +229,7 @@ export default function StoryPlansPage() {
         }}>
           <Megaphone size={20} style={{ color: GOLD_D }} />
           <div style={{ flex: 1, minWidth: 240 }}>
-            <div style={{ fontSize: 14.5, fontWeight: 900, marginBottom: 5 }}>بسته‌های آگهی بیلیارد بازار</div>
+            <div style={{ fontSize: 14.5, fontWeight: 700, marginBottom: 5 }}>بسته‌های آگهی بیلیارد بازار</div>
             <p style={{ fontSize: 12.5, color: MUT, margin: 0, lineHeight: 2 }}>
               اگر می‌خواهید تعداد بیشتری آگهی در بیلیارد بازار ثبت کنید،
               بسته‌های آگهی را ببینید
@@ -238,7 +238,7 @@ export default function StoryPlansPage() {
           <Link href="/plans" style={{
             display: 'inline-flex', alignItems: 'center', gap: 6, textDecoration: 'none',
             background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: GOLD_D,
-            borderRadius: 10, padding: '10px 18px', fontSize: 13, fontWeight: 800,
+            borderRadius: 10, padding: '10px 18px', fontSize: 13, fontWeight: 600,
           }}>
             بسته‌های آگهی <ArrowLeft size={14} />
           </Link>

@@ -25,7 +25,11 @@ export const MAX_IMAGE = 8 * 1024 * 1024
    ۲۵ مگابایت برای استوری ۱۵ تا ۲۵ ثانیه‌ای گوشی کافی است. بالاتر
    رفتن یعنی هزینه‌ی پهنای‌باند تحویل هم بالا می‌رود — که گران‌تر از
    خود نگهداری است. */
-export const MAX_VIDEO = 25 * 1024 * 1024
+/* ⚠️ آذرِ ۱۴۰۵ (خواستِ مالک): ۲۵ ⟵ ۲۵۰ مگابایت. هم‌زمان باید بالا بروند: سقفِ سطلِ
+   club-media (storage.buckets)، FILE_SIZE_LIMITِ کانتینرِ storage و client_max_body_size
+   مسیرِ /storage/ در nginx. بررسیِ پس از آپلود (app/api/upload/sign PUT) دیگر کلِ فایل را
+   در حافظه نمی‌خواند — فقط ۶۴ بایتِ اول و اندازه را. */
+export const MAX_VIDEO = 250 * 1024 * 1024
 
 export const ALLOWED_PREFIXES = [
   'clubs/', 'products/', 'social/stories/', 'social/media/', 'sellers/', 'profiles/',

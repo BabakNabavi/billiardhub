@@ -174,11 +174,11 @@ function JalaliCalendar({ jYear, jMonth, selectedDay, todayJY, todayJM, todayJD,
     <div>
       <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'14px'}}>
         <button type="button" aria-label="ماه قبل" onClick={onPrev} style={{width:'32px',height:'32px',borderRadius:'9px',background:'rgba(0,0,0,0.04)',border:'1px solid rgba(0,0,0,0.06)',cursor:'pointer',color:'rgba(0,0,0,0.45)',display:'flex',alignItems:'center',justifyContent:'center'}}><ChevronRight size={15}/></button>
-        <span style={{fontSize: '17px',fontWeight:800,color:'#111111'}}>{jMonths[jMonth-1]} {toFa(jYear)}</span>
+        <span style={{fontSize: '17px',fontWeight:600,color:'#111111'}}>{jMonths[jMonth-1]} {toFa(jYear)}</span>
         <button type="button" aria-label="ماه بعد" onClick={nextBlocked?undefined:onNext} disabled={nextBlocked} style={{width:'32px',height:'32px',borderRadius:'9px',background:'rgba(0,0,0,0.04)',border:'1px solid rgba(0,0,0,0.06)',cursor:nextBlocked?'not-allowed':'pointer',color:nextBlocked?'rgba(0,0,0,0.15)':'rgba(0,0,0,0.45)',display:'flex',alignItems:'center',justifyContent:'center',opacity:nextBlocked?.35:1}}><ChevronLeft size={15}/></button>
       </div>
       <div style={{display:'grid',gridTemplateColumns:'repeat(7,1fr)',gap:'3px',marginBottom:'6px'}}>
-        {jDayNames.map(d=><div key={d} style={{textAlign:'center',fontSize: '12px',color:'rgba(0,0,0,0.35)',fontWeight:700,padding:'4px 0'}}>{d}</div>)}
+        {jDayNames.map(d=><div key={d} style={{textAlign:'center',fontSize: '12px',color:'rgba(0,0,0,0.35)',fontWeight:600,padding:'4px 0'}}>{d}</div>)}
       </div>
       <div style={{display:'grid',gridTemplateColumns:'repeat(7,1fr)',gap:'3px'}}>
         {cells.map((day,i)=>{
@@ -496,7 +496,7 @@ function BookingContent() {
     <div className="lq-stage" style={{minHeight:'100vh',direction:'rtl',fontFamily:'var(--font-base)',display:'flex',alignItems:'center',justifyContent:'center',padding:24}}>
       <div style={{textAlign:'center'}}>
         <div style={{width:52,height:52,border:'2px solid rgba(10,102,194,0.16)',borderTop:'2px solid #0A66C2',borderRadius:'50%',margin:'0 auto 18px',animation:'spin 0.85s linear infinite'}}/>
-        <div style={{fontSize:16,fontWeight:800,color:'#111111',marginBottom:6}}>در حال انتقال به درگاه پرداخت…</div>
+        <div style={{fontSize:16,fontWeight:600,color:'#111111',marginBottom:6}}>در حال انتقال به درگاه پرداخت…</div>
         <div style={{fontSize:13,color:'rgba(0,0,0,0.42)'}}>لطفا صفحه را نبندید</div>
       </div>
       <style>{`@keyframes spin{to{transform:rotate(360deg);}}`}</style>
@@ -518,11 +518,11 @@ function BookingContent() {
         </div>
         {/* «تا اطلاع بعدی» نه «موقتا»: این حالت پایان مشخصی ندارد و
             «موقتا» به کاربر می‌گفت کمی بعد دوباره سر بزند. */}
-        <h1 style={{fontSize:19,fontWeight:900,color:'#111',margin:'0 0 10px'}}>رزروها تا اطلاع بعدی بسته است</h1>
+        <h1 style={{fontSize:19,fontWeight:700,color:'#111',margin:'0 0 10px'}}>رزروها تا اطلاع بعدی بسته است</h1>
         <p style={{fontSize:14,color:'rgba(0,0,0,0.55)',lineHeight:1.8,margin:'0 0 22px'}}>
           {club?.name ?? 'این باشگاه'} رزرو اینترنتی را تا اطلاع بعدی غیرفعال کرده است، برای رزرو، مستقیم با باشگاه تماس بگیرید
         </p>
-        <Link href={`/clubs/${clubId}`} style={{display:'inline-flex',alignItems:'center',gap:6,color:'#0A66C2',fontSize:14,fontWeight:800,textDecoration:'none',background:'rgba(10,102,194,0.12)',border:'1px solid rgba(10,102,194,0.34)',borderRadius:12,padding:'11px 20px'}}>
+        <Link href={`/clubs/${clubId}`} style={{display:'inline-flex',alignItems:'center',gap:6,color:'#0A66C2',fontSize:14,fontWeight:600,textDecoration:'none',background:'rgba(10,102,194,0.12)',border:'1px solid rgba(10,102,194,0.34)',borderRadius:12,padding:'11px 20px'}}>
           بازگشت به صفحه‌ی باشگاه
         </Link>
       </div>
@@ -539,7 +539,7 @@ function BookingContent() {
         @keyframes expand { from{opacity:0;transform:scaleY(0.95);}to{opacity:1;transform:scaleY(1);} }
         .tbl-card { padding:16px 18px;background:rgba(0,0,0,0.03);border:1px solid rgba(0,0,0,0.06);border-radius:14px;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:14px;user-select:none;font-size:14px; }
         .tbl-card:hover { background:rgba(0,0,0,0.05); }
-        .slot-btn { height:56px;border-radius:11px;font-size:12px;font-weight:700;border:1px solid;cursor:pointer;font-family:inherit;transition:all 0.18s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;user-select:none; }
+        .slot-btn { height:56px;border-radius:11px;font-size:12px;font-weight:600;border:1px solid;cursor:pointer;font-family:inherit;transition:all 0.18s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;user-select:none; }
         .slot-btn:active:not(:disabled) { transform:scale(0.93); }
         .slot-free { background:rgba(0,0,0,0.03);border-color:rgba(0,0,0,0.07);color:rgba(0,0,0,0.48); }
         .slot-free:hover { background:rgba(48,197,90,0.07);border-color:rgba(48,197,90,0.28);color:#30C55A; }
@@ -558,12 +558,12 @@ function BookingContent() {
         {/* #18: Sticky header — back button with LQ style */}
         <div style={{background:'rgba(250,249,246,0.70)',borderBottom:'1px solid rgba(0,0,0,0.06)',padding:'0 clamp(16px,4vw,40px)',position:'sticky',top:'var(--nav-offset)',zIndex:90,backdropFilter:'blur(24px)'}}>
           <div style={{maxWidth:'720px',margin:'0 auto',height:'54px',display:'flex',alignItems:'center',gap:'14px'}}>
-            <Link href={`/clubs/${clubId}`} style={{display:'flex',alignItems:'center',gap:'6px',color:'#0A66C2',fontSize: '14px',textDecoration:'none',background:'rgba(10,102,194,0.10)',border:'1px solid rgba(10,102,194,0.28)',borderRadius:'20px',padding:'7px 16px',flexShrink:0,fontWeight:800}}>
+            <Link href={`/clubs/${clubId}`} style={{display:'flex',alignItems:'center',gap:'6px',color:'#0A66C2',fontSize: '14px',textDecoration:'none',background:'rgba(10,102,194,0.10)',border:'1px solid rgba(10,102,194,0.28)',borderRadius:'20px',padding:'7px 16px',flexShrink:0,fontWeight:600}}>
               <ChevronRight size={13}/> برگشت به باشگاه
             </Link>
             <div style={{flex:1,minWidth:0}}>
-              <div style={{fontSize: '11px',color:'rgba(10,102,194,0.55)',fontWeight:700}}>رزرو آنلاین</div>
-              <div style={{fontSize: '16px',fontWeight:800,color:'#111111',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{club?.name??'رزرو میز'}</div>
+              <div style={{fontSize: '11px',color:'rgba(10,102,194,0.55)',fontWeight:600}}>رزرو آنلاین</div>
+              <div style={{fontSize: '16px',fontWeight:600,color:'#111111',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{club?.name??'رزرو میز'}</div>
             </div>
           </div>
         </div>
@@ -594,18 +594,18 @@ function BookingContent() {
 
           {/* TABLE SELECTION */}
           <div style={{background:'#FFFFFF',border:'1px solid rgba(0,0,0,0.07)',borderRadius:'20px',padding:'clamp(18px,3vw,26px)',marginBottom:'14px'}}>
-            <div style={{fontSize: '14px',fontWeight:700,color:'rgba(0,0,0,0.45)',marginBottom:'16px',display:'flex',alignItems:'center',gap:'8px'}}>
+            <div style={{fontSize: '14px',fontWeight:600,color:'rgba(0,0,0,0.45)',marginBottom:'16px',display:'flex',alignItems:'center',gap:'8px'}}>
               انتخاب میز
             </div>
             {tables.length===0 && (
               <div style={{textAlign:'center',padding:'34px 18px',background:'rgba(0,0,0,0.02)',border:'1px dashed rgba(0,0,0,0.10)',borderRadius:16}}>
                 <div style={{fontSize:30,marginBottom:10,opacity:0.35}}>🎱</div>
-                <div style={{fontSize:15,fontWeight:800,color:'#111',marginBottom:6}}>هنوز میزی برای رزرو ثبت نشده است</div>
+                <div style={{fontSize:15,fontWeight:600,color:'#111',marginBottom:6}}>هنوز میزی برای رزرو ثبت نشده است</div>
                 <div style={{fontSize:13,color:'rgba(0,0,0,0.42)',lineHeight:2}}>
                   این باشگاه میزهایش را در سیستم ثبت نکرده است، برای هماهنگی، مستقیم با باشگاه تماس بگیرید
                 </div>
                 {club?.phone && (
-                  <a href={`tel:${club.phone}`} style={{display:'inline-flex',marginTop:14,padding:'10px 22px',borderRadius:12,textDecoration:'none',fontSize:13.5,fontWeight:800,background:'rgba(10,102,194,0.14)',border:'1px solid rgba(10,102,194,0.4)',color:'#0A66C2'}}>
+                  <a href={`tel:${club.phone}`} style={{display:'inline-flex',marginTop:14,padding:'10px 22px',borderRadius:12,textDecoration:'none',fontSize:13.5,fontWeight:600,background:'rgba(10,102,194,0.14)',border:'1px solid rgba(10,102,194,0.4)',color:'#0A66C2'}}>
                     تماس با باشگاه
                   </a>
                 )}
@@ -619,11 +619,11 @@ function BookingContent() {
                 <div key={type} style={{display:'flex',flexDirection:'column',gap:'8px'}}>
                   <div style={{
                     display:'flex',alignItems:'center',gap:8,margin:'6px 2px 0',
-                    fontSize:12.5,fontWeight:800,color:TYPE_COLOR[type]??'#0A66C2',
+                    fontSize:12.5,fontWeight:600,color:TYPE_COLOR[type]??'#0A66C2',
                   }}>
                     <span style={{width:6,height:6,borderRadius:3,background:TYPE_COLOR[type]??'#0A66C2',flexShrink:0}}/>
                     {TYPE_LABEL[type]??type}
-                    <span style={{fontSize:11,fontWeight:700,color:'rgba(0,0,0,0.35)'}}>
+                    <span style={{fontSize:11,fontWeight:600,color:'rgba(0,0,0,0.35)'}}>
                       ({toFa(group.length)} میز)
                     </span>
                   </div>
@@ -643,18 +643,18 @@ function BookingContent() {
                         {/* «میز ۱ | اسنوکر» — رشته داخل خود عنوان است، پس
                             نشان دکمه‌مانند کنارش حذف شد: دو بار یک چیز را
                             می‌گفتند و کارت را شلوغ می‌کرد. */}
-                        <span style={{fontSize: '16px',fontWeight:800,color:isSel?color:'#111'}}>
+                        <span style={{fontSize: '16px',fontWeight:600,color:isSel?color:'#111'}}>
                           {table.number ? `میز ${toFa(table.number)} ` : ''}
                           <span style={{color:'rgba(0,0,0,0.25)',fontWeight:600,padding:'0 2px'}}>|</span>
                           {` ${TYPE_LABEL[table.type]??table.type}`}
                         </span>
                         {/* #22: morning discount badge */}
-                        {disc>0&&<span style={{fontSize: '10px',color:SEL_COLOR,background:`rgba(${SEL_RGB},0.10)`,border:`1px solid rgba(${SEL_RGB},0.25)`,borderRadius:'20px',padding:'2px 9px',fontWeight:700}}>صبح −{disc}٪</span>}
+                        {disc>0&&<span style={{fontSize: '10px',color:SEL_COLOR,background:`rgba(${SEL_RGB},0.10)`,border:`1px solid rgba(${SEL_RGB},0.25)`,borderRadius:'20px',padding:'2px 9px',fontWeight:600}}>صبح −{disc}٪</span>}
                       </div>
                       {(table.brand||table.model)&&<div style={{fontSize: '13px',color:'rgba(0,0,0,0.35)',fontFamily:'monospace'}}>{table.brand} {table.model}</div>}
                     </div>
                     <div style={{textAlign:'left',flexShrink:0}}>
-                      <div style={{fontSize: '17px',fontWeight:900,color}}>{faNum(table.pricePerHour)}</div>
+                      <div style={{fontSize: '17px',fontWeight:700,color}}>{faNum(table.pricePerHour)}</div>
                       <div style={{fontSize: '12px',color:'rgba(0,0,0,0.35)'}}>تومان / ساعت</div>
                     </div>
                     {isSel&&<div style={{width:'26px',height:'26px',borderRadius:'50%',background:color,display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}><Check size={13} style={{color:'#fff'}}/></div>}
@@ -668,7 +668,7 @@ function BookingContent() {
 
           {/* #21: PLAYER COUNT */}
           <div style={{background:'#FFFFFF',border:'1px solid rgba(0,0,0,0.07)',borderRadius:'20px',padding:'clamp(16px,3vw,22px)',marginBottom:'14px'}}>
-            <div style={{fontSize: '14px',fontWeight:700,color:'rgba(0,0,0,0.45)',marginBottom:'14px',display:'flex',alignItems:'center',gap:'8px'}}>
+            <div style={{fontSize: '14px',fontWeight:600,color:'rgba(0,0,0,0.45)',marginBottom:'14px',display:'flex',alignItems:'center',gap:'8px'}}>
               تعداد بازیکنان
             </div>
             {/* شمارنده وسط باکس، و هر توضیح یا محاسبه‌ای زیر آن.
@@ -678,14 +678,14 @@ function BookingContent() {
               <div style={{display:'flex',alignItems:'center',gap:'16px'}}>
                 <button aria-label="کم‌کردن تعداد بازیکن" className="player-btn" disabled={playerCount<=1} onClick={()=>setPlayerCount(p=>Math.max(1,p-1))}><Minus size={14}/></button>
                 <div style={{textAlign:'center',minWidth:60}}>
-                  <div style={{fontSize: '31px',fontWeight:900,color:'#111',lineHeight:1}}>{toFa(playerCount)}</div>
+                  <div style={{fontSize: '31px',fontWeight:700,color:'#111',lineHeight:1}}>{toFa(playerCount)}</div>
                   <div style={{fontSize: '13px',color:'rgba(0,0,0,0.40)',marginTop:2}}>نفر</div>
                 </div>
                 <button aria-label="افزودن بازیکن" className="player-btn" disabled={playerCount>=8} onClick={()=>setPlayerCount(p=>Math.min(8,p+1))}><Plus size={14}/></button>
               </div>
               {extraPlayerN>0?(
                 <div style={{padding:'10px 16px',background:'rgba(48,197,90,0.07)',border:'1px solid rgba(48,197,90,0.20)',borderRadius:'14px',fontSize: '14px',color:'rgba(0,0,0,0.45)',lineHeight:1.7,textAlign:'center'}}>
-                  <span style={{color:SEL_COLOR,fontWeight:800}}>+{toFa(extraPlayerN*surcharge.percent)}٪</span> اضافه بابت {toFa(extraPlayerN)} نفر
+                  <span style={{color:SEL_COLOR,fontWeight:600}}>+{toFa(extraPlayerN*surcharge.percent)}٪</span> اضافه بابت {toFa(extraPlayerN)} نفر
                 </div>
               ):surcharge.enabled&&surcharge.percent>0?(
                 /* «رایگان» گمراه‌کننده بود — میز رایگان نیست، فقط افزایشی
@@ -700,7 +700,7 @@ function BookingContent() {
 
           {/* DATE SELECTION */}
           <div style={{background:'#FFFFFF',border:'1px solid rgba(0,0,0,0.07)',borderRadius:'20px',padding:'clamp(18px,3vw,26px)',marginBottom:'14px'}}>
-            <div style={{fontSize: '14px',fontWeight:700,color:'rgba(0,0,0,0.45)',marginBottom:'18px',display:'flex',alignItems:'center',gap:'8px'}}>
+            <div style={{fontSize: '14px',fontWeight:600,color:'rgba(0,0,0,0.45)',marginBottom:'18px',display:'flex',alignItems:'center',gap:'8px'}}>
               انتخاب تاریخ
             </div>
             <JalaliCalendar
@@ -725,7 +725,7 @@ function BookingContent() {
           {selectedTable&&jDay&&(
             <div ref={slotsRef} style={{background:'#FFFFFF',border:'1px solid rgba(0,0,0,0.07)',borderRadius:'20px',padding:'clamp(18px,3vw,26px)',marginBottom:'14px',transformOrigin:'top',animation:'expand 0.4s cubic-bezier(0.22,1,0.36,1) both'}}>
               <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'16px',flexWrap:'wrap',gap:'10px'}}>
-                <div style={{fontSize: '14px',fontWeight:700,color:'rgba(0,0,0,0.45)',display:'flex',alignItems:'center',gap:'8px'}}>
+                <div style={{fontSize: '14px',fontWeight:600,color:'rgba(0,0,0,0.45)',display:'flex',alignItems:'center',gap:'8px'}}>
                   انتخاب ساعت
                 </div>
                 <div style={{display:'flex',gap:'12px',fontSize: '12px',color:'rgba(0,0,0,0.35)'}}>
@@ -801,7 +801,7 @@ function BookingContent() {
                           boxShadow:isStart?`0 0 16px rgba(${SEL_RGB},0.35)`:isSel?`0 0 10px rgba(${SEL_RGB},0.18)`:'none',
                         }}>
                         <span style={{fontSize: '15px'}}>{toFa(slot.hour)}:۰۰</span>
-                        {isShut&&<span style={{fontSize: '9px',fontWeight:800,opacity:0.85}}>بسته</span>}
+                        {isShut&&<span style={{fontSize: '9px',fontWeight:600,opacity:0.85}}>بسته</span>}
                         {isGone&&<span style={{fontSize: '9px',opacity:0.8,whiteSpace:'nowrap'}}>غیرقابل رزرو</span>}
                         {!isShut&&!isGone&&slot.isBooked&&<span style={{fontSize: '9px',opacity:0.6}}>مشغول</span>}
                         {!off&&hasDisc&&<span style={{fontSize: '9px',color:SEL_COLOR,opacity:0.9}}>−{toFa(discPct)}٪</span>}
@@ -815,7 +815,7 @@ function BookingContent() {
 
               {selectedSlots.length>0&&startHour!==undefined&&endHour!==undefined&&(
                 <div style={{marginTop:'14px',padding:'13px 16px',background:`rgba(${SEL_RGB},0.08)`,border:`1px solid rgba(${SEL_RGB},0.25)`,borderRadius:'13px',display:'flex',alignItems:'center',justifyContent:'space-between',flexWrap:'wrap',gap:'10px',animation:'fadeUp 0.3s ease both'}}>
-                  <div style={{display:'flex',alignItems:'center',gap:'8px',color:SEL_COLOR,fontSize: '16px',fontWeight:700}}>
+                  <div style={{display:'flex',alignItems:'center',gap:'8px',color:SEL_COLOR,fontSize: '16px',fontWeight:600}}>
                     <Clock size={14}/> ساعت {toFa(startHour)}:۰۰ تا {toFa(endHour)}:۰۰
                   </div>
                   {(()=>{
@@ -827,9 +827,9 @@ function BookingContent() {
                             قبلا این‌جا «>۲» و «۱۵٪» هاردکد بود و با نرخ
                             واقعی باشگاه نمی‌خواند: کاربر نفر دوم را اضافه
                             می‌کرد، برچسبی نمی‌دید ولی مبلغ بالا می‌رفت. */}
-                        {extraPlayerN>0&&<span style={{fontSize: '14px',color:'#f59e0b',background:'rgba(245,158,11,0.08)',padding:'4px 12px',borderRadius:'20px',fontWeight:700}}>{toFa(playerCount)} نفر +{toFa(extraPlayerN*surcharge.percent)}٪</span>}
-                        {hasAnyDisc&&<span style={{fontSize: '14px',color:SEL_COLOR,background:`rgba(${SEL_RGB},0.08)`,border:`1px solid rgba(${SEL_RGB},0.25)`,padding:'4px 12px',borderRadius:'20px',fontWeight:700}}>تخفیف اعمال شد ✓</span>}
-                        <span style={{fontSize: '14px',color:SEL_COLOR,fontWeight:800,background:`rgba(${SEL_RGB},0.10)`,padding:'4px 12px',borderRadius:'20px'}}>{faNum(totalPrice)} تومان</span>
+                        {extraPlayerN>0&&<span style={{fontSize: '14px',color:'#f59e0b',background:'rgba(245,158,11,0.08)',padding:'4px 12px',borderRadius:'20px',fontWeight:600}}>{toFa(playerCount)} نفر +{toFa(extraPlayerN*surcharge.percent)}٪</span>}
+                        {hasAnyDisc&&<span style={{fontSize: '14px',color:SEL_COLOR,background:`rgba(${SEL_RGB},0.08)`,border:`1px solid rgba(${SEL_RGB},0.25)`,padding:'4px 12px',borderRadius:'20px',fontWeight:600}}>تخفیف اعمال شد ✓</span>}
+                        <span style={{fontSize: '14px',color:SEL_COLOR,fontWeight:600,background:`rgba(${SEL_RGB},0.10)`,padding:'4px 12px',borderRadius:'20px'}}>{faNum(totalPrice)} تومان</span>
                       </div>
                     );
                   })()}
@@ -844,7 +844,7 @@ function BookingContent() {
               <div style={{background:`linear-gradient(135deg,${accentColor}10,rgba(255,255,255,0.02))`,borderBottom:'1px solid rgba(0,0,0,0.04)',padding:'16px 22px',display:'flex',alignItems:'center',gap:'12px'}}>
                 <div style={{width:'40px',height:'40px',borderRadius:'12px',background:`${accentColor}14`,border:`1px solid ${accentColor}25`,display:'flex',alignItems:'center',justifyContent:'center',fontSize: '20px',flexShrink:0}}>🎱</div>
                 <div>
-                  <div style={{fontSize: '17px',fontWeight:800,color:'#111111',marginBottom:'2px'}}>{selectedTable?.name}</div>
+                  <div style={{fontSize: '17px',fontWeight:600,color:'#111111',marginBottom:'2px'}}>{selectedTable?.name}</div>
                   <div style={{fontSize: '13px',color:'rgba(0,0,0,0.42)'}}>{club?.name} · {TYPE_LABEL[selectedTable?.type??'']??''}</div>
                 </div>
               </div>
@@ -863,8 +863,8 @@ function BookingContent() {
                   </div>
                 ))}
                 <div style={{display:'flex',justifyContent:'space-between',padding:'14px 0 0'}}>
-                  <span style={{fontSize: '17px',fontWeight:800,color:'#111111'}}>مبلغ کل</span>
-                  <span style={{fontSize: '22px',fontWeight:900,color:accentColor,letterSpacing:'-0.025em'}}>
+                  <span style={{fontSize: '17px',fontWeight:600,color:'#111111'}}>مبلغ کل</span>
+                  <span style={{fontSize: '22px',fontWeight:700,color:accentColor,letterSpacing:'-0.025em'}}>
                     {faNum(totalPrice)} <span style={{fontSize: '14px',opacity:0.7}}>تومان</span>
                   </span>
                 </div>
@@ -882,7 +882,7 @@ function BookingContent() {
                     style={{width:17,height:17,marginTop:2,accentColor:'#0A66C2',cursor:'pointer',flexShrink:0}}/>
                   <span style={{fontSize:12.5,lineHeight:2,color:'rgba(0,0,0,0.62)'}}>
                     با ثبت رزرو،{' '}
-                    <Link href="/terms#cancellation" target="_blank" style={{color:'#0A66C2',fontWeight:800,textDecoration:'none'}}>
+                    <Link href="/terms#cancellation" target="_blank" style={{color:'#0A66C2',fontWeight:600,textDecoration:'none'}}>
                       قوانین رزرو و شرایط لغو و بازگشت وجه
                     </Link>
                     {' '}را مطالعه و می‌پذیرم
@@ -905,7 +905,7 @@ function BookingContent() {
                   WebkitBackdropFilter:'blur(40px) saturate(240%)',
                   boxShadow:booking?'none':'inset 0 1px 0 rgba(10,102,194,0.22),0 8px 32px rgba(10,102,194,0.12)',
                   color:booking?'rgba(10,102,194,0.35)':'#0A66C2',
-                  fontSize:'17px',fontWeight:900,
+                  fontSize:'17px',fontWeight:700,
                   cursor:booking?'not-allowed':'pointer',
                   fontFamily:'inherit',transition:'all 0.25s',
                   display:'flex',alignItems:'center',justifyContent:'center',gap:'9px',

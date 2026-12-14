@@ -44,28 +44,28 @@ function MockGateway() {
         <div style={{ padding: '18px 22px', borderBottom: `1px solid ${LINE}`, display: 'flex', alignItems: 'center', gap: 11 }}>
           <span style={{ display: 'inline-flex', width: 38, height: 38, borderRadius: 12, background: 'rgba(14,122,56,0.1)', color: FELT, alignItems: 'center', justifyContent: 'center' }}><ShieldCheck size={20} /></span>
           <div style={{ flex: 1 }}>
-            <div style={{ fontSize: 15, fontWeight: 900, color: INK }}>درگاه پرداخت آزمایشی</div>
+            <div style={{ fontSize: 15, fontWeight: 700, color: INK }}>درگاه پرداخت آزمایشی</div>
             <div style={{ fontSize: 11.5, color: MUT }}>محیط تست — هیچ مبلغ واقعی جابه‌جا نمی‌شود</div>
           </div>
-          <div style={{ fontSize: 12, fontWeight: 800, color: SEC, fontVariantNumeric: 'tabular-nums' }}>{fa(+mm)}:{fa(+ss)}</div>
+          <div style={{ fontSize: 12, fontWeight: 600, color: SEC, fontVariantNumeric: 'tabular-nums' }}>{fa(+mm)}:{fa(+ss)}</div>
         </div>
 
         <div style={{ padding: 22 }}>
           <div style={{ background: '#FAF8F3', border: `1px solid ${LINE}`, borderRadius: 16, padding: 18, marginBottom: 18 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span style={{ fontSize: 13, color: SEC }}>مبلغ قابل پرداخت</span>
-              <span style={{ fontSize: 22, fontWeight: 900, color: INK, fontVariantNumeric: 'tabular-nums' }}>{fa(amount)} <span style={{ fontSize: 12, fontWeight: 700, color: MUT }}>تومان</span></span>
+              <span style={{ fontSize: 22, fontWeight: 700, color: INK, fontVariantNumeric: 'tabular-nums' }}>{fa(amount)} <span style={{ fontSize: 12, fontWeight: 600, color: MUT }}>تومان</span></span>
             </div>
             <div style={{ marginTop: 10, paddingTop: 10, borderTop: `1px solid ${LINE}`, fontSize: 11, color: MUT, direction: 'ltr', textAlign: 'left', wordBreak: 'break-all' }}>{authority.slice(0, 46)}…</div>
           </div>
 
           <button onClick={() => go(true)} disabled={!!busy}
-            style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '14px', borderRadius: 14, border: 'none', cursor: busy ? 'not-allowed' : 'pointer', fontFamily: 'inherit', fontSize: 14.5, fontWeight: 800, background: FELT, color: '#fff' }}>
+            style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '14px', borderRadius: 14, border: 'none', cursor: busy ? 'not-allowed' : 'pointer', fontFamily: 'inherit', fontSize: 14.5, fontWeight: 600, background: FELT, color: '#fff' }}>
             {busy === 'ok' ? <Loader2 size={18} style={{ animation: 'mspin 1s linear infinite' }} /> : <ShieldCheck size={18} />}
             پرداخت موفق
           </button>
           <button onClick={() => go(false)} disabled={!!busy}
-            style={{ width: '100%', marginTop: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '13px', borderRadius: 14, border: `1px solid ${LINE}`, cursor: busy ? 'not-allowed' : 'pointer', fontFamily: 'inherit', fontSize: 13.5, fontWeight: 800, background: '#fff', color: SEC }}>
+            style={{ width: '100%', marginTop: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '13px', borderRadius: 14, border: `1px solid ${LINE}`, cursor: busy ? 'not-allowed' : 'pointer', fontFamily: 'inherit', fontSize: 13.5, fontWeight: 600, background: '#fff', color: SEC }}>
             {busy === 'no' ? <Loader2 size={16} style={{ animation: 'mspin 1s linear infinite' }} /> : <X size={16} />}
             انصراف از پرداخت
           </button>

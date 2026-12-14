@@ -195,7 +195,7 @@ export default function AdminNewsPage() {
         } />
 
       {err && (
-        <div role="alert" className="rounded-card border px-4 py-3 text-sm font-bold"
+        <div role="alert" className="rounded-card border px-4 py-3 text-sm font-semibold"
           style={{ background: 'rgba(178,59,46,0.06)', borderColor: 'rgba(178,59,46,0.28)', color: '#B23B2E' }}>
           {err}
         </div>
@@ -205,7 +205,7 @@ export default function AdminNewsPage() {
       {showForm && (
         <div className="adm-card border-gold/40">
           <div className="flex items-center justify-between mb-5">
-            <h2 className="font-bold text-gray-800">{editingId ? 'ویرایش خبر' : 'خبر جدید'}</h2>
+            <h2 className="font-semibold text-gray-800">{editingId ? 'ویرایش خبر' : 'خبر جدید'}</h2>
             <button aria-label="بستن فرم" onClick={() => setShowForm(false)} className="text-gray-400 hover:text-gray-600">
               <X size={20} />
             </button>
@@ -303,7 +303,7 @@ export default function AdminNewsPage() {
                 </span>
               </label>
               <button onClick={handleSave}
-                className="bg-ink text-white px-6 py-2.5 rounded-xl font-bold hover:bg-ink-2 flex items-center gap-2">
+                className="bg-ink text-white px-6 py-2.5 rounded-xl font-semibold hover:bg-ink-2 flex items-center gap-2">
                 <Save size={16} />
                 {/* ⚠️ برچسب باید همان کاری را بگوید که می‌کند: این
                     دکمه فقط وقتی منتشر می‌کند که تیک «انتشار» خورده
@@ -358,7 +358,7 @@ export default function AdminNewsPage() {
                 <button type="button" onClick={() => void togglePublish(item)}
                   disabled={busyId === item.id}
                   title={item.published ? 'بازگرداندن به پیش‌نویس' : 'انتشار روی سایت'}
-                  className={`h-11 rounded-lg px-3 text-xs font-bold transition-colors lg:h-auto lg:px-2 lg:py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep disabled:opacity-50 disabled:cursor-not-allowed ${item.published
+                  className={`h-11 rounded-lg px-3 text-xs font-semibold transition-colors lg:h-auto lg:px-2 lg:py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep disabled:opacity-50 disabled:cursor-not-allowed ${item.published
                     ? 'border border-gray-200 text-gray-600 hover:bg-gray-100 lg:border-0 lg:text-gray-500'
                     : 'bg-ink text-white hover:bg-ink-2'}`}>
                   {busyId === item.id ? '…' : item.published ? 'لغو انتشار' : 'انتشار'}

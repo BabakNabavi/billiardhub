@@ -72,7 +72,7 @@ function Ring({ value, size = 64, stroke = 5, color = '#0A66C2', label }: { valu
       </svg>
       {label && (
         <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', textAlign: 'center' }}>
-          <div style={{ fontSize: '14px', fontWeight: 900, color, lineHeight: 1 }}>{toFa(value)}٪</div>
+          <div style={{ fontSize: '14px', fontWeight: 700, color, lineHeight: 1 }}>{toFa(value)}٪</div>
         </div>
       )}
     </div>
@@ -255,7 +255,7 @@ export default function DashboardPage() {
      true می‌شود و آن «بیرون» نیست. پس پیامِ روشن با «تلاش دوباره» و «ورود». */
   if (!user) return (
     <div dir="rtl" style={{ minHeight: '60vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16, padding: 24, textAlign: 'center' }}>
-      <p style={{ fontSize: 15, fontWeight: 700, margin: 0 }}>اطلاعات حساب بارگذاری نشد</p>
+      <p style={{ fontSize: 15, fontWeight: 600, margin: 0 }}>اطلاعات حساب بارگذاری نشد</p>
       <p style={{ fontSize: 13, color: 'rgba(28,27,23,0.62)', margin: 0 }}>اتصال را بررسی کنید و دوباره تلاش کنید، یا دوباره وارد شوید</p>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'center' }}>
         <button type="button" onClick={() => window.location.reload()} className={buttonClasses({ variant: 'secondary' })}>تلاش دوباره</button>
@@ -329,7 +329,7 @@ export default function DashboardPage() {
           border-color: rgba(0,0,0,0.10);
         }
         .card-label {
-          font-size: 12px; font-weight: 800;
+          font-size: 12px; font-weight: 600;
           /* letter-spacing روی فارسی حروف را از هم جدا می‌کند — صفر شد */
           letter-spacing: 0;
           color: rgba(0,0,0,0.45); margin-bottom: 14px;
@@ -422,12 +422,12 @@ export default function DashboardPage() {
 
             {/* Left — greeting */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '14px', minWidth: 0 }}>
-              <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'linear-gradient(135deg,#0A66C2,#0A66C2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '17px', fontWeight: 900, color: '#fff', flexShrink: 0, boxShadow: '0 4px 12px rgba(10,102,194,0.30)' }}>
+              <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'linear-gradient(135deg,#0A66C2,#0A66C2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '17px', fontWeight: 700, color: '#fff', flexShrink: 0, boxShadow: '0 4px 12px rgba(10,102,194,0.30)' }}>
                 {user.firstName?.[0] ?? 'U'}
               </div>
               <div style={{ minWidth: 0 }}>
                 <div style={{ fontSize: '13px', color: 'rgba(0,0,0,0.40)', marginBottom: '1px' }}>{greeting}،</div>
-                <div style={{ fontSize: '17px', fontWeight: 800, color: '#111111', letterSpacing: '-0.01em', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user.firstName} {user.lastName}</div>
+                <div style={{ fontSize: '17px', fontWeight: 600, color: '#111111', letterSpacing: '-0.01em', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user.firstName} {user.lastName}</div>
               </div>
             </div>
 
@@ -444,8 +444,8 @@ export default function DashboardPage() {
                 {notifOpen && (
                   <div className="notif-panel">
                     <div style={{ padding: '16px 18px 12px', borderBottom: '1px solid rgba(0,0,0,0.07)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <div style={{ fontSize: '13.5px', fontWeight: 800, color: '#111111' }}>اعلان‌ها</div>
-                      {unread > 0 && <span style={{ fontSize: '12px', color: '#ef4444', background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.2)', borderRadius: '20px', padding: '2px 9px', fontWeight: 700 }}>{toFa(unread)} جدید</span>}
+                      <div style={{ fontSize: '13.5px', fontWeight: 600, color: '#111111' }}>اعلان‌ها</div>
+                      {unread > 0 && <span style={{ fontSize: '12px', color: '#ef4444', background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.2)', borderRadius: '20px', padding: '2px 9px', fontWeight: 600 }}>{toFa(unread)} جدید</span>}
                     </div>
                     <div style={{ maxHeight: '320px', overflowY: 'auto', padding: '8px' }}>
                       {notifications.length === 0 ? (
@@ -486,14 +486,14 @@ export default function DashboardPage() {
             <div style={{ marginBottom: '28px', padding: '28px 24px', background: 'rgba(10,102,194,0.06)', border: '1px solid rgba(10,102,194,0.22)', borderRadius: '20px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '14px', textAlign: 'center', animation: 'fadeUp 0.5s ease both' }}>
               <ShieldCheck size={32} color="var(--gold-text)" />
               <div>
-                <div style={{ fontSize: '17px', fontWeight: 700, color: '#111111', marginBottom: '8px' }}>
+                <div style={{ fontSize: '17px', fontWeight: 600, color: '#111111', marginBottom: '8px' }}>
                   نقش تخصصی دارید؟
                 </div>
                 <div style={{ fontSize: '15px', color: 'rgba(0,0,0,0.42)', lineHeight: 1.7 }}>
                   اگر باشگاه‌دار، بازیکن یا مربی هستید، می‌توانید نقش خود را اضافه کنید
                 </div>
               </div>
-              <Link href="/profile/role" style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '11px 28px', background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', borderRadius: '10px', color: 'var(--gold-text)', fontSize: '16px', fontWeight: 700, textDecoration: 'none' }}>
+              <Link href="/profile/role" style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '11px 28px', background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', borderRadius: '10px', color: 'var(--gold-text)', fontSize: '16px', fontWeight: 600, textDecoration: 'none' }}>
                 افزودن نقش ←
               </Link>
             </div>
@@ -502,7 +502,7 @@ export default function DashboardPage() {
           {/* ── Role Action Cards ── */}
           {!isBasicUser && (
             <div style={{ marginBottom: '28px', animation: 'fadeUp 0.5s ease both 0.1s', animationFillMode: 'both' }}>
-              <div style={{ fontSize: '12px', fontWeight: 800, color: 'rgba(0,0,0,0.45)', marginBottom: '12px' }}>
+              <div style={{ fontSize: '12px', fontWeight: 600, color: 'rgba(0,0,0,0.45)', marginBottom: '12px' }}>
                 نقش‌های شما
               </div>
               {/* ── کارت‌های نقش ──
@@ -528,11 +528,11 @@ export default function DashboardPage() {
                       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 6, marginBottom: '9px' }}>
                         <span style={{ width: '32px', height: '32px', borderRadius: '10px', background: `rgba(${c.rgb},0.11)`, border: `1px ${c.dashed ? 'dashed' : 'solid'} rgba(${c.rgb},0.26)`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '16px', flexShrink: 0 }}>{c.icon}</span>
                         {c.badge && (
-                          <span style={{ fontSize: '9.5px', fontWeight: 700, borderRadius: '20px', padding: '3px 8px', whiteSpace: 'nowrap', ...c.badge.style }}>{c.badge.text}</span>
+                          <span style={{ fontSize: '9.5px', fontWeight: 600, borderRadius: '20px', padding: '3px 8px', whiteSpace: 'nowrap', ...c.badge.style }}>{c.badge.text}</span>
                         )}
                       </div>
-                      <div style={{ fontSize: '13px', fontWeight: 800, color: '#1A1A18', lineHeight: 1.5 }}>{c.title}</div>
-                      <div style={{ marginTop: 'auto', paddingTop: 8, display: 'flex', alignItems: 'center', gap: '5px', fontSize: '12.5px', color: c.cta, fontWeight: 700 }}>
+                      <div style={{ fontSize: '13px', fontWeight: 600, color: '#1A1A18', lineHeight: 1.5 }}>{c.title}</div>
+                      <div style={{ marginTop: 'auto', paddingTop: 8, display: 'flex', alignItems: 'center', gap: '5px', fontSize: '12.5px', color: c.cta, fontWeight: 600 }}>
                         {c.action} <span style={{ fontSize: '15px' }}>←</span>
                       </div>
                     </div>
@@ -596,11 +596,11 @@ export default function DashboardPage() {
                           <div key={reg.id} className="booking-row">
                             <div style={{ width: '42px', height: '42px', borderRadius: '12px', background: statusCfg.bg, border: `1px solid ${statusCfg.border}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '17px', flexShrink: 0 }}>🏆</div>
                             <div style={{ flex: 1, minWidth: 0 }}>
-                              <div style={{ fontSize: '15px', fontWeight: 700, color: '#111111', marginBottom: '3px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{reg.tournamentName}</div>
+                              <div style={{ fontSize: '15px', fontWeight: 600, color: '#111111', marginBottom: '3px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{reg.tournamentName}</div>
                               <div style={{ fontSize: '12px', color: 'rgba(0,0,0,0.38)' }}>{reg.registeredAt}</div>
                             </div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 7, flexShrink: 0 }}>
-                              <span style={{ fontSize: '12px', color: statusCfg.color, background: statusCfg.bg, border: `1px solid ${statusCfg.border}`, borderRadius: '20px', padding: '4px 12px', fontWeight: 700 }}>
+                              <span style={{ fontSize: '12px', color: statusCfg.color, background: statusCfg.bg, border: `1px solid ${statusCfg.border}`, borderRadius: '20px', padding: '4px 12px', fontWeight: 600 }}>
                                 {statusCfg.label}
                               </span>
                               {/* ── انصراف ──
@@ -611,7 +611,7 @@ export default function DashboardPage() {
                               {reg.cancel?.can && (
                                 <button type="button" onClick={() => setCancelReg(reg)}
                                   style={{
-                                    fontSize: 11.5, fontWeight: 700, borderRadius: 20,
+                                    fontSize: 11.5, fontWeight: 600, borderRadius: 20,
                                     padding: '4px 11px', cursor: 'pointer', fontFamily: 'inherit',
                                     border: '1px solid rgba(239,68,68,0.26)',
                                     background: 'rgba(239,68,68,0.06)', color: '#dc2626',
@@ -672,7 +672,7 @@ export default function DashboardPage() {
                   <p style={{ fontSize: '14px', color: 'rgba(0,0,0,0.45)', lineHeight: 2, margin: '0 0 14px' }}>
                     جایگاه‌های تبلیغاتی سایت، کمپین‌های فعال و گزارش نمایش و کلیک
                   </p>
-                  <Link href="/advertise/dashboard" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '12px', background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.28)', borderRadius: '12px', color: '#0A66C2', fontSize: '15px', fontWeight: 700, textDecoration: 'none' }}>
+                  <Link href="/advertise/dashboard" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '12px', background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.28)', borderRadius: '12px', color: '#0A66C2', fontSize: '15px', fontWeight: 600, textDecoration: 'none' }}>
                     پنل تبلیغات من
                   </Link>
                 </div>
@@ -701,7 +701,7 @@ export default function DashboardPage() {
                   <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '9px' }}>
                     <Ring value={profilePct} size={52} stroke={5} color="#0A66C2" label />
                     <div>
-                      <div style={{ fontSize: '17px', fontWeight: 800, color: '#111111', marginBottom: '4px' }}>{profilePct.toLocaleString('fa-IR')}٪ تکمیل شده</div>
+                      <div style={{ fontSize: '17px', fontWeight: 600, color: '#111111', marginBottom: '4px' }}>{profilePct.toLocaleString('fa-IR')}٪ تکمیل شده</div>
                       <div style={{ fontSize: '14px', color: 'rgba(0,0,0,0.42)', lineHeight: 1.5 }}>
                         {profilePct === 100 ? 'پروفایل شما کامل است' : 'پروفایل کامل‌تر، اعتماد بیشتر'}
                       </div>
@@ -746,7 +746,7 @@ export default function DashboardPage() {
           transform: 'translateX(50%)', maxWidth: 'min(92vw,430px)',
           padding: '12px 16px', borderRadius: 14,
           background: '#14311F', color: '#EAF6EE',
-          fontSize: 13, fontWeight: 700, lineHeight: 1.9,
+          fontSize: 13, fontWeight: 600, lineHeight: 1.9,
           boxShadow: '0 14px 40px rgba(0,0,0,0.30)',
         }}>{cancelMsg}</div>
       )}

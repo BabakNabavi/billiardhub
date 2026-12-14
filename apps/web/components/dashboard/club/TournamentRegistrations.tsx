@@ -254,9 +254,9 @@ export default function TournamentRegistrations({ tournamentId, onChanged }: {
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
         <Users size={14} color={GOLD} />
-        <span style={{ fontSize: 13, fontWeight: 800, color: DARK }}>ثبت‌نام‌کنندگان</span>
+        <span style={{ fontSize: 13, fontWeight: 600, color: DARK }}>ثبت‌نام‌کنندگان</span>
         <span style={{
-          fontSize: 12, fontWeight: 800, borderRadius: 20, padding: '3px 10px',
+          fontSize: 12, fontWeight: 600, borderRadius: 20, padding: '3px 10px',
           background: taken >= max ? 'rgba(239,68,68,0.09)' : 'rgba(10,102,194,0.12)',
           color: taken >= max ? '#B91C1C' : '#0A66C2',
         }}>{fa(taken)} از {fa(max)} نفر</span>
@@ -347,7 +347,7 @@ export default function TournamentRegistrations({ tournamentId, onChanged }: {
             <button type="button" onClick={() => void addOffline()} disabled={busy}
               style={{
                 padding: '8px 16px', borderRadius: 10, cursor: busy ? 'not-allowed' : 'pointer',
-                fontSize: 13, fontWeight: 700, fontFamily: 'var(--font-base)',
+                fontSize: 13, fontWeight: 600, fontFamily: 'var(--font-base)',
                 border: `1px solid ${GOLD}`, background: '#FFFBF0', color: '#0A66C2',
                 opacity: busy ? 0.6 : 1,
               }}>{busy ? 'در حال ثبت…' : 'افزودن'}</button>
@@ -372,13 +372,13 @@ export default function TournamentRegistrations({ tournamentId, onChanged }: {
                 opacity: dim ? 0.65 : 1,
               }}>
                 <span style={{
-                  fontSize: 11.5, fontWeight: 800, color: '#9CA3AF',
+                  fontSize: 11.5, fontWeight: 600, color: '#9CA3AF',
                   textAlign: 'center', fontVariantNumeric: 'tabular-nums',
                 }}>{dim ? '—' : fa(i + 1)}</span>
 
                 <span style={{ minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
                   <span style={{
-                    fontSize: 13.5, fontWeight: 700, color: DARK,
+                    fontSize: 13.5, fontWeight: 600, color: DARK,
                     overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
                   }}>{r.playerName || 'بی‌نام'}</span>
                   {r.phone && (
@@ -397,14 +397,14 @@ export default function TournamentRegistrations({ tournamentId, onChanged }: {
                       روی نبود چیزی نتیجه بگیرد. حالا هر ردیف صریحا
                       می‌گوید پول از کدام راه آمده. */}
                   <span style={{
-                    fontSize: 10.5, fontWeight: 800, borderRadius: 20, padding: '2px 8px',
+                    fontSize: 10.5, fontWeight: 600, borderRadius: 20, padding: '2px 8px',
                     whiteSpace: 'nowrap',
                     background: r.source === 'offline'
                       ? 'rgba(139,92,246,0.10)' : 'rgba(14,165,233,0.10)',
                     color: r.source === 'offline' ? '#6D28D9' : '#0369A1',
                   }}>{r.source === 'offline' ? 'حضوری' : 'اینترنتی'}</span>
                   <span style={{
-                    fontSize: 11, fontWeight: 800, borderRadius: 20, padding: '3px 9px',
+                    fontSize: 11, fontWeight: 600, borderRadius: 20, padding: '3px 9px',
                     background: st.bg, color: st.color, whiteSpace: 'nowrap',
                   }}>{st.label}</span>
                   <span style={{
@@ -419,7 +419,7 @@ export default function TournamentRegistrations({ tournamentId, onChanged }: {
                       aria-label={`حذف ${r.playerName || 'بی‌نام'}`}
                       style={{
                         display: 'inline-flex', alignItems: 'center', gap: 4,
-                        padding: '6px 10px', borderRadius: 9, fontSize: 11.5, fontWeight: 700,
+                        padding: '6px 10px', borderRadius: 9, fontSize: 11.5, fontWeight: 600,
                         border: '1px solid rgba(239,68,68,0.26)', background: 'rgba(239,68,68,0.06)',
                         color: '#dc2626', cursor: busy ? 'not-allowed' : 'pointer',
                         fontFamily: 'var(--font-base)', whiteSpace: 'nowrap',
@@ -468,7 +468,7 @@ export default function TournamentRegistrations({ tournamentId, onChanged }: {
               <AlertTriangle size={24} color="#dc2626" />
             </div>
 
-            <div style={{ fontSize: 16, fontWeight: 800, color: DARK, marginBottom: 8 }}>
+            <div style={{ fontSize: 16, fontWeight: 600, color: DARK, marginBottom: 8 }}>
               حذف ثبت‌نام
             </div>
             <div style={{ fontSize: 13.5, color: '#6B7280', lineHeight: 2.05, marginBottom: 20 }}>
@@ -480,7 +480,7 @@ export default function TournamentRegistrations({ tournamentId, onChanged }: {
               <button type="button" disabled={busy} onClick={() => setPendingDelete(null)}
                 style={{
                   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
-                  padding: '11px 14px', borderRadius: 12, fontSize: 13.5, fontWeight: 700,
+                  padding: '11px 14px', borderRadius: 12, fontSize: 13.5, fontWeight: 600,
                   border: '1px solid rgba(0,0,0,0.12)', background: 'rgba(0,0,0,0.03)',
                   color: '#6B7280', cursor: busy ? 'not-allowed' : 'pointer',
                   fontFamily: 'var(--font-base)',
@@ -489,7 +489,7 @@ export default function TournamentRegistrations({ tournamentId, onChanged }: {
               <button type="button" disabled={busy} onClick={() => void confirmDelete()}
                 style={{
                   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
-                  padding: '11px 14px', borderRadius: 12, fontSize: 13.5, fontWeight: 800,
+                  padding: '11px 14px', borderRadius: 12, fontSize: 13.5, fontWeight: 600,
                   border: '1px solid #dc2626', background: '#dc2626', color: '#fff',
                   cursor: busy ? 'not-allowed' : 'pointer', fontFamily: 'var(--font-base)',
                   opacity: busy ? 0.65 : 1,
@@ -511,7 +511,7 @@ export default function TournamentRegistrations({ tournamentId, onChanged }: {
           display: 'flex', alignItems: 'center', gap: 9,
           padding: '12px 16px', borderRadius: 14,
           background: '#14311F', color: '#EAF6EE',
-          fontSize: 13, fontWeight: 700, lineHeight: 1.8,
+          fontSize: 13, fontWeight: 600, lineHeight: 1.8,
           boxShadow: '0 14px 40px rgba(0,0,0,0.30)',
           animation: 'treg-toast .24s cubic-bezier(.22,1,.36,1) both',
         }}>
@@ -531,7 +531,7 @@ export default function TournamentRegistrations({ tournamentId, onChanged }: {
 
 const ghostBtn: React.CSSProperties = {
   display: 'inline-flex', alignItems: 'center', gap: 5,
-  padding: '5px 11px', borderRadius: 9, fontSize: 11.5, fontWeight: 700,
+  padding: '5px 11px', borderRadius: 9, fontSize: 11.5, fontWeight: 600,
   border: '1px solid rgba(0,0,0,0.12)', background: 'rgba(0,0,0,0.03)',
   color: '#6B7280', cursor: 'pointer', fontFamily: 'var(--font-base)',
 }
@@ -539,7 +539,7 @@ const ghostBtn: React.CSSProperties = {
 /* دکمه‌های عمل سرستون — هم‌ارتفاع و هم‌شکل، تا یک گروه دیده شوند */
 const actionBtn: React.CSSProperties = {
   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
-  padding: '8px 14px', borderRadius: 10, fontSize: 12.5, fontWeight: 700,
+  padding: '8px 14px', borderRadius: 10, fontSize: 12.5, fontWeight: 600,
   border: '1px solid rgba(0,0,0,0.12)', background: 'rgba(0,0,0,0.03)',
   color: '#6B7280', cursor: 'pointer', fontFamily: 'var(--font-base)',
   lineHeight: 1.2,

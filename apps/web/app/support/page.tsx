@@ -67,11 +67,11 @@ export default function MyTicketsPage() {
           <div style={{
             display: 'inline-flex', alignItems: 'center', gap: 7, marginBottom: 10,
             background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.30)',
-            color: GOLD_D, fontSize: 11, fontWeight: 800, borderRadius: 20, padding: '4px 12px',
+            color: GOLD_D, fontSize: 11, fontWeight: 600, borderRadius: 20, padding: '4px 12px',
           }}>
             <LifeBuoy size={13} /> پشتیبانی
           </div>
-          <h1 style={{ fontSize: 'clamp(21px,3vw,27px)', fontWeight: 900, letterSpacing: '-0.02em', margin: 0 }}>
+          <h1 style={{ fontSize: 'clamp(21px,3vw,27px)', fontWeight: 700, letterSpacing: '-0.02em', margin: 0 }}>
             تیکت‌های من
           </h1>
           <p style={{ fontSize: 13.5, color: SEC, marginTop: 6, lineHeight: 2 }}>
@@ -81,7 +81,7 @@ export default function MyTicketsPage() {
             display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 12,
             padding: '8px 16px', borderRadius: 20, textDecoration: 'none',
             background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)',
-            color: GOLD_D, fontSize: 13, fontWeight: 700,
+            color: GOLD_D, fontSize: 13, fontWeight: 600,
           }}>
             <Plus size={14} /> پیام تازه
           </Link>
@@ -106,10 +106,10 @@ export default function MyTicketsPage() {
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>
                     <span style={{
-                      padding: '3px 10px', borderRadius: 20, fontSize: 11.5, fontWeight: 800,
+                      padding: '3px 10px', borderRadius: 20, fontSize: 11.5, fontWeight: 600,
                       background: s.bg, color: s.fg,
                     }}>{s.label}</span>
-                    <span style={{ fontSize: 13.5, fontWeight: 800 }}>{t.subject}</span>
+                    <span style={{ fontSize: 13.5, fontWeight: 600 }}>{t.subject}</span>
                     <span style={{ marginRight: 'auto', fontSize: 11.5, color: MUT }}>{faDate(t.created_at)}</span>
                   </div>
 
@@ -129,7 +129,7 @@ export default function MyTicketsPage() {
                     }}>
                       <div style={{
                         display: 'flex', alignItems: 'center', gap: 6,
-                        fontSize: 11.5, fontWeight: 800, color: GOLD_D, marginBottom: 4,
+                        fontSize: 11.5, fontWeight: 600, color: GOLD_D, marginBottom: 4,
                       }}>
                         <MessageSquare size={12} /> پاسخ پشتیبانی
                         {t.handled_at && <span style={{ fontWeight: 600, color: MUT }}>— {faDate(t.handled_at)}</span>}
@@ -166,7 +166,7 @@ function Empty({ text, href, cta }: { text: string; href: string; cta: string })
       <Link href={href} style={{
         display: 'inline-block', padding: '9px 22px', borderRadius: 20, textDecoration: 'none',
         background: 'rgba(10,102,194,0.12)', border: `1px solid ${GOLD}55`,
-        color: GOLD_D, fontSize: 13, fontWeight: 700,
+        color: GOLD_D, fontSize: 13, fontWeight: 600,
       }}>{cta}</Link>
     </div>
   );

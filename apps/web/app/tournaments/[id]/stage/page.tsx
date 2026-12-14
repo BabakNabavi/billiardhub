@@ -122,16 +122,16 @@ export default function StagePage() {
     }}>
       <header style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
         <span style={{
-          fontSize: 12, fontWeight: 800, letterSpacing: '0.24em', color: GOLD_D,
+          fontSize: 12, fontWeight: 600, letterSpacing: '0.24em', color: GOLD_D,
         }}>BILLIARD HUB</span>
         <h1 style={{
-          fontSize: 'clamp(18px,2.4vw,30px)', fontWeight: 900, color: INK, margin: 0,
+          fontSize: 'clamp(18px,2.4vw,30px)', fontWeight: 700, color: INK, margin: 0,
         }}>{b.tournament.title}</h1>
 
         {hasLive && (
           <span style={{
             display: 'inline-flex', alignItems: 'center', gap: 5,
-            fontSize: 13, fontWeight: 800, color: '#B23B2E',
+            fontSize: 13, fontWeight: 600, color: '#B23B2E',
             background: 'rgba(178,59,46,0.09)', border: '1px solid rgba(178,59,46,0.3)',
             borderRadius: 999, padding: '4px 12px',
           }}><Radio size={12} /> زنده</span>
@@ -151,7 +151,7 @@ export default function StagePage() {
           <button type="button" onClick={() => void goFullscreen()} style={{
             display: 'inline-flex', alignItems: 'center', gap: 6,
             padding: '7px 14px', borderRadius: 10, cursor: 'pointer',
-            fontSize: 12.5, fontWeight: 700, fontFamily: 'inherit',
+            fontSize: 12.5, fontWeight: 600, fontFamily: 'inherit',
             border: '1px solid rgba(10,102,194,0.34)', background: 'rgba(10,102,194,0.12)', color: GOLD_D,
           }}><Maximize2 size={13} /> تمام‌صفحه</button>
         )}
@@ -165,7 +165,7 @@ export default function StagePage() {
           border: '1px solid rgba(10,102,194,0.4)',
         }}>
           <Trophy size={22} color={GOLD_D} />
-          <span style={{ fontSize: 'clamp(16px,2vw,24px)', fontWeight: 900, color: INK }}>
+          <span style={{ fontSize: 'clamp(16px,2vw,24px)', fontWeight: 700, color: INK }}>
             قهرمان: {b.champion.name}
           </span>
           {b.runnerUp && (
@@ -188,7 +188,7 @@ export default function StagePage() {
           نشود. به‌جای نشان‌دادن چیزی ناخوانا، صریح می‌گوییم. */}
       <div className="stg-rotate">
         <span style={{ fontSize: 40 }}>⟳</span>
-        <span style={{ fontSize: 15, fontWeight: 800 }}>گوشی را افقی بگیرید</span>
+        <span style={{ fontSize: 15, fontWeight: 600 }}>گوشی را افقی بگیرید</span>
         <span style={{ fontSize: 12.5, color: MUT, lineHeight: 2 }}>
           جدول برای نمایش عریض ساخته شده
         </span>

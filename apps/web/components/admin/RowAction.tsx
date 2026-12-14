@@ -49,7 +49,7 @@ export function RowAction({ label, short, icon, onClick, tone = 'blue', ariaLabe
 }) {
   return (
     <button type="button" onClick={onClick} title={label} aria-label={ariaLabel ?? label}
-      className={`inline-flex h-11 items-center gap-1 rounded-lg border border-gray-200 bg-white px-3 text-xs font-bold ${BASE[tone] ?? 'text-gray-600'} transition-colors lg:h-auto lg:border-0 lg:bg-transparent lg:p-1.5 lg:text-gray-400 ${HOVER[tone]} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep`}>
+      className={`inline-flex h-11 items-center gap-1 rounded-lg border border-gray-200 bg-white px-3 text-xs font-semibold ${BASE[tone] ?? 'text-gray-600'} transition-colors lg:h-auto lg:border-0 lg:bg-transparent lg:p-1.5 lg:text-gray-400 ${HOVER[tone]} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep`}>
       {icon}
       <span className="lg:hidden">{short ?? label}</span>
     </button>

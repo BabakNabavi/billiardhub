@@ -291,9 +291,9 @@ export default function MyShopPage() {
     /* px/pt: روی موبایل عنوان و دکمه چسبیده به لبه‌ی صفحه بودند */
     <div className="max-w-5xl mx-auto px-4 sm:px-5 pt-4 sm:pt-5 pb-10">
       <div className="flex items-center justify-between gap-3 mb-5">
-        <h1 className="text-xl sm:text-2xl font-bold text-gray-800">{isSeller ? 'فروشگاه من' : 'آگهی‌های من'}</h1>
+        <h1 className="text-xl sm:text-2xl font-semibold text-gray-800">{isSeller ? 'فروشگاه من' : 'آگهی‌های من'}</h1>
         <Link href="/shop/new"
-          className={`${LQ} px-4 py-2 text-[13px] flex items-center gap-1.5 font-bold flex-shrink-0`}>
+          className={`${LQ} px-4 py-2 text-[13px] flex items-center gap-1.5 font-semibold flex-shrink-0`}>
           <Plus size={15} />
           ثبت محصول
         </Link>
@@ -308,7 +308,7 @@ export default function MyShopPage() {
           { label: 'کل بازدید', value: stats.totalViews, color: 'text-purple-700', bg: 'bg-purple-50' },
         ].map((item, i) => (
           <div key={i} className={`${item.bg} rounded-xl p-3 shadow-sm text-center border border-gray-100`}>
-            <div className={`text-2xl font-black ${item.color}`}>
+            <div className={`text-2xl font-bold ${item.color}`}>
               {item.value.toLocaleString('fa-IR')}
             </div>
             <div className="text-[12px] text-gray-500 mt-0.5">{item.label}</div>
@@ -330,7 +330,7 @@ export default function MyShopPage() {
             { id: 'pending', label: 'در انتظار تأیید', count: stats.pending },
           ].map(tab => (
             <button key={tab.id} onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center justify-center gap-1.5 px-1 py-3 text-[11.5px] sm:text-sm font-bold border-b-2 transition-colors ${
+              className={`flex items-center justify-center gap-1.5 px-1 py-3 text-[11.5px] sm:text-sm font-semibold border-b-2 transition-colors ${
                 activeTab === tab.id ? 'border-[#0A66C2] text-[#0A66C2]' : 'border-transparent text-gray-500 hover:text-gray-700'
               }`}>
               <span className="truncate">{tab.label}</span>
@@ -353,7 +353,7 @@ export default function MyShopPage() {
                 {activeTab === 'all' ? 'هنوز محصولی ثبت نکردی' : 'محصولی در این دسته نیست'}
               </p>
               {activeTab === 'all' && (
-                <Link href="/shop/new" className={`${LQ} inline-block px-6 py-2.5 text-sm font-bold`}>
+                <Link href="/shop/new" className={`${LQ} inline-block px-6 py-2.5 text-sm font-semibold`}>
                   ثبت محصول جدید
                 </Link>
               )}
@@ -383,7 +383,7 @@ export default function MyShopPage() {
                         روی موبایل همه‌شان روی هم می‌افتادند. */}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between gap-2">
-                        <h3 className="font-bold text-gray-800 text-[13.5px] leading-6 truncate">{product.title}</h3>
+                        <h3 className="font-semibold text-gray-800 text-[13.5px] leading-6 truncate">{product.title}</h3>
                         <span className={`text-[10.5px] px-2 py-0.5 rounded-full flex items-center gap-1 flex-shrink-0 ${statusLabels[shownStatus(product)]?.color || 'bg-gray-100 text-gray-600'}`}>
                           {statusLabels[shownStatus(product)]?.icon}
                           {statusLabels[shownStatus(product)]?.label || shownStatus(product)}
@@ -403,11 +403,11 @@ export default function MyShopPage() {
                         {product.discountPrice ? (
                           <div className="flex items-center gap-2 flex-wrap">
                             <span className="text-[11px] text-gray-400 line-through">{product.price.toLocaleString('fa-IR')}</span>
-                            <span className="font-bold text-green-700 text-[13px]">{product.discountPrice.toLocaleString('fa-IR')} تومان</span>
+                            <span className="font-semibold text-green-700 text-[13px]">{product.discountPrice.toLocaleString('fa-IR')} تومان</span>
                             <span className="bg-red-100 text-red-600 text-[10.5px] px-1.5 py-0.5 rounded">{product.discountPercent}٪</span>
                           </div>
                         ) : (
-                          <span className="font-bold text-green-700 text-[13px]">{product.price.toLocaleString('fa-IR')} تومان</span>
+                          <span className="font-semibold text-green-700 text-[13px]">{product.price.toLocaleString('fa-IR')} تومان</span>
                         )}
                       </div>
                     </div>
@@ -419,12 +419,12 @@ export default function MyShopPage() {
                       نمی‌شناخت. جا هم هست. */}
                   <div className="mt-2.5 grid grid-cols-4 gap-1.5">
                     <Link href={adPath(product.id, product)}
-                      className={`${LQ_NEUTRAL} flex flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-bold`}>
+                      className={`${LQ_NEUTRAL} flex flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-semibold`}>
                       <Eye size={15} />
                       نمایش
                     </Link>
                     <Link href={`/shop/edit/${product.id}`}
-                      className={`${LQ} flex flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-bold`}>
+                      className={`${LQ} flex flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-semibold`}>
                       <Edit size={15} />
                       ویرایش
                     </Link>
@@ -438,12 +438,12 @@ export default function MyShopPage() {
                          تنها، بین پنج چوب، هیچ‌چیز نمی‌گوید. */
                       title: [product.title, product.sub].filter(Boolean).join(' '),
                     })}
-                      className={`${LQ} flex flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-bold`}>
+                      className={`${LQ} flex flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-semibold`}>
                       <ArrowUp size={15} />
                       ارتقا
                     </button>
                     <button onClick={() => handleDelete(product.id)} disabled={deleting === product.id}
-                      className="flex flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-bold rounded-[10px] border border-red-100 bg-red-50 text-red-500 transition-all duration-200 hover:-translate-y-0.5 hover:bg-red-100 disabled:opacity-50">
+                      className="flex flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-semibold rounded-[10px] border border-red-100 bg-red-50 text-red-500 transition-all duration-200 hover:-translate-y-0.5 hover:bg-red-100 disabled:opacity-50">
                       <Trash2 size={15} />
                       حذف
                     </button>
@@ -456,7 +456,7 @@ export default function MyShopPage() {
                   {product.server && !(product.held && product.status === 'paused') && (() => {
                     const st = shownStatus(product);
                     const busy = acting === product.id;
-                    const btn = `${LQ_NEUTRAL} flex items-center justify-center gap-1 py-1.5 text-[11px] font-bold disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A66C2]`;
+                    const btn = `${LQ_NEUTRAL} flex items-center justify-center gap-1 py-1.5 text-[11px] font-semibold disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A66C2]`;
                     /* فعال‌کردنِ آگهیِ تاریخ‌گذشته بدونِ تمدید، آگهیِ «فعال» ولی
                        نامرئی می‌ساخت؛ پس همان‌جا تمدید هم می‌شود. */
                     const reactivate = pastExpiry(product) ? { status: 'active', renew: true } : { status: 'active' };
@@ -507,7 +507,7 @@ export default function MyShopPage() {
           position: "fixed", insetInline: 0, bottom: "calc(22px + env(safe-area-inset-bottom))", margin: "0 auto", zIndex: 95,
           width: "fit-content", maxWidth: "calc(100% - 32px)",
           background: "#1A1A18", color: "#fff", borderRadius: 12,
-          padding: "11px 18px", fontSize: 13, fontWeight: 700,
+          padding: "11px 18px", fontSize: 13, fontWeight: 600,
           fontFamily: "var(--font-base)", boxShadow: "0 10px 30px rgba(0,0,0,0.25)",
           display: "flex", alignItems: "center", gap: 8,
         }}>

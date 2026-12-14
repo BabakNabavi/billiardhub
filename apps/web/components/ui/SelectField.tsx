@@ -80,7 +80,7 @@ export default function SelectField({
 
   return (
     <>
-      {label && <span style={{ display: 'block', fontSize: 11.5, fontWeight: 800, color: SEC, marginBottom: 6 }}>{label}</span>}
+      {label && <span style={{ display: 'block', fontSize: 11.5, fontWeight: 600, color: SEC, marginBottom: 6 }}>{label}</span>}
       {/* دکمه تنها کنترلِ این فیلد است؛ بدونِ aria-label اسکرین‌ریدر
           فقط مقدارِ انتخاب‌شده را می‌خواند و نمی‌گوید فیلد چیست. */}
       <button ref={btnRef} type="button" onClick={() => setOpen(o => !o)}
@@ -114,7 +114,7 @@ export default function SelectField({
                 <span style={{ width: 40, height: 4, borderRadius: 3, background: LINE }} />
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 18px 10px', borderBottom: `1px solid ${LINE}` }}>
-                <span style={{ fontSize: 15, fontWeight: 900, color: INK, flex: 1 }}>{label ?? placeholder}</span>
+                <span style={{ fontSize: 15, fontWeight: 700, color: INK, flex: 1 }}>{label ?? placeholder}</span>
                 <button aria-label="بستن" type="button" onClick={() => setOpen(false)}
                   style={{ background: '#F4F3F1', border: `1px solid ${LINE}`, borderRadius: 10, padding: 7, cursor: 'pointer', color: SEC, display: 'flex' }}><X size={15} /></button>
               </div>

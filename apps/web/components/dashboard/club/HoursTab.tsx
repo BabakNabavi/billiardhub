@@ -39,7 +39,7 @@ export default function HoursTab({ hoursForm, setHoursForm, saveHours, hoursSavi
       <Card>
         <SectionTitle>ساعات کاری باشگاه</SectionTitle>
         {hoursError && (
-          <div style={{ marginBottom: 14, padding: '10px 13px', borderRadius: 10, fontSize: 13, fontWeight: 700,
+          <div style={{ marginBottom: 14, padding: '10px 13px', borderRadius: 10, fontSize: 13, fontWeight: 600,
             background: 'rgba(178,59,46,0.06)', border: '1px solid rgba(178,59,46,0.28)', color: '#B23B2E' }}>
             {hoursError}
           </div>
@@ -67,7 +67,7 @@ export default function HoursTab({ hoursForm, setHoursForm, saveHours, hoursSavi
                   <input type="checkbox" checked={dh.isOpen}
                     onChange={e => setDay({ isOpen: e.target.checked })}
                     style={{ width: 16, height: 16, accentColor: GOLD, flexShrink: 0 }} />
-                  <span className="wh-day-name" style={{ fontWeight: 700, fontSize: 14, color: DARK }}>{day.label}</span>
+                  <span className="wh-day-name" style={{ fontWeight: 600, fontSize: 14, color: DARK }}>{day.label}</span>
                 </label>
                 {dh.isOpen ? (
                   <>

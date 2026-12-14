@@ -66,9 +66,9 @@ export default function LiveWatchPage() {
             <div style={{ height: 54 }} />
           ) : session ? (
             <>
-              <h1 style={{ fontSize: 'clamp(17px,2.4vw,22px)', fontWeight: 900, margin: '0 0 10px', lineHeight: 1.6 }}>{session.title}</h1>
+              <h1 style={{ fontSize: 'clamp(17px,2.4vw,22px)', fontWeight: 700, margin: '0 0 10px', lineHeight: 1.6 }}>{session.title}</h1>
               <div style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: 13, color: 'rgba(0,0,0,0.45)', flexWrap: 'wrap' }}>
-                <Link href={`/clubs/${session.clubId}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, color: GOLD_DARK, textDecoration: 'none', fontWeight: 700 }}>
+                <Link href={`/clubs/${session.clubId}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, color: GOLD_DARK, textDecoration: 'none', fontWeight: 600 }}>
                   <Building2 size={14} /> {session.clubName}
                 </Link>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><Users size={14} /> {fa(session.viewers)} بیننده</span>

@@ -33,7 +33,7 @@ import { Plus, Trash2, Images, Wrench, ArrowLeft, Check } from 'lucide-react'
 
 
 const CARD   = 'rounded-2xl border border-[#E7E2D6] bg-white p-5 shadow-[0_2px_10px_rgba(28,27,23,0.05)]'
-const LQ_BTN = 'inline-flex items-center gap-2 rounded-[10px] border border-[rgba(10,102,194,0.34)] bg-[rgba(10,102,194,0.12)] px-4 py-2.5 text-[13px] font-bold text-[#0A66C2] transition hover:-translate-y-0.5'
+const LQ_BTN = 'inline-flex items-center gap-2 rounded-[10px] border border-[rgba(10,102,194,0.34)] bg-[rgba(10,102,194,0.12)] px-4 py-2.5 text-[13px] font-semibold text-[#0A66C2] transition hover:-translate-y-0.5'
 const INPUT  = 'w-full rounded-xl border border-[#E7E2D6] bg-[#FAFAF7] px-3.5 py-2.5 text-[13.5px] text-[#1C1B17] outline-none transition focus:border-[#0A66C2] placeholder:text-[11.5px] placeholder:text-[#A69F8E]'
 const rid = () => Math.random().toString(36).slice(2, 9)
 
@@ -246,7 +246,7 @@ export default function TechnicianDashboard() {
       <div dir="rtl" className="flex min-h-screen items-center justify-center bg-[#F7F5F0] p-6 text-center font-[Vazirmatn,Tahoma,sans-serif]">
         <div className={`${CARD} max-w-[420px]`}>
           <Wrench size={26} className="mx-auto mb-3 text-[#6F6A5C]" />
-          <h1 className="text-[16px] font-bold">این صفحه مخصوص متخصصان خدمات فنی است</h1>
+          <h1 className="text-[16px] font-semibold">این صفحه مخصوص متخصصان خدمات فنی است</h1>
           <p className="mt-2 text-[13px] leading-relaxed text-[#5B564B]">برای ساختن پروفایل، اول باید نقش «خدمات فنی» را بگیرید</p>
           <Link href="/profile/role" className={`${LQ_BTN} mt-4`}>انتخاب نقش</Link>
         </div>
@@ -273,7 +273,7 @@ export default function TechnicianDashboard() {
         {/* سربرگ */}
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-[19px] font-bold">پنل متخصص خدمات فنی</h1>
+            <h1 className="text-[19px] font-semibold">پنل متخصص خدمات فنی</h1>
             <p className="mt-1 text-[12.5px] text-[#6F6A5C]">هرچه این‌جا وارد کنید، همان در دایرکتوری و پروفایل عمومی شما دیده می‌شود</p>
           </div>
           <Link href={`/services/${form.slug}`} className={LQ_BTN}>
@@ -289,14 +289,14 @@ export default function TechnicianDashboard() {
 
           {/* ═══ هویت حرفه‌ای ═══ */}
           <section className={CARD}>
-            <h2 className="mb-4 text-[14.5px] font-bold">هویت حرفه‌ای</h2>
+            <h2 className="mb-4 text-[14.5px] font-semibold">هویت حرفه‌ای</h2>
 
             {/* عکس پروفایل */}
             <div className="mb-5 flex items-center gap-4">
               <div className="relative h-[84px] w-[84px] shrink-0 overflow-hidden rounded-full border-2 border-[rgba(10,102,194,0.45)] bg-gradient-to-bl from-[#FFFDF9] to-[#F5EFE4] shadow-[0_8px_22px_rgba(154,110,56,0.16)]">
                 {form.photo
                   ? <img loading="lazy" decoding="async" src={form.photo} alt="" className="h-full w-full object-cover" />
-                  : <span className="flex h-full w-full items-center justify-center text-[30px] font-black text-[#0A66C2]">{(form.name || 'م').slice(0, 1)}</span>}
+                  : <span className="flex h-full w-full items-center justify-center text-[30px] font-bold text-[#0A66C2]">{(form.name || 'م').slice(0, 1)}</span>}
               </div>
               <div className="flex flex-col gap-2">
                 <input ref={photoRef} type="file" accept="image/*" className="hidden"
@@ -311,14 +311,14 @@ export default function TechnicianDashboard() {
                   <Images size={14} /> {form.photo ? 'تغییر عکس پروفایل' : 'آپلود عکس پروفایل'}
                 </button>
                 {form.photo && (
-                  <button type="button" onClick={() => set('photo', '')} className="text-right text-[11.5px] font-bold text-[#B23B2E]">حذف عکس</button>
+                  <button type="button" onClick={() => set('photo', '')} className="text-right text-[11.5px] font-semibold text-[#B23B2E]">حذف عکس</button>
                 )}
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label className="mb-1.5 block text-[12.5px] font-bold text-[#5B564B]" htmlFor="tech-name">نام و نام‌خانوادگی</label>
+                <label className="mb-1.5 block text-[12.5px] font-semibold text-[#5B564B]" htmlFor="tech-name">نام و نام‌خانوادگی</label>
                 {/* ⚠️ قفل: نام از حسابِ کاربری می‌آید. اگر این‌جا
                     قابل تایپ بماند، نامِ پروفایلِ عمومی با نامِ
                     احرازشده یکی نمی‌ماند و «تایید هویت» بی‌معنا
@@ -337,7 +337,7 @@ export default function TechnicianDashboard() {
               {/* نامِ برند/تیم — مثلِ نامِ فروشگاه: اگر پر شود، روی کارت و صفحه
                   جای نامِ شخص می‌نشیند و نامِ شخص زیرش می‌آید */}
               <div>
-                <label className="mb-1.5 block text-[12.5px] font-bold text-[#5B564B]" htmlFor="tech-brand">نام برند / تیم / کارگاه <span className="font-normal text-[#8A8577]">(اختیاری)</span></label>
+                <label className="mb-1.5 block text-[12.5px] font-semibold text-[#5B564B]" htmlFor="tech-brand">نام برند / تیم / کارگاه <span className="font-normal text-[#8A8577]">(اختیاری)</span></label>
                 <input
                   id="tech-brand" className={INPUT} maxLength={60}
                   value={form.brand ?? ''} onChange={e => set('brand', e.target.value)}
@@ -392,14 +392,14 @@ export default function TechnicianDashboard() {
                   پرسش واحدند و صفحه‌خوان باید آن پرسش را پیش از هر
                   گزینه بخواند. */}
               <fieldset className="sm:col-span-2">
-                <legend className="mb-2 block text-[12.5px] font-bold text-[#5B564B]">خدمات را چطور ارائه می‌دهید؟</legend>
+                <legend className="mb-2 block text-[12.5px] font-semibold text-[#5B564B]">خدمات را چطور ارائه می‌دهید؟</legend>
                 <div className="flex flex-wrap gap-2">
                   {([['onsite', 'در محل شما'], ['workshop', 'پذیرش در کارگاه']] as const).map(([k, label]) => (
                     /* ⚠️ ورودی `sr-only` است، پس فوکوس کیبورد روی چیزی
                        می‌نشیند که دیده نمی‌شود. حلقه باید روی همین
                        برچسب بیفتد وگرنه کاربر کیبورد گم می‌شود. */
                     <label key={k}
-                      className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border px-3 text-[13px] font-bold transition has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold-deep ${form[k] ? 'border-gold/[.55] bg-gold/[.09] text-[#2B2822]' : 'border-[#E7E2D6] bg-white text-[#5B564B]'}`}>
+                      className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border px-3 text-[13px] font-semibold transition has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold-deep ${form[k] ? 'border-gold/[.55] bg-gold/[.09] text-[#2B2822]' : 'border-[#E7E2D6] bg-white text-[#5B564B]'}`}>
                       <input type="checkbox" className="sr-only" checked={form[k]}
                         onChange={e => set(k, e.target.checked)} />
                       {/* رنگ تنها نشانه نیست — تیک هم می‌آید */}
@@ -413,7 +413,7 @@ export default function TechnicianDashboard() {
                 </div>
               </fieldset>
               <div className="sm:col-span-2">
-                <label className="mb-1.5 block text-[12.5px] font-bold text-[#5B564B]" htmlFor="tech-hours">ساعت کاری</label>
+                <label className="mb-1.5 block text-[12.5px] font-semibold text-[#5B564B]" htmlFor="tech-hours">ساعت کاری</label>
                 <input id="tech-hours" className={INPUT} value={form.hours}
                   aria-describedby="tech-hours-help"
                   onChange={e => set('hours', e.target.value)}
@@ -423,11 +423,11 @@ export default function TechnicianDashboard() {
                 </p>
               </div>
               <div className="sm:col-span-2">
-                <label className="mb-1.5 block text-[12.5px] font-bold text-[#5B564B]">معرفی یک‌خطی *</label>
+                <label className="mb-1.5 block text-[12.5px] font-semibold text-[#5B564B]">معرفی یک‌خطی *</label>
                 <input className={INPUT} value={form.intro} onChange={e => set('intro', e.target.value)} placeholder="مثال: پارچه‌کشی مسابقه‌ای و رگلاژ میلی‌متری…" />
               </div>
               <div className="sm:col-span-2">
-                <label className="mb-1.5 block text-[12.5px] font-bold text-[#5B564B]">درباره من <span className="font-normal text-[#A69F8E]">— هر پاراگراف با یک خط خالی جدا شود</span></label>
+                <label className="mb-1.5 block text-[12.5px] font-semibold text-[#5B564B]">درباره من <span className="font-normal text-[#A69F8E]">— هر پاراگراف با یک خط خالی جدا شود</span></label>
                 <textarea className={`${INPUT} min-h-[110px] leading-7`} value={aboutText} onChange={e => { setAboutText(e.target.value); setSaved(false) }} placeholder="سابقه، زمینه‌ی تخصص و نوع خدمات…" />
               </div>
             </div>
@@ -438,7 +438,7 @@ export default function TechnicianDashboard() {
               قابل انتخاب. هر دو از `lib/tech-services` می‌خوانند، پس
               نمی‌توانند از هم جدا بیفتند. */}
           <section className={CARD}>
-            <h2 className="mb-1 text-[14.5px] font-bold">خدمات فنی من *</h2>
+            <h2 className="mb-1 text-[14.5px] font-semibold">خدمات فنی من *</h2>
             <p className="mb-4 text-[12.5px] leading-[1.9] text-[#6F6A5C]">
               فقط چیزهایی را انتخاب کنید که واقعا انجام می‌دهید؛ همین‌ها در صفحه‌ی
               عمومی شما دیده می‌شوند
@@ -451,14 +451,14 @@ export default function TechnicianDashboard() {
 
           {/* ═══ تماس ═══ */}
           <section className={CARD}>
-            <h2 className="mb-4 text-[14.5px] font-bold">راه‌های ارتباطی</h2>
+            <h2 className="mb-4 text-[14.5px] font-semibold">راه‌های ارتباطی</h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label className="mb-1.5 block text-[12.5px] font-bold text-[#5B564B]">شماره تماس *</label>
+                <label className="mb-1.5 block text-[12.5px] font-semibold text-[#5B564B]">شماره تماس *</label>
                 <input className={INPUT} dir="ltr" style={{ textAlign: 'right' }} value={form.phone} onChange={e => set('phone', e.target.value)} placeholder="09xxxxxxxxx" />
               </div>
               <div>
-                <label className="mb-1.5 block text-[12.5px] font-bold text-[#5B564B]">واتساپ</label>
+                <label className="mb-1.5 block text-[12.5px] font-semibold text-[#5B564B]">واتساپ</label>
                 <input className={INPUT} dir="ltr" style={{ textAlign: 'right' }} value={form.whatsapp} onChange={e => set('whatsapp', e.target.value)} placeholder="09xxxxxxxxx" />
               </div>
             </div>
@@ -466,7 +466,7 @@ export default function TechnicianDashboard() {
 
           {/* ═══ پروژه‌ها ═══ */}
           <section className={CARD}>
-            <h2 className="mb-1 text-[14.5px] font-bold">پروژه‌ها و کارهای انجام‌شده</h2>
+            <h2 className="mb-1 text-[14.5px] font-semibold">پروژه‌ها و کارهای انجام‌شده</h2>
             <p className="mb-4 text-[12px] text-[#6F6A5C]">به‌شکل پرتفولیو در پروفایل شما نمایش داده می‌شود</p>
 
             {form.projects.length > 0 && (
@@ -475,7 +475,7 @@ export default function TechnicianDashboard() {
                   <div key={p.id} className="flex items-center gap-3 rounded-xl border border-[#EFEBE1] bg-[#FAFAF7] p-2.5">
                     <img loading="lazy" decoding="async" src={p.image} alt="" className="h-12 w-16 rounded-lg border border-[#E7E2D6] object-cover" />
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-[13px] font-bold">{p.title}</div>
+                      <div className="truncate text-[13px] font-semibold">{p.title}</div>
                       <div className="text-[11px] text-[#6F6A5C]">{p.service} · {p.city}{p.club ? ` — ${p.club}` : ''}</div>
                     </div>
                     <button aria-label="حذف نمونه‌کار" type="button" onClick={() => set('projects', form.projects.filter(x => x.id !== p.id))}
@@ -519,7 +519,7 @@ export default function TechnicianDashboard() {
 
           {/* ═══ گالری / آلبوم‌ها ═══ */}
           <section className={CARD}>
-            <h2 className="mb-1 text-[14.5px] font-bold">گالری تصاویر — آلبوم‌ها</h2>
+            <h2 className="mb-1 text-[14.5px] font-semibold">گالری تصاویر — آلبوم‌ها</h2>
             <p className="mb-4 text-[12px] text-[#6F6A5C]">آلبوم بسازید و عکس‌های هر آلبوم را اضافه کنید</p>
 
             {form.albums.map(name => {
@@ -527,7 +527,7 @@ export default function TechnicianDashboard() {
               return (
                 <div key={name} className="mb-3 rounded-xl border border-[#EFEBE1] bg-[#FAFAF7] p-3">
                   <div className="mb-2 flex items-center justify-between gap-2">
-                    <div className="text-[13px] font-bold">{name}</div>
+                    <div className="text-[13px] font-semibold">{name}</div>
                     <div className="flex items-center gap-2">
                       <input ref={el => { albImgRefs.current[name] = el }} type="file" accept="image/*" multiple className="hidden"
                         onChange={e => { void addAlbumPhotos(name, e.target.files); e.target.value = '' }} />
@@ -556,7 +556,7 @@ export default function TechnicianDashboard() {
             {/* عکس‌های بدون آلبوم — در صفحه‌ی عمومی تب «تصاویر» هستند */}
             {form.gallery.some(g => !(g.album ?? '').trim()) && (
               <div className="mb-3 rounded-xl border border-[#EFEBE1] bg-[#FAFAF7] p-3">
-                <div className="mb-2 text-[13px] font-bold">بدون آلبوم</div>
+                <div className="mb-2 text-[13px] font-semibold">بدون آلبوم</div>
                 <div className="flex flex-wrap gap-2">
                   {form.gallery.filter(g => !(g.album ?? '').trim()).map(g => (
                     <span key={g.id} className="relative">
@@ -580,8 +580,8 @@ export default function TechnicianDashboard() {
             <button type="submit" className={`${LQ_BTN} px-7 py-3 text-[14px]`} disabled={busy}>
               ذخیره و انتشار پروفایل
             </button>
-            {saved && <span className="text-[12.5px] font-bold text-[#0E7A38]">ذخیره و منتشر شد ✓ — در «خدمات فنی» نمایش داده می‌شود</span>}
-            {err && <span className="text-[12.5px] font-bold text-[#B23B2E]">{err}</span>}
+            {saved && <span className="text-[12.5px] font-semibold text-[#0E7A38]">ذخیره و منتشر شد ✓ — در «خدمات فنی» نمایش داده می‌شود</span>}
+            {err && <span className="text-[12.5px] font-semibold text-[#B23B2E]">{err}</span>}
           </div>
         </form>
       </div>

@@ -29,11 +29,11 @@ function LiveCard({ live, pos }: { live: NonNullable<HeroData['live']>; pos: str
         </span>
       </div>
       <div className="mt-3 flex items-center gap-2">
-        <span className="inline-flex items-center gap-1 rounded-chip bg-danger px-2 text-meta font-extrabold">
+        <span className="inline-flex items-center gap-1 rounded-chip bg-danger px-2 text-meta font-semibold">
           <span aria-hidden className="h-2 w-2 rounded-full bg-white motion-safe:animate-pulse" />
           زنده
         </span>
-        <span className="truncate text-sub font-bold">{live.title}</span>
+        <span className="truncate text-sub font-semibold">{live.title}</span>
       </div>
       <p className={`${LABEL} mt-1 flex items-center gap-2`}>
         <span className="truncate">{live.clubName}</span>
@@ -101,9 +101,9 @@ function TournamentCard({ t, pos }: { t: NonNullable<HeroData['tournament']>; po
       <p className={`${LABEL} flex items-center gap-1`}>
         <Trophy size={12} aria-hidden className="text-gold-light" />
         {PHASE_LABEL[t.phase]}
-        {t.phase === 'open' && <span className="ms-auto rounded-chip border border-gold/40 bg-gold/15 px-2 font-bold text-gold-light">ثبت‌نام باز</span>}
+        {t.phase === 'open' && <span className="ms-auto rounded-chip border border-gold/40 bg-gold/15 px-2 font-semibold text-gold-light">ثبت‌نام باز</span>}
       </p>
-      <p className="mt-1 truncate text-sub font-bold">{t.title}</p>
+      <p className="mt-1 truncate text-sub font-semibold">{t.title}</p>
       <p className={LABEL}>
         {ahead
           ? `${t.daysLeft === 0 ? 'امروز' : `${faNum(t.daysLeft)} روز مانده`}${t.taken !== null ? `، ${faNum(t.taken)} از ${faNum(t.max)} جا پر` : ''}`

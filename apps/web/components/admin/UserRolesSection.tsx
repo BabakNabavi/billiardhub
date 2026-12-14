@@ -60,10 +60,10 @@ export function UserRolesSection({ userId, onChanged }: {
 
   return (
     <section className="mb-4" aria-labelledby="ud-roles-title">
-      <h3 id="ud-roles-title" className="mb-1 text-xs font-black text-gold-text">نقش‌ها</h3>
+      <h3 id="ud-roles-title" className="mb-1 text-xs font-bold text-gold-text">نقش‌ها</h3>
 
       {err && (
-        <div role="alert" className="flex items-center gap-2 py-2 text-xs font-bold text-danger">
+        <div role="alert" className="flex items-center gap-2 py-2 text-xs font-semibold text-danger">
           {err}
           <button type="button" onClick={() => void load()} className={buttonClasses({ variant: 'ghost', size: 'sm' })}>تلاش دوباره</button>
         </div>
@@ -86,8 +86,8 @@ export function UserRolesSection({ userId, onChanged }: {
                 ? st.clubs.filter(c => c.verificationStatus === 'verified' || c.verificationStatus === 'approved').length : 0
               return (
                 <li key={r} className="flex flex-wrap items-center gap-2 border-b border-line/10 py-2">
-                  <span className="text-xs font-bold text-ink">{label(r)}</span>
-                  {r === st.primaryRole && <span className="rounded-full bg-gold/[.14] px-2 text-xs font-bold text-gold-text">اصلی</span>}
+                  <span className="text-xs font-semibold text-ink">{label(r)}</span>
+                  {r === st.primaryRole && <span className="rounded-full bg-gold/[.14] px-2 text-xs font-semibold text-gold-text">اصلی</span>}
                   {prof && <span className="text-xs text-ink-2">پروفایل {PROFILE_STATUS[prof.status] ?? prof.status}</span>}
                   {liveClubs > 0 && (
                     <span className="text-xs text-ink-2">
@@ -108,11 +108,11 @@ export function UserRolesSection({ userId, onChanged }: {
 
           {lockedOnly.length > 0 && (
             <div className="mt-3">
-              <div className="mb-1 text-xs font-bold text-ink-2">برداشته‌شده توسط مدیریت</div>
+              <div className="mb-1 text-xs font-semibold text-ink-2">برداشته‌شده توسط مدیریت</div>
               <ul className="flex flex-col">
                 {lockedOnly.map(l => (
                   <li key={l.role} className="flex flex-wrap items-center gap-2 border-b border-line/10 py-2">
-                    <span className="text-xs font-bold text-ink">{label(l.role)}</span>
+                    <span className="text-xs font-semibold text-ink">{label(l.role)}</span>
                     {l.at && <span className="text-xs text-ink-2">{faDate(l.at)}</span>}
                     {l.reason && <span className="basis-full text-xs text-ink-2">دلیل: {l.reason}</span>}
                     {st.canManage && (
@@ -131,7 +131,7 @@ export function UserRolesSection({ userId, onChanged }: {
           {!st.canManage && (roles.some(isRevocable) || lockedOnly.length > 0) && (
             <p className="pt-2 text-xs text-ink-2">برای برداشتن یا بازگرداندن نقش، دسترسی «مدیریت نقش‌ها» لازم است</p>
           )}
-          {done && <p role="status" className="pt-2 text-xs font-bold text-success">{done}</p>}
+          {done && <p role="status" className="pt-2 text-xs font-semibold text-success">{done}</p>}
         </>
       )}
 

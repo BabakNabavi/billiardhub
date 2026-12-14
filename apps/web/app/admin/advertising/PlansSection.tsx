@@ -50,7 +50,7 @@ export function PlansSection({ plans, placements, onChanged, flash, call }: {
     <section style={CARD}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 5, flexWrap: 'wrap' }}>
         <Package size={17} style={{ color: GOLD_D }} />
-        <h2 style={{ fontSize: 15, fontWeight: 900, color: INK, margin: 0 }}>پلن‌های قیمت‌گذاری</h2>
+        <h2 style={{ fontSize: 15, fontWeight: 700, color: INK, margin: 0 }}>پلن‌های قیمت‌گذاری</h2>
         <button onClick={() => setOpen(o => !o)} style={{ ...BTN, marginInlineStart: 'auto', padding: '7px 13px', fontSize: 12 }}>
           <Plus size={13} /> پلن تازه
         </button>
@@ -104,7 +104,7 @@ export function PlansSection({ plans, placements, onChanged, flash, call }: {
         <p style={{ fontSize: 13, color: MUT, margin: 0, textAlign: 'center', padding: 14 }}>هنوز پلنی تعریف نشده است</p>
       ) : groups.map(g => (
         <div key={g.key || 'general'} style={{ marginBottom: 16 }}>
-          <div style={{ fontSize: 12.5, fontWeight: 900, color: SEC, marginBottom: 8 }}>{g.title}</div>
+          <div style={{ fontSize: 12.5, fontWeight: 700, color: SEC, marginBottom: 8 }}>{g.title}</div>
           <div style={{ display: 'grid', gap: 10 }}>
             {g.items.map(p => (
               <PlanRow key={p.id} p={p} placements={placements} onChanged={onChanged} flash={flash} call={call} />
@@ -154,9 +154,9 @@ function PlanRow({ p, placements, onChanged, flash, call }: {
     <div style={{ display: 'flex', gap: 11, alignItems: 'flex-end', flexWrap: 'wrap', border: `1px solid ${LINE}`, borderRadius: 13, padding: '12px 14px', opacity: p.isActive ? 1 : 0.6 }}>
       <div style={{ minWidth: 150, flex: 1 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 7, flexWrap: 'wrap' }}>
-          <span style={{ fontSize: 13.5, fontWeight: 900, color: INK }}>{p.name}</span>
-          {p.badge && <span style={{ fontSize: 10.5, fontWeight: 800, color: GOLD_D, background: 'rgba(10,102,194,0.13)', borderRadius: 20, padding: '2px 8px' }}>{p.badge}</span>}
-          {!p.isActive && <span style={{ fontSize: 10.5, fontWeight: 800, color: MUT, background: 'rgba(0,0,0,0.05)', borderRadius: 20, padding: '2px 8px' }}>غیرفعال</span>}
+          <span style={{ fontSize: 13.5, fontWeight: 700, color: INK }}>{p.name}</span>
+          {p.badge && <span style={{ fontSize: 10.5, fontWeight: 600, color: GOLD_D, background: 'rgba(10,102,194,0.13)', borderRadius: 20, padding: '2px 8px' }}>{p.badge}</span>}
+          {!p.isActive && <span style={{ fontSize: 10.5, fontWeight: 600, color: MUT, background: 'rgba(0,0,0,0.05)', borderRadius: 20, padding: '2px 8px' }}>غیرفعال</span>}
         </div>
         <div style={{ fontSize: 11.5, color: MUT, marginTop: 4, lineHeight: 1.85 }}>
           {p.adQuantity === 0 ? 'طبق سهمیه‌ی نقش' : `${fa(p.adQuantity)} آگهی`} · اعتبار {fa(p.durationDays)} روز

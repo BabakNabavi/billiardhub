@@ -106,7 +106,7 @@ export default function ConfirmDialog({
           {icon ?? <AlertTriangle size={24} color={c.fg} />}
         </div>
 
-        <div id={`${uid}-t`} style={{ fontSize: 16, fontWeight: 800, color: '#1A1A18', marginBottom: 8 }}>
+        <div id={`${uid}-t`} style={{ fontSize: 16, fontWeight: 600, color: '#1A1A18', marginBottom: 8 }}>
           {title}
         </div>
         <div id={`${uid}-d`} style={{ fontSize: 13.5, color: '#6B7280', lineHeight: 2.05, marginBottom: 20 }}>
@@ -117,7 +117,7 @@ export default function ConfirmDialog({
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 9 }}>
           <button ref={cancelRef} type="button" disabled={busy} onClick={onCancel} style={{
             display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
-            padding: '11px 14px', borderRadius: 12, fontSize: 13.5, fontWeight: 700,
+            padding: '11px 14px', borderRadius: 12, fontSize: 13.5, fontWeight: 600,
             border: '1px solid rgba(0,0,0,0.12)', background: 'rgba(0,0,0,0.03)',
             color: '#6B7280', cursor: busy ? 'not-allowed' : 'pointer',
             fontFamily: 'inherit',
@@ -125,7 +125,7 @@ export default function ConfirmDialog({
 
           <button type="button" disabled={busy} onClick={onConfirm} style={{
             display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
-            padding: '11px 14px', borderRadius: 12, fontSize: 13.5, fontWeight: 800,
+            padding: '11px 14px', borderRadius: 12, fontSize: 13.5, fontWeight: 600,
             border: `1px solid ${c.solid}`, background: c.solid, color: '#fff',
             cursor: busy ? 'not-allowed' : 'pointer', fontFamily: 'inherit',
             opacity: busy ? 0.65 : 1,

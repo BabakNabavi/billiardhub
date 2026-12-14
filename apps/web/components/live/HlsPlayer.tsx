@@ -106,7 +106,7 @@ export function HlsPlayer({ src, live = true, title }: { src: string; live?: boo
           <button
             type="button"
             onClick={() => setAttempt(a => a + 1)}
-            className="min-h-11 rounded-field border border-white/30 px-6 text-sub font-bold hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="min-h-11 rounded-field border border-white/30 px-6 text-sub font-semibold hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             تلاش دوباره
           </button>

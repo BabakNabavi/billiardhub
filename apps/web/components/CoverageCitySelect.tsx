@@ -85,7 +85,7 @@ export default function CoverageCitySelect({
 
   return (
     <div ref={wrap} className="relative">
-      <label htmlFor={uid} className="mb-1.5 block text-[12.5px] font-bold text-[#5B564B]">
+      <label htmlFor={uid} className="mb-1.5 block text-[12.5px] font-semibold text-[#5B564B]">
         {label}
       </label>
 
@@ -115,7 +115,7 @@ export default function CoverageCitySelect({
         <div className="absolute inset-x-0 top-full z-50 mt-2 max-h-64 overflow-y-auto rounded-xl border border-[#E7E2D6] bg-white shadow-[0_12px_32px_rgba(28,27,23,0.14)]">
           {!allIran && (
             <button type="button" onClick={() => add(ALL_IRAN)}
-              className={`flex w-full items-center justify-between border-b border-[#F0EDE8] px-3 py-3 text-[13px] font-extrabold text-[#0A66C2] transition hover:bg-[rgba(10,102,194,0.12)] ${RING}`}>
+              className={`flex w-full items-center justify-between border-b border-[#F0EDE8] px-3 py-3 text-[13px] font-semibold text-[#0A66C2] transition hover:bg-[rgba(10,102,194,0.12)] ${RING}`}>
               {ALL_IRAN}
               <span className="text-[11px] font-semibold text-[#A69F8E]">همه‌ی استان‌ها</span>
             </button>

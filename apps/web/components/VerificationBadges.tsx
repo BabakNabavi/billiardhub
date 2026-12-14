@@ -61,11 +61,11 @@ function Row({ icon, title, note, done, pending = false, children }: {
 
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 7, flexWrap: 'wrap' }}>
-          <span style={{ fontSize: 13.5, fontWeight: 800, color: INK }}>{title}</span>
+          <span style={{ fontSize: 13.5, fontWeight: 600, color: INK }}>{title}</span>
           {chip && (
             <span style={{
               display: 'inline-flex', alignItems: 'center', gap: 4,
-              fontSize: 11, fontWeight: 800, color: chip.color,
+              fontSize: 11, fontWeight: 600, color: chip.color,
               background: chip.bg, border: `1px solid ${chip.border}`,
               borderRadius: 20, padding: '2px 9px',
             }}>
@@ -150,7 +150,7 @@ export default function VerificationBadges({ style }: { style?: React.CSSPropert
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
         <BadgeCheck size={17} style={{ color: GOLD_D }} />
-        <h2 style={{ fontSize: 14.5, fontWeight: 900, color: INK, margin: 0 }}>وضعیت تأیید</h2>
+        <h2 style={{ fontSize: 14.5, fontWeight: 700, color: INK, margin: 0 }}>وضعیت تأیید</h2>
       </div>
 
       <Row
@@ -195,7 +195,7 @@ export default function VerificationBadges({ style }: { style?: React.CSSPropert
               style={{
                 display: 'inline-flex', alignItems: 'center', gap: 6, borderRadius: 10,
                 border: '1px solid rgba(10,102,194,0.34)', background: 'rgba(10,102,194,0.12)',
-                color: GOLD_D, fontSize: 12.5, fontWeight: 800, fontFamily: 'inherit',
+                color: GOLD_D, fontSize: 12.5, fontWeight: 600, fontFamily: 'inherit',
                 padding: '9px 15px', cursor: busy ? 'not-allowed' : 'pointer',
               }}>
               {busy ? <Loader2 size={13} className="animate-spin" /> : <Check size={13} />}
@@ -205,7 +205,7 @@ export default function VerificationBadges({ style }: { style?: React.CSSPropert
               <button aria-label="انصراف" type="button" onClick={() => { setEditing(false); setEmail(state.emailAddress ?? ''); setMsg(null) }}
                 style={{
                   display: 'inline-flex', alignItems: 'center', borderRadius: 10, border: `1px solid ${LINE}`,
-                  background: 'rgba(0,0,0,0.03)', color: SEC, fontSize: 12.5, fontWeight: 800,
+                  background: 'rgba(0,0,0,0.03)', color: SEC, fontSize: 12.5, fontWeight: 600,
                   fontFamily: 'inherit', padding: '9px 13px', cursor: 'pointer',
                 }}>
                 <X size={13} />
@@ -217,20 +217,20 @@ export default function VerificationBadges({ style }: { style?: React.CSSPropert
             <button type="button" onClick={() => setEditing(true)}
               style={{
                 borderRadius: 10, border: `1px solid ${LINE}`, background: 'rgba(0,0,0,0.03)',
-                color: SEC, fontSize: 12, fontWeight: 800, fontFamily: 'inherit',
+                color: SEC, fontSize: 12, fontWeight: 600, fontFamily: 'inherit',
                 padding: '7px 13px', cursor: 'pointer',
               }}>تغییر ایمیل</button>
             <button type="button" onClick={() => void removeEmail()} disabled={busy}
               style={{
                 borderRadius: 10, border: '1px solid rgba(178,59,46,0.24)', background: 'rgba(178,59,46,0.06)',
-                color: RED, fontSize: 12, fontWeight: 800, fontFamily: 'inherit',
+                color: RED, fontSize: 12, fontWeight: 600, fontFamily: 'inherit',
                 padding: '7px 13px', cursor: busy ? 'not-allowed' : 'pointer',
               }}>حذف</button>
           </div>
         )}
 
         {msg && (
-          <p style={{ fontSize: 12, fontWeight: 700, color: msg.bad ? RED : FELT, margin: '9px 0 0', lineHeight: 1.9 }}>
+          <p style={{ fontSize: 12, fontWeight: 600, color: msg.bad ? RED : FELT, margin: '9px 0 0', lineHeight: 1.9 }}>
             {msg.text}
           </p>
         )}

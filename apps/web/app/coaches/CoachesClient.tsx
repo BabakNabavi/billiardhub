@@ -190,7 +190,7 @@ export function CoachesClient({ initialCards, generatedAt }: { initialCards: Coa
 
         {/* ── Divider + شمارِ نتیجه ── */}
         <div style={{ maxWidth:1280, margin:'22px auto 20px', padding:'0 clamp(24px,6vw,80px)' }}>
-          <p className="m-0 text-xs font-bold text-gold-text" aria-live="polite">
+          <p className="m-0 text-xs font-semibold text-gold-text" aria-live="polite">
             {/* «مربیان فعال · ۴» خوانده می‌شد «۴۰» — نقطه‌ی وسط کنارِ رقم شبیهِ صفرِ فارسی است */}
             {narrowed ? `${toFaDigits(filtered.length)} مربی پیدا شد` : cards.length ? `${toFaDigits(cards.length)} مربی فعال` : 'مربیان فعال'}
           </p>
@@ -217,7 +217,7 @@ export function CoachesClient({ initialCards, generatedAt }: { initialCards: Coa
               {more > 0 && (
                 <div ref={sentinel} className="mt-8 flex justify-center">
                   <button type="button" onClick={() => setShown(s => s + PAGE)}
-                    className="min-h-11 rounded-field border border-gold/40 bg-gold/10 px-6 text-sm font-bold text-gold-text transition-colors hover:bg-gold/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep">
+                    className="min-h-11 rounded-field border border-gold/40 bg-gold/10 px-6 text-sm font-semibold text-gold-text transition-colors hover:bg-gold/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep">
                     نمایش {toFaDigits(Math.min(PAGE, more))} مربی دیگر
                   </button>
                 </div>
@@ -231,7 +231,7 @@ export function CoachesClient({ initialCards, generatedAt }: { initialCards: Coa
               {!loadFailed && narrowed && cards.length > 0 && (
                 <div className="mt-4">
                   <button type="button" onClick={() => { setFilters(EMPTY_FILTERS); setSearch('') }}
-                    className="min-h-11 rounded-field border border-gold/40 bg-gold/10 px-6 text-sm font-bold text-gold-text hover:bg-gold/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep">
+                    className="min-h-11 rounded-field border border-gold/40 bg-gold/10 px-6 text-sm font-semibold text-gold-text hover:bg-gold/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep">
                     پاک کردن فیلترها و جست‌وجو
                   </button>
                 </div>

@@ -30,7 +30,7 @@ export function Thumb({ image, Icon, rank }: { image?: string | null; Icon: Luci
   /* رتبه جای تصویر: همان مربعِ رنگیِ جدول، تا رکورد از همین‌جا خوانده شود */
   if (rank) {
     return (
-      <span className="flex size-12 shrink-0 items-center justify-center rounded-card text-sub font-black text-white" style={{ backgroundColor: rankColor(rank) }}>
+      <span className="flex size-12 shrink-0 items-center justify-center rounded-card text-sub font-bold text-white" style={{ backgroundColor: rankColor(rank) }}>
         <span className="sr-only">رتبه </span>{faNum(rank)}
       </span>
     )
@@ -66,14 +66,14 @@ export function SearchResults({ groups, q }: { groups: SearchGroup[]; q: string 
             <h2 id={`sr-${g.key}`} className="m-0 flex items-center gap-2 text-section text-ink">
               <meta.Icon size={18} aria-hidden className="text-[rgb(var(--rgb))]" />
               {meta.label}
-              <span className="text-body font-bold text-ink-2">
+              <span className="text-body font-semibold text-ink-2">
                 {/* سقفِ واکشی پر شده باشد، شمارِ واقعی شاید بیشتر است */}
                 {g.total > g.hits.length ? `${faNum(g.hits.length)} از ${faNum(g.total)}${g.capped ? '+' : ''}` : `${faNum(g.total)}${g.capped ? '+' : ''}`}
               </span>
             </h2>
             {MORE[g.key] && g.total > 0 && (
               <Link href={MORE[g.key]!(q)} prefetch={false}
-                className="ms-auto inline-flex min-h-11 items-center gap-1 text-sub font-bold text-gold-text no-underline hover:underline
+                className="ms-auto inline-flex min-h-11 items-center gap-1 text-sub font-semibold text-gold-text no-underline hover:underline
                            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep">
                 همه‌ی نتیجه‌ها <ArrowLeft size={14} aria-hidden />
               </Link>
@@ -88,7 +88,7 @@ export function SearchResults({ groups, q }: { groups: SearchGroup[]; q: string 
                                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep">
                     <Thumb image={h.image} Icon={meta.Icon} rank={h.rank} />
                     <span className="flex min-w-0 flex-col gap-1">
-                      <span className="flex min-w-0 items-center gap-1 text-body font-bold text-ink">
+                      <span className="flex min-w-0 items-center gap-1 text-body font-semibold text-ink">
                         <span className="truncate">{h.title}</span>
                         {h.verified && <VerifiedBadge title="تأییدشده" />}
                       </span>

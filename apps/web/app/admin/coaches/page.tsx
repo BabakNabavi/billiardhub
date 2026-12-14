@@ -32,7 +32,7 @@ const STATUS: Record<string, { label: string; color: string; bg: string }> = {
 }
 
 const btn = (bg: string, color: string, border: string): React.CSSProperties => ({
-  padding: '8px 14px', borderRadius: 9, fontSize: 12.5, fontWeight: 700, cursor: 'pointer',
+  padding: '8px 14px', borderRadius: 9, fontSize: 12.5, fontWeight: 600, cursor: 'pointer',
   fontFamily: 'inherit', border, background: bg, color, display: 'inline-flex', alignItems: 'center', gap: 6,
 })
 
@@ -96,9 +96,9 @@ export default function AdminCoachesPage() {
     return (
       <div style={{ direction: 'rtl', fontFamily: "'Vazirmatn',Tahoma,sans-serif", background: BG, minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24, color: TEXT }}>
         <div style={{ ...card, padding: '32px 28px', textAlign: 'center', maxWidth: 380 }}>
-          <p style={{ fontSize: 17, fontWeight: 800, marginBottom: 8 }}>دسترسی محدود</p>
+          <p style={{ fontSize: 17, fontWeight: 600, marginBottom: 8 }}>دسترسی محدود</p>
           <p style={{ fontSize: 13.5, color: TEXT_S, lineHeight: 1.9, marginBottom: 18 }}>این صفحه فقط برای ادمین سیستم قابل دسترسی است</p>
-          <Link href="/" style={{ color: GOLD_D, fontWeight: 700, fontSize: 14 }}>بازگشت به خانه ←</Link>
+          <Link href="/" style={{ color: GOLD_D, fontWeight: 600, fontSize: 14 }}>بازگشت به خانه ←</Link>
         </div>
       </div>
     )
@@ -131,7 +131,7 @@ export default function AdminCoachesPage() {
         {err && (
           <div role="alert" style={{ margin: '0 0 14px', padding: '10px 14px', borderRadius: 12,
             background: 'rgba(220,38,38,0.06)', border: '1px solid rgba(220,38,38,0.28)',
-            color: '#991B1B', fontSize: 12.5, fontWeight: 800 }}>{err}</div>
+            color: '#991B1B', fontSize: 12.5, fontWeight: 600 }}>{err}</div>
         )}
 
         {list.length === 0 ? (
@@ -148,17 +148,17 @@ export default function AdminCoachesPage() {
                   {/* Row header */}
                   <div style={{ padding: '16px 18px', display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
                     <div style={{ width: 44, height: 44, borderRadius: '50%', overflow: 'hidden', background: 'rgba(17,17,16,0.06)', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', border: CBOR }}>
-                      {c.photo ? <img loading="lazy" decoding="async" src={c.photo} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <span style={{ fontWeight: 800, color: TEXT_M }}>{c.firstNameFa[0] ?? '؟'}</span>}
+                      {c.photo ? <img loading="lazy" decoding="async" src={c.photo} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <span style={{ fontWeight: 600, color: TEXT_M }}>{c.firstNameFa[0] ?? '؟'}</span>}
                     </div>
                     <div style={{ flex: 1, minWidth: 160 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 7, flexWrap: 'wrap' }}>
-                        <span style={{ fontSize: 15.5, fontWeight: 800 }}>{c.firstNameFa} {c.lastNameFa}</span>
+                        <span style={{ fontSize: 15.5, fontWeight: 600 }}>{c.firstNameFa} {c.lastNameFa}</span>
                         {c.verified && <VerifiedBadge title="تیک آبی" style={{ marginInlineStart: 0 }} />}
                         {cardPending(c) && (
                           <span className="rounded-chip border border-danger/30 bg-danger/[.06] px-2 py-1 text-xs font-semibold text-danger-ink">کارت تازه برای بررسی</span>
                         )}
                         {c.freeCoach && c.status === 'approved' && !c.verified && (
-                          <span style={{ fontSize: 10.5, fontWeight: 700, color: TEXT_S, background: 'rgba(17,17,16,0.05)', border: CBOR, borderRadius: 20, padding: '2px 8px' }}>مربی آزاد</span>
+                          <span style={{ fontSize: 10.5, fontWeight: 600, color: TEXT_S, background: 'rgba(17,17,16,0.05)', border: CBOR, borderRadius: 20, padding: '2px 8px' }}>مربی آزاد</span>
                         )}
                       </div>
                       <div style={{ fontSize: 12, color: TEXT_S, marginTop: 3, direction: 'ltr', textAlign: 'right' }}>
@@ -183,7 +183,7 @@ export default function AdminCoachesPage() {
                       {c.fullBio && <p style={{ fontSize: 13, color: TEXT_S, lineHeight: 1.9 }}>{c.fullBio}</p>}
                       {c.grades.length > 0 && (
                         <div>
-                          <div style={{ fontSize: 11.5, fontWeight: 700, color: TEXT_M, marginBottom: 6 }}>درجات مربیگری</div>
+                          <div style={{ fontSize: 11.5, fontWeight: 600, color: TEXT_M, marginBottom: 6 }}>درجات مربیگری</div>
                           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                             {certificationLines(c.grades).map((l, i) => (
                               <span key={i} dir="auto" style={{ fontSize: 12, color: GOLD_D, background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.24)', borderRadius: 20, padding: '3px 10px', unicodeBidi: 'isolate' }}>{l}</span>

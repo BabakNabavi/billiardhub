@@ -14,10 +14,10 @@ import {
   type Discipline, type DisciplineEntry, type Gender,
 } from '../../lib/player-categories'
 
-const CHIP = 'rounded-[10px] border px-3 py-2.5 text-[12.5px] font-bold transition'
+const CHIP = 'rounded-[10px] border px-3 py-2.5 text-[12.5px] font-semibold transition'
 const ON   = 'border-[rgba(10,102,194,0.4)] bg-[rgba(10,102,194,0.13)] text-[#0A66C2]'
 const OFF  = 'border-[#E7E2D6] bg-white text-[#5B564B]'
-const LABEL = 'mb-1.5 block text-[12.5px] font-bold text-[#5B564B]'
+const LABEL = 'mb-1.5 block text-[12.5px] font-semibold text-[#5B564B]'
 
 export interface PlayerDisciplinesValue {
   gender: Gender
@@ -87,7 +87,7 @@ export default function PlayerDisciplines({
           </p>
           {entries.map(e => (
             <div key={e.discipline} className="rounded-xl border border-[#E7E2D6] bg-[#FAFAF7] p-3.5">
-              <div className="mb-2.5 text-[13px] font-bold text-[#1C1B17]">{disciplineFa(e.discipline)}</div>
+              <div className="mb-2.5 text-[13px] font-semibold text-[#1C1B17]">{disciplineFa(e.discipline)}</div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
                   <label className={LABEL}>رده‌ی سنی</label>
@@ -124,7 +124,7 @@ export default function PlayerDisciplines({
         </div>
       )}
 
-      {error && <p className="text-[12px] font-bold text-[#C0392B]">{error}</p>}
+      {error && <p className="text-[12px] font-semibold text-[#C0392B]">{error}</p>}
     </div>
   )
 }

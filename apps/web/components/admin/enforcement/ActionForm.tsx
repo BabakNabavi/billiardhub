@@ -126,7 +126,7 @@ export function ActionForm({ userId, products, videos, onDone }: {
       </label>
 
       {needsConfirm && (
-        <label className="flex min-h-11 items-center gap-2 text-sm font-bold text-danger-ink">
+        <label className="flex min-h-11 items-center gap-2 text-sm font-semibold text-danger-ink">
           <input type="checkbox" className="size-4 accent-danger" checked={confirm} onChange={e => setConfirm(e.target.checked)} />
           مطمئنم؛ همه‌ی نشست‌های این کاربر باطل می‌شود
         </label>
@@ -144,7 +144,7 @@ export function ActionForm({ userId, products, videos, onDone }: {
 function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button type="button" onClick={onClick} aria-pressed={on}
-      className={`min-h-11 rounded-chip border px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep ${on ? 'border-gold-deep bg-gold/[.12] font-bold text-gold-text' : 'border-line/15 bg-surface text-ink-2 hover:bg-paper'}`}>
+      className={`min-h-11 rounded-chip border px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep ${on ? 'border-gold-deep bg-gold/[.12] font-semibold text-gold-text' : 'border-line/15 bg-surface text-ink-2 hover:bg-paper'}`}>
       {children}
     </button>
   )

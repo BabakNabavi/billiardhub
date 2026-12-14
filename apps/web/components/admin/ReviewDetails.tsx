@@ -315,7 +315,7 @@ export default function ReviewDetails({ type, id }: { type: ReviewType; id: stri
             style={{
               display: 'inline-flex', alignItems: 'center', gap: 7, cursor: docBusy ? 'wait' : 'pointer',
               border: '1px solid rgba(37,99,235,0.22)', background: 'rgba(37,99,235,0.07)',
-              color: '#2563EB', borderRadius: 10, padding: '9px 14px', fontSize: 12.5, fontWeight: 800,
+              color: '#2563EB', borderRadius: 10, padding: '9px 14px', fontSize: 12.5, fontWeight: 600,
               fontFamily: 'inherit',
             }}>
             {docBusy ? <Loader2 size={14} className="animate-spin" /> : <FileText size={14} />}
@@ -337,7 +337,7 @@ export default function ReviewDetails({ type, id }: { type: ReviewType; id: stri
             روی تصویر جواز می‌خواند و خودش استعلام می‌گیرد. */}
         {type !== 'role' ? (
           <div style={{ marginTop: 13, paddingTop: 12, borderTop: `1px solid ${LINE}` }}>
-            <div style={{ fontSize: 11.5, fontWeight: 800, color: SEC, marginBottom: 7 }}>
+            <div style={{ fontSize: 11.5, fontWeight: 600, color: SEC, marginBottom: 7 }}>
               استعلام شماره جواز
             </div>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
@@ -354,7 +354,7 @@ export default function ReviewDetails({ type, id }: { type: ReviewType; id: stri
                 disabled={!code.trim() || licBusy}
                 style={{
                   display: 'inline-flex', alignItems: 'center', gap: 6, borderRadius: 10,
-                  padding: '9px 16px', fontSize: 12.5, fontWeight: 800, fontFamily: 'inherit',
+                  padding: '9px 16px', fontSize: 12.5, fontWeight: 600, fontFamily: 'inherit',
                   cursor: !code.trim() || licBusy ? 'not-allowed' : 'pointer',
                   border: `1px solid ${code.trim() ? 'rgba(10,102,194,0.34)' : LINE}`,
                   background: code.trim() ? 'rgba(10,102,194,0.12)' : '#F7F6F2',
@@ -372,7 +372,7 @@ export default function ReviewDetails({ type, id }: { type: ReviewType; id: stri
                 background: licMsg.ok ? 'rgba(14,122,56,0.06)' : 'rgba(178,59,46,0.06)',
                 border: `1px solid ${licMsg.ok ? 'rgba(14,122,56,0.22)' : 'rgba(178,59,46,0.22)'}`,
               }}>
-                <div style={{ fontWeight: 800 }}>{licMsg.text}</div>
+                <div style={{ fontWeight: 600 }}>{licMsg.text}</div>
                 {licMsg.rows.length ? (
                   <div style={{ marginTop: 8, display: 'grid', gap: '6px 16px', gridTemplateColumns: 'repeat(auto-fit,minmax(170px,1fr))' }}>
                     {licMsg.rows.map(([k, v]) => <F key={k} k={k} v={v} />)}
@@ -460,7 +460,7 @@ function Box({ title, children }: { title: string; children: React.ReactNode }) 
   return (
     <section style={{ border: `1px solid ${LINE}`, borderRadius: 14, padding: '13px 15px', background: '#fff' }}>
       <h4 style={{
-        fontSize: 11.5, fontWeight: 900, color: MUT, margin: '0 0 10px',
+        fontSize: 11.5, fontWeight: 700, color: MUT, margin: '0 0 10px',
         letterSpacing: '.02em',
       }}>{title}</h4>
       {children}
@@ -491,7 +491,7 @@ function Pill({ ok, on, off }: { ok: boolean; on: string; off: string }) {
   return (
     <span style={{
       display: 'inline-flex', alignItems: 'center', gap: 5,
-      fontSize: 11, fontWeight: 800, borderRadius: 999, padding: '4px 11px',
+      fontSize: 11, fontWeight: 600, borderRadius: 999, padding: '4px 11px',
       color: ok ? FELT : '#B7791F',
       background: ok ? 'rgba(14,122,56,0.08)' : 'rgba(183,121,31,0.09)',
       border: `1px solid ${ok ? 'rgba(14,122,56,0.22)' : 'rgba(183,121,31,0.24)'}`,

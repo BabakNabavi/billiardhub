@@ -619,7 +619,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
     const saved: PublishVideo[] = [];
     let next = clubVideos;
     for (const [i, file] of files.entries()) {
-      if (file.size > 25 * 1024 * 1024) { skipped.push(file.name); continue }
+      if (file.size > 250 * 1024 * 1024) { skipped.push(file.name); continue }
       const meta = await videoMeta(file);
       const vid = `v${Date.now()}${Math.random().toString(36).slice(2, 6)}`;
       const base = `clubs/${club.id}/gallery/${vid}`;
@@ -637,7 +637,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
         });
       }
     }
-    if (skipped.length) notify(`این ویدیوها اضافه نشدند (سقف ۲۵ مگابایت): ${skipped.join('، ')}`);
+    if (skipped.length) notify(`این ویدیوها اضافه نشدند (سقف ۲۵۰ مگابایت): ${skipped.join('، ')}`);
     if (saved.length) await publishToChannel(saved, club.name);
   };
 
@@ -758,11 +758,11 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
   if (notFound) return (
     <div dir="rtl" style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 12, padding: '80px 24px', textAlign: 'center' }}>
       <div style={{ fontSize: 44, opacity: 0.15 }}>🎱</div>
-      <h1 style={{ fontSize: 19, fontWeight: 800, color: '#111', margin: 0 }}>این باشگاه پیدا نشد</h1>
+      <h1 style={{ fontSize: 19, fontWeight: 600, color: '#111', margin: 0 }}>این باشگاه پیدا نشد</h1>
       <p style={{ fontSize: 14.5, color: 'rgba(0,0,0,0.42)', margin: 0, lineHeight: 2 }}>
         ممکن است حذف شده باشد یا نشانی اشتباه باشد
       </p>
-      <Link href="/clubs" style={{ marginTop: 6, padding: '10px 24px', background: 'linear-gradient(135deg,#0A66C2,#0A66C2)', borderRadius: 12, color: '#fff', fontSize: 15, fontWeight: 700, textDecoration: 'none' }}>
+      <Link href="/clubs" style={{ marginTop: 6, padding: '10px 24px', background: 'linear-gradient(135deg,#0A66C2,#0A66C2)', borderRadius: 12, color: '#fff', fontSize: 15, fontWeight: 600, textDecoration: 'none' }}>
         فهرست باشگاه‌ها
       </Link>
     </div>
@@ -781,7 +781,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
            چون همان نشانه‌ی «این‌جا خبری هست» است. */
         /* ⚠️ متن #ef4444 روی پس‌زمینه‌ی روشن ۳٫۷۶:۱ است و از حد ۴٫۵:۱
            رد نمی‌شود؛ #dc2626 می‌شود ۴٫۸۳:۱. قرمز روشن فقط برای نقطه. */
-        .ctab-live { color:#dc2626 !important; font-weight:800; display:inline-flex; align-items:center; justify-content:center; gap:6px }
+        .ctab-live { color:#dc2626 !important; font-weight:600; display:inline-flex; align-items:center; justify-content:center; gap:6px }
         .ctab-live[aria-selected="true"] { color:#dc2626 !important }
         .ctab-dot { width:7px; height:7px; border-radius:50%; background:rgba(239,68,68,0.35); flex-shrink:0 }
         .ctab-dot--on { background:#ef4444; animation:pulse 1.4s infinite }
@@ -805,7 +805,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
           display: inline-flex; align-items: center; gap: 7px;
           margin-top: 8px; min-height: 30px; padding: 0 11px;
           border-radius: 999px; cursor: pointer;
-          font-family: inherit; font-size: 12px; font-weight: 700;
+          font-family: inherit; font-size: 12px; font-weight: 600;
           color: rgba(255,255,255,0.82);
           background: rgba(255,255,255,0.08);
           border: 1px solid rgba(255,255,255,0.18);
@@ -825,7 +825,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
            لینک بود ولی دقیقا شبیه متن ساده‌ی قبلی: کسی نمی‌فهمید
            زدنی است، حالا تینت طلایی CTA دارد و حلقه‌ی فوکوس. */
         .cp-tel {
-          color: #0A66C2; text-decoration: none; font-weight: 700;
+          color: #0A66C2; text-decoration: none; font-weight: 600;
           border-block-end: 1px dashed rgba(10,102,194,0.55);
           padding-block-end: 1px; transition: color .2s, border-color .2s;
         }
@@ -955,7 +955,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
           {/* Status badge — top-left corner */}
           {isOpen !== null && <div className="hero-top-btn" data-club-open={isOpen} style={{ position: 'absolute', insetInlineEnd: 'clamp(14px,3vw,28px)', zIndex: 10, display: 'flex', alignItems: 'center', gap: 7, background: isOpen ? 'rgba(48,197,90,0.12)' : 'rgba(239,68,68,0.12)', backdropFilter: 'blur(16px)', border: `1px solid ${isOpen ? 'rgba(48,197,90,0.28)' : 'rgba(239,68,68,0.28)'}`, borderRadius: 20, padding: '7px 14px' }}>
             <span style={{ width: 6, height: 6, borderRadius: '50%', background: isOpen ? '#30C55A' : '#ef4444', animation: 'pulse 2s infinite', display: 'inline-block' }} />
-            <span style={{ fontSize: 14, color: isOpen ? '#30C55A' : '#ef4444', fontWeight: 700 }}>{isOpen ? (allDay ? 'باز شبانه‌روزی' : `باز تا ${toFa(closeTime || '')}`) : 'بسته است'}</span>
+            <span style={{ fontSize: 14, color: isOpen ? '#30C55A' : '#ef4444', fontWeight: 600 }}>{isOpen ? (allDay ? 'باز شبانه‌روزی' : `باز تا ${toFa(closeTime || '')}`) : 'بسته است'}</span>
           </div>}
 
 
@@ -976,7 +976,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                   /* اندازه با آواتار بقیه‌ی نقش‌ها یکی است — همان
                      clamp(106px,15vw,156px) که در profile-page.css
                      برای هیروی مربی و داور تعریف شده. */
-                  style={{ position: 'relative', zIndex: 2, width: 'clamp(106px,15vw,156px)', height: 'clamp(106px,15vw,156px)', padding: 0, borderRadius: '50%', background: club.logo ? 'transparent' : 'rgba(10,102,194,0.18)', border: hasStory ? 'none' : '2px solid rgba(10,102,194,0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 26, fontWeight: 900, color: '#0A66C2', fontFamily: 'inherit', backdropFilter: 'blur(20px)', overflow: 'hidden', cursor: (hasStory || club.logo) ? 'pointer' : 'default' }}>
+                  style={{ position: 'relative', zIndex: 2, width: 'clamp(106px,15vw,156px)', height: 'clamp(106px,15vw,156px)', padding: 0, borderRadius: '50%', background: club.logo ? 'transparent' : 'rgba(10,102,194,0.18)', border: hasStory ? 'none' : '2px solid rgba(10,102,194,0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 26, fontWeight: 700, color: '#0A66C2', fontFamily: 'inherit', backdropFilter: 'blur(20px)', overflow: 'hidden', cursor: (hasStory || club.logo) ? 'pointer' : 'default' }}>
                   {/* لوگوی آپلودشده، وگرنه نشان پیش‌فرض باشگاه —
                       پیش‌تر فقط حرف اول نام نوشته می‌شد. */}
                   <ClubLogo src={club.logo} name={club.name} size="100%" tone="dark" />
@@ -989,7 +989,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
               </div>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                  <h1 style={{ fontSize: 'clamp(22px, 5.5vw, 55px)', fontWeight: 900, color: '#fff', margin: 0, letterSpacing: '-0.03em', lineHeight: 1.05 }}>{club.name}</h1>
+                  <h1 style={{ fontSize: 'clamp(22px, 5.5vw, 55px)', fontWeight: 700, color: '#fff', margin: 0, letterSpacing: '-0.03em', lineHeight: 1.05 }}>{club.name}</h1>
                   {club.verificationStatus === 'verified' && (
                     <VerifiedBadge title="باشگاه تأیید شده" style={{ marginInlineStart: 0 }} />
                   )}
@@ -1087,13 +1087,13 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
 
                 {/* About */}
                 <div className="lqg lqg-hover" style={{ padding: 'clamp(16px,3vw,24px)' }}>
-                  <h2 style={{ fontSize: 17, fontWeight: 800, color: '#111111', margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <h2 style={{ fontSize: 17, fontWeight: 600, color: '#111111', margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: 10 }}>
                     درباره باشگاه
                   </h2>
                   <p style={{ fontSize: 15, color: 'rgba(0,0,0,0.50)', lineHeight: 1.9, margin: 0 }}>{club.description}</p>
                   {club.specialFeatures && (
                     <div style={{ marginTop: 14, padding: '12px 14px', background: 'rgba(10,102,194,0.06)', border: '1px solid rgba(10,102,194,0.18)', borderRadius: 12 }}>
-                      <div style={{ fontSize: 13, color: '#0A66C2', fontWeight: 700, marginBottom: 5 }}>⭐ امکانات ویژه</div>
+                      <div style={{ fontSize: 13, color: '#0A66C2', fontWeight: 600, marginBottom: 5 }}>⭐ امکانات ویژه</div>
                       <p style={{ fontSize: 14, color: 'rgba(0,0,0,0.45)', margin: 0, lineHeight: 1.7 }}>{club.specialFeatures}</p>
                     </div>
                   )}
@@ -1103,7 +1103,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
 
                 {/* Amenities */}
                 <div className="lqg lqg-hover" style={{ padding: 'clamp(16px,3vw,24px)' }}>
-                  <h2 style={{ fontSize: 17, fontWeight: 800, color: '#111111', margin: '0 0 14px', display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <h2 style={{ fontSize: 17, fontWeight: 600, color: '#111111', margin: '0 0 14px', display: 'flex', alignItems: 'center', gap: 10 }}>
                     امکانات
                   </h2>
                   <div className="amenity-grid">
@@ -1125,7 +1125,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                 <div className="mobile-only">
                   <div style={{ background: '#FFFFFF', border: '1px solid rgba(10,102,194,0.22)', borderRadius: 20, padding: 20, position: 'relative', overflow: 'hidden' }}>
                     <div style={{ position: 'absolute', top: -1, left: '50%', transform: 'translateX(-50%)', width: 120, height: 1, background: 'linear-gradient(90deg,transparent,rgba(10,102,194,0.6),transparent)' }} />
-                    <div style={{ fontSize: 15, color: 'rgba(10,102,194,0.85)', fontWeight: 800, marginBottom: 14, textAlign: 'center' }}>آمار میزها</div>
+                    <div style={{ fontSize: 15, color: 'rgba(10,102,194,0.85)', fontWeight: 600, marginBottom: 14, textAlign: 'center' }}>آمار میزها</div>
                     {(() => {
                       const types = [
                         { key: 'snookerTables',    label: 'اسنوکر',       color: '#30C55A', rgb: '48,197,90'   },
@@ -1151,12 +1151,12 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                           {active.map(t => (
                             <div key={t.key} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6, padding: '7px 11px', background: `rgba(${t.rgb},0.06)`, border: `1px solid rgba(${t.rgb},0.14)`, borderRadius: 10, minWidth: 0 }}>
                               <span style={{ fontSize: 12.5, color: 'rgba(0,0,0,0.45)', fontWeight: 600, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.label}</span>
-                              <span style={{ fontSize: 17, fontWeight: 900, color: t.color, flexShrink: 0 }}>{toFa((club as any)[t.key])}</span>
+                              <span style={{ fontSize: 17, fontWeight: 700, color: t.color, flexShrink: 0 }}>{toFa((club as any)[t.key])}</span>
                             </div>
                           ))}
                           <div className="tbl-stats-total" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '7px 11px', background: 'rgba(0,0,0,0.03)', borderRadius: 10, marginTop: 2 }}>
-                            <span style={{ fontSize: 13, color: 'rgba(0,0,0,0.35)', fontWeight: 700 }}>مجموع</span>
-                            <span style={{ fontSize: 18, fontWeight: 900, color: 'rgba(0,0,0,0.55)' }}>{toFa(total)}</span>
+                            <span style={{ fontSize: 13, color: 'rgba(0,0,0,0.35)', fontWeight: 600 }}>مجموع</span>
+                            <span style={{ fontSize: 18, fontWeight: 700, color: 'rgba(0,0,0,0.55)' }}>{toFa(total)}</span>
                           </div>
                         </div>
                       );
@@ -1166,7 +1166,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
 
                 {/* ── #7: Coaches — clickable, popup on click/touch ── */}
                 <div className="lqg lqg-hover" style={{ padding: 'clamp(16px,3vw,24px)' }}>
-                  <h2 style={{ fontSize: 17, fontWeight: 800, color: '#111111', margin: '0 0 14px', display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <h2 style={{ fontSize: 17, fontWeight: 600, color: '#111111', margin: '0 0 14px', display: 'flex', alignItems: 'center', gap: 10 }}>
                     مربیان باشگاه
                   </h2>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -1183,14 +1183,14 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                           {/* عکس پروفایل اگر هست، وگرنه حرفِ اولِ نام.
                               `object-fit: cover` لازم است وگرنه عکسِ
                               غیرمربع کش می‌آید. */}
-                          <div style={{ width: 44, height: 44, borderRadius: 12, background: 'linear-gradient(135deg,#0A66C2,#0A66C2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 19, fontWeight: 900, color: '#fff', flexShrink: 0, overflow: 'hidden' }}>
+                          <div style={{ width: 44, height: 44, borderRadius: 12, background: 'linear-gradient(135deg,#0A66C2,#0A66C2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 19, fontWeight: 700, color: '#fff', flexShrink: 0, overflow: 'hidden' }}>
                             {coachPhoto(c)
                               ? <img src={coachPhoto(c)} alt="" loading="lazy" decoding="async"
                                   style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                               : c.name[0]}
                           </div>
                           <div style={{ flex: 1, minWidth: 0 }}>
-                            <div style={{ fontSize: 16, fontWeight: 800, color: '#111111', marginBottom: 3 }}>{c.name}</div>
+                            <div style={{ fontSize: 16, fontWeight: 600, color: '#111111', marginBottom: 3 }}>{c.name}</div>
                             <div style={{ fontSize: 13, color: 'rgba(0,0,0,0.42)' }}>{coachTitle(c)}{coachExp(c) ? ` · ${coachExp(c)}` : ''}</div>
                           </div>
                           {/* امتیاز واقعی؛ بدون نظر، هیچ عددی نشان
@@ -1198,7 +1198,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                           {coachRating(c) && (
                             <div style={{ display: 'flex', alignItems: 'center', gap: 3, flexShrink: 0 }}>
                               <Star size={11} style={{ color: '#f59e0b', fill: '#f59e0b' }} />
-                              <span style={{ fontSize: 15, fontWeight: 800, color: '#111111' }}>{coachRating(c)}</span>
+                              <span style={{ fontSize: 15, fontWeight: 600, color: '#111111' }}>{coachRating(c)}</span>
                             </div>
                           )}
                           <ChevronLeft size={14} style={{ color: 'rgba(0,0,0,0.25)', flexShrink: 0 }} />
@@ -1211,7 +1211,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                 {/* mobile-only: contact + stats after coaches */}
                 <div className="mobile-only">
                   <div className="lqg lqg-hover" style={{ padding: 18 }}>
-                    <div style={{ fontSize: 15, fontWeight: 700, color: '#111111', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <div style={{ fontSize: 15, fontWeight: 600, color: '#111111', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 8 }}>
                       اطلاعات تماس
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -1263,14 +1263,14 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                     </div>
                   </div>
                   <div className="lqg lqg-hover" style={{ padding: 18 }}>
-                    <div style={{ fontSize: 15, fontWeight: 700, color: '#111111', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <div style={{ fontSize: 15, fontWeight: 600, color: '#111111', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 8 }}>
                       آمار باشگاه
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
                       {statsRows.map((x, i) => (
                         <div key={i} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 10px', borderRadius: 10, background: 'rgba(0,0,0,0.02)' }}>
                           <span style={{ fontSize: 14, color: 'rgba(0,0,0,0.45)' }}>{x.label}</span>
-                          <span style={{ fontSize: 16, fontWeight: 800, color: x.v ? x.color : 'rgba(0,0,0,0.25)' }}>{x.v ?? "—"}</span>
+                          <span style={{ fontSize: 16, fontWeight: 600, color: x.v ? x.color : 'rgba(0,0,0,0.25)' }}>{x.v ?? "—"}</span>
                         </div>
                       ))}
                     </div>
@@ -1280,7 +1280,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                 {/* Location map — last */}
                 <div className="lqg" style={{ overflow: 'hidden' }}>
                   <div style={{ padding: '16px 18px 0' }}>
-                    <h2 style={{ fontSize: 17, fontWeight: 800, color: '#111111', margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <h2 style={{ fontSize: 17, fontWeight: 600, color: '#111111', margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: 10 }}>
                       موقعیت مکانی
                     </h2>
                   </div>
@@ -1329,7 +1329,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
               <div className="sidebar-col">
                 <div style={{ background: '#FFFFFF', border: '1px solid rgba(10,102,194,0.22)', borderRadius: 20, padding: 20, position: 'relative', overflow: 'hidden' }}>
                   <div style={{ position: 'absolute', top: -1, left: '50%', transform: 'translateX(-50%)', width: 120, height: 1, background: 'linear-gradient(90deg,transparent,rgba(10,102,194,0.6),transparent)' }} />
-                  <div style={{ fontSize: 12, color: 'rgba(10,102,194,0.70)', fontWeight: 700, marginBottom: 14, textAlign: 'center' }}>آمار میزها</div>
+                  <div style={{ fontSize: 12, color: 'rgba(10,102,194,0.70)', fontWeight: 600, marginBottom: 14, textAlign: 'center' }}>آمار میزها</div>
                   {(() => {
                     const types = [
                       { key: 'snookerTables',    label: 'اسنوکر',       color: '#30C55A', rgb: '48,197,90'   },
@@ -1351,19 +1351,19 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                         {active.map(t => (
                           <div key={t.key} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '7px 11px', background: `rgba(${t.rgb},0.06)`, border: `1px solid rgba(${t.rgb},0.14)`, borderRadius: 10 }}>
                             <span style={{ fontSize: 13, color: 'rgba(0,0,0,0.45)', fontWeight: 600 }}>{t.label}</span>
-                            <span style={{ fontSize: 17, fontWeight: 900, color: t.color }}>{toFa((club as any)[t.key])}</span>
+                            <span style={{ fontSize: 17, fontWeight: 700, color: t.color }}>{toFa((club as any)[t.key])}</span>
                           </div>
                         ))}
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '7px 11px', background: 'rgba(0,0,0,0.03)', borderRadius: 10, borderTop: '1px dashed rgba(0,0,0,0.07)', marginTop: 2 }}>
-                          <span style={{ fontSize: 13, color: 'rgba(0,0,0,0.35)', fontWeight: 700 }}>مجموع</span>
-                          <span style={{ fontSize: 18, fontWeight: 900, color: 'rgba(0,0,0,0.55)' }}>{toFa(total)}</span>
+                          <span style={{ fontSize: 13, color: 'rgba(0,0,0,0.35)', fontWeight: 600 }}>مجموع</span>
+                          <span style={{ fontSize: 18, fontWeight: 700, color: 'rgba(0,0,0,0.55)' }}>{toFa(total)}</span>
                         </div>
                       </div>
                     );
                   })()}
                   <button className="book-btn-desktop" onClick={goBook} disabled={bookingClosed}
                     title={bookingClosed ? 'این باشگاه رزروها را تا اطلاع بعدی بسته است' : undefined}
-                    style={{ width: '100%', padding: '13px', background: bookingClosed ? 'rgba(220,38,38,0.08)' : 'rgba(10,102,194,0.12)', border: `1px solid ${bookingClosed ? 'rgba(220,38,38,0.28)' : 'rgba(10,102,194,0.35)'}`, borderRadius: 18, color: bookingClosed ? '#B91C1C' : '#0A66C2', fontSize: bookingClosed ? 13.5 : 16, fontWeight: 800, cursor: bookingClosed ? 'not-allowed' : 'pointer', fontFamily: 'inherit', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, transition: 'background 0.25s', lineHeight: 1.7 }}>
+                    style={{ width: '100%', padding: '13px', background: bookingClosed ? 'rgba(220,38,38,0.08)' : 'rgba(10,102,194,0.12)', border: `1px solid ${bookingClosed ? 'rgba(220,38,38,0.28)' : 'rgba(10,102,194,0.35)'}`, borderRadius: 18, color: bookingClosed ? '#B91C1C' : '#0A66C2', fontSize: bookingClosed ? 13.5 : 16, fontWeight: 600, cursor: bookingClosed ? 'not-allowed' : 'pointer', fontFamily: 'inherit', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, transition: 'background 0.25s', lineHeight: 1.7 }}>
                     {bookingClosed
                       ? <>رزروهای این باشگاه تا اطلاع بعدی بسته است</>
                       : <><Calendar size={15} /> رزرو آنلاین</>}
@@ -1371,7 +1371,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                 </div>
 
                 <div className="lqg lqg-hover" style={{ padding: 18 }}>
-                  <div style={{ fontSize: 15, fontWeight: 700, color: '#111111', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <div style={{ fontSize: 15, fontWeight: 600, color: '#111111', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 8 }}>
                     اطلاعات تماس
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -1407,14 +1407,14 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                 </div>
 
                 <div className="lqg lqg-hover" style={{ padding: 18 }}>
-                  <div style={{ fontSize: 15, fontWeight: 700, color: '#111111', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <div style={{ fontSize: 15, fontWeight: 600, color: '#111111', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 8 }}>
                     آمار باشگاه
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
                     {statsRows.map((x, i) => (
                       <div key={i} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 10px', borderRadius: 10, background: 'rgba(0,0,0,0.02)' }}>
                         <span style={{ fontSize: 14, color: 'rgba(0,0,0,0.45)' }}>{x.label}</span>
-                        <span style={{ fontSize: 16, fontWeight: 800, color: x.v ? x.color : 'rgba(0,0,0,0.25)' }}>{x.v ?? "—"}</span>
+                        <span style={{ fontSize: 16, fontWeight: 600, color: x.v ? x.color : 'rgba(0,0,0,0.25)' }}>{x.v ?? "—"}</span>
                       </div>
                     ))}
                   </div>
@@ -1436,11 +1436,11 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
             if (clubTournaments.length === 0) return (
               <div id="cpanel-tournaments" role="tabpanel" aria-labelledby="ctab-tournaments" className="lqg" style={{ animation: 'fadeUp 0.4s ease both', textAlign: 'center', padding: '54px 20px' }}>
                 <Trophy size={32} style={{ color: 'rgba(0,0,0,0.18)', marginBottom: 12 }} />
-                <p style={{ fontSize: 16, fontWeight: 800, color: '#111', margin: '0 0 6px' }}>هنوز مسابقه‌ای برگزار نشده</p>
+                <p style={{ fontSize: 16, fontWeight: 600, color: '#111', margin: '0 0 6px' }}>هنوز مسابقه‌ای برگزار نشده</p>
                 <p style={{ fontSize: 13.5, color: 'rgba(0,0,0,0.42)', margin: '0 0 18px', lineHeight: 2 }}>
                   مسابقات این باشگاه پس از ثبت توسط مدیر باشگاه اینجا نمایش داده می‌شود
                 </p>
-                <button onClick={() => router.push('/tournaments')} style={{ padding: '11px 20px', background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.07)', borderRadius: 14, fontSize: 14, fontWeight: 700, color: 'rgba(0,0,0,0.45)', cursor: 'pointer', fontFamily: 'inherit', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <button onClick={() => router.push('/tournaments')} style={{ padding: '11px 20px', background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.07)', borderRadius: 14, fontSize: 14, fontWeight: 600, color: 'rgba(0,0,0,0.45)', cursor: 'pointer', fontFamily: 'inherit', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                   <Trophy size={13} /> مشاهده همه مسابقات
                 </button>
               </div>
@@ -1456,7 +1456,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                 ].map((x, i) => (
                   <div key={i} className="lqg lqg-hover" style={{ border: `1px solid rgba(${x.rgb},0.22)`, padding: '16px 12px', textAlign: 'center' }}>
                     <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 8 }}>{x.icon}</div>
-                    <div style={{ fontSize: 24, fontWeight: 900, color: x.c, marginBottom: 4 }}>{x.v}</div>
+                    <div style={{ fontSize: 24, fontWeight: 700, color: x.c, marginBottom: 4 }}>{x.v}</div>
                     <div style={{ fontSize: 12, color: 'rgba(0,0,0,0.40)', fontWeight: 600 }}>{x.l}</div>
                   </div>
                 ))}
@@ -1476,13 +1476,13 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                       </div>
                       <div style={{ flex: 1, minWidth: 160 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6, flexWrap: 'wrap' }}>
-                          <div style={{ fontSize: 17, fontWeight: 800, color: '#111111' }}>{t.name}</div>
+                          <div style={{ fontSize: 17, fontWeight: 600, color: '#111111' }}>{t.name}</div>
                           {t.status === 'registration_open' ? (
                             <span style={{
                               fontSize: 12, color: '#0A66C2',
                               background: 'rgba(10,102,194,0.10)',
                               border: '1px solid rgba(10,102,194,0.38)',
-                              borderRadius: 20, padding: '3px 12px', fontWeight: 800, flexShrink: 0,
+                              borderRadius: 20, padding: '3px 12px', fontWeight: 600, flexShrink: 0,
                               display: 'inline-flex', alignItems: 'center', gap: 5,
                               animation: 'pulse 1.6s ease-in-out infinite',
                             }}>
@@ -1490,7 +1490,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                               در حال ثبت‌نام
                             </span>
                           ) : (
-                            <span style={{ fontSize: 12, color: statusColor, background: `${statusColor}12`, border: `1px solid ${statusColor}25`, borderRadius: 20, padding: '2px 10px', fontWeight: 700, flexShrink: 0 }}>
+                            <span style={{ fontSize: 12, color: statusColor, background: `${statusColor}12`, border: `1px solid ${statusColor}25`, borderRadius: 20, padding: '2px 10px', fontWeight: 600, flexShrink: 0 }}>
                               {statusLabel}
                             </span>
                           )}
@@ -1507,7 +1507,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                           </span>
                         </div>
                       </div>
-                      <div style={{ fontSize: 13, color: '#30C55A', background: 'rgba(48,197,90,0.10)', border: '1px solid rgba(48,197,90,0.22)', borderRadius: 20, padding: '4px 12px', fontWeight: 700, flexShrink: 0 }}>
+                      <div style={{ fontSize: 13, color: '#30C55A', background: 'rgba(48,197,90,0.10)', border: '1px solid rgba(48,197,90,0.22)', borderRadius: 20, padding: '4px 12px', fontWeight: 600, flexShrink: 0 }}>
                         {GAME_TYPE_LABELS[t.gameType]}
                       </div>
                     </div>
@@ -1515,7 +1515,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                   );
                 })}
               </div>
-              <button onClick={() => router.push('/tournaments')} style={{ width: '100%', marginTop: 6, padding: '12px', background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.07)', borderRadius: 14, fontSize: 14, fontWeight: 700, color: 'rgba(0,0,0,0.45)', cursor: 'pointer', fontFamily: 'inherit', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+              <button onClick={() => router.push('/tournaments')} style={{ width: '100%', marginTop: 6, padding: '12px', background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.07)', borderRadius: 14, fontSize: 14, fontWeight: 600, color: 'rgba(0,0,0,0.45)', cursor: 'pointer', fontFamily: 'inherit', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
                 <Trophy size={13} /> مشاهده همه مسابقات
               </button>
 
@@ -1559,7 +1559,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
           {tab === 'schedule' && (
             <div id="cpanel-schedule" role="tabpanel" aria-labelledby="ctab-schedule" style={{ animation: 'fadeUp 0.4s ease both', maxWidth: 400, margin: '0 auto' }}>
               <div className="lqg" style={{ padding: '14px 16px' }}>
-                <div style={{ fontSize: 15, fontWeight: 800, color: '#111111', marginBottom: 10, display: 'flex', alignItems: 'center', gap: 8 }}>
+                <div style={{ fontSize: 15, fontWeight: 600, color: '#111111', marginBottom: 10, display: 'flex', alignItems: 'center', gap: 8 }}>
                   ساعات کاری هفتگی
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -1571,7 +1571,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                       <div key={day} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '7px 10px', borderRadius: 9, background: isToday ? 'rgba(10,102,194,0.06)' : 'transparent', border: `1px solid ${isToday ? 'rgba(10,102,194,0.18)' : 'transparent'}` }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                           <span style={{ fontWeight: isToday ? 800 : 500, color: isToday ? '#0A66C2' : 'rgba(0,0,0,0.50)', fontSize: 14, width: 52, flexShrink: 0 }}>{dayNames[day]}</span>
-                          {isToday && <span style={{ fontSize: 9, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.25)', color: '#0A66C2', padding: '1px 6px', borderRadius: 20, fontWeight: 700, flexShrink: 0 }}>امروز</span>}
+                          {isToday && <span style={{ fontSize: 9, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.25)', color: '#0A66C2', padding: '1px 6px', borderRadius: 20, fontWeight: 600, flexShrink: 0 }}>امروز</span>}
                         </div>
                         {hours.isOpen ? (
                           <span style={{ fontSize: 13, color: 'rgba(0,0,0,0.45)', display: 'flex', alignItems: 'center', gap: 4 }}>
@@ -1606,7 +1606,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
 
               {isClubOwner ? (
                 <div className="lqg" style={{ padding: 'clamp(16px,3vw,24px)' }}>
-                  <h2 style={{ fontSize: 17, fontWeight: 800, color: '#111111', margin: '0 0 6px', display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <h2 style={{ fontSize: 17, fontWeight: 600, color: '#111111', margin: '0 0 6px', display: 'flex', alignItems: 'center', gap: 10 }}>
                     پخش زنده باشگاه
                   </h2>
                   <p style={{ fontSize: 13, color: 'rgba(0,0,0,0.45)', lineHeight: 1.9, margin: '0 0 18px' }}>
@@ -1626,13 +1626,13 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                     startedAt={(liveSession ?? watchedLive.current)!.startedAt}
                     ended={liveSession === null}
                   />
-                  <p style={{ fontSize: 13.5, fontWeight: 700, color: '#111111', margin: '16px 0 0', textAlign: 'center' }}>
+                  <p style={{ fontSize: 13.5, fontWeight: 600, color: '#111111', margin: '16px 0 0', textAlign: 'center' }}>
                     {(liveSession ?? watchedLive.current)!.title}
                   </p>
                 </>
               ) : (
                 <div className="lqg" style={{ padding: 'clamp(24px,5vw,40px)', textAlign: 'center' }}>
-                  <p style={{ fontSize: 15, fontWeight: 800, color: '#111111', margin: '0 0 8px' }}>
+                  <p style={{ fontSize: 15, fontWeight: 600, color: '#111111', margin: '0 0 8px' }}>
                     این باشگاه در حال حاضر پخش زنده‌ای ندارد
                   </p>
                   <p style={{ fontSize: 13.5, color: 'rgba(0,0,0,0.42)', margin: 0, lineHeight: 2 }}>
@@ -1649,7 +1649,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
         {tab !== 'live' && <div className="book-fixed">
           <button onClick={goBook} disabled={bookingClosed}
             title={bookingClosed ? 'این باشگاه رزروها را تا اطلاع بعدی بسته است' : undefined}
-            style={{ width: '100%', padding: '10px 14px', border: `1px solid ${bookingClosed ? 'rgba(220,38,38,0.28)' : 'rgba(10,102,194,0.35)'}`, borderRadius: 16, background: bookingClosed ? 'rgba(220,38,38,0.08)' : 'rgba(10,102,194,0.14)', color: bookingClosed ? '#B91C1C' : '#0A66C2', fontSize: bookingClosed ? 13.5 : 15, fontWeight: 800, cursor: bookingClosed ? 'not-allowed' : 'pointer', fontFamily: 'inherit', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, lineHeight: 1.7 }}>
+            style={{ width: '100%', padding: '10px 14px', border: `1px solid ${bookingClosed ? 'rgba(220,38,38,0.28)' : 'rgba(10,102,194,0.35)'}`, borderRadius: 16, background: bookingClosed ? 'rgba(220,38,38,0.08)' : 'rgba(10,102,194,0.14)', color: bookingClosed ? '#B91C1C' : '#0A66C2', fontSize: bookingClosed ? 13.5 : 15, fontWeight: 600, cursor: bookingClosed ? 'not-allowed' : 'pointer', fontFamily: 'inherit', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, lineHeight: 1.7 }}>
           {bookingClosed
             ? <>رزروهای این باشگاه تا اطلاع بعدی بسته است</>
             : <><Calendar size={16} /> رزرو آنلاین میز</>}
@@ -1684,7 +1684,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
 
             {/* Avatar */}
             <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 16 }}>
-              <div style={{ width: 68, height: 68, borderRadius: 20, background: 'linear-gradient(135deg,#0A66C2,#0A66C2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 29, fontWeight: 900, color: '#fff', overflow: 'hidden' }}>
+              <div style={{ width: 68, height: 68, borderRadius: 20, background: 'linear-gradient(135deg,#0A66C2,#0A66C2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 29, fontWeight: 700, color: '#fff', overflow: 'hidden' }}>
                 {coachPhoto(popupCoach)
                   ? <img src={coachPhoto(popupCoach)} alt={`عکس ${popupCoach.name}`} loading="lazy" decoding="async"
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -1694,12 +1694,12 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
 
             {/* Info */}
             <div style={{ textAlign: 'center', marginBottom: 18 }}>
-              <div style={{ fontSize: 20, fontWeight: 900, color: '#111111', marginBottom: 5 }}>{popupCoach.name}</div>
+              <div style={{ fontSize: 20, fontWeight: 700, color: '#111111', marginBottom: 5 }}>{popupCoach.name}</div>
               <div style={{ fontSize: 14, color: 'rgba(0,0,0,0.45)', marginBottom: 10 }}>{coachTitle(popupCoach)}{coachExp(popupCoach) ? ` · ${coachExp(popupCoach)}` : ''}</div>
               {coachRating(popupCoach) && (
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, marginBottom: 12 }}>
                   <Star size={13} style={{ color: '#f59e0b', fill: '#f59e0b' }} />
-                  <span style={{ fontSize: 17, fontWeight: 900, color: '#111111' }}>{coachRating(popupCoach)}</span>
+                  <span style={{ fontSize: 17, fontWeight: 700, color: '#111111' }}>{coachRating(popupCoach)}</span>
                 </div>
               )}
               <div style={{ fontSize: 14, color: 'rgba(0,0,0,0.42)', lineHeight: 1.7, padding: '10px 12px', background: 'rgba(0,0,0,0.03)', borderRadius: 12 }}>
@@ -1712,7 +1712,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
               onClick={() => { if (!popupCoachSlug) return; setActiveCoach(null); router.push(`/coaches/${popupCoachSlug}`); }}
               disabled={!popupCoachSlug}
               title={popupCoachSlug ? undefined : 'این مربی هنوز نشانی عمومی ندارد'}
-              style={{ width: '100%', padding: '13px', background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.35)', borderRadius: 18, color: '#0A66C2', fontSize: 16, fontWeight: 800, cursor: 'pointer', fontFamily: 'inherit', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+              style={{ width: '100%', padding: '13px', background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.35)', borderRadius: 18, color: '#0A66C2', fontSize: 16, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
               مشاهده صفحه مربی <ChevronLeft size={15} />
             </button>
 
@@ -1736,7 +1736,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
         }}>
           <span>© ۱۴۰۵ {club.name} — تمام حقوق محفوظ است</span>
           <Link href="/" style={{ color: 'inherit', textDecoration: 'none' }}>
-            قدرت‌گرفته از بیلیارد <span style={{ fontWeight: 700, color: '#0A66C2' }}>هاب</span>
+            قدرت‌گرفته از بیلیارد <span style={{ fontWeight: 600, color: '#0A66C2' }}>هاب</span>
           </Link>
         </div>
       </footer>

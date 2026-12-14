@@ -37,7 +37,7 @@ export default function Error({ error, retry }: {
         borderRadius: 22, padding: 'clamp(28px,5vw,40px)', textAlign: 'center',
         boxShadow: '0 18px 60px rgba(28,27,23,0.08)',
       }}>
-        <h1 style={{ fontSize: 19, fontWeight: 900, color: '#1C1B17', margin: '0 0 8px' }}>
+        <h1 style={{ fontSize: 19, fontWeight: 700, color: '#1C1B17', margin: '0 0 8px' }}>
           مشکلی پیش آمد
         </h1>
         <p style={{ fontSize: 13, color: '#6F6A5C', margin: '0 0 24px', lineHeight: 2 }}>
@@ -47,12 +47,12 @@ export default function Error({ error, retry }: {
         <div style={{ display: 'flex', gap: 9, flexWrap: 'wrap', justifyContent: 'center' }}>
           <button type="button" onClick={retry} style={{
             padding: '12px 22px', borderRadius: 12, cursor: 'pointer', fontFamily: 'inherit',
-            fontSize: 13.5, fontWeight: 800, color: GOLD_D,
+            fontSize: 13.5, fontWeight: 600, color: GOLD_D,
             background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)',
           }}>تلاش دوباره</button>
           <a href="/" style={{
             padding: '12px 22px', borderRadius: 12, textDecoration: 'none',
-            fontSize: 13.5, fontWeight: 800, color: '#5B564B',
+            fontSize: 13.5, fontWeight: 600, color: '#5B564B',
             background: 'transparent', border: `1px solid ${LINE}`,
           }}>صفحه اصلی</a>
         </div>

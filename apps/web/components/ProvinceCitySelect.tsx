@@ -172,7 +172,7 @@ const CSS = `
   font-size: 13px; color: var(--pcs-text); cursor: pointer; transition: background .12s;
 }
 .pcs-opt:hover, .pcs-opt.active { background: var(--pcs-opt-hover); }
-.pcs-opt.sel { color: var(--pcs-gold-d); font-weight: 700; }
+.pcs-opt.sel { color: var(--pcs-gold-d); font-weight: 600; }
 .pcs-opt .tick { margin-inline-start: auto; color: var(--pcs-gold-d); }
 .pcs-empty { padding: 22px 12px; text-align: center; font-size: 12.5px; color: var(--pcs-mut); }
 `

@@ -156,7 +156,7 @@ const FIELD_LABELS: Record<string, string> = {
   fullBio: 'معرفی کامل',
 }
 
-const lbl:  React.CSSProperties = { display: 'block', fontSize: 12.5, fontWeight: 700, color: TEXT_S, marginBottom: 6 }
+const lbl:  React.CSSProperties = { display: 'block', fontSize: 12.5, fontWeight: 600, color: TEXT_S, marginBottom: 6 }
 /* راهنمای ریز زیر فیلد — بر خلاف placeholder با تایپ‌کردن ناپدید نمی‌شود */
 const hint: React.CSSProperties = { fontSize: 11.5, color: TEXT_M, marginTop: 5, lineHeight: 1.7 }
 
@@ -166,10 +166,10 @@ const hint: React.CSSProperties = { fontSize: 11.5, color: TEXT_M, marginTop: 5,
    برای هر فیلد دو بار جهت عوض می‌کند. برچسب هم چپ می‌رود تا بالای
    شروع همان متنی بنشیند که توصیفش می‌کند. */
 const lblLtr: React.CSSProperties = { ...lbl, textAlign: 'left', direction: 'ltr' }
-const lqBtn: React.CSSProperties = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 7, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: GOLD_D, borderRadius: 10, fontWeight: 700, fontSize: 14, padding: '11px 22px', cursor: 'pointer', fontFamily: 'inherit', textDecoration: 'none' }
+const lqBtn: React.CSSProperties = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 7, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: GOLD_D, borderRadius: 10, fontWeight: 600, fontSize: 14, padding: '11px 22px', cursor: 'pointer', fontFamily: 'inherit', textDecoration: 'none' }
 const sectionTitle = (t: string, n: number) => (
-  <h2 style={{ fontSize: 15, fontWeight: 800, color: TEXT, marginBottom: 16, display: 'flex', alignItems: 'center', gap: 9 }}>
-    <span style={{ width: 24, height: 24, borderRadius: 8, background: 'rgba(10,102,194,0.14)', color: GOLD_D, fontSize: 12, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{n}</span>
+  <h2 style={{ fontSize: 15, fontWeight: 600, color: TEXT, marginBottom: 16, display: 'flex', alignItems: 'center', gap: 9 }}>
+    <span style={{ width: 24, height: 24, borderRadius: 8, background: 'rgba(10,102,194,0.14)', color: GOLD_D, fontSize: 12, fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{n}</span>
     {t}
   </h2>
 )
@@ -534,7 +534,7 @@ function safeRemote(raw: unknown): Partial<FormState> {
           <div style={{ width: 64, height: 64, borderRadius: '50%', background: 'rgba(5,118,66,0.10)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 18px' }}>
             <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#057642" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
           </div>
-          <h1 style={{ fontSize: 20, fontWeight: 800, marginBottom: 10 }}>اطلاعات شما ثبت شد</h1>
+          <h1 style={{ fontSize: 20, fontWeight: 600, marginBottom: 10 }}>اطلاعات شما ثبت شد</h1>
           <p style={{ fontSize: 13.5, color: TEXT_S, lineHeight: 1.9, marginBottom: 8 }}>
             پروفایل شما منتشر شد و از همین حالا در فهرست مربیان دیده می‌شود
           </p>
@@ -573,10 +573,10 @@ function safeRemote(raw: unknown): Partial<FormState> {
 
         {/* Header */}
         <div style={{ marginBottom: 20 }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 7, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.30)', color: GOLD_D, fontSize: 11, fontWeight: 800, borderRadius: 20, padding: '4px 12px', letterSpacing: '0.08em', marginBottom: 10 }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 7, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.30)', color: GOLD_D, fontSize: 11, fontWeight: 600, borderRadius: 20, padding: '4px 12px', letterSpacing: '0.08em', marginBottom: 10 }}>
             COACH DASHBOARD
           </div>
-          <h1 style={{ fontSize: 'clamp(22px,3vw,28px)', fontWeight: 900, letterSpacing: '-0.02em' }}>داشبورد مربی</h1>
+          <h1 style={{ fontSize: 'clamp(22px,3vw,28px)', fontWeight: 700, letterSpacing: '-0.02em' }}>داشبورد مربی</h1>
           <p style={{ fontSize: 13.5, color: TEXT_S, marginTop: 6 }}>اطلاعات زیر را تکمیل کنید تا صفحه‌ی پروفایل مربی شما ساخته شود</p>
         </div>
 
@@ -717,7 +717,7 @@ function safeRemote(raw: unknown): Partial<FormState> {
                       {form.photo ? 'تغییر عکس' : 'انتخاب عکس'}
                       <input type="file" accept="image/*" hidden onChange={e => addPhoto(e.target.files?.[0])} />
                     </label>
-                    {form.photo && <button type="button" onClick={() => set('photo', '')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#b91c1c', fontSize: 12, fontWeight: 700, fontFamily: 'inherit', padding: 0 }}>حذف عکس</button>}
+                    {form.photo && <button type="button" onClick={() => set('photo', '')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#b91c1c', fontSize: 12, fontWeight: 600, fontFamily: 'inherit', padding: 0 }}>حذف عکس</button>}
                   </div>
                 </div>
               </div>
@@ -732,7 +732,7 @@ function safeRemote(raw: unknown): Partial<FormState> {
                       {form.coverImage ? 'تغییر عکس' : 'انتخاب عکس'}
                       <input type="file" accept="image/*" hidden onChange={e => addCover(e.target.files?.[0])} />
                     </label>
-                    {form.coverImage && <button type="button" onClick={() => set('coverImage', '')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#b91c1c', fontSize: 12, fontWeight: 700, fontFamily: 'inherit', padding: 0 }}>حذف عکس</button>}
+                    {form.coverImage && <button type="button" onClick={() => set('coverImage', '')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#b91c1c', fontSize: 12, fontWeight: 600, fontFamily: 'inherit', padding: 0 }}>حذف عکس</button>}
                   </div>
                 </div>
               </div>
@@ -886,10 +886,10 @@ function safeRemote(raw: unknown): Partial<FormState> {
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, border: '1px solid rgba(5,118,66,0.25)', background: 'rgba(5,118,66,0.06)', borderRadius: 10, padding: '11px 14px', marginBottom: 10 }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#057642" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /></svg>
                 <span style={{ flex: 1, fontSize: 13, color: TEXT, direction: 'ltr', textAlign: 'left', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{form.certificate.name}</span>
-                <button type="button" onClick={() => set('certificate', null)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: TEXT_M, fontSize: 12, fontWeight: 700, fontFamily: 'inherit' }}>حذف</button>
+                <button type="button" onClick={() => set('certificate', null)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: TEXT_M, fontSize: 12, fontWeight: 600, fontFamily: 'inherit' }}>حذف</button>
               </div>
             )}
-            <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 9, border: '1.5px dashed rgba(10,102,194,0.45)', borderRadius: 12, padding: '20px', cursor: 'pointer', color: GOLD_D, fontWeight: 700, fontSize: 13.5 }}>
+            <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 9, border: '1.5px dashed rgba(10,102,194,0.45)', borderRadius: 12, padding: '20px', cursor: 'pointer', color: GOLD_D, fontWeight: 600, fontSize: 13.5 }}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={GOLD} strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg>
               {form.certificate ? 'آپلود مدرک جدید (جایگزین مدرک قبلی)' : 'انتخاب فایل مدرک (تصویر یا PDF)'}
               <input type="file" accept="image/*,.pdf" hidden onChange={e => addCertificate(e.target.files?.[0])} />
@@ -912,7 +912,7 @@ function safeRemote(raw: unknown): Partial<FormState> {
             <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'rgba(245,158,11,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" strokeWidth="2.2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /><line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg>
             </div>
-            <h3 style={{ fontSize: 16, fontWeight: 800, marginBottom: 10 }}>مدرک مربیگری آپلود نشده است</h3>
+            <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 10 }}>مدرک مربیگری آپلود نشده است</h3>
             <p style={{ fontSize: 13.5, color: TEXT_S, lineHeight: 2 }}>در صورت آپلود نکردن مدرک مربیگری پروفایل شما تیک آبی تایید دریافت نخواهد کرد و عنوان «مربی آزاد» را خواهید داشت</p>
             <div style={{ display: 'flex', gap: 10, marginTop: 22, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
               <button onClick={() => setWarn(false)} style={{ ...lqBtn, background: 'transparent', border: '1px solid rgba(17,17,16,0.14)', color: TEXT_S }}>انصراف و آپلود مدرک</button>

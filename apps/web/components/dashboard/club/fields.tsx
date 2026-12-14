@@ -39,7 +39,7 @@ export function Card({ children, style, onClick }: {
 export function SectionTitle({ children, style }: { children: React.ReactNode; style?: React.CSSProperties }) {
   return (
     <div style={{
-      fontSize: 13, fontWeight: 700, color: GOLD,
+      fontSize: 13, fontWeight: 600, color: GOLD,
       borderRight: `3px solid ${GOLD}`, paddingRight: 10, marginBottom: 16, marginTop: 8,
       ...style,
     }}>
@@ -146,7 +146,7 @@ export function TimeField({ label, value, onChange, ariaLabel }: {
   return (
     <div style={{ minWidth: 0 }}>
       <label style={{
-        display: 'block', fontSize: 12.5, fontWeight: 700,
+        display: 'block', fontSize: 12.5, fontWeight: 600,
         color: '#6F6A5C', marginBottom: 6,
       }}>{label}</label>
       <FaTimeSelect value={value} onChange={onChange} ariaLabel={ariaLabel ?? label} />
@@ -176,7 +176,7 @@ export function ClosedToggle({ checked, onChange, compact = false }: {
       <input type="checkbox" checked={checked} onChange={e => onChange(e.target.checked)}
         style={{ width: 17, height: 17, accentColor: '#DC2626', cursor: 'pointer', flexShrink: 0, marginTop: 1 }} />
       <span style={{ minWidth: 0 }}>
-        <span style={{ display: 'block', fontSize: 13, fontWeight: 700, color: checked ? '#B91C1C' : DARK }}>
+        <span style={{ display: 'block', fontSize: 13, fontWeight: 600, color: checked ? '#B91C1C' : DARK }}>
           بستن رزرو این میز
         </span>
         <span style={{ display: 'block', fontSize: 11.5, color: '#9CA3AF', lineHeight: 1.85, marginTop: 2 }}>
@@ -197,7 +197,7 @@ export function SaveBtn({ onClick, loading, label = 'ذخیره تغییرات' 
       display: 'inline-flex', alignItems: 'center', gap: 7,
       background: 'rgba(10,102,194,0.14)', color: '#0A66C2',
       border: '1px solid rgba(10,102,194,0.42)', borderRadius: 20,
-      padding: '10px 26px', fontSize: 14, fontWeight: 700,
+      padding: '10px 26px', fontSize: 14, fontWeight: 600,
       cursor: loading ? 'not-allowed' : 'pointer', opacity: loading ? 0.65 : 1,
       fontFamily: 'var(--font-base)', transition: 'all 0.15s',
     }}>

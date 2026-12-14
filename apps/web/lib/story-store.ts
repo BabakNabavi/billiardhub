@@ -15,6 +15,7 @@ export interface StoredStory {
   avatar: string          // single-letter fallback
   logoUrl?: string        // data URL (optional avatar/logo)
   mediaUrl: string        // data URL of the story image
+  mediaType?: 'image' | 'video'   // آذرِ ۱۴۰۵ — نبودنش یعنی عکس
   caption: string
   createdAt: number       // epoch ms
 }

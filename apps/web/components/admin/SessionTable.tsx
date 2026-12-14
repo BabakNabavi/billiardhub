@@ -20,7 +20,7 @@ function Status({ row }: { row: SessionRow }) {
         title={row.revoked_reason ?? ''}>پایان‌یافته</span>
     )
     : (
-      <span className="rounded-[8px] bg-[rgba(19,138,75,0.12)] px-2 py-1 text-[11.5px] font-bold text-[#128A4B]">فعال</span>
+      <span className="rounded-[8px] bg-[rgba(19,138,75,0.12)] px-2 py-1 text-[11.5px] font-semibold text-[#128A4B]">فعال</span>
     )
 }
 

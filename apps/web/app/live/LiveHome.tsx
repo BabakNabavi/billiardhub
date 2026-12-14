@@ -75,9 +75,9 @@ export default function LivePage({ initialRows = null, initialChannels = null }:
           <div style={{ position: 'relative' }}>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '6px 16px', borderRadius: 999, marginBottom: 16, background: 'rgba(239,68,68,0.10)', border: '1px solid rgba(239,68,68,0.25)' }}>
               <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#ef4444', display: 'inline-block', animation: 'pulse 1.5s infinite' }} />
-              <span style={{ fontSize: 13, fontWeight: 700, color: '#ef4444' }}>پخش زنده</span>
+              <span style={{ fontSize: 13, fontWeight: 600, color: '#ef4444' }}>پخش زنده</span>
             </div>
-            <h1 style={{ fontSize: 'clamp(31px, 5.5vw, 46px)', fontWeight: 900, margin: '0 0 10px', backgroundImage: 'linear-gradient(135deg,#FFFFFF 40%,#ef4444)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', letterSpacing: '-0.03em' }}>
+            <h1 style={{ fontSize: 'clamp(31px, 5.5vw, 46px)', fontWeight: 700, margin: '0 0 10px', backgroundImage: 'linear-gradient(135deg,#FFFFFF 40%,#ef4444)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', letterSpacing: '-0.03em' }}>
               پخش زنده
             </h1>
             <p style={{ fontSize: 15, color: 'rgba(255,255,255,0.40)', margin: 0 }}>
@@ -103,7 +103,7 @@ export default function LivePage({ initialRows = null, initialChannels = null }:
               <span style={{ display: 'inline-flex', width: 62, height: 62, borderRadius: 20, background: 'rgba(239,68,68,0.08)', color: '#ef4444', alignItems: 'center', justifyContent: 'center', marginBottom: 14 }}>
                 <Radio size={28} />
               </span>
-              <p style={{ fontSize: 16, fontWeight: 800, margin: '0 0 8px' }}>در حال حاضر پخش زنده‌ای نیست</p>
+              <p style={{ fontSize: 16, fontWeight: 600, margin: '0 0 8px' }}>در حال حاضر پخش زنده‌ای نیست</p>
               <p style={{ fontSize: 13.5, color: 'rgba(0,0,0,0.62)', margin: '0 0 20px', lineHeight: 2 }}>
                 باشگاه‌ها می‌توانند مسابقات خود را مستقیم از طریق گوشی و یا دوربین فیلمبرداری پخش کنند<br />هر وقت پخشی شروع شود، همین‌جا نمایش داده می‌شود
               </p>
@@ -124,13 +124,13 @@ export default function LivePage({ initialRows = null, initialChannels = null }:
                   <div style={{ padding: 18 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12, flexWrap: 'wrap' }}>
                       <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#ef4444', display: 'inline-block', animation: 'pulse 1.5s infinite' }} />
-                      <span style={{ fontSize: 13, fontWeight: 700, color: '#ef4444' }}>زنده</span>
+                      <span style={{ fontSize: 13, fontWeight: 600, color: '#ef4444' }}>زنده</span>
                       <span style={{ marginRight: 'auto', display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 13, color: 'rgba(0,0,0,0.40)' }}>
                         <Users size={13} /> {fa(s.viewers)}
                       </span>
                     </div>
 
-                    <h3 style={{ fontSize: 17, fontWeight: 800, color: '#111', margin: '0 0 8px', lineHeight: 1.6 }}>{s.title}</h3>
+                    <h3 style={{ fontSize: 17, fontWeight: 600, color: '#111', margin: '0 0 8px', lineHeight: 1.6 }}>{s.title}</h3>
 
                     <div style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: 12.5, color: 'rgba(0,0,0,0.45)', flexWrap: 'wrap' }}>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><Building2 size={13} /> {s.clubName}</span>
@@ -138,7 +138,7 @@ export default function LivePage({ initialRows = null, initialChannels = null }:
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }} suppressHydrationWarning><Clock3 size={13} /> {since(s.startedAt)}</span>
                     </div>
 
-                    <div style={{ marginTop: 14, padding: '10px 0', borderRadius: 12, textAlign: 'center', fontSize: 14, fontWeight: 700, background: 'rgba(239,68,68,0.08)', color: '#ef4444', border: '1px solid rgba(239,68,68,0.15)' }}>
+                    <div style={{ marginTop: 14, padding: '10px 0', borderRadius: 12, textAlign: 'center', fontSize: 14, fontWeight: 600, background: 'rgba(239,68,68,0.08)', color: '#ef4444', border: '1px solid rgba(239,68,68,0.15)' }}>
                       تماشای زنده ←
                     </div>
                   </div>

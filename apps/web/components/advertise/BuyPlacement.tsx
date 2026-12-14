@@ -35,7 +35,7 @@ const INPUT: React.CSSProperties = {
 }
 const LABEL: React.CSSProperties = {
   display: 'flex', alignItems: 'center', gap: 5, minHeight: 20,
-  fontSize: 12.5, fontWeight: 800, color: SEC, marginBottom: 6,
+  fontSize: 12.5, fontWeight: 600, color: SEC, marginBottom: 6,
 }
 
 const toFa = (v: string | number) => String(v).replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[+d] ?? d)
@@ -183,7 +183,7 @@ export default function BuyPlacement({ userId }: { userId: string }) {
   if (opts.length === 0) {
     return (
       <div style={{ ...CARD, fontSize: 13, color: SEC, lineHeight: 2 }}>
-        <div style={{ fontWeight: 800, color: INK, marginBottom: 8 }}>
+        <div style={{ fontWeight: 600, color: INK, marginBottom: 8 }}>
           هنوز جایگاهی برای خرید مستقیم باز نشده است
         </div>
         جایگاه‌های تبلیغاتی — بنرهای صفحه‌ی اصلی و بیلیارد بازار، و
@@ -222,21 +222,21 @@ export default function BuyPlacement({ userId }: { userId: string }) {
               disabled={soldOut}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 5 }}>
                 {o.contentKind === 'video' ? <Film size={14} style={{ color: GOLD_D }} /> : <ImageIcon size={14} style={{ color: GOLD_D }} />}
-                <span style={{ fontSize: 13.5, fontWeight: 900, color: INK }}>{o.title}</span>
+                <span style={{ fontSize: 13.5, fontWeight: 700, color: INK }}>{o.title}</span>
               </div>
               {o.description && (
                 <div style={{ fontSize: 11.5, color: MUT, lineHeight: 1.9, marginBottom: 8 }}>{o.description}</div>
               )}
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                 {Number.isFinite(from) && (
-                  <span style={{ fontSize: 12.5, fontWeight: 900, color: GOLD_D, fontVariantNumeric: 'tabular-nums' }}>
+                  <span style={{ fontSize: 12.5, fontWeight: 700, color: GOLD_D, fontVariantNumeric: 'tabular-nums' }}>
                     از {money(from)} تومان
                   </span>
                 )}
                 {/* ظرفیت: ‎-1 یعنی جایگاه سقفی ندارد و عددش گمراه‌کننده است */}
                 {o.free >= 0 && (
                   <span style={{
-                    fontSize: 10.5, fontWeight: 800, borderRadius: 20, padding: '2px 8px',
+                    fontSize: 10.5, fontWeight: 600, borderRadius: 20, padding: '2px 8px',
                     color: soldOut ? RED : FELT,
                     background: soldOut ? 'rgba(178,59,46,0.08)' : 'rgba(14,122,56,0.09)',
                   }}>
@@ -278,14 +278,14 @@ export default function BuyPlacement({ userId }: { userId: string }) {
                           borderRadius: 12, padding: '11px 13px',
                         }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                          <span style={{ fontSize: 12.5, fontWeight: 800, color: INK }}>{p.name}</span>
+                          <span style={{ fontSize: 12.5, fontWeight: 600, color: INK }}>{p.name}</span>
                           {p.badge && (
-                            <span style={{ fontSize: 10, fontWeight: 800, color: GOLD_D, background: 'rgba(10,102,194,0.14)', borderRadius: 20, padding: '1px 7px' }}>{p.badge}</span>
+                            <span style={{ fontSize: 10, fontWeight: 600, color: GOLD_D, background: 'rgba(10,102,194,0.14)', borderRadius: 20, padding: '1px 7px' }}>{p.badge}</span>
                           )}
                         </div>
                         <div style={{ fontSize: 11.5, color: MUT, marginTop: 3 }}>{toFa(p.durationDays)} روز</div>
-                        <div style={{ fontSize: 13.5, fontWeight: 900, color: GOLD_D, marginTop: 4, fontVariantNumeric: 'tabular-nums' }}>
-                          {money(p.price)} <span style={{ fontSize: 11, fontWeight: 700 }}>تومان</span>
+                        <div style={{ fontSize: 13.5, fontWeight: 700, color: GOLD_D, marginTop: 4, fontVariantNumeric: 'tabular-nums' }}>
+                          {money(p.price)} <span style={{ fontSize: 11, fontWeight: 600 }}>تومان</span>
                         </div>
                       </button>
                     )
@@ -320,7 +320,7 @@ export default function BuyPlacement({ userId }: { userId: string }) {
                   border: `1px dashed ${creative ? 'rgba(14,122,56,0.45)' : LINE}`, borderRadius: 12,
                   padding: '16px 14px', cursor: upBusy ? 'wait' : 'pointer',
                   background: creative ? 'rgba(14,122,56,0.04)' : '#FAFAF7',
-                  fontSize: 12.5, fontWeight: 700, color: creative ? FELT : SEC,
+                  fontSize: 12.5, fontWeight: 600, color: creative ? FELT : SEC,
                 }}>
                   <input type="file" accept={isVideo ? 'video/mp4,video/webm' : 'image/jpeg,image/png,image/webp'}
                     style={{ display: 'none' }} disabled={upBusy}
@@ -362,7 +362,7 @@ export default function BuyPlacement({ userId }: { userId: string }) {
                     display: 'inline-flex', alignItems: 'center', gap: 7,
                     background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)',
                     color: GOLD_D, borderRadius: 10, padding: '12px 22px',
-                    fontSize: 13.5, fontWeight: 800, fontFamily: 'inherit',
+                    fontSize: 13.5, fontWeight: 600, fontFamily: 'inherit',
                     cursor: (busy || !plan) ? 'default' : 'pointer', opacity: (busy || !plan) ? 0.55 : 1,
                   }}>
                   {busy ? <Loader2 size={15} className="animate-spin" /> : <ShoppingCart size={15} />}

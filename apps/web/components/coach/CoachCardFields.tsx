@@ -42,7 +42,7 @@ export function CoachCardFields({ number, onNumber, validUntil, onValidUntil }: 
   return (
     <div className="mt-4 flex flex-col gap-4">
       <div>
-        <label htmlFor={`${id}-n`} className="mb-2 block text-xs font-bold text-ink-2">
+        <label htmlFor={`${id}-n`} className="mb-2 block text-xs font-semibold text-ink-2">
           شماره کارت مربیگری <span className="font-normal text-ink-3">(اختیاری)</span>
         </label>
         <input id={`${id}-n`} value={number} dir="ltr" inputMode="text" autoComplete="off" maxLength={NUMBER_MAX}
@@ -55,7 +55,7 @@ export function CoachCardFields({ number, onNumber, validUntil, onValidUntil }: 
       </div>
 
       <fieldset className="m-0 min-w-0 border-0 p-0" aria-describedby={`${id}-vh`}>
-        <legend className="mb-2 p-0 text-xs font-bold text-ink-2">
+        <legend className="mb-2 p-0 text-xs font-semibold text-ink-2">
           اعتبار کارت تا <span className="font-normal text-ink-3">(اختیاری)</span>
         </legend>
         <div className="flex flex-wrap items-center gap-2">

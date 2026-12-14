@@ -91,9 +91,9 @@ function ProfileSetupInner() {
     <div style={{ minHeight: '100vh', background: '#F7F7F5', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Vazirmatn, Tahoma, sans-serif', direction: 'rtl' }}>
       <div style={{ textAlign: 'center', padding: 32 }}>
         <Ti name="lock" size={44} color={'rgba(0,0,0,0.35)'} style={{ display: 'block', marginBottom: 16 }} />
-        <div style={{ color: '#111111', fontSize: 18, fontWeight: 700, marginBottom: 8 }}>هنوز نقشی انتخاب نشده</div>
+        <div style={{ color: '#111111', fontSize: 18, fontWeight: 600, marginBottom: 8 }}>هنوز نقشی انتخاب نشده</div>
         <div style={{ color: 'rgba(0,0,0,0.45)', fontSize: 15, marginBottom: 24, lineHeight: 1.7 }}>نقش خود را انتخاب کنید</div>
-        <button onClick={() => router.push('/profile/role')} style={{ background: '#0A66C2', color: '#FFFFFF', border: 'none', borderRadius: 12, padding: '12px 24px', fontSize: 15, fontWeight: 700, fontFamily: 'inherit', cursor: 'pointer' }}>
+        <button onClick={() => router.push('/profile/role')} style={{ background: '#0A66C2', color: '#FFFFFF', border: 'none', borderRadius: 12, padding: '12px 24px', fontSize: 15, fontWeight: 600, fontFamily: 'inherit', cursor: 'pointer' }}>
           انتخاب نقش
         </button>
       </div>
@@ -111,7 +111,7 @@ function ProfileSetupInner() {
             <Ti name="arrow-right" size={19} />
           </button>
           <div>
-            <div style={{ fontSize: 19, fontWeight: 700, color: '#111111' }}>پروفایل کاری</div>
+            <div style={{ fontSize: 19, fontWeight: 600, color: '#111111' }}>پروفایل کاری</div>
             <div style={{ fontSize: 12.5, color: 'rgba(0,0,0,0.45)' }}>{toFarsiDigits(roles.length)} نقش فعال</div>
           </div>
         </div>
@@ -137,14 +137,14 @@ function ProfileSetupInner() {
                   </span>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                      <span style={{ fontSize: 14.5, fontWeight: 800, color: '#111111' }}>{m.label}</span>
+                      <span style={{ fontSize: 14.5, fontWeight: 600, color: '#111111' }}>{m.label}</span>
                       {primary === r && (
-                        <span style={{ fontSize: 10.5, fontWeight: 700, color: '#0A66C2', background: 'rgba(10,102,194,0.14)', border: '1px solid rgba(10,102,194,0.32)', borderRadius: 8, padding: '1px 6px' }}>نقش اصلی</span>
+                        <span style={{ fontSize: 10.5, fontWeight: 600, color: '#0A66C2', background: 'rgba(10,102,194,0.14)', border: '1px solid rgba(10,102,194,0.32)', borderRadius: 8, padding: '1px 6px' }}>نقش اصلی</span>
                       )}
                     </div>
                     <div style={{ fontSize: 12, color: 'rgba(0,0,0,0.45)', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{m.description}</div>
                   </div>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, flexShrink: 0, fontSize: 12.5, fontWeight: 700, color: m.color }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, flexShrink: 0, fontSize: 12.5, fontWeight: 600, color: m.color }}>
                     {panel.label}
                     <Ti name="arrow-left" size={15} color={m.color} />
                   </span>

@@ -177,7 +177,7 @@ export default function AdminEventsPage() {
           بدون این هشدار، ادمین رویداد می‌سازد، «ذخیره شد» می‌بیند و
           هرگز نمی‌فهمد چرا در سایت پیدا نمی‌شود — همان الگویی که در
           رنکینگ و اخبار اتفاق افتاد. */}
-      <div className="mb-5 rounded-xl border px-4 py-3 text-sm font-bold leading-7"
+      <div className="mb-5 rounded-xl border px-4 py-3 text-sm font-semibold leading-7"
         style={{ background: 'rgba(10,102,194,0.10)', borderColor: 'rgba(10,102,194,0.34)', color: '#0A66C2' }}>
         رویدادهایی که این‌جا می‌سازید فعلا در سایت نمایش داده نمی‌شوند —
         نشانی <span className="bh-latin">/events</span> به صفحه‌ی «مسابقات»
@@ -186,7 +186,7 @@ export default function AdminEventsPage() {
       </div>
 
       {err && (
-        <div role="alert" className="rounded-card border px-4 py-3 text-sm font-bold"
+        <div role="alert" className="rounded-card border px-4 py-3 text-sm font-semibold"
           style={{ background: 'rgba(178,59,46,0.06)', borderColor: 'rgba(178,59,46,0.28)', color: '#B23B2E' }}>
           {err}
         </div>
@@ -196,7 +196,7 @@ export default function AdminEventsPage() {
       {showForm && (
         <div className="adm-card border-gold/40">
           <div className="flex items-center justify-between mb-5">
-            <h2 className="font-bold text-gray-800">{editingId ? 'ویرایش مسابقه' : 'مسابقه جدید'}</h2>
+            <h2 className="font-semibold text-gray-800">{editingId ? 'ویرایش مسابقه' : 'مسابقه جدید'}</h2>
             <button aria-label="بستن فرم" onClick={() => setShowForm(false)} className="text-gray-400 hover:text-gray-600">
               <X size={20} />
             </button>
@@ -301,7 +301,7 @@ export default function AdminEventsPage() {
                 <span className="text-sm font-medium text-gray-700">ثبت‌نام باز است</span>
               </label>
               <button onClick={handleSave}
-                className="bg-ink text-white px-6 py-2.5 rounded-xl font-bold hover:bg-ink-2 flex items-center gap-2">
+                className="bg-ink text-white px-6 py-2.5 rounded-xl font-semibold hover:bg-ink-2 flex items-center gap-2">
                 <Save size={16} />
                 {editingId ? 'ذخیره تغییرات' : 'ثبت مسابقه'}
               </button>
@@ -330,7 +330,7 @@ export default function AdminEventsPage() {
                     <span className="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">ثبت‌نام باز</span>
                   )}
                 </div>
-                <h3 className="font-bold text-gray-800 mb-1">{event.title}</h3>
+                <h3 className="font-semibold text-gray-800 mb-1">{event.title}</h3>
                 <div className="flex flex-wrap gap-4 text-xs text-gray-500">
                   <span>📍 {event.location}، {event.city}</span>
                   <span>📅 {event.startDate} تا {event.endDate}</span>

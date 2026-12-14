@@ -680,7 +680,7 @@ export default function EditProductPage() {
   if (notFound) return (
     <div style={{ minHeight: '60vh', display: 'flex', flexDirection: 'column', gap: 14, alignItems: 'center', justifyContent: 'center', fontFamily: 'Vazirmatn,Tahoma,sans-serif', direction: 'rtl' }}>
       <p style={{ color: TEXT_SEC, margin: 0 }}>این آگهی پیدا نشد یا حذف شده است</p>
-      <Link href="/dashboard/shop" style={{ padding: '10px 18px', borderRadius: 12, fontSize: 13.5, fontWeight: 700, textDecoration: 'none', color: GOLD_D, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)' }}>آگهی‌های من</Link>
+      <Link href="/dashboard/shop" style={{ padding: '10px 18px', borderRadius: 12, fontSize: 13.5, fontWeight: 600, textDecoration: 'none', color: GOLD_D, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)' }}>آگهی‌های من</Link>
     </div>
   )
 
@@ -690,10 +690,10 @@ export default function EditProductPage() {
         <div style={{ width: 82, height: 82, borderRadius: '50%', background: `linear-gradient(135deg,${GOLD},#0A66C2)`, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 22px', boxShadow: '0 12px 36px rgba(10,102,194,0.45)' }}>
           <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </div>
-        <h2 style={{ fontSize: 22, fontWeight: 900, color: TEXT, marginBottom: 10 }}>تغییرات ذخیره شد</h2>
+        <h2 style={{ fontSize: 22, fontWeight: 700, color: TEXT, marginBottom: 10 }}>تغییرات ذخیره شد</h2>
         <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap', marginTop: 18 }}>
-          <Link href="/dashboard/shop" style={{ padding: '11px 20px', borderRadius: 12, fontSize: 13.5, fontWeight: 700, textDecoration: 'none', color: GOLD_D, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)' }}>آگهی‌های من</Link>
-          <button type="button" onClick={() => router.push(`/shop/${id}`)} style={{ padding: '11px 20px', borderRadius: 12, fontSize: 13.5, fontWeight: 700, cursor: 'pointer', color: TEXT_SEC, background: 'rgba(28,28,26,0.04)', border: '1px solid rgba(28,28,26,0.10)', fontFamily: 'Vazirmatn,Tahoma,sans-serif' }}>دیدن آگهی</button>
+          <Link href="/dashboard/shop" style={{ padding: '11px 20px', borderRadius: 12, fontSize: 13.5, fontWeight: 600, textDecoration: 'none', color: GOLD_D, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)' }}>آگهی‌های من</Link>
+          <button type="button" onClick={() => router.push(`/shop/${id}`)} style={{ padding: '11px 20px', borderRadius: 12, fontSize: 13.5, fontWeight: 600, cursor: 'pointer', color: TEXT_SEC, background: 'rgba(28,28,26,0.04)', border: '1px solid rgba(28,28,26,0.10)', fontFamily: 'Vazirmatn,Tahoma,sans-serif' }}>دیدن آگهی</button>
         </div>
       </div>
     </div>
@@ -743,7 +743,7 @@ export default function EditProductPage() {
             {/* «EDIT LISTING» و سطر خلاصه‌ی محصول برداشته شدند: روی
                 موبایل فقط ارتفاع می‌گرفتند و همان اطلاعات چند سانتیمتر
                 پایین‌تر داخل خود فیلدها هست. */}
-            <h1 style={{ fontSize: 'clamp(19px,2.6vw,26px)', fontWeight: 900, color: TEXT, margin: 0, letterSpacing: '-0.02em' }}>ویرایش آگهی</h1>
+            <h1 style={{ fontSize: 'clamp(19px,2.6vw,26px)', fontWeight: 700, color: TEXT, margin: 0, letterSpacing: '-0.02em' }}>ویرایش آگهی</h1>
           </div>
 
           <form onSubmit={handleSubmit} noValidate className="ad-cols" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -866,8 +866,8 @@ export default function EditProductPage() {
                     </svg>
                   </div>
                   <div>
-                    <p style={{ fontSize: 10.5, color: GOLD, letterSpacing: '0.18em', fontWeight: 700, margin: '0 0 1px' }}>SPECIFICATIONS</p>
-                    <h3 style={{ fontSize: 15, fontWeight: 800, color: TEXT, margin: 0 }}>
+                    <p style={{ fontSize: 10.5, color: GOLD, letterSpacing: '0.18em', fontWeight: 600, margin: '0 0 1px' }}>SPECIFICATIONS</p>
+                    <h3 style={{ fontSize: 15, fontWeight: 600, color: TEXT, margin: 0 }}>
                       {form.category ? `مشخصات فنی — ${catLabel}` : 'مشخصات و وضعیت محصول'}
                     </h3>
                   </div>
@@ -931,7 +931,7 @@ export default function EditProductPage() {
                         const editable = typeof row.value === 'string' || typeof row.value === 'number'
                         return (
                         <div key={`${row.key}-${i}`} style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                          <span style={{ minWidth: 120, fontSize: 12.5, color: TEXT_SEC, fontWeight: 700 }}>{row.key}</span>
+                          <span style={{ minWidth: 120, fontSize: 12.5, color: TEXT_SEC, fontWeight: 600 }}>{row.key}</span>
                           {editable ? (
                             <input className="nf" type="text" value={String(row.value)}
                               onChange={e => setLegacySpecs(list => list.map((x, j) => j === i ? { ...x, value: e.target.value } : x))}
@@ -979,7 +979,7 @@ export default function EditProductPage() {
               <div style={{ position: 'relative', zIndex: 1 }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
                   <SectionTitle>تصاویر محصول</SectionTitle>
-                  <span style={{ fontSize: 12, fontWeight: 700, color: totalImages >= 5 ? GOLD : TEXT_MUT, padding: '4px 10px', background: 'rgba(10,102,194,0.08)', border: '1px solid rgba(10,102,194,0.2)', borderRadius: 20 }}>
+                  <span style={{ fontSize: 12, fontWeight: 600, color: totalImages >= 5 ? GOLD : TEXT_MUT, padding: '4px 10px', background: 'rgba(10,102,194,0.08)', border: '1px solid rgba(10,102,194,0.2)', borderRadius: 20 }}>
                     {totalImages}/۵ تصویر
                   </span>
                 </div>
@@ -991,7 +991,7 @@ export default function EditProductPage() {
                     {existingImages.map((src, i) => (
                       <div key={`ex-${i}`} className="img-thumb" style={{ position: 'relative', borderRadius: 10, overflow: 'hidden', aspectRatio: '1', border: i === 0 ? `2px solid ${GOLD}` : '1.5px solid rgba(28,28,26,0.1)' }}>
                         <img loading="lazy" decoding="async" src={src} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-                        {i === 0 && <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: 'linear-gradient(to top,rgba(10,102,194,0.85),transparent)', padding: '10px 4px 4px', textAlign: 'center', fontSize: 10, fontWeight: 800, color: '#fff' }}>اصلی</div>}
+                        {i === 0 && <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: 'linear-gradient(to top,rgba(10,102,194,0.85),transparent)', padding: '10px 4px 4px', textAlign: 'center', fontSize: 10, fontWeight: 600, color: '#fff' }}>اصلی</div>}
                         <button type="button" onClick={() => setExistingImages(p => p.filter((_, j) => j !== i))}
                           style={{ position: 'absolute', top: 4, left: 4, width: 22, height: 22, borderRadius: '50%', background: 'rgba(0,0,0,0.65)', border: 'none', color: '#fff', fontSize: 14, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', lineHeight: 1, padding: 0 }}>×</button>
                       </div>
@@ -999,7 +999,7 @@ export default function EditProductPage() {
                     {newImages.map((img, i) => (
                       <div key={`new-${i}`} className="img-thumb" style={{ position: 'relative', borderRadius: 10, overflow: 'hidden', aspectRatio: '1', border: '1.5px solid rgba(28,28,26,0.1)' }}>
                         <img loading="lazy" decoding="async" src={img.data} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-                        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: 'linear-gradient(to top,rgba(28,28,26,0.75),transparent)', padding: '10px 4px 4px', textAlign: 'center', fontSize: 10, fontWeight: 800, color: '#fff' }}>جدید</div>
+                        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: 'linear-gradient(to top,rgba(28,28,26,0.75),transparent)', padding: '10px 4px 4px', textAlign: 'center', fontSize: 10, fontWeight: 600, color: '#fff' }}>جدید</div>
                         <button type="button" onClick={() => setNewImages(p => p.filter((_, j) => j !== i))}
                           style={{ position: 'absolute', top: 4, left: 4, width: 22, height: 22, borderRadius: '50%', background: 'rgba(0,0,0,0.65)', border: 'none', color: '#fff', fontSize: 14, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', lineHeight: 1, padding: 0 }}>×</button>
                       </div>
@@ -1090,7 +1090,7 @@ export default function EditProductPage() {
                   <label style={{ display: 'flex', alignItems: 'center', gap: 9, cursor: 'pointer' }}>
                     <input type="checkbox" checked={form.negotiable} onChange={e => set('negotiable', e.target.checked)}
                       style={{ width: 17, height: 17, accentColor: GOLD_D }} />
-                    <span style={{ fontSize: 13.5, fontWeight: 700, color: '#1C1B17' }}>قیمت توافقی است</span>
+                    <span style={{ fontSize: 13.5, fontWeight: 600, color: '#1C1B17' }}>قیمت توافقی است</span>
                     <span style={{ fontSize: 11.5, color: '#6F6A5C' }}>— روی آگهی «توافقی» نوشته می‌شود</span>
                   </label>
 
@@ -1118,7 +1118,7 @@ export default function EditProductPage() {
                     const d = Math.round((1 - p / o) * 100)
                     return (
                       <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 14px', background: 'rgba(220,38,38,0.07)', border: '1px solid rgba(220,38,38,0.22)', borderRadius: 10 }}>
-                        <span style={{ width: 28, height: 28, borderRadius: '50%', background: 'linear-gradient(135deg,#dc2626,#ea580c)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 900, color: '#fff' }}>{d}٪</span>
+                        <span style={{ width: 28, height: 28, borderRadius: '50%', background: 'linear-gradient(135deg,#dc2626,#ea580c)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 700, color: '#fff' }}>{d}٪</span>
                         <span style={{ fontSize: 13, color: '#dc2626', fontWeight: 600 }}>تخفیف {d}٪ اعمال می‌شود</span>
                       </div>
                     )
@@ -1133,7 +1133,7 @@ export default function EditProductPage() {
                 style={{
                   flex: 1, minWidth: 0, padding: '12px 10px', borderRadius: 13, cursor: submitting ? 'not-allowed' : 'pointer',
                   border: `1.5px solid ${GOLD}`, background: 'rgba(10,102,194,0.14)',
-                  color: GOLD_D, fontSize: 14, fontWeight: 800, fontFamily: 'Vazirmatn,Tahoma,sans-serif',
+                  color: GOLD_D, fontSize: 14, fontWeight: 600, fontFamily: 'Vazirmatn,Tahoma,sans-serif',
                   opacity: submitting ? 0.65 : 1, boxShadow: '0 5px 18px rgba(10,102,194,0.20), inset 0 1px 0 rgba(255,255,255,0.55)',
                 }}>
                 {submitting ? 'در حال ذخیره...' : 'ذخیره تغییرات'}
@@ -1141,7 +1141,7 @@ export default function EditProductPage() {
               <Link href="/dashboard/shop" style={{
                 flex: 1, minWidth: 0, padding: '12px 10px', borderRadius: 13, textDecoration: 'none',
                 border: '1px solid rgba(255,255,255,0.88)', background: 'rgba(255,255,255,0.78)',
-                color: TEXT_SEC, fontSize: 14, fontWeight: 700, whiteSpace: 'nowrap',
+                color: TEXT_SEC, fontSize: 14, fontWeight: 600, whiteSpace: 'nowrap',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 boxShadow: 'inset 0 1.5px 0 rgba(255,255,255,0.95), 0 4px 14px rgba(0,0,0,0.06)',
               }}>انصراف</Link>
