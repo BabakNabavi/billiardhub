@@ -9,6 +9,7 @@ import { isUUID, isValidSlug } from '@/lib/slug';
 import { queryClubs } from '@/lib/clubs/public-list';
 import { revalidateHomeFeatured } from '@/lib/home-featured';
 import { lockState, LOCKED_MESSAGE, LOCK_UNKNOWN_MESSAGE } from '@/lib/roles/revoke';
+import { findDuplicates } from '@/lib/business/claim';
 
 const CORS_HEADERS = {
   'Vary': 'Origin',
@@ -106,6 +107,19 @@ export async function POST(req: NextRequest) {
         { message: 'نام، آدرس و شهر الزامی هستند' },
         { status: 400, headers: CORS_HEADERS },
       );
+    }
+
+    /* ── صفحه‌ی تکراری (آذرِ ۱۴۰۵) ──
+       اگر مدیر صفحه‌ی همین باشگاه را پیش‌تر ساخته (claimable)، صفحه‌ی دوم ساخته
+       نمی‌شود: کاربر به «درخواست مالکیت» روی همان صفحه فرستاده می‌شود. باشگاهِ
+       هم‌نامِ صاحب‌دار (مثلاً شعبه‌ی دیگر) جلوی ثبت را نمی‌گیرد. */
+    const claimableDup = (await findDuplicates('club', String(name), String(city))).find(d => d.claimable);
+    if (claimableDup) {
+      return NextResponse.json({
+        message: 'صفحه‌ی این باشگاه پیش‌تر در سایت ساخته شده است. اگر مدیر آن هستید، از همان صفحه «درخواست مالکیت» بدهید',
+        code: 'claimable_exists',
+        href: `/clubs/${encodeURIComponent(claimableDup.slug || claimableDup.id)}`,
+      }, { status: 409, headers: CORS_HEADERS });
     }
 
     const insertData: Record<string, any> = {

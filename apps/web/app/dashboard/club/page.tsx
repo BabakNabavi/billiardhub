@@ -42,6 +42,7 @@ import JalaliDatePicker from '../../../components/ui/JalaliDatePicker';
 import { toJalali, jalaliToGregorian, faDate, faTimeRange } from '../../../lib/jalali';
 import FaNumberInput, { toFa as faDigit, groupFa, amountInWords } from '../../../components/ui/FaNumberInput';
 import { ClubLocationCard } from '../../../components/club/ClubLocationNotice';
+import { ClubCompleteness } from '../../../components/business/ClubCompleteness';
 import {
   GAME_TYPE_LABELS, STATUS_LABELS, STATUS_COLORS, formatFee,
   type Tournament, type GameType,
@@ -2216,6 +2217,11 @@ export default function ClubDashboardPage() {
       {/* ════ Tab: Dashboard ════ */}
       {activeTab === 'dashboard' && (
         <div>
+          {/* چه مانده تا پروفایلِ کامل — هر مورد به تبِ خودش می‌برد (آذرِ ۱۴۰۵) */}
+          {selectedClub && (
+            <ClubCompleteness clubId={selectedClub.id}
+              onGo={t => { setActiveTab(t as TabKey); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
+          )}
           {/* ── چهار عدد، همیشه در یک سطر ──
               `minmax(150px,…)` در موبایل دو تا در سطر می‌گذاشت و کارت‌ها
               نصف صفحه را می‌گرفتند. `repeat(4,1fr)` هر چهار را کنار هم

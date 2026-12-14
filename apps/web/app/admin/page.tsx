@@ -17,7 +17,8 @@ import {
   CheckCircle, TrendingUp, Building2, Star, Megaphone, Scale, Store,
   Clapperboard, Factory, Wrench, ShieldCheck, Wallet,
   CalendarDays, Flag, Package, LifeBuoy, UserPlus, Tag, MessageSquare, Percent,
-  BadgeCheck, AlertTriangle, ScrollText, Gavel } from 'lucide-react';
+  BadgeCheck, AlertTriangle, ScrollText, Gavel, Briefcase
+} from 'lucide-react';
 
 const GOLD   = '#C7A66A';
 const GOLD_D = '#8F6531';
@@ -122,6 +123,8 @@ const SECTIONS: AdminSection[] = [
   {
     title: 'کسب‌وکارها', en: 'BUSINESSES', dot: '#A07840',
     items: [
+      /* آذرِ ۱۴۰۵: گزارشِ یکجای ثبت‌نام و تکمیلِ پروفایل، ساختِ صفحه و درخواستِ مالکیت */
+      { title: 'گزارش کسب‌وکارها', desc: 'درصد تکمیل پروفایل، آمار واقعی، ساخت صفحه و درخواست مالکیت', icon: <Briefcase size={20} />, link: '/admin/businesses' },
       { title: 'تأیید باشگاه‌ها', desc: 'بررسی جواز کسب و صدور تأیید رسمی', icon: <Building2 size={20} />, link: '/admin/clubs' },
       { title: 'تأیید فروشگاه‌ها', desc: 'بررسی و انتشار فروشگاه‌های ثبت‌شده', icon: <Store size={20} />, link: '/admin/sellers' },
       { title: 'آگهی‌های بیلیارد بازار', desc: 'بررسی، انتشار، رد و توقف آگهی‌ها', icon: <ShoppingBag size={20} />, link: '/admin/products' },

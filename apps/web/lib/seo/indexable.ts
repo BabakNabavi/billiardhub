@@ -65,3 +65,28 @@ export function isIndexableProfile(p: { status: string; isDemo: boolean; signals
   const extra = !!p.signals.image || p.signals.address.length >= MIN_ADDRESS
   return len >= MIN_ABOUT || (len >= MIN_ABOUT_WITH_EXTRA && extra)
 }
+
+/* ── باشگاه (آذرِ ۱۴۰۵) ──
+   صفحه‌ی باشگاه حتی بی‌متن آدرس، میزها، ساعات و نقشه دارد، پس قاعده‌ی متنِ
+   ۸۰ نویسه‌ای پروفایل‌ها این‌جا نمی‌آید — دو باشگاهِ واقعیِ ایندکس‌شده را بیرون
+   می‌انداخت. کم‌محتوا یعنی فقط نام و آدرس: همان صفحه‌ای که مدیر برای کسب‌وکارِ
+   تازه می‌سازد (lib/business/claim) و هنوز هیچ اطلاعاتِ دیگری ندارد. چنین صفحه‌ای
+   دیده و دنبال می‌شود ولی تا یکی از این نشانه‌ها را نگیرد ایندکس نمی‌شود. */
+export interface ClubIndexInput {
+  isActive?: boolean | null; is_demo?: boolean | null; verificationStatus?: string | null
+  name?: string | null; address?: string | null; description?: string | null; phone?: string | null
+  logo?: string | null; images?: unknown
+  snookerTables?: number | null; pocketTables?: number | null; highballTables?: number | null
+  vipSnookerTables?: number | null; vipPocketTables?: number | null
+}
+export const CLUB_INDEX_COLUMNS = 'name,address,description,phone,logo,images,"isActive",is_demo,"verificationStatus","snookerTables","pocketTables","highballTables","vipSnookerTables","vipPocketTables"'
+
+export function isIndexableClub(c: ClubIndexInput): boolean {
+  if (c.isActive === false || c.is_demo === true) return false
+  if (c.verificationStatus !== 'verified' && c.verificationStatus !== 'approved') return false
+  if (!str(c.name) || str(c.address).length < MIN_ADDRESS) return false
+  const tables = [c.snookerTables, c.pocketTables, c.highballTables, c.vipSnookerTables, c.vipPocketTables]
+    .reduce<number>((t, v) => t + (Number(v) || 0), 0)
+  const image = !!str(c.logo) || (Array.isArray(c.images) && c.images.some(x => !!str(x)))
+  return image || txt(c.description).length >= MIN_ABOUT_WITH_EXTRA || !!str(c.phone) || tables > 0
+}

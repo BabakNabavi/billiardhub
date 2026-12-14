@@ -392,8 +392,9 @@ function safeRemote(raw: unknown): Partial<FormState> {
     const e: Record<string, string> = {}
     if (!form.firstNameFa.trim()) e.firstNameFa = 'الزامی'
     if (!form.lastNameFa.trim())  e.lastNameFa  = 'الزامی'
-    if (!form.firstNameEn.trim()) e.firstNameEn = 'الزامی'
-    if (!form.lastNameEn.trim())  e.lastNameEn  = 'الزامی'
+    /* نام انگلیسی و «معرفی کامل» از آذرِ ۱۴۰۵ اختیاری‌اند (ثبت‌نامِ کوتاه‌تر):
+       نام لاتین فقط نوشته‌ی تزئینیِ هدر است و معرفی را کارتِ «کامل بودن
+       پروفایل» با بیشترین وزن یادآوری می‌کند. */
     if (!form.province.trim())    e.province    = 'الزامی'
     if (!form.city.trim())        e.city        = 'الزامی'
     /* نشانی اختیاری است؛ خالی ⟵ هنگام ذخیره خودکار ساخته می‌شود */
@@ -404,7 +405,6 @@ function safeRemote(raw: unknown): Partial<FormState> {
     if (form.disciplines.length === 0) e.disciplines = 'حداقل یک رشته را انتخاب کنید'
     /* جنسیت برای فیلترِ «مربی خانم/آقا» است؛ بی‌آن، مربی در آن فیلتر هرگز پیدا نمی‌شود */
     if (!form.gender) e.gender = 'الزامی'
-    if (!form.fullBio.trim())     e.fullBio     = 'الزامی'
     setErrors(e)
     const keys = Object.keys(e)
     if (keys.length) {
@@ -642,8 +642,8 @@ function safeRemote(raw: unknown): Partial<FormState> {
                   ? 'نام و نام خانوادگی از اطلاعات حساب کاربری شما گرفته شده و قابل تغییر نیست'
                   : 'حساب شما نام ثبت‌شده ندارد؛ همین‌جا وارد کنید'}
               </div>
-              <div><label style={lblLtr}>Last name (English){star}</label><input data-field="lastNameEn" style={{ ...(errors.lastNameEn ? inpErr : inp), direction: 'ltr', textAlign: 'left' }} value={form.lastNameEn} onChange={e => set('lastNameEn', e.target.value)} />{err('lastNameEn')}</div>
-              <div><label style={lblLtr}>First name (English){star}</label><input data-field="firstNameEn" style={{ ...(errors.firstNameEn ? inpErr : inp), direction: 'ltr', textAlign: 'left' }} value={form.firstNameEn} onChange={e => set('firstNameEn', e.target.value)} />{err('firstNameEn')}</div>
+              <div><label style={lblLtr}>Last name (English)</label><input data-field="lastNameEn" style={{ ...(errors.lastNameEn ? inpErr : inp), direction: 'ltr', textAlign: 'left' }} value={form.lastNameEn} onChange={e => set('lastNameEn', e.target.value)} />{err('lastNameEn')}</div>
+              <div><label style={lblLtr}>First name (English)</label><input data-field="firstNameEn" style={{ ...(errors.firstNameEn ? inpErr : inp), direction: 'ltr', textAlign: 'left' }} value={form.firstNameEn} onChange={e => set('firstNameEn', e.target.value)} />{err('firstNameEn')}</div>
                             {/* نشانی اختصاصی سایت — همان چیزی که پنل باشگاه از اول داشت */}
               <div style={{ gridColumn: '1 / -1' }}>
                 <div data-field="slug"> {/* نشانی اختصاصی */}
@@ -745,7 +745,7 @@ function safeRemote(raw: unknown): Partial<FormState> {
               <input style={inp} value={form.shortBio} onChange={e => set('shortBio', e.target.value)} placeholder="مربی ملی‌پوش با ۱۵ سال سابقه" />
             </div>
             <div>
-              <label style={lbl}>معرفی کامل{star}</label>
+              <label style={lbl}>معرفی کامل (اختیاری؛ بعداً هم می‌توانید بنویسید)</label>
               <textarea data-field="fullBio" style={{ ...(errors.fullBio ? inpErr : inp), minHeight: 120, resize: 'vertical', lineHeight: 1.9 }} value={form.fullBio} onChange={e => set('fullBio', e.target.value)} placeholder="درباره‌ی سوابق، روش تدریس و تخصص خود بنویسید..." />
               {err('fullBio')}
             </div>

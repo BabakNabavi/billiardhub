@@ -232,8 +232,14 @@ export default function NewClubPage() {
 
       router.push('/dashboard/club');
     } catch (err: unknown) {
-      const msg = (err as { response?: { data?: { message?: string } } })?.response?.data?.message;
-      setError(msg || 'خطا در ثبت باشگاه');
+      const data = (err as { response?: { data?: { message?: string; code?: string; href?: string } } })?.response?.data;
+      /* صفحه‌ی همین باشگاه را مدیر پیش‌تر ساخته ⟵ به همان صفحه برای «درخواست مالکیت» */
+      if (data?.code === 'claimable_exists' && data.href?.startsWith('/clubs/')) {
+        setError(data.message ?? 'صفحه‌ی این باشگاه پیش‌تر ساخته شده است');
+        router.push(`${data.href}#claim`);
+        return;
+      }
+      setError(data?.message || 'خطا در ثبت باشگاه');
     } finally {
       setLoading(false);
       setUploadProgress('');
@@ -311,6 +317,11 @@ export default function NewClubPage() {
 
           <div style={{ marginBottom: '28px' }}>
             <h1 style={{ fontSize: 'clamp(24px,4.4vw,35px)', fontWeight: 900, color: '#1C1B17', margin: 0, letterSpacing: '-0.02em' }}>ثبت باشگاه جدید</h1>
+            {/* ثبت‌نامِ کوتاه (آذرِ ۱۴۰۵): فقط چهار مورد لازم است؛ بقیه زیرِ «اطلاعات تکمیلی» بسته‌اند
+                و پنلِ باشگاه بعد از ثبت، فهرستِ کارهای باقی‌مانده را نشان می‌دهد */}
+            <p style={{ fontSize: 14, color: '#5B564B', lineHeight: 1.9, margin: '10px 0 0' }}>
+              برای ثبت فقط <b>نام، استان، شهر و آدرس</b> لازم است. بقیه‌ی اطلاعات را همین حالا یا بعداً از پنل باشگاه کامل کنید
+            </p>
           </div>
 
           {/* اطلاعات پایه */}
@@ -439,6 +450,17 @@ export default function NewClubPage() {
               </div>
             </ClubLocationCard>
           </div>
+
+          <details className="club-more" style={{ marginBottom: 20 }}>
+            <summary style={{
+              listStyle: 'none', cursor: 'pointer', minHeight: 48, display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+              gap: 12, padding: '12px 18px', borderRadius: 14, background: '#fff', border: '1px solid #E7E2D6',
+              fontSize: 15, fontWeight: 800, color: '#1C1B17',
+            }}>
+              <span>اطلاعات تکمیلی <span style={{ fontWeight: 600, fontSize: 13, color: '#6F6A5C' }}>(اختیاری: جواز، میزها، امکانات، ساعت کاری، عکس و حساب بانکی)</span></span>
+              <span aria-hidden className="club-more-chev" style={{ fontSize: 18, color: '#8F6531' }}>▾</span>
+            </summary>
+            <style>{`.club-more summary::-webkit-details-marker{display:none}.club-more[open] .club-more-chev{transform:rotate(180deg)}.club-more summary:focus-visible{outline:2px solid #8F6531;outline-offset:2px}.club-more[open] summary{margin-bottom:20px}`}</style>
 
           {/* جواز کسب */}
           <div style={{ ...sectionStyle, border: '1px solid rgba(199,166,106,0.35)', background: 'rgba(199,166,106,0.04)' }}>
@@ -578,6 +600,8 @@ export default function NewClubPage() {
               </p>
             )}
           </div>
+
+          </details>
 
           {uploadProgress && (
             <div style={{ background: 'rgba(199,166,106,0.08)', border: '1px solid rgba(199,166,106,0.25)', color: '#8F6531', padding: '12px 16px', borderRadius: '12px', marginBottom: '20px', fontSize: '14px', textAlign: 'center' }}>

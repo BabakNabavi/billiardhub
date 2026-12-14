@@ -4,6 +4,8 @@ import { coachClubs, type CoachClub } from '@/lib/coach/clubs'
 import { storiesOfOwner, type CoachStory } from '@/lib/coach/stories'
 import { TIMED_OUT, withTimeout } from '@/lib/seo/timeout'
 import type { CoachProfile } from '@/lib/coach-store'
+import { BizTracker } from '@/components/business/BizTracker'
+import { ClaimBanner } from '@/components/business/ClaimBanner'
 
 /* ─────────────────────────────────────────────────────────────
    پوسته‌ی سرورِ پروفایل — پروفایلِ تأییدشده همراهِ HTML می‌آید تا صفحه
@@ -42,6 +44,8 @@ async function storiesOf(ownerId: string): Promise<CoachStory[]> {
   }
 }
 
+const claimable = (p: unknown) => !!p && (p as { claimable?: unknown }).claimable === true && typeof (p as { id?: unknown }).id === 'string'
+
 export default async function CoachProfilePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   const initial = await loadPublicProfile<CoachProfile>('coach', id)
@@ -49,5 +53,13 @@ export default async function CoachProfilePage({ params }: { params: Promise<{ i
   const [clubs, stories] = real
     ? await Promise.all([clubsOf(real.id, real.slug), storiesOf(real.ownerId)])
     : [[], []]
-  return <CoachProfileClient key={id} initial={initial} clubs={clubs} stories={stories} />
+  /* شمارنده‌ی بازدید و کلیکِ تماس/شبکه (مهاجرتِ ۱۲۲)؛ بازدیدِ مربی از قبل در profile_views_daily شمرده می‌شود */
+  return (
+    <>
+      <BizTracker kind="coach" id={id} views={false} />
+      <CoachProfileClient key={id} initial={initial} clubs={clubs} stories={stories} />
+      {/* صفحه‌ی ساخته‌ی مدیر و بی‌صاحب ⟵ «درخواست مالکیت» (مهاجرتِ ۱۲۲) */}
+      {claimable(initial) && <ClaimBanner kind="coach" id={(initial as unknown as { id: string }).id} />}
+    </>
+  )
 }

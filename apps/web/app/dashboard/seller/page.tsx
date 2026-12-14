@@ -21,6 +21,8 @@ import ProfileSlugField from '../../../components/ProfileSlugField'
 import type { SlugStatus } from '../../../components/SiteAddressField'
 import VerificationPrompt from '../../../components/VerificationPrompt'
 import VerificationBadges from '../../../components/VerificationBadges'
+import { BizCompletenessCard } from '../../../components/business/BizCompletenessCard'
+import { sellerCompleteness } from '../../../lib/business/completeness'
 import { docTooBig, DOC_TOO_BIG } from '../../../lib/profiles/doc-limit'
 
 const toFa = (v: string | number) => String(v).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[+d] ?? d)
@@ -312,6 +314,9 @@ export default function SellerDashboard() {
           {/* وضعیت تأیید — هویت، مدارک و ایمیل */}
           <VerificationBadges />
 
+          {/* چه مانده — زنده با همین فرم به‌روز می‌شود */}
+          <BizCompletenessCard subject="فروشگاه" data={sellerCompleteness(form)} />
+
 
           {/* ═══ هویت فروشگاه ═══ */}
           <section className={CARD}>
@@ -391,7 +396,7 @@ export default function SellerDashboard() {
           </section>
 
           {/* ═══ بنر هدر (اسلایدر، حداکثر ۳) ═══ */}
-          <section className={CARD}>
+          <section id="f-banner" className={`${CARD} scroll-mt-24`}>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-[14.5px] font-bold">بنر هدر فروشگاه</h2>
@@ -575,7 +580,7 @@ export default function SellerDashboard() {
           </section>
 
           {/* ═══ گالری تصاویر فروشگاه ═══ */}
-          <section className={CARD}>
+          <section id="f-gallery" className={`${CARD} scroll-mt-24`}>
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-[14.5px] font-bold">گالری تصاویر فروشگاه</h2>
@@ -624,7 +629,7 @@ export default function SellerDashboard() {
           </section>
 
           {/* ═══ جواز کسب (اختیاری — برای تیک تأیید) ═══ */}
-          <section className={CARD}>
+          <section id="f-license" className={`${CARD} scroll-mt-24`}>
             <h2 className="text-[14.5px] font-bold">جواز کسب</h2>
             <div className="mb-4 mt-2">
               <VerificationPrompt role="seller" done={!!form.certificate} compact />

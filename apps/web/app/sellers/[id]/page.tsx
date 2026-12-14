@@ -5,6 +5,8 @@ import type { SellerProfile } from '@/lib/seller-store'
 import { GET as listProducts } from '@/app/api/products/route'
 import { toShopProduct, type ShopProduct } from '@/app/shop/products'
 import { TIMED_OUT, withTimeout } from '@/lib/seo/timeout'
+import { BizTracker } from '@/components/business/BizTracker'
+import { ClaimBanner } from '@/components/business/ClaimBanner'
 
 /*
   همه‌ی فروشگاه‌ها یک قالب دارند: FlatShop.
@@ -35,11 +37,21 @@ async function loadSellerProducts(slug: string): Promise<ShopProduct[] | null> {
   }
 }
 
+const claimable = (p: unknown) => !!p && (p as { claimable?: unknown }).claimable === true && typeof (p as { id?: unknown }).id === 'string'
+
 export default async function SellerPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   const [initial, products] = await Promise.all([
     loadPublicProfile<SellerProfile>('seller', id),
     loadSellerProducts(id),
   ])
-  return <FlatShop key={id} initial={initial} initialProducts={products} />
+  /* شمارنده‌ی بازدید و کلیکِ تماس/شبکه (مهاجرتِ ۱۲۲) */
+  return (
+    <>
+      <BizTracker kind="seller" id={id} />
+      <FlatShop key={id} initial={initial} initialProducts={products} />
+      {/* صفحه‌ی ساخته‌ی مدیر و بی‌صاحب ⟵ «درخواست مالکیت» (مهاجرتِ ۱۲۲) */}
+      {claimable(initial) && <ClaimBanner kind="seller" id={(initial as unknown as { id: string }).id} />}
+    </>
+  )
 }

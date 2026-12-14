@@ -1,0 +1,126 @@
+/* آزمونِ رشدِ کسب‌وکارها (آذرِ ۱۴۰۵) — بی‌دیتابیس، بی‌شبکه.
+       node scripts/test-business-growth.mjs
+   درصدِ تکمیلِ باشگاه و فروشگاه، نامِ تکراری، دسته‌بندیِ کلیک‌ها، قاعده‌ی ایندکسِ
+   باشگاه، و چند قفلِ منبعی (مهاجرت، دسترسی، ثبت‌نامِ کوتاه). */
+
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { fileURLToPath } from 'node:url'
+import { dirname, join } from 'node:path'
+
+const ts = createRequire(import.meta.url)('typescript')
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
+const read = p => readFileSync(join(ROOT, p), 'utf8')
+const url = src => 'data:text/javascript;base64,' + Buffer.from(ts.transpileModule(src, {
+  compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.ESNext },
+}).outputText).toString('base64')
+
+const coachUrl = url(read('lib/coach/completeness.ts'))
+const B = await import(url(read('lib/business/completeness.ts').replace("'../coach/completeness'", `'${coachUrl}'`)))
+const N = await import(url(read('lib/business/normalize.ts')))
+const E = await import(url(read('lib/business/events.ts')))
+const I = await import(url(read('lib/seo/indexable.ts')))
+
+let count = 0
+function check(name, test) { test(); count++; console.log(`  ✓ ${name}`) }
+
+check('وزن‌های باشگاه و فروشگاه هر کدام ۱۰۰ و کلیدها یکتا', () => {
+  for (const f of [B.clubCompleteness, B.sellerCompleteness]) {
+    const { items } = f({})
+    assert.equal(items.reduce((s, i) => s + i.weight, 0), 100)
+    assert.equal(new Set(items.map(i => i.key)).size, items.length)
+  }
+})
+
+check('باشگاهِ کامل ۱۰۰، خالی صفر، null نمی‌ترکاند', () => {
+  const full = {
+    images: ['a', 'b', 'c'], logo: 'l', description: 'ب'.repeat(B.DESC_MIN), phone: '021',
+    workingHours: { saturday: { open: '09:00', close: '23:00', isOpen: true } },
+    latitude: 35.7, longitude: 51.4, snookerTables: 2, licenseDocumentUrl: 'x', iban: 'IR..', ibanVerified: true,
+  }
+  assert.equal(B.clubCompleteness(full).score, 100)
+  assert.equal(B.clubCompleteness({}).score, 0)
+  assert.equal(B.clubCompleteness({ images: null, workingHours: null, description: null }).score, 0)
+})
+
+check('ساعتِ همه‌روز-بسته پر حساب نمی‌شود؛ مختصاتِ صفر یعنی «روی نقشه نیست»', () => {
+  const closed = { saturday: { open: '09:00', close: '23:00', isOpen: false } }
+  const hours = i => i.items.find(x => x.key === 'hours').done
+  assert.equal(hours(B.clubCompleteness({ workingHours: closed })), false)
+  assert.equal(B.clubCompleteness({ latitude: 0, longitude: 0 }).items.find(x => x.key === 'map').done, false)
+  assert.equal(B.clubCompleteness({ iban: 'IR', ibanVerified: false }).items.find(x => x.key === 'bank').done, false, 'شبای تأییدنشده نه')
+})
+
+check('هر موردِ باشگاه به تبی می‌برد که در پنل هست', () => {
+  const tabs = read('app/dashboard/club/page.tsx').match(/type TabKey = ([^;]+);/)[1]
+  for (const i of B.clubCompleteness({}).items) assert.ok(tabs.includes(`'${i.place}'`), i.place)
+})
+
+check('هر موردِ فروشگاه به فیلدی می‌برد که در فرم شناسه دارد', () => {
+  const page = read('app/dashboard/seller/page.tsx')
+  for (const i of B.sellerCompleteness({}).items) assert.ok(page.includes(`id="${i.place}"`), i.place)
+})
+
+check('نامِ تکراری: حرفِ عربی، نیم‌فاصله و واژه‌ی صنفی فرقی نمی‌سازد', () => {
+  assert.equal(N.normalizeName('باشگاه بیلیارد آرتین'), N.normalizeName('آرتين'))
+  assert.equal(N.normalizeName('فروشگاه‌ تجهیزات کیو‌مستر'), N.normalizeName('کیومستر'))
+  assert.notEqual(N.normalizeName('آرتین'), N.normalizeName('آرتا'))
+  assert.equal(N.normalizeName('باشگاه بیلیارد'), '', 'نامِ فقط-صنفی خالی می‌شود و سنجیده نمی‌شود')
+})
+
+check('کلیک‌ها درست دسته می‌شوند و لینکِ داخلی شمرده نمی‌شود', () => {
+  const c = h => E.classifyHref(h, 'billiardhub.net')
+  assert.equal(c('tel:09120000000'), 'call')
+  assert.equal(c('https://www.google.com/maps/dir/?api=1&destination=1,2'), 'map')
+  assert.equal(c('https://neshan.org/maps/routing/car/destination/1,2'), 'map')
+  assert.equal(c('https://balad.ir/location?latitude=1'), 'map')
+  assert.equal(c('https://instagram.com/x'), 'social')
+  assert.equal(c('https://wa.me/98912'), 'social')
+  assert.equal(c('https://example.ir'), 'website')
+  assert.equal(c('/clubs/x'), null)
+  assert.equal(c('https://billiardhub.net/shop'), null)
+  assert.equal(c('https://www.google.com/search?q=x'), 'website', 'جست‌وجوی گوگل نقشه نیست')
+})
+
+check('رباتِ شناخته‌شده کنار می‌رود، مرورگرِ واقعی نه', () => {
+  assert.ok(E.BOT_UA.test('Mozilla/5.0 (compatible; Googlebot/2.1)'))
+  assert.ok(E.BOT_UA.test('Mozilla/5.0 HeadlessChrome/120'))
+  assert.ok(!E.BOT_UA.test('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1'))
+})
+
+check('ایندکسِ باشگاه: فقط نام و آدرس ⟵ نه؛ با تلفن، عکس، متن یا میز ⟵ بله', () => {
+  const base = { isActive: true, is_demo: false, verificationStatus: 'approved', name: 'آرتین', address: 'تهران، خیابان انقلاب، پلاک ۱' }
+  assert.equal(I.isIndexableClub(base), false)
+  assert.equal(I.isIndexableClub({ ...base, phone: '021' }), true)
+  assert.equal(I.isIndexableClub({ ...base, snookerTables: 3 }), true)
+  assert.equal(I.isIndexableClub({ ...base, images: ['x'] }), true)
+  assert.equal(I.isIndexableClub({ ...base, phone: '021', is_demo: true }), false)
+  assert.equal(I.isIndexableClub({ ...base, phone: '021', verificationStatus: 'rejected' }), false)
+})
+
+check('مهاجرتِ ۱۲۲ فقط افزودنی است و شمارنده فقط با service_role', () => {
+  const m = read('../../supabase/migrations/122_business_growth.sql').replace(/\/\*[\s\S]*?\*\//g, '')
+  assert.ok(!/\bDROP\b|\bTRUNCATE\b|(?<!ON )\bDELETE\b|(?<!DO )\bUPDATE\b/i.test(m), "هیچ حذف یا تغییرِ ردیفی (جز upsertِ شمارنده و قیدِ ON DELETE)")
+  assert.ok(/GRANT EXECUTE ON FUNCTION public\.bh_business_event\(text, text, text\) TO service_role/.test(m))
+  assert.ok(/REVOKE ALL ON FUNCTION public\.bh_business_event/.test(m))
+  assert.ok(/business_claims_one_open[\s\S]*WHERE status = 'pending'/.test(m), 'یک درخواستِ باز برای هر کاربر و صفحه')
+})
+
+check('دسترسی‌ها: گزارش و تأییدِ مالکیت کلیدِ «businesses» می‌خواهند', () => {
+  assert.ok(read('app/api/admin/businesses/route.ts').includes("can(actor.id, 'businesses')"))
+  assert.ok(read('app/api/admin/business-claims/route.ts').includes("can(actor.id, 'businesses')"))
+  assert.ok(read('lib/admin/permissions.ts').includes("key: 'businesses'"))
+  const cl = read('lib/business/claim.ts')
+  assert.ok(cl.includes(".eq('claimable', true)"), 'فقط صفحه‌ی بی‌صاحب منتقل می‌شود')
+  assert.ok(read('app/api/business/completeness/route.ts').includes("row.ownerId !== actor.id && !(await can(actor.id, 'clubs'))"))
+})
+
+check('ثبت‌نامِ کوتاه: نامِ انگلیسی و معرفیِ کاملِ مربی دیگر اجباری نیست', () => {
+  const p = read('app/dashboard/coach/page.tsx')
+  assert.ok(!p.includes("e.firstNameEn = 'الزامی'") && !p.includes("e.fullBio     = 'الزامی'"))
+  assert.ok(p.includes("e.firstNameFa = 'الزامی'") && p.includes("e.city        = 'الزامی'"), 'ضروری‌ها سرِ جایشان')
+  assert.ok(read('app/clubs/new/page.tsx').includes('<details className="club-more"'))
+})
+
+console.log(`\n  نتیجه: ${count} موفق — بی‌شبکه و بی‌نوشتن در دیتابیس`)

@@ -200,7 +200,12 @@ export default function RegisterPage() {
        اصلا پیامکی فرستاده نمی‌شود تا هزینه‌ی اضافه ایجاد نشود. */
     const r = await apiSendOtp(form.phone, 'register');
     setLoading(false);
-    if (r.ok) { setOtpOpen(true); setOtp(''); setOtpMsg(''); setResendIn(60); return; }
+    if (r.ok) {
+      setOtpOpen(true); setOtp(''); setOtpMsg(''); setResendIn(60);
+      /* آمارِ «شروعِ ثبت‌نام» (مهاجرتِ ۱۲۲) — بی‌صدا، هر نشانی روزی یک‌بار */
+      void fetch('/api/business/event', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'site', event: 'register_start' }), keepalive: true }).catch(() => {});
+      return;
+    }
     if (r.exists) { setPhoneTaken(true); setError(r.message || 'این شماره قبلا ثبت‌نام کرده است'); return; }
     setError(r.message || 'ارسال کد پیامکی ناموفق بود');
   };

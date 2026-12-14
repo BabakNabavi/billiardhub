@@ -70,6 +70,8 @@ export interface ProfileRow {
   sessionMin: number
   /* ردیفِ نمایشی که ادمین ساخته — نامِ مالک (خودِ ادمین) هیچ‌جا نشان داده نمی‌شود */
   isDemo: boolean
+  /* صفحه‌ی کسب‌وکارِ واقعی که مدیر ساخته و هنوز صاحب ندارد (مهاجرتِ ۱۲۲) */
+  claimable: boolean
 }
 
 /* ستون‌های دیتابیس snake_case‌اند؛ بقیه‌ی برنامه camelCase */
@@ -83,6 +85,7 @@ type DbRow = {
   rating_avg?: number | string | null; rating_count?: number | null
   session_price?: number | null; session_min?: number | null
   is_demo?: boolean | null
+  claimable?: boolean | null
 }
 
 export function toProfile(r: DbRow): ProfileRow {
@@ -99,6 +102,7 @@ export function toProfile(r: DbRow): ProfileRow {
     sessionPrice: Number(r.session_price ?? 0),
     sessionMin: Number(r.session_min ?? 60),
     isDemo: r.is_demo === true,
+    claimable: r.claimable === true,
   }
 }
 

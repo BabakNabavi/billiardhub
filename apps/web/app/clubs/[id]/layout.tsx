@@ -6,6 +6,7 @@ import { TIMED_OUT, withTimeout } from '@/lib/seo/timeout'
 import { SITE_URL } from '@/lib/site-url'
 import { iranTel } from '@/lib/iran-geo'
 import { intlTel, openingHoursSpec } from '@/lib/clubs/schema-hours'
+import { isIndexableClub } from '@/lib/seo/indexable'
 
 /* متادیتای صفحه‌ی یک باشگاه.
    صفحه Client Component است و نمی‌تواند metadata صادر کند، پس این لایه
@@ -24,6 +25,9 @@ interface ClubSeo {
   logo?: string | null; images?: unknown; latitude?: number | null; longitude?: number | null
   verificationStatus?: string; isActive?: boolean; is_demo?: boolean | null
   phone?: string | null; workingHours?: unknown; ratingAvg?: number | string | null; ratingCount?: number | null
+  description?: string | null
+  snookerTables?: number | null; pocketTables?: number | null; highballTables?: number | null
+  vipSnookerTables?: number | null; vipPocketTables?: number | null
 }
 
 const loadClub = cache(async (raw: string): Promise<ClubSeo | null> => {
@@ -33,7 +37,7 @@ const loadClub = cache(async (raw: string): Promise<ClubSeo | null> => {
   if (!/^[0-9a-z-]{1,64}$/.test(id)) return null
   try {
     const q = sb().from('clubs')
-      .select('id,slug,name,city,province,address,logo,images,latitude,longitude,"verificationStatus","isActive",is_demo,phone,"workingHours","ratingAvg","ratingCount"')
+      .select('id,slug,name,city,province,address,logo,images,latitude,longitude,"verificationStatus","isActive",is_demo,phone,"workingHours","ratingAvg","ratingCount",description,"snookerTables","pocketTables","highballTables","vipSnookerTables","vipPocketTables"')
     const res = await withTimeout(UUID.test(id) ? q.eq('id', id).maybeSingle() : q.eq('slug', id).maybeSingle())
     if (res === TIMED_OUT) return null
     return (res.data as ClubSeo | null) ?? null
@@ -66,7 +70,8 @@ export async function generateMetadata(
     description,
     alternates: { canonical: url },
     /* باشگاه منتشرنشده نباید ایندکس شود */
-    robots: isPublished(c) ? undefined : { index: false, follow: false },
+    /* منتشرنشده ⟵ نه ایندکس نه دنبال؛ منتشر ولی کم‌محتوا (فقط نام و آدرس) ⟵ دنبال ولی ایندکس نه */
+    robots: !isPublished(c) ? { index: false, follow: false } : isIndexableClub(c) ? undefined : { index: false, follow: true },
     openGraph: {
       title, description, url,
       siteName: 'بیلیارد هاب', locale: 'fa_IR', type: 'website',

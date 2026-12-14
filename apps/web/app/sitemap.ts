@@ -6,6 +6,7 @@ import { notExpiredOr } from '@/lib/market/live'
 import { isIndexableProfile, profileSignals, SIGNAL_KEYS, type IndexKind } from '@/lib/seo/indexable'
 import { isClosedSection } from '@/lib/nav-gates'
 import { adPath } from '@/lib/market/ad-url'
+import { CLUB_INDEX_COLUMNS, isIndexableClub, type ClubIndexInput } from '@/lib/seo/indexable'
 
 /* ⚠️ نقشه در زمان build ساخته می‌شد، یعنی خبر تازه تا دیپلوی بعدی
    در نقشه نبود. ساعتی یک‌بار بازسازی می‌شود. */
@@ -146,14 +147,15 @@ const clubEntries = (root: string) => guarded('clubs', async () => {
   const { data, error } = await sb().from('clubs')
     /* نامک: لینک‌های سایت با نامکِ اختصاصی‌اند و canonicalِ صفحه هم همان است —
        نشانیِ UUID در نقشه یعنی دو نشانی برای یک باشگاه */
-    .select('id,slug,"updatedAt"')
+    .select(`id,slug,"updatedAt",${CLUB_INDEX_COLUMNS}`)
     .not('isActive', 'is', false)
     .in('verificationStatus', ['verified', 'approved'])
     /* باشگاهِ نمایشی دیده می‌شود ولی ایندکس نمی‌شود (همان layoutِ /clubs/[id]) */
     .not('is_demo', 'is', true)
     .limit(SITEMAP_LIMIT)
   if (error) throw new Error(error.message)
-  return ((data ?? []) as { id: string; slug?: string | null; updatedAt?: string | null }[]).map(c => ({
+  /* همان قاعده‌ی robotsِ صفحه: صفحه‌ی کم‌محتوا در نقشه نمی‌آید (lib/seo/indexable) */
+  return ((data ?? []) as ({ id: string; slug?: string | null; updatedAt?: string | null } & ClubIndexInput)[]).filter(isIndexableClub).map(c => ({
     url: `${root}/clubs/${encodeURIComponent(c.slug || c.id)}`,
     lastModified: lastMod(c.updatedAt),
     changeFrequency: 'weekly' as const,
