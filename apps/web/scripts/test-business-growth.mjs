@@ -123,4 +123,16 @@ check('ثبت‌نامِ کوتاه: نامِ انگلیسی و معرفیِ ک�
   assert.ok(read('app/clubs/new/page.tsx').includes('<details className="club-more"'))
 })
 
+check('تکراری برای مربی و فروشگاه: فقط ساختِ اول، فقط صفحه‌ی بی‌صاحب', () => {
+  const r = read('app/api/profiles/[kind]/route.ts')
+  assert.ok(r.includes("kind === 'coach' || kind === 'seller'"))
+  assert.ok(r.includes(".eq('owner_id', actor.id).limit(1)") && r.includes('if (!(mine ?? []).length)'), 'ویرایشِ پروفایلِ موجود سنجیده نمی‌شود')
+  assert.ok(r.includes('.find(d => d.claimable)'), 'هم‌نامِ صاحب‌دار جلوی ثبت را نمی‌گیرد')
+  assert.ok(r.indexOf("code: 'claimable_exists'") < r.indexOf('const saved = await saveProfile('), 'پیش از ذخیره')
+  for (const d of ['app/dashboard/coach/page.tsx', 'app/dashboard/seller/page.tsx']) {
+    assert.ok(read(d).includes('res.claimHref'), `${d} به صفحه‌ی درخواستِ مالکیت می‌برد`)
+  }
+  assert.ok(read('lib/profiles/client.ts').includes("j.href.startsWith('/')"), 'فقط نشانیِ داخلی')
+})
+
 console.log(`\n  نتیجه: ${count} موفق — بی‌شبکه و بی‌نوشتن در دیتابیس`)

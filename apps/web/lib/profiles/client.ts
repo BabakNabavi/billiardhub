@@ -172,7 +172,11 @@ export async function fetchProfilesResult<T>(kind: ProfileKind): Promise<Profile
   return j ? { state: 'ok', profiles: j.profiles ?? [] } : { state: 'error' }
 }
 
-export interface SaveResult<T> { ok: boolean; profile: RemoteProfile<T> | null; message?: string }
+export interface SaveResult<T> {
+  ok: boolean; profile: RemoteProfile<T> | null; message?: string
+  /** صفحه‌ی همین کسب‌وکار را مدیر پیش‌تر ساخته ⟵ نشانیِ آن برای «درخواست مالکیت» (آذرِ ۱۴۰۵) */
+  claimHref?: string
+}
 
 /** ذخیره‌ی پروفایل خود کاربر */
 export async function saveProfileRemote<T extends Record<string, unknown>>(
@@ -196,8 +200,11 @@ export async function saveProfileRemote<T extends Record<string, unknown>>(
         ...(session?.minutes !== undefined ? { sessionMin: session.minutes } : {}),
       }),
     })
-    const j = await r.json().catch(() => ({})) as { profile?: RemoteProfile<T>; message?: string }
-    if (!r.ok) return { ok: false, profile: null, message: j?.message || 'ذخیره روی سرور انجام نشد' }
+    const j = await r.json().catch(() => ({})) as { profile?: RemoteProfile<T>; message?: string; code?: string; href?: string }
+    if (!r.ok) {
+      const claimHref = j?.code === 'claimable_exists' && typeof j.href === 'string' && j.href.startsWith('/') ? j.href : undefined
+      return { ok: false, profile: null, message: j?.message || 'ذخیره روی سرور انجام نشد', ...(claimHref ? { claimHref } : {}) }
+    }
 
     /* ── «ثبت نهایی» ──
        ذخیره‌ی پروفایل همان لحظه‌ای است که کاربر کارش را تمام کرده، پس

@@ -483,6 +483,8 @@ function safeRemote(raw: unknown): Partial<FormState> {
     const res = await saveProfileRemote('coach', profile.slug, profile as unknown as Record<string, unknown>,
       { number: cardNumber.trim(), url: profile.certificate?.url ?? '' },
       { price: Number(sessionPrice) || 0, minutes: Number(sessionMin) || 60 })
+    /* صفحه‌ی همین مربی را مدیر پیش‌تر ساخته ⟵ به همان صفحه برای «درخواست مالکیت» */
+    if (!res.ok && res.claimHref) { window.location.assign(`${res.claimHref}#claim`); return }
     if (!res.ok) {
       setAlert({ title: 'ذخیره نشد', lines: [res.message ?? 'ذخیره روی سرور انجام نشد'] })
       if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' })

@@ -231,6 +231,8 @@ export default function SellerDashboard() {
     if (savedSlug === null) { setErr('نشانی اختصاصی هنوز خوانده نشده — چند لحظه صبر کنید یا صفحه را تازه کنید'); return }
     const res = await saveProfileRemote('seller', next.slug, next as unknown as Record<string, unknown>,
       { number: next.licenseNumber, url: next.certificate?.url ?? '' })
+    /* صفحه‌ی همین فروشگاه را مدیر پیش‌تر ساخته ⟵ به همان صفحه برای «درخواست مالکیت» */
+    if (!res.ok && res.claimHref) { window.location.assign(`${res.claimHref}#claim`); return }
     if (!res.ok) { setErr(res.message ?? 'ذخیره روی سرور انجام نشد'); return }
 
     /* از این لحظه نشانی منتشر شده و قفل می‌شود: هر تغییر بعدی

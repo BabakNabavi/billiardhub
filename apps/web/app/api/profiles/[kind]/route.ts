@@ -7,6 +7,7 @@ import { withoutPrivateFields } from '@/lib/profiles/private-fields';
 import { lockState, requeueAfterRegrant, LOCKED_MESSAGE } from '@/lib/roles/revoke';
 import { bustProfileCaches } from '@/lib/profiles/cache-bust';
 import { isValidSlug } from '@/lib/slug';
+import { findDuplicates, PUBLIC_PATH } from '@/lib/business/claim';
 import {
   PROFILE_KINDS, getProfileByOwner, getProfileBySlug, listProfiles, saveProfile, managerNameOf, initialStatus,
   MAX_DOC_BYTES, LicenseUploadError, type ProfileKind,
@@ -180,6 +181,28 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ kind: stri
   }
   const licenseUrl = b?.licenseUrl === undefined ? undefined
     : rawLicense.startsWith('data:') ? rawLicense : str(b.licenseUrl, 600);
+
+  /* ── صفحه‌ی تکراری (آذرِ ۱۴۰۵) — همان قاعده‌ی /api/clubs ──
+     فقط در ساختِ *اول*ِ مربی و فروشگاه: اگر مدیر صفحه‌ی همین کسب‌وکار را پیش‌تر
+     ساخته (claimable، هم‌نام در همان شهر)، صفحه‌ی دوم ساخته نمی‌شود و کاربر به
+     «درخواست مالکیت» روی همان صفحه فرستاده می‌شود. هم‌نامِ صاحب‌دار جلوی ثبت را
+     نمی‌گیرد (دو مربیِ هم‌نام در یک شهر ممکن است). ویرایشِ پروفایلِ موجود هرگز. */
+  if (kind === 'coach' || kind === 'seller') {
+    const { data: mine } = await sb().from('profiles').select('id').eq('kind', kind).eq('owner_id', actor.id).limit(1);
+    if (!(mine ?? []).length) {
+      const name = kind === 'seller' ? str(data.title, 120) : `${str(data.firstNameFa, 60)} ${str(data.lastNameFa, 60)}`.trim();
+      const dup = (await findDuplicates(kind, name, str(data.city, 80))).find(d => d.claimable);
+      if (dup) {
+        return NextResponse.json({
+          message: kind === 'seller'
+            ? 'صفحه‌ی این فروشگاه پیش‌تر در سایت ساخته شده است. اگر صاحب آن هستید، از همان صفحه «درخواست مالکیت» بدهید'
+            : 'صفحه‌ی شما پیش‌تر در سایت ساخته شده است. از همان صفحه «درخواست مالکیت» بدهید تا در اختیارتان قرار بگیرد',
+          code: 'claimable_exists',
+          href: `${PUBLIC_PATH[kind]}/${encodeURIComponent(dup.slug || dup.id)}`,
+        }, { status: 409 });
+      }
+    }
+  }
 
   try {
     /* ⚠️ فقط برای مربی، و فقط وقتی واقعا عدد آمده باشد.
