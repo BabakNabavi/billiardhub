@@ -20,8 +20,8 @@ import {
   BadgeCheck, AlertTriangle, ScrollText, Gavel, Briefcase
 } from 'lucide-react';
 
-const GOLD   = '#C7A66A';
-const GOLD_D = '#8F6531';
+const GOLD   = '#0A66C2';
+const GOLD_D = '#0A66C2';
 const TEXT   = '#1C1B17';
 const SEC    = '#5B564B';
 const MUT    = '#6F6A5C';
@@ -121,7 +121,7 @@ const SECTIONS: AdminSection[] = [
     ],
   },
   {
-    title: 'کسب‌وکارها', en: 'BUSINESSES', dot: '#A07840',
+    title: 'کسب‌وکارها', en: 'BUSINESSES', dot: '#0A66C2',
     items: [
       /* آذرِ ۱۴۰۵: گزارشِ یکجای ثبت‌نام و تکمیلِ پروفایل، ساختِ صفحه و درخواستِ مالکیت */
       { title: 'گزارش کسب‌وکارها', desc: 'درصد تکمیل پروفایل، آمار واقعی، ساخت صفحه و درخواست مالکیت', icon: <Briefcase size={20} />, link: '/admin/businesses' },
@@ -287,17 +287,17 @@ export default function AdminPage() {
         .ad-stat { display: block; text-decoration: none; background: #fff; border: 1px solid ${LINE};
           border-radius: 14px; padding: 14px 10px; text-align: center;
           transition: transform .25s cubic-bezier(.22,1,.36,1), border-color .25s, box-shadow .25s; }
-        .ad-stat:hover { transform: translateY(-2px); border-color: rgba(199,166,106,0.45); box-shadow: 0 10px 24px rgba(28,27,23,0.08); }
+        .ad-stat:hover { transform: translateY(-2px); border-color: rgba(10,102,194,0.45); box-shadow: 0 10px 24px rgba(28,27,23,0.08); }
         .ad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
         .ad-card { position: relative; display: flex; gap: 12px; align-items: flex-start; text-decoration: none;
           background: #fff; border: 1px solid ${LINE}; border-radius: 16px; padding: 15px 16px;
           transition: transform .25s cubic-bezier(.22,1,.36,1), border-color .25s, box-shadow .25s;
           animation: adUp .45s ease both; }
-        .ad-card:not(.soon):hover { transform: translateY(-3px); border-color: rgba(199,166,106,0.45); box-shadow: 0 14px 30px rgba(28,27,23,0.09); }
+        .ad-card:not(.soon):hover { transform: translateY(-3px); border-color: rgba(10,102,194,0.45); box-shadow: 0 14px 30px rgba(28,27,23,0.09); }
         .ad-card.soon { opacity: .62; cursor: default; }
         .ad-ic { width: 42px; height: 42px; border-radius: 13px; flex-shrink: 0;
           display: flex; align-items: center; justify-content: center;
-          background: rgba(199,166,106,0.12); border: 1px solid rgba(199,166,106,0.3); color: ${GOLD_D}; }
+          background: rgba(10,102,194,0.12); border: 1px solid rgba(10,102,194,0.3); color: ${GOLD_D}; }
         @media (max-width: 900px) { .ad-stats { grid-template-columns: repeat(3, 1fr); } .ad-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 560px) { .ad-grid { grid-template-columns: 1fr; } }
       `}</style>
@@ -307,7 +307,7 @@ export default function AdminPage() {
         {/* سربرگ */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', marginBottom: 22 }}>
           <div>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, fontSize: 9.5, fontWeight: 800, letterSpacing: '0.24em', color: GOLD_D, border: '1px solid rgba(199,166,106,0.35)', borderRadius: 999, padding: '4px 12px', marginBottom: 10 }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, fontSize: 9.5, fontWeight: 800, letterSpacing: '0.24em', color: GOLD_D, border: '1px solid rgba(10,102,194,0.35)', borderRadius: 999, padding: '4px 12px', marginBottom: 10 }}>
               <Crown size={11} /> SUPER ADMIN
             </span>
             <h1 style={{ fontSize: 'clamp(19px,2.6vw,24px)', fontWeight: 900, margin: 0 }}>پنل مدیریت بیلیارد هاب</h1>
@@ -433,7 +433,7 @@ export default function AdminPage() {
                           }}>{pending.toLocaleString('fa-IR')}</span>
                         )}
                         {!item.link && (
-                          <span style={{ fontSize: 9.5, fontWeight: 800, color: GOLD_D, background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.3)', borderRadius: 999, padding: '2px 8px' }}>به‌زودی</span>
+                          <span style={{ fontSize: 9.5, fontWeight: 800, color: GOLD_D, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.3)', borderRadius: 999, padding: '2px 8px' }}>به‌زودی</span>
                         )}
                       </span>
                       <span style={{ display: 'block', fontSize: 11.5, color: MUT, lineHeight: 1.8, marginTop: 3 }}>{item.desc}</span>

@@ -62,7 +62,7 @@ export default function LivePage({ initialRows = null, initialChannels = null }:
       <style>{`
         .bp-live-card { -webkit-tap-highlight-color: transparent; transition: transform 0.18s cubic-bezier(0.22,1,0.36,1), box-shadow 0.18s; }
         .bp-live-card:hover { transform: translateY(-3px) !important; box-shadow: 0 12px 36px rgba(0,0,0,0.10) !important; }
-        .bp-live-card:focus-visible { outline: 2px solid rgba(199,166,106,0.50); outline-offset: 2px; }
+        .bp-live-card:focus-visible { outline: 2px solid rgba(10,102,194,0.50); outline-offset: 2px; }
         @keyframes pulse { 0%,100% { opacity:1 } 50% { opacity:.35 } }
         @keyframes lvspin { to { transform: rotate(360deg) } }
       `}</style>

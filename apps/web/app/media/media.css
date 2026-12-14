@@ -28,11 +28,11 @@
   --soft-2: #EDEBE6;
   --line: #E4E1DB;
   --line-2: #CFCBC3;
-  --gold: var(--brand, #7E5828);
-  --gold-ink: var(--brand, #7E5828);
+  --gold: var(--brand, #004182);
+  --gold-ink: var(--brand, #004182);
   /* ⚠️ نوار پیشرفت تماشا با طلایی همین صفحه، نه یک قرمز دوم:
      قاعده‌ی پروژه یک رنگ تأکید در هر صفحه است. */
-  --live: #C7A66A;
+  --live: #0A66C2;
   --danger: #B23B2E;
   --dark: #111111;
 
@@ -363,7 +363,7 @@
   font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px;
   background: var(--soft-2); color: var(--ink-2);
 }
-.mx-tag--gold { background: rgb(199 166 106 / .16); color: var(--gold-ink); }
+.mx-tag--gold { background: rgb(10 102 194 / .16); color: var(--gold-ink); }
 
 /* ═══════════════ حالت خالی و اسکلتون ═══════════════ */
 .mx-empty {

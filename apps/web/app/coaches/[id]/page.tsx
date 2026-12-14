@@ -6,6 +6,8 @@ import { TIMED_OUT, withTimeout } from '@/lib/seo/timeout'
 import type { CoachProfile } from '@/lib/coach-store'
 import { BizTracker } from '@/components/business/BizTracker'
 import { ClaimBanner } from '@/components/business/ClaimBanner'
+import { notFound } from 'next/navigation'
+import { loadProfile } from '@/lib/seo/profile-seo'
 
 /* ─────────────────────────────────────────────────────────────
    پوسته‌ی سرورِ پروفایل — پروفایلِ تأییدشده همراهِ HTML می‌آید تا صفحه
@@ -48,6 +50,9 @@ const claimable = (p: unknown) => !!p && (p as { claimable?: unknown }).claimabl
 
 export default async function CoachProfilePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
+  /* نامکی که قطعاً در دیتابیس نیست ⟵ ۴۰۴ِ واقعی (آذرِ ۱۴۰۵؛ پیش‌تر ۲۰۰ با صفحه‌ی خالی —
+     «۴۰۴ِ نرم» برای گوگل). «معلوم نشد» (خطا یا مهلت) ۴۰۴ نمی‌گیرد؛ همان خواندنِ کش‌شده‌ی سئو است. */
+  if ((await loadProfile('coach', id)).state === 'none') notFound()
   const initial = await loadPublicProfile<CoachProfile>('coach', id)
   const real = initial && !initial.isDemo ? initial : null
   const [clubs, stories] = real

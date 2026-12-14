@@ -54,7 +54,7 @@
      رنگ ۱٫۷۴:۱ می‌شد و عملا خوانده نمی‌شد. */
   --ios-label-3: rgb(60 60 67 / .30);
 
-  --ios-tint: #C7A66A;
+  --ios-tint: #0A66C2;
   --ios-tint-ink: #8A6224;
   --ios-fill: rgb(120 120 128 / .12);
   --ios-fill-2: rgb(120 120 128 / .08);
@@ -148,19 +148,19 @@
   font-size: clamp(28px, 7.6vw, 56px);
   font-weight: 800;
   letter-spacing: -0.03em;
-  color: #F4E3BC;
+  color: #CFE5FF;
 }
 /* ⚠️ `color: transparent` فقط داخلِ `@supports` — اگر مرورگر
    `background-clip: text` نداشته باشد، تیتر کاملا نامرئی می‌شد. */
 @supports (background-clip: text) or (-webkit-background-clip: text) {
   .tm .tm-hero-t {
-    background-image: linear-gradient(to bottom, #FDF4DC 0%, #F4E3BC 44%, #D6B87E 100%);
+    background-image: linear-gradient(to bottom, #EAF4FF 0%, #CFE5FF 44%, #70B5F9 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
   .tm .tm-hero-t::selection {
-    color: #0B0D0F; -webkit-text-fill-color: #0B0D0F; background: #F4E3BC;
+    color: #0B0D0F; -webkit-text-fill-color: #0B0D0F; background: #CFE5FF;
   }
   /* پس‌زمینه در چاپ کشیده نمی‌شود و تیتر کلا محو می‌شد */
   @media print {
@@ -229,7 +229,7 @@
 
 .tm .tm-btn--gold {
   background: var(--ios-tint); color: #221803;
-  border: 0; box-shadow: 0 2px 10px rgb(199 166 106 / .34);
+  border: 0; box-shadow: 0 2px 10px rgb(10 102 194 / .34);
 }
 .tm .tm-btn--primary:hover:not(:disabled),
 .tm .tm-btn--gold:hover:not(:disabled) { background: #d3b47c; }
@@ -266,7 +266,7 @@
   background: var(--ios-surface);
   border-color: var(--ios-tint);
   outline: none;
-  box-shadow: 0 0 0 4px rgb(199 166 106 / .18);
+  box-shadow: 0 0 0 4px rgb(10 102 194 / .18);
 }
 .tm .tm-input::placeholder { color: var(--ios-label-2); }
 .tm .tm-label { color: var(--ios-label-2); font-weight: 600; }
@@ -695,7 +695,7 @@
 .tmp button:focus-visible {
   outline: 2px solid var(--ios-tint-ink);
   outline-offset: 2px;
-  box-shadow: 0 0 0 5px rgb(199 166 106 / .26);
+  box-shadow: 0 0 0 5px rgb(10 102 194 / .26);
 }
 
 /* ═══════════════ هدف لمسی ═══════════════
@@ -778,7 +778,7 @@
   transition: box-shadow .2s;
 }
 .tm .tm-search-fields:focus-within {
-  box-shadow: 0 0 0 2px rgb(199 166 106 / .55), 0 14px 34px -18px rgb(0 0 0 / .55);
+  box-shadow: 0 0 0 2px rgb(10 102 194 / .55), 0 14px 34px -18px rgb(0 0 0 / .55);
 }
 .tm .tm-search .tm-field { gap: 0; padding: 4px 16px; }
 .tm .tm-search .tm-field + .tm-field { border-block-start: 1px solid var(--line); }
@@ -991,14 +991,14 @@
   max-inline-size: 100%;
   transition: background .2s, border-color .2s;
 }
-.tmp .tmp-head .tmp-slug svg { color: #F4E3BC; flex-shrink: 0; }
+.tmp .tmp-head .tmp-slug svg { color: #CFE5FF; flex-shrink: 0; }
 .tmp .tmp-head .tmp-slug code {
   direction: ltr; font-size: 12px; color: rgb(255 255 255 / .88);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-inline-size: 0;
 }
 .tmp .tmp-head .tmp-slug:hover { background: rgb(26 29 32 / .92); border-color: rgb(255 255 255 / .34); }
-.tmp .tmp-head .tmp-slug:focus-visible { outline: 2px solid #F4E3BC; outline-offset: 3px; }
+.tmp .tmp-head .tmp-slug:focus-visible { outline: 2px solid #CFE5FF; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .tmp .tmp-head .tmp-slug { transition: none; } }
 /* ⚠️ فقط برای خواننده‌ی صفحه — `display:none` را نمی‌خوانند. */
 .tmp-sr-live {
@@ -1094,7 +1094,7 @@
 .tm .tm-explore::before {
   inset-block-start: -80px; inset-inline-end: 8%;
   inline-size: 360px; block-size: 360px; filter: blur(48px);
-  background: radial-gradient(circle, rgb(199 166 106 / .28) 0%, transparent 65%);
+  background: radial-gradient(circle, rgb(10 102 194 / .28) 0%, transparent 65%);
 }
 .tm .tm-explore::after {
   inset-block-end: -60px; inset-inline-start: 12%;
@@ -1106,7 +1106,7 @@
   content: ''; position: absolute; inset-block-start: 30%; inset-inline-start: 38%;
   inline-size: 240px; block-size: 240px; border-radius: 50%;
   filter: blur(42px); pointer-events: none; z-index: -1;
-  background: radial-gradient(circle, rgb(199 166 106 / .12) 0%, transparent 65%);
+  background: radial-gradient(circle, rgb(10 102 194 / .12) 0%, transparent 65%);
 }
 .tm .tm-explore > .tm-sec {
   position: relative; z-index: 1;

@@ -22,7 +22,7 @@ export default function AuthGuard({ children }: { children: React.ReactNode }) {
       alignItems: 'center', justifyContent: 'center', gap: '20px',
     }}>
       <div style={{ position: 'relative', width: '48px', height: '48px' }}>
-        <div style={{ position: 'absolute', inset: 0, border: '2px solid rgba(199,166,106,0.1)', borderTop: '2px solid #C7A66A', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+        <div style={{ position: 'absolute', inset: 0, border: '2px solid rgba(10,102,194,0.1)', borderTop: '2px solid #0A66C2', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
         <div style={{ position: 'absolute', inset: '8px', border: '2px solid rgba(6,182,212,0.1)', borderTop: '2px solid #06b6d4', borderRadius: '50%', animation: 'spin 1.2s linear infinite reverse' }} />
       </div>
       <div style={{ fontSize: '15px', color: 'rgba(0,0,0,0.30)' }}>در حال بارگذاری...</div>

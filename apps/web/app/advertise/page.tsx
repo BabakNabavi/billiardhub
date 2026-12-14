@@ -31,7 +31,7 @@ const TABS = [
 type Tab = typeof TABS[number]['id']
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#E7E2D6'
-const GOLD = '#C7A66A', GOLD_D = '#8F6531', FELT = '#0E7A38'
+const GOLD = '#0A66C2', GOLD_D = '#0A66C2', FELT = '#0E7A38'
 
 const CARD: React.CSSProperties = { background: 'rgba(255,255,255,0.78)', border: `1px solid ${LINE}`, borderRadius: 18, padding: 22 }
 const INPUT: React.CSSProperties = {
@@ -186,7 +186,7 @@ export default function AdvertisePage() {
           </p>
           <Link href="/" style={{
             display: 'inline-flex', alignItems: 'center', gap: 6, textDecoration: 'none',
-            background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)', color: GOLD_D,
+            background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: GOLD_D,
             borderRadius: 10, padding: '11px 20px', fontSize: 13.5, fontWeight: 800,
           }}>بازگشت به خانه <ArrowLeft size={14} /></Link>
         </div>
@@ -201,7 +201,7 @@ export default function AdvertisePage() {
         <div style={{ textAlign: 'center', marginBottom: 26 }}>
           <span style={{
             display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5, fontWeight: 800,
-            color: GOLD_D, background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.28)',
+            color: GOLD_D, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.28)',
             borderRadius: 20, padding: '5px 14px', marginBottom: 14,
           }}>
             <Megaphone size={15} /> تبلیغات
@@ -218,8 +218,8 @@ export default function AdvertisePage() {
           {user && (
             <Link href="/advertise/dashboard" style={{
               display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 16,
-              background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)',
-              color: '#8F6531', borderRadius: 10, padding: '9px 16px',
+              background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)',
+              color: '#0A66C2', borderRadius: 10, padding: '9px 16px',
               fontSize: 13, fontWeight: 800, textDecoration: 'none',
             }}>
               تبلیغات من <ArrowLeft size={14} />
@@ -240,8 +240,8 @@ export default function AdvertisePage() {
               <button key={t.id} type="button" onClick={() => setTab(t.id)}
                 style={{
                   display: 'inline-flex', alignItems: 'center', gap: 6, fontFamily: 'inherit', cursor: 'pointer',
-                  background: on ? 'rgba(199,166,106,0.12)' : '#fff',
-                  border: `1px solid ${on ? 'rgba(199,166,106,0.34)' : LINE}`,
+                  background: on ? 'rgba(10,102,194,0.12)' : '#fff',
+                  border: `1px solid ${on ? 'rgba(10,102,194,0.34)' : LINE}`,
                   color: on ? GOLD_D : SEC, borderRadius: 10, padding: '10px 18px',
                   fontSize: 13, fontWeight: 800,
                 }}>
@@ -338,8 +338,8 @@ export default function AdvertisePage() {
                   دست‌نخورده می‌ماند. */}
               {videoSlot && (
                 <div style={{
-                  marginTop: 12, border: '1px solid rgba(199,166,106,0.30)',
-                  background: 'rgba(199,166,106,0.06)', borderRadius: 12, padding: '13px 15px',
+                  marginTop: 12, border: '1px solid rgba(10,102,194,0.30)',
+                  background: 'rgba(10,102,194,0.06)', borderRadius: 12, padding: '13px 15px',
                 }}>
                   <p style={{ fontSize: 12, color: SEC, lineHeight: 2, margin: '0 0 10px' }}>
                     تبلیغ پیش از شروع محتوای اصلی پخش می‌شود
@@ -393,14 +393,14 @@ export default function AdvertisePage() {
                       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
                         {tiers.map(t => (
                           <div key={t.id} style={{
-                            border: '1px solid rgba(199,166,106,0.34)', background: 'rgba(199,166,106,0.08)',
+                            border: '1px solid rgba(10,102,194,0.34)', background: 'rgba(10,102,194,0.08)',
                             borderRadius: 12, padding: '9px 13px', minWidth: 128,
                           }}>
                             <div style={{ fontSize: 11.5, fontWeight: 800, color: '#5B564B' }}>
                               {toFa(String(t.durationDays))} روزه
-                              {t.badge ? <span style={{ color: '#8F6531' }}> · {t.badge}</span> : ''}
+                              {t.badge ? <span style={{ color: '#0A66C2' }}> · {t.badge}</span> : ''}
                             </div>
-                            <div style={{ fontSize: 13.5, fontWeight: 900, color: '#8F6531', marginTop: 3, fontVariantNumeric: 'tabular-nums' }}>
+                            <div style={{ fontSize: 13.5, fontWeight: 900, color: '#0A66C2', marginTop: 3, fontVariantNumeric: 'tabular-nums' }}>
                               {toFa(t.price.toLocaleString('fa-IR'))} تومان
                             </div>
                           </div>
@@ -425,7 +425,7 @@ export default function AdvertisePage() {
 
           <button type="submit" disabled={sending} style={{
             marginTop: 18, width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7,
-            background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)', color: GOLD_D,
+            background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: GOLD_D,
             borderRadius: 10, padding: '13px', fontSize: 14.5, fontWeight: 800, fontFamily: 'inherit',
             cursor: sending ? 'not-allowed' : 'pointer',
           }}>

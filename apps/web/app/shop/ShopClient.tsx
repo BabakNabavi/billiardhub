@@ -324,7 +324,7 @@ function CityPicker({ value, onToggle, onClear }: {
       {value.length > 0 && (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 8 }}>
           {value.map(c => (
-            <span key={c} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11.5, fontWeight: 800, color: GOLD_D, background: 'rgba(199,166,106,0.1)', border: '1px solid rgba(199,166,106,0.32)', borderRadius: 999, padding: '4px 10px' }}>
+            <span key={c} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11.5, fontWeight: 800, color: GOLD_D, background: 'rgba(10,102,194,0.1)', border: '1px solid rgba(10,102,194,0.32)', borderRadius: 999, padding: '4px 10px' }}>
               {c}
               <button aria-label={`حذف ${c}`} type="button" onClick={() => onToggle(c)}
                 style={{ display: 'flex', background: 'none', border: 'none', cursor: 'pointer', color: 'inherit', padding: 0 }}>
@@ -596,7 +596,7 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
           <button type="button" onClick={() => setCat('')}
             className={`mk-catrow${cat === '' ? ' on' : ''}`}>
-            <span className="ic" style={{ background: 'rgba(199,166,106,0.13)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <span className="ic" style={{ background: 'rgba(10,102,194,0.13)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Store size={15} style={{ color: GOLD_D }} />
             </span>
             <span className="lb">همه‌ی دسته‌ها</span>
@@ -757,18 +757,18 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
         .mk-catrow { display: flex; align-items: center; gap: 9px; width: 100%; padding: 7px 8px; border-radius: 10px;
           background: none; border: none; cursor: pointer; font-family: inherit; text-align: right;
           transition: background .22s, transform .22s; }
-        .mk-catrow:hover { background: rgba(199,166,106,0.07); transform: translateX(-2px); }
-        .mk-catrow.on { background: rgba(199,166,106,0.13); }
+        .mk-catrow:hover { background: rgba(10,102,194,0.07); transform: translateX(-2px); }
+        .mk-catrow.on { background: rgba(10,102,194,0.13); }
         .mk-catrow .ic { width: 30px; height: 30px; border-radius: 9px; overflow: hidden; flex-shrink: 0; background: #F4F3F1; }
         .mk-catrow .ic img { width: 100%; height: 100%; object-fit: contain; }
         .mk-catrow .lb { font-size: 12.5px; font-weight: 700; color: ${SEC}; flex: 1; }
         .mk-catrow.on .lb { color: ${GOLD_D}; font-weight: 800; }
         .mk-catrow .ct { font-size: 10.5px; color: ${MUT}; font-variant-numeric: tabular-nums; font-feature-settings: 'ss03'; }
-        .mk-cityopt:hover { background: rgba(199,166,106,0.07) !important; }
+        .mk-cityopt:hover { background: rgba(10,102,194,0.07) !important; }
         .mk-pricein { flex: 1; min-width: 0; box-sizing: border-box; padding: 9px 10px; border-radius: 10px;
           border: 1px solid ${LINE}; background: #FAFAF7; font-size: 12.5px; font-family: inherit; outline: none;
           color: ${TEXT}; text-align: center; transition: border-color .25s, box-shadow .25s; }
-        .mk-pricein:focus { border-color: rgba(199,166,106,0.6); box-shadow: 0 0 0 3px rgba(199,166,106,0.12); }
+        .mk-pricein:focus { border-color: rgba(10,102,194,0.6); box-shadow: 0 0 0 3px rgba(10,102,194,0.12); }
         .mk-radio { display: flex; align-items: center; gap: 9px; background: none; border: none; cursor: pointer;
           padding: 5px 2px; font-family: inherit; }
         .mk-radio .rb { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid ${LINE}; position: relative;
@@ -784,7 +784,7 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
 
         /* ── چیپ‌های فیلتر فعال ── */
         .mk-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800;
-          color: ${GOLD_D}; background: rgba(199,166,106,0.12); border: 1px solid rgba(199,166,106,0.34);
+          color: ${GOLD_D}; background: rgba(10,102,194,0.12); border: 1px solid rgba(10,102,194,0.34);
           border-radius: 999px; padding: 5px 11px; }
         .mk-chip button { display: flex; background: none; border: none; cursor: pointer; color: inherit; padding: 0; }
 
@@ -831,7 +831,7 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
         .mk-mcat .ic { width: 100%; max-width: 58px; aspect-ratio: 1; border-radius: 17px; background: #fff; border: 1px solid ${LINE};
           display: flex; align-items: center; justify-content: center; overflow: hidden; transition: all .25s cubic-bezier(.22,1,.36,1); }
         .mk-mcat .ic img { width: 78%; height: 78%; object-fit: contain; }
-        .mk-mcat.on .ic { border-color: rgba(199,166,106,0.55); box-shadow: 0 0 0 3px rgba(199,166,106,0.14); background: rgba(199,166,106,0.08); }
+        .mk-mcat.on .ic { border-color: rgba(10,102,194,0.55); box-shadow: 0 0 0 3px rgba(10,102,194,0.14); background: rgba(10,102,194,0.08); }
         .mk-mcat:active .ic { transform: scale(0.93); }
         /* ۵٪ بزرگ‌تر از ۱۱px به‌خواست کاربر — ۱۱٫۵۵ گرد شده به ۱۱٫۶ */
         .mk-mcat .lb { font-size: 11.6px; font-weight: 700; color: ${SEC}; }
@@ -914,17 +914,17 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
         .mk-bnav .ic { height: 24px; display: flex; align-items: center; justify-content: center; }
         .mk-bnav .lb { font-size: 11.4px; font-weight: 700; line-height: 1.35; }
         .mk-bnav.on { color: ${GOLD_D}; }
-        .mk-bnav.on svg { fill: rgba(199,166,106,0.2); }
+        .mk-bnav.on svg { fill: rgba(10,102,194,0.2); }
 
         /* ── نوار قوانین بازار (انتهای لیست) ── */
         .mk-rules { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding: 14px 16px;
           border-radius: 16px; text-decoration: none;
           transition: border-color .25s, box-shadow .25s, transform .25s cubic-bezier(.22,1,.36,1); }
-        .mk-rules:hover { border-color: rgba(199,166,106,0.42); transform: translateY(-1px);
+        .mk-rules:hover { border-color: rgba(10,102,194,0.42); transform: translateY(-1px);
           box-shadow: 0 10px 26px rgba(28,27,23,0.07); }
         .mk-rules .ic { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px;
           flex-shrink: 0; border-radius: 11px; color: ${GOLD_D};
-          background: rgba(199,166,106,0.12); border: 1px solid rgba(199,166,106,0.28); }
+          background: rgba(10,102,194,0.12); border: 1px solid rgba(10,102,194,0.28); }
         .mk-rules .tx { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
         .mk-rules .tx b { font-size: 13px; font-weight: 800; color: ${TEXT}; }
         .mk-rules .tx i { font-size: 11.5px; font-style: normal; font-weight: 500; color: ${MUT}; line-height: 1.8; }
@@ -1024,8 +1024,8 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
           {/* نشان‌ها */}
           <button type="button" onClick={() => setShowSaved(p => !p)}
             style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 15px', borderRadius: 11, cursor: 'pointer', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 800, flexShrink: 0,
-              color: showSaved ? GOLD_D : SEC, background: showSaved ? 'rgba(199,166,106,0.12)' : 'transparent',
-              border: showSaved ? '1px solid rgba(199,166,106,0.34)' : `1px solid ${LINE}`, transition: 'all .22s' }}>
+              color: showSaved ? GOLD_D : SEC, background: showSaved ? 'rgba(10,102,194,0.12)' : 'transparent',
+              border: showSaved ? '1px solid rgba(10,102,194,0.34)' : `1px solid ${LINE}`, transition: 'all .22s' }}>
             <Bookmark size={15} style={showSaved ? { fill: GOLD_D } : undefined} /> نشان‌ها
             {savedKeys.size > 0 && <span style={{ fontSize: 10, color: MUT }}>{toFa(savedKeys.size)}</span>}
           </button>
@@ -1101,8 +1101,8 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
                 {SORTS.map(s => (
                   <button key={s.id} type="button" onClick={() => setSort(s.id)}
                     style={{ padding: '6px 12px', borderRadius: 999, cursor: 'pointer', fontFamily: 'inherit', fontSize: 11.5, fontWeight: sort === s.id ? 800 : 600,
-                      color: sort === s.id ? GOLD_D : SEC, background: sort === s.id ? 'rgba(199,166,106,0.12)' : 'transparent',
-                      border: sort === s.id ? '1px solid rgba(199,166,106,0.34)' : `1px solid transparent`, transition: 'all .22s' }}>
+                      color: sort === s.id ? GOLD_D : SEC, background: sort === s.id ? 'rgba(10,102,194,0.12)' : 'transparent',
+                      border: sort === s.id ? '1px solid rgba(10,102,194,0.34)' : `1px solid transparent`, transition: 'all .22s' }}>
                     {s.label}
                   </button>
                 ))}
@@ -1130,7 +1130,7 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
                 <Store size={34} style={{ color: MUT, opacity: 0.4, marginBottom: 12 }} />
                 <p style={{ fontSize: 14.5, fontWeight: 800, margin: '0 0 6px' }}>آگهی‌ای با این فیلترها پیدا نشد</p>
                 <button type="button" onClick={clearAll}
-                  style={{ marginTop: 10, padding: '9px 20px', borderRadius: 10, cursor: 'pointer', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 800, color: GOLD_D, background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)' }}>
+                  style={{ marginTop: 10, padding: '9px 20px', borderRadius: 10, cursor: 'pointer', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 800, color: GOLD_D, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)' }}>
                   حذف فیلترها
                 </button>
               </div>

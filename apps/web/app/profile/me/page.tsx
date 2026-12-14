@@ -78,13 +78,13 @@ function authHeader(): Record<string,string> {
 
 const API = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001'
 
-const GOLD = '#C7A66A'
-const GOLD_DARK = '#A07840'
+const GOLD = '#0A66C2'
+const GOLD_DARK = '#0A66C2'
 
 // استان/شهر از ProvinceCitySelect می‌آید — لیست هاردکد حذف شد (single source of truth)
 
 // ─── Section wrapper ──────────────────────────────────────────
-function Section({ title, icon, color = '#C7A66A', children }: {
+function Section({ title, icon, color = '#0A66C2', children }: {
   title: string; icon: React.ReactNode; color?: string; children: React.ReactNode
 }) {
   return (
@@ -386,7 +386,7 @@ export default function ProfileMePage() {
 
   if (loading) return (
     <div style={{ minHeight: '100vh', background: '#F7F7F5', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Vazirmatn, Tahoma, sans-serif' }}>
-      <Loader2 size={34} className="bh-spin" style={{ color: '#C7A66A' }} />
+      <Loader2 size={34} className="bh-spin" style={{ color: '#0A66C2' }} />
     </div>
   )
 
@@ -401,7 +401,7 @@ export default function ProfileMePage() {
       <div style={{ minHeight: '100vh', background: '#F7F7F5', fontFamily: 'Vazirmatn, Tahoma, sans-serif', direction: 'rtl', position: 'relative' }}>
 
         {/* orbs */}
-        <div style={{ position: 'fixed', width: 400, height: 400, background: 'radial-gradient(circle,rgba(199,166,106,0.12) 0%,transparent 70%)', top: -100, right: -80, filter: 'blur(60px)', zIndex: 0, pointerEvents: 'none' }} />
+        <div style={{ position: 'fixed', width: 400, height: 400, background: 'radial-gradient(circle,rgba(10,102,194,0.12) 0%,transparent 70%)', top: -100, right: -80, filter: 'blur(60px)', zIndex: 0, pointerEvents: 'none' }} />
 
         <div style={{ position: 'relative', zIndex: 1, maxWidth: 480, margin: '0 auto', padding: '0 0 100px' }}>
 
@@ -487,7 +487,7 @@ export default function ProfileMePage() {
                 <div style={{ fontSize: 20, fontWeight: 700, color: '#111111' }}>{fullName}</div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 4, flexWrap: 'wrap' }}>
                   <span style={{ fontSize: 12, color: 'rgba(0,0,0,0.45)' }}>{profile.phone}</span>
-                  <span style={{ fontSize: 10, color: '#C7A66A', background: 'rgba(199,166,106,0.1)', border: '1px solid rgba(199,166,106,0.25)', borderRadius: 20, padding: '2px 8px', display: 'flex', alignItems: 'center', gap: 4 }}>
+                  <span style={{ fontSize: 10, color: '#0A66C2', background: 'rgba(10,102,194,0.1)', border: '1px solid rgba(10,102,194,0.25)', borderRadius: 20, padding: '2px 8px', display: 'flex', alignItems: 'center', gap: 4 }}>
                     <ShieldCheck size={12} />کد ملی ثبت شده
                   </span>
                 </div>
@@ -680,7 +680,7 @@ export default function ProfileMePage() {
             <button
               onClick={handleSave}
               disabled={saving}
-              style={{ width: '100%', padding: '14px', borderRadius: 12, border: 'none', background: saving ? 'rgba(199,166,106,0.10)' : 'linear-gradient(135deg,#C7A66A,#A07840)', color: saving ? 'rgba(0,0,0,0.35)' : '#FFFFFF', fontSize: 16, fontWeight: 700, fontFamily: 'inherit', cursor: saving ? 'not-allowed' : 'pointer', transition: 'all 0.2s', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, boxShadow: saving ? 'none' : '0 4px 16px rgba(199,166,106,0.3)' }}>
+              style={{ width: '100%', padding: '14px', borderRadius: 12, border: 'none', background: saving ? 'rgba(10,102,194,0.10)' : 'linear-gradient(135deg,#0A66C2,#0A66C2)', color: saving ? 'rgba(0,0,0,0.35)' : '#FFFFFF', fontSize: 16, fontWeight: 700, fontFamily: 'inherit', cursor: saving ? 'not-allowed' : 'pointer', transition: 'all 0.2s', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, boxShadow: saving ? 'none' : '0 4px 16px rgba(10,102,194,0.3)' }}>
               {saving
                 ? <><Loader2 size={17} className="bh-spin" />در حال ذخیره...</>
                 : <><Save size={17} />ذخیره پروفایل</>
@@ -759,7 +759,7 @@ export default function ProfileMePage() {
 
         {/* Toast */}
         {toast && (
-          <div style={{ position: 'fixed', bottom: `calc(32px + env(safe-area-inset-bottom))`, left: '50%', transform: 'translateX(-50%)', background: toast.type === 'success' ? '#C7A66A' : '#ef4444', color: '#FFFFFF', fontSize: 14, fontWeight: 700, fontFamily: 'Vazirmatn, Tahoma, sans-serif', padding: '10px 24px', borderRadius: 24, zIndex: 100, whiteSpace: 'nowrap', boxShadow: '0 4px 24px rgba(0,0,0,0.4)' }}>
+          <div style={{ position: 'fixed', bottom: `calc(32px + env(safe-area-inset-bottom))`, left: '50%', transform: 'translateX(-50%)', background: toast.type === 'success' ? '#0A66C2' : '#ef4444', color: '#FFFFFF', fontSize: 14, fontWeight: 700, fontFamily: 'Vazirmatn, Tahoma, sans-serif', padding: '10px 24px', borderRadius: 24, zIndex: 100, whiteSpace: 'nowrap', boxShadow: '0 4px 24px rgba(0,0,0,0.4)' }}>
             {toast.type === 'success' ? '✓' : '✕'} {toast.msg}
           </div>
         )}

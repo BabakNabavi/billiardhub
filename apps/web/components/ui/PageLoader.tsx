@@ -20,8 +20,8 @@ export default function PageLoader({ minHeight = '60vh' }: { minHeight?: string 
     }}>
       <div style={{
         width: 30, height: 30, borderRadius: '50%',
-        border: '2px solid rgba(199,166,106,0.18)',
-        borderTop: '2px solid #C7A66A',
+        border: '2px solid rgba(10,102,194,0.18)',
+        borderTop: '2px solid #0A66C2',
         animation: 'bh-page-spin .8s linear infinite',
       }} />
       <style>{`@keyframes bh-page-spin{to{transform:rotate(360deg)}}`}</style>

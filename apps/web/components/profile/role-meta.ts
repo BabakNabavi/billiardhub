@@ -27,7 +27,7 @@ export interface RoleMeta {
 
 export const ROLES: RoleMeta[] = [
   { value: 'user',         label: 'کاربر عادی',     icon: 'ti-user',             Icon: User,          color: '#64748b', description: 'مشاهده و رزرو میز',        requiresDoc: false, docHint: '' },
-  { value: 'player',       label: 'بازیکن رنکینگی', icon: 'ti-chart-bar',        Icon: BarChart3,     color: '#C7A66A', description: 'رنکینگ ملی بیلیارد',        requiresDoc: true,  docHint: 'کارت عضویت فدراسیون یا گواهی رتبه‌بندی ملی' },
+  { value: 'player',       label: 'بازیکن رنکینگی', icon: 'ti-chart-bar',        Icon: BarChart3,     color: '#0A66C2', description: 'رنکینگ ملی بیلیارد',        requiresDoc: true,  docHint: 'کارت عضویت فدراسیون یا گواهی رتبه‌بندی ملی' },
   { value: 'coach',        label: 'مربی',            icon: 'ti-school',           Icon: GraduationCap, color: '#a78bfa', description: 'تدریس و آموزش بیلیارد',     requiresDoc: true,  docHint: 'مدرک مربیگری فدراسیون' },
   { value: 'referee',      label: 'داور',            icon: 'ti-scale',            Icon: Scale,         color: '#f59e0b', description: 'داوری مسابقات رسمی',        requiresDoc: true,  docHint: 'کارت داوری فدراسیون' },
   { value: 'technician',   label: 'خدمات فنی',       icon: 'ti-tool',             Icon: Wrench,        color: '#06b6d4', description: 'تعمیر و نگهداری تجهیزات',  requiresDoc: false, docHint: '' },

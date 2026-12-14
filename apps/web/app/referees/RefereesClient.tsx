@@ -8,8 +8,8 @@ import VerifiedBadge from '../../components/VerifiedBadge'
 import RoleAvatar from '../../components/profile/RoleAvatar'
 
 /* ─── Tokens ─── */
-const GOLD    = '#C7A66A'
-const GOLD_D  = '#8F6531'
+const GOLD    = '#0A66C2'
+const GOLD_D  = '#0A66C2'
 
 /* page colors (light theme) */
 /* رنگ پایه‌ی صفحه از کلاس مشترک lq-stage می‌آید */
@@ -76,11 +76,11 @@ function mapProfileToListReferee(p: RefereeProfile): Referee {
 
 /* ════════ HERO POSTERS — dark, billiard themed (slider) ════════ */
 const REFEREE_POSTERS = [
-  { bg:'linear-gradient(125deg,#0b1322 0%,#17253f 55%,#1e2f4d 100%)', glow:'rgba(199,166,106,0.30)', accent:'rgba(199,166,106,0.55)', motif:'aim'    },
-  { bg:'linear-gradient(130deg,#141414 0%,#272524 55%,#1a1a19 100%)', glow:'rgba(199,166,106,0.30)', accent:'rgba(199,166,106,0.55)', motif:'trophy' },
-  { bg:'linear-gradient(130deg,#07231a 0%,#0e3a2a 55%,#0a2f22 100%)', glow:'rgba(199,166,106,0.26)', accent:'rgba(199,166,106,0.50)', motif:'cues'   },
-  { bg:'linear-gradient(125deg,#1c0e13 0%,#341826 55%,#230f1a 100%)', glow:'rgba(199,166,106,0.26)', accent:'rgba(199,166,106,0.50)', motif:'rack'   },
-  { bg:'linear-gradient(130deg,#08201f 0%,#0d3835 55%,#0a2a28 100%)', glow:'rgba(199,166,106,0.26)', accent:'rgba(199,166,106,0.50)', motif:'eight'  },
+  { bg:'linear-gradient(125deg,#0b1322 0%,#17253f 55%,#1e2f4d 100%)', glow:'rgba(10,102,194,0.30)', accent:'rgba(10,102,194,0.55)', motif:'aim'    },
+  { bg:'linear-gradient(130deg,#141414 0%,#272524 55%,#1a1a19 100%)', glow:'rgba(10,102,194,0.30)', accent:'rgba(10,102,194,0.55)', motif:'trophy' },
+  { bg:'linear-gradient(130deg,#07231a 0%,#0e3a2a 55%,#0a2f22 100%)', glow:'rgba(10,102,194,0.26)', accent:'rgba(10,102,194,0.50)', motif:'cues'   },
+  { bg:'linear-gradient(125deg,#1c0e13 0%,#341826 55%,#230f1a 100%)', glow:'rgba(10,102,194,0.26)', accent:'rgba(10,102,194,0.50)', motif:'rack'   },
+  { bg:'linear-gradient(130deg,#08201f 0%,#0d3835 55%,#0a2a28 100%)', glow:'rgba(10,102,194,0.26)', accent:'rgba(10,102,194,0.50)', motif:'eight'  },
 ]
 
 const REFEREE_SLIDES = [
@@ -201,7 +201,7 @@ function RefereeHeroSlider() {
           <div style={{ maxWidth:1280, width:'100%', margin:'0 auto' }}>
             {/* `end` در RTL همان چپِ پیشین است */}
             <div style={{ textAlign:'end', marginBottom:11 }}>
-              <div style={{ display:'inline-flex', alignItems:'center', gap:7, background:'rgba(199,166,106,0.14)', border:'1px solid rgba(199,166,106,0.34)', color:'#D4A843', fontSize:12, fontWeight:800, borderRadius:24, padding:'4px 11px', transform:'translateY(-13px)', animation:'softBlink 2.6s .7s ease-in-out infinite' }}>
+              <div style={{ display:'inline-flex', alignItems:'center', gap:7, background:'rgba(10,102,194,0.14)', border:'1px solid rgba(10,102,194,0.34)', color:'#D4A843', fontSize:12, fontWeight:800, borderRadius:24, padding:'4px 11px', transform:'translateY(-13px)', animation:'softBlink 2.6s .7s ease-in-out infinite' }}>
                 داوران رسمی را بشناس · بیلیارد هاب
               </div>
             </div>
@@ -222,7 +222,7 @@ function RefereeHeroSlider() {
             دوباره ظاهر می‌شوند. */}
         <div className="hero-dots" style={{ position:'absolute', bottom:14, left:'clamp(24px,6vw,80px)', zIndex:6, display:'flex', gap:7 }}>
           {REFEREE_SLIDES.map((_, i) => (
-            <button key={i} onClick={() => advance(i)} aria-label={`اسلاید ${i+1}`} style={{ width: i===active?24:7, height:7, borderRadius:4, border:'none', cursor:'pointer', padding:0, background: i===active?'#C7A66A':'rgba(255,255,255,0.32)', transition:'all 0.4s cubic-bezier(0.22,1,0.36,1)' }}/>
+            <button key={i} onClick={() => advance(i)} aria-label={`اسلاید ${i+1}`} style={{ width: i===active?24:7, height:7, borderRadius:4, border:'none', cursor:'pointer', padding:0, background: i===active?'#0A66C2':'rgba(255,255,255,0.32)', transition:'all 0.4s cubic-bezier(0.22,1,0.36,1)' }}/>
           ))}
         </div>
       </section>
@@ -270,7 +270,7 @@ function RefereeCard({ referee, view, idx }: { referee: Referee; view: 'grid' | 
         </div>
         <Link href={`/referees/${referee.id}`} className="btnConnect" aria-label="مشاهده پروفایل" style={{
           flexShrink:0, textDecoration:'none', display:'flex', alignItems:'center', justifyContent:'center',
-          width:40, height:40, border:'1px solid rgba(199,166,106,0.34)', borderRadius:10, color:'#8F6531', background:'rgba(199,166,106,0.12)' }}>
+          width:40, height:40, border:'1px solid rgba(10,102,194,0.34)', borderRadius:10, color:'#0A66C2', background:'rgba(10,102,194,0.12)' }}>
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="15 18 9 12 15 6"/></svg>
         </Link>
       </article>
@@ -288,8 +288,8 @@ function RefereeCard({ referee, view, idx }: { referee: Referee; view: 'grid' | 
       {/* cover — default referee poster */}
       <div style={{ position:'relative', paddingTop:'46%', flexShrink:0, overflow:'hidden', background:'linear-gradient(115deg,#0c1424 0%,#17253f 55%,#1e2f4d 100%)' }}>
         <div style={{ position:'absolute', inset:0, backgroundImage:'radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px)', backgroundSize:'14px 14px' }}/>
-        <div style={{ position:'absolute', left:'-12%', top:'-40%', width:'52%', height:'180%', background:'radial-gradient(ellipse, rgba(199,166,106,0.20) 0%, transparent 64%)', filter:'blur(14px)', pointerEvents:'none' }}/>
-        <div style={{ position:'absolute', top:'-20%', bottom:'-20%', left:'56%', width:'1px', background:'linear-gradient(180deg,transparent,rgba(199,166,106,0.5),transparent)', transform:'rotate(-12deg)', pointerEvents:'none' }}/>
+        <div style={{ position:'absolute', left:'-12%', top:'-40%', width:'52%', height:'180%', background:'radial-gradient(ellipse, rgba(10,102,194,0.20) 0%, transparent 64%)', filter:'blur(14px)', pointerEvents:'none' }}/>
+        <div style={{ position:'absolute', top:'-20%', bottom:'-20%', left:'56%', width:'1px', background:'linear-gradient(180deg,transparent,rgba(10,102,194,0.5),transparent)', transform:'rotate(-12deg)', pointerEvents:'none' }}/>
         <img loading="lazy" decoding="async" src="/images/Logo/bh-mark-white-v13.png" alt="" style={{ position:'absolute', top:'9px', insetInlineEnd:'10px', height:'22%', width:'auto', opacity:0.9 }}/>
         <div style={{ position:'absolute', bottom:0, left:0, right:0, height:'2px', background:`linear-gradient(90deg,transparent,${GOLD},transparent)`, opacity:0.55 }}/>
       </div>
@@ -314,7 +314,7 @@ function RefereeCard({ referee, view, idx }: { referee: Referee; view: 'grid' | 
           <span style={{ fontSize:11.5, color:TEXT_S }}>{referee.city}</span>
         </div>
         <div style={{ flex:1 }}/>
-        <Link href={`/referees/${referee.id}`} className="btnConnect" style={{ alignSelf:'stretch', textDecoration:'none', display:'flex', alignItems:'center', justifyContent:'center', gap:7, padding:'9px 12px', border:'1px solid rgba(199,166,106,0.34)', borderRadius:10, fontSize:13, fontWeight:700, color:'#8F6531', background:'rgba(199,166,106,0.12)' }}>
+        <Link href={`/referees/${referee.id}`} className="btnConnect" style={{ alignSelf:'stretch', textDecoration:'none', display:'flex', alignItems:'center', justifyContent:'center', gap:7, padding:'9px 12px', border:'1px solid rgba(10,102,194,0.34)', borderRadius:10, fontSize:13, fontWeight:700, color:'#0A66C2', background:'rgba(10,102,194,0.12)' }}>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
           مشاهده پروفایل
         </Link>
@@ -381,22 +381,22 @@ export function RefereesClient({ initialProfiles }: { initialProfiles: RemotePro
         .ccard{transition:transform .28s cubic-bezier(.4,0,.2,1),box-shadow .28s,border-color .28s;position:relative;}
         .ccard:hover{
           transform:translateY(-5px);
-          border-color:rgba(199,166,106,0.38)!important;
+          border-color:rgba(10,102,194,0.38)!important;
           box-shadow:
-            0 0 0 3px rgba(199,166,106,0.08),
+            0 0 0 3px rgba(10,102,194,0.08),
             0 16px 40px rgba(28,28,26,0.12),
             0 6px 16px rgba(0,0,0,0.06) !important;
         }
         .cavatar{transition:transform .35s cubic-bezier(.4,0,.2,1);}
         .ccard:hover .cavatar{transform:scale(1.04);}
         .ccard-list{transition:transform .2s,box-shadow .2s,border-color .2s;}
-        .ccard-list:hover{border-color:rgba(199,166,106,0.38)!important;box-shadow:0 6px 20px rgba(28,28,26,0.10)!important;}
+        .ccard-list:hover{border-color:rgba(10,102,194,0.38)!important;box-shadow:0 6px 20px rgba(28,28,26,0.10)!important;}
         .btnConnect{transition:all .3s cubic-bezier(0.22,1,0.36,1);}
-        .btnConnect:hover{transform:translateY(-2px);background:rgba(199,166,106,0.20)!important;box-shadow:0 6px 16px rgba(199,166,106,0.24)!important;}
+        .btnConnect:hover{transform:translateY(-2px);background:rgba(10,102,194,0.20)!important;box-shadow:0 6px 16px rgba(10,102,194,0.24)!important;}
 
         /* buttons */
         .btnBanner{transition:background .18s,transform .14s,box-shadow .18s;}
-        .btnBanner:hover{background:${GOLD_D}!important;transform:translateY(-2px);box-shadow:0 10px 28px rgba(199,166,106,0.32)!important;}
+        .btnBanner:hover{background:${GOLD_D}!important;transform:translateY(-2px);box-shadow:0 10px 28px rgba(10,102,194,0.32)!important;}
 
         /* responsive */
         @media(max-width:1100px){.g5{grid-template-columns:repeat(3,1fr)!important;}}
@@ -455,10 +455,10 @@ export function RefereesClient({ initialProfiles }: { initialProfiles: RemotePro
                   return (
                     <button key={v} onClick={() => setView(v)} aria-label={v === 'grid' ? 'نمای عادی' : 'نمای لیست'} style={{
                       width:38, height:38, borderRadius:10, cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0,
-                      border: on ? '1px solid rgba(199,166,106,0.40)' : '1px solid rgba(17,17,16,0.10)',
-                      background: on ? 'rgba(199,166,106,0.12)' : 'rgba(255,255,255,0.78)',
-                      color: on ? '#8F6531' : TEXT_S,
-                      boxShadow: on ? '0 4px 12px rgba(199,166,106,0.16)' : 'inset 0 1px 0 rgba(255,255,255,0.9)',
+                      border: on ? '1px solid rgba(10,102,194,0.40)' : '1px solid rgba(17,17,16,0.10)',
+                      background: on ? 'rgba(10,102,194,0.12)' : 'rgba(255,255,255,0.78)',
+                      color: on ? '#0A66C2' : TEXT_S,
+                      boxShadow: on ? '0 4px 12px rgba(10,102,194,0.16)' : 'inset 0 1px 0 rgba(255,255,255,0.9)',
                     }}>{icon}</button>
                   )
                 })}

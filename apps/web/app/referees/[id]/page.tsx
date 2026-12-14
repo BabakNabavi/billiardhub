@@ -3,6 +3,8 @@ import { loadPublicProfile } from '@/lib/profiles/public-detail'
 import type { RefereeProfile } from '@/lib/referee-store'
 import { BizTracker } from '@/components/business/BizTracker'
 import { ClaimBanner } from '@/components/business/ClaimBanner'
+import { notFound } from 'next/navigation'
+import { loadProfile } from '@/lib/seo/profile-seo'
 
 /* ─────────────────────────────────────────────────────────────
    پوسته‌ی سرورِ پروفایل — پروفایلِ تأییدشده همراهِ HTML می‌آید تا صفحه
@@ -16,6 +18,9 @@ import { ClaimBanner } from '@/components/business/ClaimBanner'
 
 export default async function RefereeProfilePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
+  /* نامکی که قطعاً در دیتابیس نیست ⟵ ۴۰۴ِ واقعی (آذرِ ۱۴۰۵؛ پیش‌تر ۲۰۰ با صفحه‌ی خالی —
+     «۴۰۴ِ نرم» برای گوگل). «معلوم نشد» (خطا یا مهلت) ۴۰۴ نمی‌گیرد؛ همان خواندنِ کش‌شده‌ی سئو است. */
+  if ((await loadProfile('referee', id)).state === 'none') notFound()
   const initial = await loadPublicProfile<RefereeProfile>('referee', id)
   /* شمارنده‌ی بازدید و کلیک، و «درخواست مالکیت» برای صفحه‌ی ساخته‌ی مدیر (مهاجرتِ ۱۲۲/۱۲۳) */
   const claimable = !!initial && (initial as unknown as { claimable?: unknown }).claimable === true

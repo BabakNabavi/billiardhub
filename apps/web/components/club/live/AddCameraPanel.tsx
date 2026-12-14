@@ -15,7 +15,7 @@ import { Plus, X, Loader2 } from 'lucide-react';
 import SelectField from '../../ui/SelectField';
 import type { CamDevice } from '../../../lib/live/devices';
 
-const INK = '#1C1B17', SEC = '#5B564B', LINE = '#EAE5DA', GOLD_D = '#8F6531', GROUND = '#FAF8F3';
+const INK = '#1C1B17', SEC = '#5B564B', LINE = '#EAE5DA', GOLD_D = '#0A66C2', GROUND = '#FAF8F3';
 
 export default function AddCameraPanel({
   cams, usedIds, suggestedLabel, busy, onAdd, onCancel,
@@ -106,8 +106,8 @@ export default function AddCameraPanel({
       <style>{`
         .acp-input:focus-visible,
         .acp-btn:focus-visible,
-        .acp-x:focus-visible { outline: 2px solid #C7A66A; outline-offset: 2px }
-        .acp-input:focus { border-color: rgba(199,166,106,0.55) }
+        .acp-x:focus-visible { outline: 2px solid #0A66C2; outline-offset: 2px }
+        .acp-input:focus { border-color: rgba(10,102,194,0.55) }
         .acp-x:hover { background: rgba(0,0,0,0.05) }
       `}</style>
     </div>

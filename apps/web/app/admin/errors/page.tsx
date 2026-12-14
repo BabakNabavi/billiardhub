@@ -139,7 +139,7 @@ export default function AdminErrorsPage() {
           <div className={`${CARD} p-6 text-center`}>
             <p className="text-[13.5px] font-bold text-[#B23B2E]">{err}</p>
             <button type="button" onClick={() => void load()}
-              className={`mt-3 rounded-[10px] border border-[#E7E2D6] bg-white px-4 py-2 text-[12.5px] font-bold text-[#5B564B] transition hover:border-[#C7A66A] ${RING}`}>
+              className={`mt-3 rounded-[10px] border border-[#E7E2D6] bg-white px-4 py-2 text-[12.5px] font-bold text-[#5B564B] transition hover:border-[#0A66C2] ${RING}`}>
               تلاش دوباره
             </button>
           </div>
@@ -161,7 +161,7 @@ export default function AdminErrorsPage() {
                   <span className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
                     r.source === 'server'
                       ? 'bg-[rgba(178,59,46,0.08)] text-[#B23B2E]'
-                      : 'bg-[rgba(199,166,106,0.14)] text-[#8F6531]'}`}>
+                      : 'bg-[rgba(10,102,194,0.14)] text-[#0A66C2]'}`}>
                     {r.source === 'server' ? <Server size={15} /> : <Monitor size={15} />}
                   </span>
 
@@ -184,7 +184,7 @@ export default function AdminErrorsPage() {
                     {(
                       <button type="button" onClick={() => void toggleStack(r.id)}
                         aria-expanded={expanded === r.id}
-                        className={`rounded-lg border border-[#E7E2D6] px-3 py-2 text-[11.5px] font-bold text-[#5B564B] transition hover:border-[#C7A66A] ${RING}`}>
+                        className={`rounded-lg border border-[#E7E2D6] px-3 py-2 text-[11.5px] font-bold text-[#5B564B] transition hover:border-[#0A66C2] ${RING}`}>
                         {expanded === r.id ? 'بستن' : 'پشته'}
                       </button>
                     )}

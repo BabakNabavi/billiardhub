@@ -82,7 +82,7 @@ export default function LiveIndicator() {
           transition: background 0.16s ease;
         }
         .li-stop:hover { background: rgba(255,255,255,0.86) }
-        .li-stop:focus-visible { outline: 2px solid #C7A66A; outline-offset: 2px }
+        .li-stop:focus-visible { outline: 2px solid #0A66C2; outline-offset: 2px }
         .li-stop:disabled { opacity: .6; cursor: default }
         @media (prefers-reduced-motion: reduce) {
           .li-spin { animation-duration: 2.4s }

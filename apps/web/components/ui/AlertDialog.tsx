@@ -17,7 +17,7 @@ import { createPortal } from 'react-dom'
 import { AlertCircle, CheckCircle2, X } from 'lucide-react'
 
 const INK = '#1C1B17', SEC = '#5B564B', LINE = '#EAE5DA'
-const RED = '#B23B2E', FELT = '#0E7A38', GOLD_D = '#8F6531'
+const RED = '#B23B2E', FELT = '#0E7A38', GOLD_D = '#0A66C2'
 
 export default function AlertDialog({
   open, onClose, title, message, tone = 'error', actionLabel, onAction,
@@ -83,7 +83,7 @@ export default function AlertDialog({
         <div style={{ display: 'flex', gap: 9 }}>
           {actionLabel && onAction ? (
             <button type="button" onClick={onAction} style={{
-              flex: 1, border: '1px solid rgba(199,166,106,0.34)', background: 'rgba(199,166,106,0.12)',
+              flex: 1, border: '1px solid rgba(10,102,194,0.34)', background: 'rgba(10,102,194,0.12)',
               color: GOLD_D, borderRadius: 11, padding: '10px 16px',
               fontSize: 13, fontWeight: 800, fontFamily: 'inherit', cursor: 'pointer',
             }}>{actionLabel}</button>

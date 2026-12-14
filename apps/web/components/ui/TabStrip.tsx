@@ -21,7 +21,7 @@
 import { useEffect, useRef } from 'react'
 import DragScroll from './DragScroll'
 
-const GOLD_D = '#8F6531', MUT = '#6B7280', LINE = '#F0EDE8'
+const GOLD_D = '#0A66C2', MUT = '#6B7280', LINE = '#F0EDE8'
 
 export interface TabItem {
   key: string
@@ -70,7 +70,7 @@ export default function TabStrip({
       {tabs.map(t => {
         const on = value === t.key
         const fg = t.fg ?? GOLD_D
-        const bg = t.bg ?? 'rgba(199,166,106,0.14)'
+        const bg = t.bg ?? 'rgba(10,102,194,0.14)'
         return (
           <button key={t.key} type="button" onClick={() => onChange(t.key)}
             ref={on ? activeRef : undefined}

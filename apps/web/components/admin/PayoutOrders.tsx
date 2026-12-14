@@ -22,7 +22,7 @@ import { apiFetch } from '../../lib/http'
 import { Landmark, RotateCcw, Copy, Check, Loader2, AlertCircle, CircleDollarSign, Megaphone } from 'lucide-react'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#EAE5DA'
-const GOLD = '#C7A66A', GOLD_D = '#8F6531', FELT = '#0E7A38', RED = '#B23B2E'
+const GOLD = '#0A66C2', GOLD_D = '#0A66C2', FELT = '#0E7A38', RED = '#B23B2E'
 
 const fa = (n: unknown) => Math.round(Number(n) || 0).toLocaleString('fa-IR')
 const faDate = (iso?: string) => {
@@ -331,7 +331,7 @@ function Head({ name, sub, amount, badge }: {
 }) {
   const c = badge.tone === 'warn' ? { bg: 'rgba(245,158,11,0.10)', fg: '#B45309', bd: 'rgba(245,158,11,0.26)' }
     : badge.tone === 'info' ? { bg: 'rgba(29,78,216,0.08)', fg: '#1D4ED8', bd: 'rgba(29,78,216,0.22)' }
-      : { bg: 'rgba(199,166,106,0.12)', fg: GOLD_D, bd: 'rgba(199,166,106,0.30)' }
+      : { bg: 'rgba(10,102,194,0.12)', fg: GOLD_D, bd: 'rgba(10,102,194,0.30)' }
   return (
     <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, flexWrap: 'wrap', marginBottom: 12 }}>
       <div style={{ minWidth: 0, flex: 1 }}>
@@ -377,8 +377,8 @@ function Dest({ rows, copyLabel, copyValue, raw }: {
             flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: 5,
             padding: '5px 10px', borderRadius: 8, cursor: 'pointer', fontFamily: 'inherit',
             fontSize: 11.5, fontWeight: 700,
-            background: done ? 'rgba(14,122,56,0.10)' : 'rgba(199,166,106,0.12)',
-            border: `1px solid ${done ? 'rgba(14,122,56,0.32)' : 'rgba(199,166,106,0.32)'}`,
+            background: done ? 'rgba(14,122,56,0.10)' : 'rgba(10,102,194,0.12)',
+            border: `1px solid ${done ? 'rgba(14,122,56,0.32)' : 'rgba(10,102,194,0.32)'}`,
             color: done ? FELT : GOLD_D,
           }}>
           {done ? <><Check size={12} /> کپی شد</> : <><Copy size={12} /> کپی</>}
@@ -445,8 +445,8 @@ function btn(enabled: boolean, primary = false): React.CSSProperties {
     display: 'inline-flex', alignItems: 'center', gap: 6,
     padding: '8px 16px', borderRadius: 10, fontSize: 12.5, fontWeight: 800,
     fontFamily: 'inherit', cursor: enabled ? 'pointer' : 'not-allowed', opacity: enabled ? 1 : 0.45,
-    background: primary ? 'rgba(199,166,106,0.16)' : '#fff',
-    border: `1px solid ${primary ? 'rgba(199,166,106,0.45)' : LINE}`,
+    background: primary ? 'rgba(10,102,194,0.16)' : '#fff',
+    border: `1px solid ${primary ? 'rgba(10,102,194,0.45)' : LINE}`,
     color: primary ? GOLD_D : SEC,
   }
 }

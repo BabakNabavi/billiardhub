@@ -20,7 +20,7 @@ export default function BrandCardPage() {
         card="brand"
         fileBase="بیلیارد-هاب"
         label="ساخت کارت ویزیت"
-        className="inline-flex items-center gap-2 rounded-full bg-[#03492F] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#04583A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C7A66A]"
+        className="inline-flex items-center gap-2 rounded-full bg-[#03492F] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#04583A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A66C2]"
       />
     </main>
   )

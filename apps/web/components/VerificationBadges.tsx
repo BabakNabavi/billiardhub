@@ -16,7 +16,7 @@ import { BadgeCheck, Check, Clock, Loader2, Mail, ShieldCheck, X } from 'lucide-
 import { apiFetch } from '../lib/http'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#E7E2D6'
-const GOLD_D = '#8F6531', FELT = '#0E7A38', RED = '#B23B2E'
+const GOLD_D = '#0A66C2', FELT = '#0E7A38', RED = '#B23B2E'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/
 
@@ -55,7 +55,7 @@ function Row({ icon, title, note, done, pending = false, children }: {
       <span style={{
         display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
         width: 30, height: 30, borderRadius: 9, marginTop: 1,
-        background: done ? 'rgba(14,122,56,0.10)' : 'rgba(199,166,106,0.13)',
+        background: done ? 'rgba(14,122,56,0.10)' : 'rgba(10,102,194,0.13)',
         color: done ? FELT : GOLD_D,
       }}>{icon}</span>
 
@@ -194,7 +194,7 @@ export default function VerificationBadges({ style }: { style?: React.CSSPropert
             <button type="button" onClick={() => void saveEmail()} disabled={busy}
               style={{
                 display: 'inline-flex', alignItems: 'center', gap: 6, borderRadius: 10,
-                border: '1px solid rgba(199,166,106,0.34)', background: 'rgba(199,166,106,0.12)',
+                border: '1px solid rgba(10,102,194,0.34)', background: 'rgba(10,102,194,0.12)',
                 color: GOLD_D, fontSize: 12.5, fontWeight: 800, fontFamily: 'inherit',
                 padding: '9px 15px', cursor: busy ? 'not-allowed' : 'pointer',
               }}>

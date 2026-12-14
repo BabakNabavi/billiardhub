@@ -20,7 +20,7 @@ import { AdminHeader } from '../../../components/admin/AdminHeader'
 import { toFaDigits, faDate } from '../../../lib/jalali'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#EAE5DA'
-const GOLD_D = '#8F6531', FELT = '#0E7A38', RED = '#B23B2E'
+const GOLD_D = '#0A66C2', FELT = '#0E7A38', RED = '#B23B2E'
 
 interface Rule {
   id: string; context: string; scope: string; club_id: string | null
@@ -182,8 +182,8 @@ export default function AdminCommission() {
         <button onClick={() => void save()} disabled={busy || !form.value}
           style={{
             marginTop: 15, display: 'inline-flex', alignItems: 'center', gap: 7,
-            border: '1px solid', borderColor: form.value ? 'rgba(199,166,106,0.34)' : LINE,
-            background: form.value ? 'rgba(199,166,106,0.12)' : '#F7F6F2',
+            border: '1px solid', borderColor: form.value ? 'rgba(10,102,194,0.34)' : LINE,
+            background: form.value ? 'rgba(10,102,194,0.12)' : '#F7F6F2',
             color: form.value ? GOLD_D : MUT, borderRadius: 11, padding: '10px 20px',
             fontSize: 13, fontWeight: 800, fontFamily: 'inherit',
             cursor: busy || !form.value ? 'not-allowed' : 'pointer',

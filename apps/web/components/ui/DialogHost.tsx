@@ -18,7 +18,7 @@ import {
 } from '../../lib/ui/dialogs'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#EAE5DA'
-const GOLD_D = '#8F6531', FELT = '#0E7A38', RED = '#B23B2E'
+const GOLD_D = '#0A66C2', FELT = '#0E7A38', RED = '#B23B2E'
 
 /* ⚠️ `solid`ِ حالتِ خطا از `#dc2626` به قرمزِ خودِ پالت (`RED`)
    آمد: آن قرمزِ خام روی کارتِ سفید یک بلوکِ فریادزن می‌ساخت، و
@@ -26,7 +26,7 @@ const GOLD_D = '#8F6531', FELT = '#0E7A38', RED = '#B23B2E'
 const toneOf = (t: Tone) => t === 'ok'
   ? { fg: FELT, bg: 'rgba(14,122,56,0.09)', line: 'rgba(14,122,56,0.20)', solid: FELT, ring: 'rgba(14,122,56,0.30)' }
   : t === 'gold'
-    ? { fg: GOLD_D, bg: 'rgba(199,166,106,0.12)', line: 'rgba(199,166,106,0.30)', solid: GOLD_D, ring: 'rgba(199,166,106,0.40)' }
+    ? { fg: GOLD_D, bg: 'rgba(10,102,194,0.12)', line: 'rgba(10,102,194,0.30)', solid: GOLD_D, ring: 'rgba(10,102,194,0.40)' }
     : { fg: RED, bg: 'rgba(178,59,46,0.08)', line: 'rgba(178,59,46,0.20)', solid: RED, ring: 'rgba(178,59,46,0.34)' }
 
 export default function DialogHost() {
@@ -207,7 +207,7 @@ export default function DialogHost() {
                   <button type="button" disabled={!ready}
                     onClick={() => { const v = draft.trim(); setDraft(''); resolveText(v) }} style={{
                       flex: 1, padding: 12, borderRadius: 12, border: 'none',
-                      background: ready ? (danger ? '#dc2626' : '#C7A66A') : 'rgba(0,0,0,0.12)',
+                      background: ready ? (danger ? '#dc2626' : '#0A66C2') : 'rgba(0,0,0,0.12)',
                       color: ready ? (danger ? '#fff' : '#1A1408') : 'rgba(0,0,0,0.35)',
                       fontSize: 13.5, fontWeight: 800, fontFamily: 'inherit',
                       cursor: ready ? 'pointer' : 'not-allowed',
@@ -290,7 +290,7 @@ export default function DialogHost() {
           fontFamily: 'var(--font-base)', boxShadow: '0 10px 30px rgba(0,0,0,0.25)',
         }}>
           {s.toast.tone === 'ok' ? <CheckCircle2 size={15} color="#7ED9A0" />
-            : s.toast.tone === 'gold' ? <Info size={15} color="#E8CE96" />
+            : s.toast.tone === 'gold' ? <Info size={15} color="#378FE9" />
             : <AlertTriangle size={15} color="#FCA5A5" />}
           <span style={{ lineHeight: 1.85 }}>{s.toast.msg}</span>
           <button type="button" onClick={clearToast} aria-label="بستن" style={{

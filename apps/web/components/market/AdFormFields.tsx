@@ -14,8 +14,8 @@ import { createPortal } from 'react-dom'
 import type { SpecFieldDef } from '../../lib/market/specs'
 import { normalizeFa } from '../../lib/text-fa'
 
-export const GOLD     = '#C7A66A'
-export const GOLD_D   = '#8F6531'
+export const GOLD     = '#0A66C2'
+export const GOLD_D   = '#0A66C2'
 export const TEXT     = '#1C1C1A'
 export const TEXT_SEC = 'rgba(28,28,26,0.52)'
 export const TEXT_MUT = 'rgba(28,28,26,0.30)'
@@ -31,19 +31,19 @@ export const AD_FORM_CSS = `
   @keyframes fadeIn { from{opacity:0} to{opacity:1} }
   @keyframes popIn { from{opacity:0;transform:scale(0.94)} to{opacity:1;transform:scale(1)} }
   * { box-sizing: border-box; }
-  .nf:focus { border-color: ${GOLD} !important; box-shadow: 0 0 0 3px rgba(199,166,106,0.14) !important; }
+  .nf:focus { border-color: ${GOLD} !important; box-shadow: 0 0 0 3px rgba(10,102,194,0.14) !important; }
   /* ── حلقه‌ی focus روی دکمه‌های شبیه فیلد ──
      چیپ‌های مقدار، تاگل بله/خیر و چیپ‌های چندانتخابی همه دکمه‌اند
      و مرورگر حلقه‌ی پیش‌فرض را با outline:none  ریست از دست داده
      بود، بدون این، پیمایش با کیبورد نامرئی است. */
-  .fchip:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(199,166,106,0.30); border-color: ${GOLD} !important; }
-  .fchip:hover:not(:disabled) { border-color: rgba(199,166,106,0.45); }
+  .fchip:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(10,102,194,0.30); border-color: ${GOLD} !important; }
+  .fchip:hover:not(:disabled) { border-color: rgba(10,102,194,0.45); }
   .fchip:disabled { opacity: .5; cursor: not-allowed; }
   /* راهنمای داخل فیلد ریزتر و کم‌رنگ‌تر از متن واقعی است، تا با
      چیزی که کاربر نوشته اشتباه گرفته نشود */
   .nf::placeholder { color: rgba(28,28,26,0.22); font-size: 12.6px; }
   .drop-area { transition: border-color 0.2s, background 0.2s, transform 0.15s; }
-  .drop-area:hover { border-color: ${GOLD} !important; background: rgba(199,166,106,0.04) !important; }
+  .drop-area:hover { border-color: ${GOLD} !important; background: rgba(10,102,194,0.04) !important; }
   .img-thumb { transition: transform 0.2s, box-shadow 0.2s; }
   .img-thumb:hover { transform: scale(1.04); box-shadow: 0 8px 24px rgba(0,0,0,0.18); }
   .cond-btn { transition: all 0.2s; cursor: pointer; }
@@ -88,8 +88,8 @@ export function inp(err?: string, locked?: boolean): React.CSSProperties {
   return {
     width: '100%', boxSizing: 'border-box',
     padding: '12px 14px', borderRadius: 11, fontSize: 14.5,
-    border: `1.5px solid ${err ? ERR : locked ? 'rgba(199,166,106,0.32)' : 'rgba(28,28,26,0.13)'}`,
-    background: locked ? 'rgba(199,166,106,0.06)' : '#FAFAFA',
+    border: `1.5px solid ${err ? ERR : locked ? 'rgba(10,102,194,0.32)' : 'rgba(28,28,26,0.13)'}`,
+    background: locked ? 'rgba(10,102,194,0.06)' : '#FAFAFA',
     color: TEXT, fontFamily: 'Vazirmatn,Tahoma,sans-serif',
     outline: 'none', direction: 'rtl',
     transition: 'border-color 0.2s, box-shadow 0.2s',
@@ -212,7 +212,7 @@ export function FancySelect({ id, value, onChange, options, placeholder = 'ان�
           background: disabled ? 'rgba(28,28,26,0.03)' : '#FAFAFA',
           color: cur ? TEXT : (disabled ? 'rgba(28,28,26,0.30)' : 'rgba(28,28,26,0.24)'),
           fontFamily: 'Vazirmatn,Tahoma,sans-serif', cursor: disabled ? 'not-allowed' : 'pointer',
-          boxShadow: open ? '0 0 0 3px rgba(199,166,106,0.14)' : 'none', transition: 'border-color .18s, box-shadow .18s',
+          boxShadow: open ? '0 0 0 3px rgba(10,102,194,0.14)' : 'none', transition: 'border-color .18s, box-shadow .18s',
         }}>
         <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontSize: cur ? undefined : 12.6 }}>{cur ? (cur.node ?? cur.label) : placeholder}</span>
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke={GOLD} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, transition: 'transform .2s', transform: open ? 'rotate(180deg)' : 'none' }}><polyline points="6 9 12 15 18 9"/></svg>
@@ -246,7 +246,7 @@ export function FancySelect({ id, value, onChange, options, placeholder = 'ان�
               return (
                 <div key={o.value}>
                 {head && (
-                  <div style={{ padding: '9px 12px 5px', fontSize: 11, fontWeight: 700, color: GOLD_D, background: 'rgba(199,166,106,0.07)', letterSpacing: '.02em' }}>
+                  <div style={{ padding: '9px 12px 5px', fontSize: 11, fontWeight: 700, color: GOLD_D, background: 'rgba(10,102,194,0.07)', letterSpacing: '.02em' }}>
                     {head}
                   </div>
                 )}
@@ -260,7 +260,7 @@ export function FancySelect({ id, value, onChange, options, placeholder = 'ان�
                        آخرین ردیف خط نمی‌گیرد تا کف پنجره تمیز بماند. */
                     borderBottom: i === list.length - 1 ? 'none' : '1px solid rgba(28,28,26,0.07)',
                     fontFamily: 'Vazirmatn,Tahoma,sans-serif', fontSize: 14,
-                    background: s ? 'rgba(199,166,106,0.14)' : 'transparent', color: s ? GOLD_D : TEXT, fontWeight: s ? 800 : 500,
+                    background: s ? 'rgba(10,102,194,0.14)' : 'transparent', color: s ? GOLD_D : TEXT, fontWeight: s ? 800 : 500,
                   }}
                   onMouseEnter={e => { if (!s) e.currentTarget.style.background = 'rgba(28,28,26,0.04)' }}
                   onMouseLeave={e => { if (!s) e.currentTarget.style.background = 'transparent' }}>
@@ -329,7 +329,7 @@ export function AlertDialog({ open, title, lines, tone = 'error', action, onClos
   if (!open || typeof document === 'undefined') return null
 
   const accent = tone === 'warn' ? GOLD_D : '#C0392B'
-  const accentBg = tone === 'warn' ? 'rgba(199,166,106,0.13)' : 'rgba(192,57,43,0.10)'
+  const accentBg = tone === 'warn' ? 'rgba(10,102,194,0.13)' : 'rgba(192,57,43,0.10)'
 
   return createPortal(
     <div role="dialog" aria-modal="true" onClick={onClose}
@@ -373,14 +373,14 @@ export function AlertDialog({ open, title, lines, tone = 'error', action, onClos
           {action && (
             <a href={action.href} style={{
               flex: 1, padding: '12px 0', borderRadius: 13, textDecoration: 'none', textAlign: 'center',
-              fontSize: 14, fontWeight: 800, color: '#fff', background: `linear-gradient(135deg,${GOLD},#A07840)`,
+              fontSize: 14, fontWeight: 800, color: '#fff', background: `linear-gradient(135deg,${GOLD},#0A66C2)`,
             }}>{action.label}</a>
           )}
           <button type="button" onClick={onClose} style={{
             flex: 1, padding: '12px 0', borderRadius: 13, cursor: 'pointer', fontSize: 14, fontWeight: 800,
             fontFamily: 'Vazirmatn,Tahoma,sans-serif',
             border: action ? '1px solid rgba(28,28,26,0.12)' : 'none',
-            background: action ? 'rgba(28,28,26,0.04)' : `linear-gradient(135deg,${GOLD},#A07840)`,
+            background: action ? 'rgba(28,28,26,0.04)' : `linear-gradient(135deg,${GOLD},#0A66C2)`,
             color: action ? TEXT_SEC : '#fff',
           }}>{action ? 'بستن' : 'متوجه شدم'}</button>
         </div>
@@ -433,14 +433,14 @@ export function SpecField({ field, value, otherValue, onChange, onOtherChange, d
             placeholder={depOther ? 'نام برند را وارد کنید...' : (field.placeholder ?? '')}
             value={depOther ? otherValue : value}
             onChange={e => depOther ? onOtherChange(e.target.value) : onChange(e.target.value)}
-            style={{ ...inp(), ...(depOther ? { background: 'rgba(199,166,106,0.05)', borderColor: 'rgba(199,166,106,0.30)' } : {}) }} />
+            style={{ ...inp(), ...(depOther ? { background: 'rgba(10,102,194,0.05)', borderColor: 'rgba(10,102,194,0.30)' } : {}) }} />
         )}
 
         {showOther && (
           <div style={{ marginTop: 8, animation: 'fadeIn 0.25s ease both' }}>
             <input className="nf" type="text" placeholder="لطفا توضیح دهید..." value={otherValue}
               onChange={e => onOtherChange(e.target.value)}
-              style={{ ...inp(), background: 'rgba(199,166,106,0.05)', borderColor: 'rgba(199,166,106,0.30)' }} />
+              style={{ ...inp(), background: 'rgba(10,102,194,0.05)', borderColor: 'rgba(10,102,194,0.30)' }} />
           </div>
         )}
       </div>

@@ -55,8 +55,8 @@ const categories: Record<string, Record<string, string[]>> = {
   },
 }
 
-const GOLD   = '#C7A66A'
-const GOLD_D = '#8F6531'
+const GOLD   = '#0A66C2'
+const GOLD_D = '#0A66C2'
 const TEXT   = '#1C1B17'
 const SEC    = '#5B564B'
 const MUT    = '#6F6A5C'
@@ -103,7 +103,7 @@ function Portrait({ p, size, onDark = false }: { p: RankingPlayer; size: number;
       background: onDark ? 'rgba(255,255,255,0.08)' : 'linear-gradient(160deg,#FFFDF9,#F5EFE4)',
       boxShadow: onDark ? 'inset 0 1px 0 rgba(255,255,255,0.14)' : '0 6px 16px rgba(154,110,56,0.14), inset 0 1px 0 #fff',
     }}>
-      <span style={{ position: 'absolute', inset: -5, borderRadius: '50%', border: `1px solid ${onDark ? 'rgba(255,255,255,0.28)' : 'rgba(199,166,106,0.5)'}` }} />
+      <span style={{ position: 'absolute', inset: -5, borderRadius: '50%', border: `1px solid ${onDark ? 'rgba(255,255,255,0.28)' : 'rgba(10,102,194,0.5)'}` }} />
       {p.avatar
         ? <img loading="lazy" decoding="async" src={p.avatar} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} />
         : (
@@ -321,7 +321,7 @@ export function RankingClient({ initial }: { initial?: { board: RankingsStructur
           transition: transform .28s cubic-bezier(.22,1,.36,1), filter .28s; }
         .rk-rowwrap:hover { transform: translateY(-3px); filter: drop-shadow(0 12px 20px rgba(28,27,23,0.13)); }
         /* ردیف آمده از جست‌وجو — حلقه‌ی داخلی (بیرونی را content-visibility می‌برد) */
-        @keyframes rkHit { from, 60% { box-shadow: inset 0 0 0 2px ${GOLD}; background-color: rgba(199,166,106,0.18); } }
+        @keyframes rkHit { from, 60% { box-shadow: inset 0 0 0 2px ${GOLD}; background-color: rgba(10,102,194,0.18); } }
         .rk-hit .rk-row { animation: rkHit 3.4s ease both; }
         @media (prefers-reduced-motion: reduce) { .rk-hit .rk-row { animation-duration: 0s; box-shadow: inset 0 0 0 2px ${GOLD}; } }
         .rk-row { position: relative; display: flex; align-items: center; gap: 14px;
@@ -406,7 +406,7 @@ export function RankingClient({ initial }: { initial?: { board: RankingsStructur
             background: linear-gradient(180deg, #1C1A16, #0D0C0A); border: 1px solid #0D0C0A; border-radius: 16px;
             box-shadow: 0 12px 26px rgba(13,12,10,0.16), inset 0 1px 0 rgba(255,255,255,0.07); }
           .rk-head::before { content: ''; position: absolute; inset: 0; pointer-events: none;
-            background: radial-gradient(60% 140% at 88% 0%, rgba(199,166,106,0.16), transparent 60%); }
+            background: radial-gradient(60% 140% at 88% 0%, rgba(10,102,194,0.16), transparent 60%); }
           .rk-head > * { position: relative; }
           /* عرض‌ها = ردیف: چیپ ۴۲، عکس ۴۶، نام flex، شهر ۸۴، صعود ۵۶ — «رتبه»،
              «بازیکن» و «شهر» دقیقا بالای ستون خودشان (خواست مالک؛ خط طلایی حذف شد) */
@@ -426,8 +426,8 @@ export function RankingClient({ initial }: { initial?: { board: RankingsStructur
           .rk-stg-d { font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.52); }
           /* هم‌شکل تب امتیاز ردیف‌ها، روی تیره */
           .rk-head-total { width: 88px; flex-shrink: 0; align-self: center; display: flex; align-items: center; justify-content: center;
-            min-height: 40px; border-radius: 10px; font-size: 12px; font-weight: 900; color: #E8CE96;
-            background: rgba(199,166,106,0.16); border: 1px solid rgba(199,166,106,0.42); }
+            min-height: 40px; border-radius: 10px; font-size: 12px; font-weight: 900; color: #378FE9;
+            background: rgba(10,102,194,0.16); border: 1px solid rgba(10,102,194,0.42); }
         }
         /* دو بازیکن در هر سطر یعنی هر کارت نصف عرض است — بلوک نام و
            فاصله‌ی شهر باید جمع شوند وگرنه تب امتیاز از لبه بیرون می‌زند
@@ -456,7 +456,7 @@ export function RankingClient({ initial }: { initial?: { board: RankingsStructur
              فقط گوشه‌های راست گرد است */
           .rk-row .rk-pts { position: absolute; left: 0; top: 50%; transform: translateY(-50%);
             border-radius: 0 12px 12px 0 !important; border-left: none !important;
-            background: linear-gradient(90deg, rgba(199,166,106,0.24), rgba(199,166,106,0.07)) !important;
+            background: linear-gradient(90deg, rgba(10,102,194,0.24), rgba(10,102,194,0.07)) !important;
             box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), inset 0 -1px 2px rgba(154,110,56,0.12);
             font-size: 12px !important; padding: 6px 12px 6px 10px !important; margin-left: 0 !important; }
         }
@@ -588,7 +588,7 @@ export function RankingClient({ initial }: { initial?: { board: RankingsStructur
                         <span className="rk-spacer" style={{ flex: 1 }} aria-hidden />
                         {TRENDS_ENABLED && <span className="rk-trend" style={{ display: 'inline-flex', flexShrink: 0 }}><TrendChip diff={diff} /></span>}
                         {withStages && <StageCells stages={stages} values={p.stages} />}
-                        <span className="rk-pts" style={{ fontSize: 14, fontWeight: 900, color: GOLD_D, fontVariantNumeric: 'tabular-nums', background: 'rgba(199,166,106,0.09)', border: '1px solid rgba(199,166,106,0.24)', borderRadius: 10, padding: '5px 13px', whiteSpace: 'nowrap', marginLeft: 4, flexShrink: 0 }}>
+                        <span className="rk-pts" style={{ fontSize: 14, fontWeight: 900, color: GOLD_D, fontVariantNumeric: 'tabular-nums', background: 'rgba(10,102,194,0.09)', border: '1px solid rgba(10,102,194,0.24)', borderRadius: 10, padding: '5px 13px', whiteSpace: 'nowrap', marginLeft: 4, flexShrink: 0 }}>
                           {withStages && <span className="sr-only">جمع امتیازات: </span>}
                           {p.points.toLocaleString('fa-IR')}
                         </span>
@@ -632,7 +632,7 @@ export function RankingClient({ initial }: { initial?: { board: RankingsStructur
         ) : (
           /* هی‌بال — به زودی (همان رفتار قبلی) */
           <div style={{ textAlign: 'center', padding: '76px 20px', background: 'rgba(255,255,255,0.78)', border: `1px solid ${LINE}`, borderRadius: 20 }}>
-            <span style={{ display: 'inline-flex', width: 62, height: 62, borderRadius: 18, background: 'rgba(199,166,106,0.10)', border: '1px solid rgba(199,166,106,0.3)', alignItems: 'center', justifyContent: 'center', color: GOLD_D, marginBottom: 16 }}>
+            <span style={{ display: 'inline-flex', width: 62, height: 62, borderRadius: 18, background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.3)', alignItems: 'center', justifyContent: 'center', color: GOLD_D, marginBottom: 16 }}>
               <Trophy size={26} />
             </span>
             <h2 style={{ fontSize: 20, fontWeight: 900, margin: '0 0 8px' }}>رنکینگ هی‌بال</h2>

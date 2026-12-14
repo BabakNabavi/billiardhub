@@ -47,7 +47,7 @@
   min-block-size: 44px;
 }
 @media (hover: hover) { .tsp-all:hover { color: #1C1B17; } }
-.tsp-all:focus-visible { outline: 2px solid var(--gold-deep, #8F6531); outline-offset: 2px; border-radius: 4px; }
+.tsp-all:focus-visible { outline: 2px solid var(--gold-deep, #0A66C2); outline-offset: 2px; border-radius: 4px; }
 
 /* ── شبکه‌ی کاشی ── */
 .tsp-list {
@@ -74,10 +74,10 @@
   .tsp-tile:hover { border-color: #CFC7B5; }
 }
 /* ⚠️ `:focus-within` با کلیک ماوس هم شلیک می‌شد؛ فقط کیبورد */
-.tsp-tile:has(.tsp-box:focus-visible) { outline: 2px solid var(--gold-deep, #8F6531); outline-offset: 2px; }
+.tsp-tile:has(.tsp-box:focus-visible) { outline: 2px solid var(--gold-deep, #0A66C2); outline-offset: 2px; }
 /* ⚠️ پس‌افت فوکوس: `:has()` در فایرفاکس پیش از ۱۲۱ نیست و آن‌جا
    کاربر کیبورد هیچ نشانی نمی‌دید — ورودی به یک پیکسل بریده شده. */
-.tsp-box:focus-visible + .tsp-mark { outline: 2px solid var(--gold-deep, #8F6531); outline-offset: 2px; }
+.tsp-box:focus-visible + .tsp-mark { outline: 2px solid var(--gold-deep, #0A66C2); outline-offset: 2px; }
 
 .tsp-tile.is-on {
   border-color: rgb(var(--c-gold, 199 166 106) / .62);

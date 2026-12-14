@@ -18,7 +18,7 @@ import { ArrowUp, Loader2, X, Zap } from 'lucide-react'
 import { apiFetch } from '../../lib/http'
 import { faDate } from '../../lib/jalali'
 
-const GOLD_D = '#8F6531', INK = '#1C1B17', MUT = '#6F6A5C', LINE = '#EAE5DA'
+const GOLD_D = '#0A66C2', INK = '#1C1B17', MUT = '#6F6A5C', LINE = '#EAE5DA'
 const RED = '#B23B2E'
 
 interface Pricing {
@@ -128,7 +128,7 @@ export default function BoostDialog({ productId, title, onClose }: {
             {/* ── تازه‌سازی ── */}
             <Card
               icon={<ArrowUp size={18} color={GOLD_D} />}
-              tint="rgba(199,166,106,0.10)" edge="rgba(199,166,106,0.34)"
+              tint="rgba(10,102,194,0.10)" edge="rgba(10,102,194,0.34)"
               name="تازه‌سازی آگهی"
               what="آگهی مثل آگهی تازه به بالای فهرست می‌رود"
               note="آگهی‌های تازه‌ی بعدی دوباره پایینش می‌برند"

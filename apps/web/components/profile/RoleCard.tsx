@@ -14,7 +14,7 @@ import { hexToRgba, type RoleMeta } from './role-meta'
    ───────────────────────────────────────────────────────────── */
 
 const STATUS_COLOR: Record<RoleStatus, string> = {
-  active: '#8F6531',
+  active: '#0A66C2',
   pending: '#B45309',
   rejected: '#B23B2E',
   revoked_self: 'rgba(0,0,0,0.55)',

@@ -155,7 +155,7 @@ function PlanRow({ p, placements, onChanged, flash, call }: {
       <div style={{ minWidth: 150, flex: 1 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 7, flexWrap: 'wrap' }}>
           <span style={{ fontSize: 13.5, fontWeight: 900, color: INK }}>{p.name}</span>
-          {p.badge && <span style={{ fontSize: 10.5, fontWeight: 800, color: GOLD_D, background: 'rgba(199,166,106,0.13)', borderRadius: 20, padding: '2px 8px' }}>{p.badge}</span>}
+          {p.badge && <span style={{ fontSize: 10.5, fontWeight: 800, color: GOLD_D, background: 'rgba(10,102,194,0.13)', borderRadius: 20, padding: '2px 8px' }}>{p.badge}</span>}
           {!p.isActive && <span style={{ fontSize: 10.5, fontWeight: 800, color: MUT, background: 'rgba(0,0,0,0.05)', borderRadius: 20, padding: '2px 8px' }}>غیرفعال</span>}
         </div>
         <div style={{ fontSize: 11.5, color: MUT, marginTop: 4, lineHeight: 1.85 }}>

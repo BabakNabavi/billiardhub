@@ -21,7 +21,7 @@ import { LEDGER_SHORT, LEDGER_TYPES } from '../../lib/finance/labels'
 import TransactionTimeline from './TransactionTimeline'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#EAE5DA'
-const GOLD_D = '#8F6531', FELT = '#0E7A38', GROUND = '#FAF8F3'
+const GOLD_D = '#0A66C2', FELT = '#0E7A38', GROUND = '#FAF8F3'
 const fa = (n: unknown) => Math.round(Number(n) || 0).toLocaleString('fa-IR')
 const faDateTime = (iso?: unknown) => {
   try {
@@ -213,8 +213,8 @@ export default function TransactionsReport({ from, to }: { from: string; to: str
         .tr-sel:focus-visible,.tr-csv:focus-visible,.tr-tl:focus-visible,
         .tr-pg button:focus-visible{outline:2px solid ${GOLD_D};outline-offset:2px}
         .tr-count{font-size:12px;color:${MUT};margin-inline-start:auto}
-        .tr-note{font-size:12px;font-weight:700;color:#8A5A12;background:rgba(199,166,106,.12);
-          border:1px solid rgba(199,166,106,.34);border-radius:10px;padding:9px 12px;margin:0 0 12px}
+        .tr-note{font-size:12px;font-weight:700;color:#8A5A12;background:rgba(10,102,194,.12);
+          border:1px solid rgba(10,102,194,.34);border-radius:10px;padding:9px 12px;margin:0 0 12px}
         .tr-sums{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:11px 14px;
           background:${GROUND};border:1px solid ${LINE};border-radius:12px;margin-bottom:12px}
         .tr-sums-n{font-size:11px;color:${MUT};margin-inline-start:auto}

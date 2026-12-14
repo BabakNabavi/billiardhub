@@ -37,19 +37,19 @@ function Steps({ current }: { current: 1 | 2 | 3 }) {
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
             <div style={{
               width: 32, height: 32, borderRadius: '50%',
-              background: s.n < current ? '#C7A66A' : s.n === current ? 'rgba(199,166,106,0.15)' : 'rgba(0,0,0,0.04)',
-              border: `2px solid ${s.n <= current ? '#C7A66A' : 'rgba(0,0,0,0.08)'}`,
+              background: s.n < current ? '#0A66C2' : s.n === current ? 'rgba(10,102,194,0.15)' : 'rgba(0,0,0,0.04)',
+              border: `2px solid ${s.n <= current ? '#0A66C2' : 'rgba(0,0,0,0.08)'}`,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontSize: 15, fontWeight: 700,
-              color: s.n < current ? '#FFFFFF' : s.n === current ? '#C7A66A' : '#475569',
+              color: s.n < current ? '#FFFFFF' : s.n === current ? '#0A66C2' : '#475569',
               transition: 'all 0.3s',
             }}>
               {s.n < current ? <Ti name="check" size={16} /> : toFa(s.n)}
             </div>
-            <span style={{ fontSize: 12, color: s.n === current ? '#C7A66A' : '#475569' }}>{s.label}</span>
+            <span style={{ fontSize: 12, color: s.n === current ? '#0A66C2' : '#475569' }}>{s.label}</span>
           </div>
           {i < steps.length - 1 && (
-            <div style={{ width: 60, height: 2, margin: '0 4px', marginBottom: 16, background: s.n < current ? '#C7A66A' : 'rgba(0,0,0,0.05)', transition: 'background 0.3s' }} />
+            <div style={{ width: 60, height: 2, margin: '0 4px', marginBottom: 16, background: s.n < current ? '#0A66C2' : 'rgba(0,0,0,0.05)', transition: 'background 0.3s' }} />
           )}
         </div>
       ))}
@@ -91,8 +91,8 @@ function OtpInput({ value, onChange }: { value: string; onChange: (v: string) =>
           onKeyDown={e => handleKeyDown(i, e)}
           style={{
             width: 44, height: 52, textAlign: 'center',
-            background: d ? 'rgba(199,166,106,0.1)' : 'rgba(0,0,0,0.04)',
-            border: `1.5px solid ${d ? 'rgba(199,166,106,0.5)' : 'rgba(0,0,0,0.08)'}`,
+            background: d ? 'rgba(10,102,194,0.1)' : 'rgba(0,0,0,0.04)',
+            border: `1.5px solid ${d ? 'rgba(10,102,194,0.5)' : 'rgba(0,0,0,0.08)'}`,
             borderRadius: 12, fontSize: 24, fontWeight: 700,
             color: '#111111', outline: 'none', fontFamily: 'inherit',
             transition: 'all 0.2s',
@@ -149,7 +149,7 @@ export default function VerifyPage() {
 
   const btnStyle = (disabled: boolean): React.CSSProperties => ({
     width: '100%', marginTop: 16, padding: '13px', borderRadius: 12, border: 'none',
-    background: disabled ? 'rgba(0,0,0,0.04)' : '#C7A66A',
+    background: disabled ? 'rgba(0,0,0,0.04)' : '#0A66C2',
     color: disabled ? 'rgba(0,0,0,0.35)' : '#FFFFFF',
     fontSize: 16, fontWeight: 700, fontFamily: 'inherit',
     cursor: disabled ? 'not-allowed' : 'pointer', transition: 'all 0.2s',
@@ -226,14 +226,14 @@ export default function VerifyPage() {
       <div style={{ minHeight: '100vh', background: '#F7F7F5', fontFamily: 'Vazirmatn, Tahoma, sans-serif', direction: 'rtl', position: 'relative', overflow: 'hidden' }}>
 
         {/* orbs */}
-        <div style={{ position: 'fixed', width: 360, height: 360, background: 'radial-gradient(circle,rgba(199,166,106,0.15) 0%,transparent 70%)', top: -100, right: -80, filter: 'blur(55px)', zIndex: 0, pointerEvents: 'none' }} />
-        <div style={{ position: 'fixed', width: 260, height: 260, background: 'radial-gradient(circle,rgba(199,166,106,0.08) 0%,transparent 70%)', bottom: 60, left: -60, filter: 'blur(55px)', zIndex: 0, pointerEvents: 'none' }} />
+        <div style={{ position: 'fixed', width: 360, height: 360, background: 'radial-gradient(circle,rgba(10,102,194,0.15) 0%,transparent 70%)', top: -100, right: -80, filter: 'blur(55px)', zIndex: 0, pointerEvents: 'none' }} />
+        <div style={{ position: 'fixed', width: 260, height: 260, background: 'radial-gradient(circle,rgba(10,102,194,0.08) 0%,transparent 70%)', bottom: 60, left: -60, filter: 'blur(55px)', zIndex: 0, pointerEvents: 'none' }} />
 
         <div style={{ position: 'relative', zIndex: 1, maxWidth: 420, margin: '0 auto', padding: '40px 20px 80px' }}>
 
           {/* Header */}
           <div style={{ textAlign: 'center', marginBottom: 28 }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(199,166,106,0.1)', border: '1px solid rgba(199,166,106,0.25)', borderRadius: 20, padding: '4px 14px', fontSize: 13, color: '#C7A66A', marginBottom: 14 }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(10,102,194,0.1)', border: '1px solid rgba(10,102,194,0.25)', borderRadius: 20, padding: '4px 14px', fontSize: 13, color: '#0A66C2', marginBottom: 14 }}>
               <Ti name="shield-check" size={15} />
               احراز هویت
             </div>
@@ -295,7 +295,7 @@ export default function VerifyPage() {
                     style={{ ...inputStyle, letterSpacing: 6, textAlign: 'center', fontSize: 20, direction: 'ltr' }}
                   />
                   <div style={{ display: 'flex', justifyContent: 'center', marginTop: 6 }}>
-                    <span style={{ fontSize: 18, letterSpacing: 6, color: '#C7A66A', fontWeight: 700, direction: 'ltr' }}>
+                    <span style={{ fontSize: 18, letterSpacing: 6, color: '#0A66C2', fontWeight: 700, direction: 'ltr' }}>
                       {toFa(nationalId).padEnd(10, '·')}
                     </span>
                   </div>
@@ -329,13 +329,13 @@ export default function VerifyPage() {
           {step === 2 && (
             <div style={{ background: '#F7F7F5', border: '1px solid rgba(0,0,0,0.07)', borderRadius: 20, padding: '24px 20px' }}>
               <div style={{ textAlign: 'center', marginBottom: 24 }}>
-                <div style={{ width: 56, height: 56, borderRadius: 16, background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px' }}>
-                  <Ti name="device-mobile-message" size={29} color={'#C7A66A'} />
+                <div style={{ width: 56, height: 56, borderRadius: 16, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px' }}>
+                  <Ti name="device-mobile-message" size={29} color={'#0A66C2'} />
                 </div>
                 <p style={{ fontSize: 15, color: 'rgba(0,0,0,0.50)', margin: 0, lineHeight: 1.7 }}>
                   کد ۶ رقمی به شماره موبایل ثبت‌شده
                   <br />
-                  <span style={{ color: '#C7A66A', fontWeight: 600 }}>ارسال شد</span>
+                  <span style={{ color: '#0A66C2', fontWeight: 600 }}>ارسال شد</span>
                 </p>
                 {success && <p style={{ fontSize: 13, color: 'rgba(0,0,0,0.45)', marginTop: 6 }}>{success}</p>}
               </div>
@@ -344,12 +344,12 @@ export default function VerifyPage() {
 
               {countdown > 0 && (
                 <p style={{ textAlign: 'center', fontSize: 14, color: 'rgba(0,0,0,0.38)', margin: '14px 0 0' }}>
-                  ارسال مجدد تا <span style={{ color: '#C7A66A', fontWeight: 700 }}>{toFa(countdown)}</span> ثانیه دیگر
+                  ارسال مجدد تا <span style={{ color: '#0A66C2', fontWeight: 700 }}>{toFa(countdown)}</span> ثانیه دیگر
                 </p>
               )}
 
               {countdown === 0 && (
-                <button onClick={handleSendOtp} disabled={loading} style={{ width: '100%', marginTop: 12, padding: '10px', borderRadius: 10, border: '1px solid rgba(199,166,106,0.3)', background: 'transparent', color: '#C7A66A', fontSize: 15, fontFamily: 'inherit', cursor: 'pointer' }}>
+                <button onClick={handleSendOtp} disabled={loading} style={{ width: '100%', marginTop: 12, padding: '10px', borderRadius: 10, border: '1px solid rgba(10,102,194,0.3)', background: 'transparent', color: '#0A66C2', fontSize: 15, fontFamily: 'inherit', cursor: 'pointer' }}>
                   ارسال مجدد کد
                 </button>
               )}
@@ -371,9 +371,9 @@ export default function VerifyPage() {
 
           {/* ── Step 3: موفق ── */}
           {step === 3 && (
-            <div style={{ background: '#F7F7F5', border: '1px solid rgba(199,166,106,0.2)', borderRadius: 20, padding: '40px 20px', textAlign: 'center' }}>
-              <div style={{ width: 72, height: 72, borderRadius: '50%', background: 'rgba(199,166,106,0.15)', border: '2px solid rgba(199,166,106,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px', boxShadow: '0 0 32px rgba(199,166,106,0.2)' }}>
-                <Ti name="check" size={40} color={'#C7A66A'} />
+            <div style={{ background: '#F7F7F5', border: '1px solid rgba(10,102,194,0.2)', borderRadius: 20, padding: '40px 20px', textAlign: 'center' }}>
+              <div style={{ width: 72, height: 72, borderRadius: '50%', background: 'rgba(10,102,194,0.15)', border: '2px solid rgba(10,102,194,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px', boxShadow: '0 0 32px rgba(10,102,194,0.2)' }}>
+                <Ti name="check" size={40} color={'#0A66C2'} />
               </div>
               <h2 style={{ fontSize: 20, fontWeight: 700, color: '#111111', margin: '0 0 8px' }}>هویت شما تأیید شد</h2>
               <p style={{ fontSize: 14, color: 'rgba(0,0,0,0.45)', margin: '0 0 24px', lineHeight: 1.7 }}>
@@ -385,10 +385,10 @@ export default function VerifyPage() {
                   { icon: 'ti-shopping-bag', label: 'خرید و فروش' },
                   { icon: 'ti-eye', label: 'مشاهده استوری' },
                 ].map(f => (
-                  <div key={f.label} style={{ display: 'flex', alignItems: 'center', gap: 10, background: 'rgba(199,166,106,0.06)', border: '1px solid rgba(199,166,106,0.15)', borderRadius: 10, padding: '10px 14px' }}>
-                    <Ti name={f.icon} size={20} color={'#C7A66A'} />
+                  <div key={f.label} style={{ display: 'flex', alignItems: 'center', gap: 10, background: 'rgba(10,102,194,0.06)', border: '1px solid rgba(10,102,194,0.15)', borderRadius: 10, padding: '10px 14px' }}>
+                    <Ti name={f.icon} size={20} color={'#0A66C2'} />
                     <span style={{ fontSize: 15, color: 'rgba(0,0,0,0.50)', flex: 1 }}>{f.label}</span>
-                    <Ti name="check" size={16} color={'#C7A66A'} />
+                    <Ti name="check" size={16} color={'#0A66C2'} />
                   </div>
                 ))}
               </div>

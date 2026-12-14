@@ -49,7 +49,7 @@
   display: flex; align-items: center; justify-content: center;
 }
 .bh-pm-chip:active .bh-pm-face { transform: scale(0.94); }
-.bh-pm-chip:focus-visible { outline: 2px solid #C7A66A; outline-offset: 2px; border-radius: 8px; }
+.bh-pm-chip:focus-visible { outline: 2px solid #0A66C2; outline-offset: 2px; border-radius: 8px; }
 
 /* سطحِ شیشه‌ای — مشترکِ دکمه‌ها و شمارنده */
 .bh-pm-face, .bh-pm-cnt {
@@ -105,7 +105,7 @@
 
 .bh-pm-bk { position: absolute; top: 5px; right: 5px; z-index: 2; }
 .bh-pm-bk.on .bh-pm-face {
-  background: rgba(199, 166, 106, 0.94);
+  background: rgba(10, 102, 194, 0.94);
   border-color: rgba(28, 28, 26, 0.12);
   /* ⚠️ سفید روی این طلایی ۲٫۱۵:۱ بود — زیرِ کفِ ۳:۱، و بدتر از
      حالتِ خنثی. مرکبِ تیره روی همان طلایی حدود ۱۰:۱ می‌دهد. */

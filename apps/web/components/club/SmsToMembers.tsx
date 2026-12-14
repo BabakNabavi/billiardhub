@@ -20,7 +20,7 @@ import { toFaDigits } from '../../lib/jalali'
 import type { ClubTemplate } from '../../lib/sms/club-templates'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#EAE5DA'
-const GOLD_D = '#8F6531', FELT = '#0E7A38', RED = '#B23B2E'
+const GOLD_D = '#0A66C2', FELT = '#0E7A38', RED = '#B23B2E'
 
 /* همان `faNum`ِ مشترک — ارقامِ فارسی با جداکننده‌ی «٬» */
 const fa = faNum
@@ -165,8 +165,8 @@ export default function SmsToMembers({ clubId }: { clubId: string }) {
               onClick={() => pickTemplate(t.key)}
               title={off ? 'این متن هنوز آماده نشده است' : undefined}
               style={{
-                border: '1px solid', borderColor: on ? 'rgba(199,166,106,0.44)' : LINE,
-                background: off ? '#F7F6F2' : on ? 'rgba(199,166,106,0.10)' : '#fff',
+                border: '1px solid', borderColor: on ? 'rgba(10,102,194,0.44)' : LINE,
+                background: off ? '#F7F6F2' : on ? 'rgba(10,102,194,0.10)' : '#fff',
                 borderRadius: 13, padding: '12px 14px', textAlign: 'right',
                 cursor: off ? 'not-allowed' : 'pointer', opacity: off ? 0.72 : 1,
                 fontFamily: 'var(--font-base)', display: 'flex', alignItems: 'center', gap: 8,
@@ -309,8 +309,8 @@ export default function SmsToMembers({ clubId }: { clubId: string }) {
         disabled={!complete || !ok || busy}
         style={{
           display: 'inline-flex', alignItems: 'center', gap: 8,
-          border: '1px solid', borderColor: complete && ok ? 'rgba(199,166,106,0.34)' : LINE,
-          background: complete && ok ? 'rgba(199,166,106,0.12)' : '#F7F6F2',
+          border: '1px solid', borderColor: complete && ok ? 'rgba(10,102,194,0.34)' : LINE,
+          background: complete && ok ? 'rgba(10,102,194,0.12)' : '#F7F6F2',
           color: complete && ok ? GOLD_D : MUT, borderRadius: 11,
           padding: '11px 20px', fontSize: 13.5, fontWeight: 800,
           fontFamily: 'var(--font-base)', cursor: complete && ok ? 'pointer' : 'not-allowed',
@@ -355,7 +355,7 @@ export default function SmsToMembers({ clubId }: { clubId: string }) {
             <div style={{ display: 'flex', gap: 9 }}>
               <button type="button" onClick={() => void pay()} disabled={busy} style={{
                 flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 7,
-                border: '1px solid rgba(199,166,106,0.34)', background: 'rgba(199,166,106,0.12)',
+                border: '1px solid rgba(10,102,194,0.34)', background: 'rgba(10,102,194,0.12)',
                 color: GOLD_D, borderRadius: 11, padding: '11px 16px', fontSize: 13, fontWeight: 800,
                 fontFamily: 'var(--font-base)', cursor: busy ? 'wait' : 'pointer',
               }}>

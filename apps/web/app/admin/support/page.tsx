@@ -32,7 +32,7 @@ interface LockClub { id: string; name: string; postalCode: string | null; postal
 
 /* رنگِ نشانِ وضعیت داده‌ی داینامیک است (از همین جدول، هم برای تب و هم نشان) */
 const STATUS: Record<string, { label: string; bg: string; fg: string }> = {
-  open:        { label: 'باز',        bg: 'rgba(199,166,106,0.14)', fg: '#A07840' },
+  open:        { label: 'باز',        bg: 'rgba(10,102,194,0.14)', fg: '#0A66C2' },
   in_progress: { label: 'در حال بررسی', bg: 'rgba(29,78,216,0.10)',  fg: '#1D4ED8' },
   resolved:    { label: 'رسیدگی شد',   bg: 'rgba(48,197,90,0.12)',  fg: '#166534' },
   rejected:    { label: 'رد شد',       bg: 'rgba(239,68,68,0.10)',  fg: '#B23B2E' },

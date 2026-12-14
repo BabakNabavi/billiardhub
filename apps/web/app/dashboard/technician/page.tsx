@@ -33,8 +33,8 @@ import { Plus, Trash2, Images, Wrench, ArrowLeft, Check } from 'lucide-react'
 
 
 const CARD   = 'rounded-2xl border border-[#E7E2D6] bg-white p-5 shadow-[0_2px_10px_rgba(28,27,23,0.05)]'
-const LQ_BTN = 'inline-flex items-center gap-2 rounded-[10px] border border-[rgba(199,166,106,0.34)] bg-[rgba(199,166,106,0.12)] px-4 py-2.5 text-[13px] font-bold text-[#8F6531] transition hover:-translate-y-0.5'
-const INPUT  = 'w-full rounded-xl border border-[#E7E2D6] bg-[#FAFAF7] px-3.5 py-2.5 text-[13.5px] text-[#1C1B17] outline-none transition focus:border-[#C7A66A] placeholder:text-[11.5px] placeholder:text-[#A69F8E]'
+const LQ_BTN = 'inline-flex items-center gap-2 rounded-[10px] border border-[rgba(10,102,194,0.34)] bg-[rgba(10,102,194,0.12)] px-4 py-2.5 text-[13px] font-bold text-[#0A66C2] transition hover:-translate-y-0.5'
+const INPUT  = 'w-full rounded-xl border border-[#E7E2D6] bg-[#FAFAF7] px-3.5 py-2.5 text-[13.5px] text-[#1C1B17] outline-none transition focus:border-[#0A66C2] placeholder:text-[11.5px] placeholder:text-[#A69F8E]'
 const rid = () => Math.random().toString(36).slice(2, 9)
 
 export default function TechnicianDashboard() {
@@ -293,10 +293,10 @@ export default function TechnicianDashboard() {
 
             {/* عکس پروفایل */}
             <div className="mb-5 flex items-center gap-4">
-              <div className="relative h-[84px] w-[84px] shrink-0 overflow-hidden rounded-full border-2 border-[rgba(199,166,106,0.45)] bg-gradient-to-bl from-[#FFFDF9] to-[#F5EFE4] shadow-[0_8px_22px_rgba(154,110,56,0.16)]">
+              <div className="relative h-[84px] w-[84px] shrink-0 overflow-hidden rounded-full border-2 border-[rgba(10,102,194,0.45)] bg-gradient-to-bl from-[#FFFDF9] to-[#F5EFE4] shadow-[0_8px_22px_rgba(154,110,56,0.16)]">
                 {form.photo
                   ? <img loading="lazy" decoding="async" src={form.photo} alt="" className="h-full w-full object-cover" />
-                  : <span className="flex h-full w-full items-center justify-center text-[30px] font-black text-[#8F6531]">{(form.name || 'م').slice(0, 1)}</span>}
+                  : <span className="flex h-full w-full items-center justify-center text-[30px] font-black text-[#0A66C2]">{(form.name || 'م').slice(0, 1)}</span>}
               </div>
               <div className="flex flex-col gap-2">
                 <input ref={photoRef} type="file" accept="image/*" className="hidden"

@@ -13,7 +13,7 @@
 
 import { thumbUrl } from '../../lib/media/thumb'
 
-const GOLD = '#C7A66A'
+const GOLD = '#0A66C2'
 
 export default function ClubLogo({ src, name, size = 62, rounded = '50%', tone = 'light' }: {
   /** نشانی لوگوی آپلودشده؛ اگر نبود نشان پیش‌فرض می‌آید */
@@ -46,7 +46,7 @@ export default function ClubLogo({ src, name, size = 62, rounded = '50%', tone =
   /* شماره‌ی هشت با دو دایره کشیده می‌شود نه با متن: متن به فونت وابسته
      است و اگر فونت دیر برسد، لحظه‌ای با شکل دیگری دیده می‌شود. */
   const ink = tone === 'dark' ? '#0E0C0A' : '#141210'
-  const bg = tone === 'dark' ? 'rgba(199,166,106,0.16)' : 'rgba(199,166,106,0.14)'
+  const bg = tone === 'dark' ? 'rgba(10,102,194,0.16)' : 'rgba(10,102,194,0.14)'
 
   return (
     <span style={{ ...wrap, background: bg }} aria-label={name ?? 'باشگاه'} role="img" data-club-logo="mark">

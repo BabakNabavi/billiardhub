@@ -262,7 +262,7 @@ export default function MediaUpload({ open, onClose, onUploaded }: { open: boole
       <div onClick={e => e.stopPropagation()}
         style={{ width: '100%', maxWidth: 560, background: '#fff', borderRadius: 22, border: `1px solid ${LINE}`, boxShadow: '0 40px 90px rgba(20,18,14,0.32)', overflow: 'hidden' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '16px 20px', borderBottom: `1px solid ${LINE}` }}>
-          <span style={{ display: 'inline-flex', width: 34, height: 34, borderRadius: 10, background: 'rgba(199,166,106,0.14)', color: GOLD_D, alignItems: 'center', justifyContent: 'center' }}><UploadCloud size={18} /></span>
+          <span style={{ display: 'inline-flex', width: 34, height: 34, borderRadius: 10, background: 'rgba(10,102,194,0.14)', color: GOLD_D, alignItems: 'center', justifyContent: 'center' }}><UploadCloud size={18} /></span>
           <div style={{ flex: 1 }}>
             <div style={{ fontSize: 15.5, fontWeight: 900, color: INK }}>{creating ? 'ساخت کانال' : 'آپلود ویدیو'}</div>
             <div style={{ fontSize: 11.5, color: MUT }}>
@@ -297,7 +297,7 @@ export default function MediaUpload({ open, onClose, onUploaded }: { open: boole
           {/* ویدیو */}
           {!videoUrl ? (
             <label style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, padding: '30px 18px', border: `2px dashed ${LINE}`, borderRadius: 16, cursor: 'pointer', background: '#FAF8F3', textAlign: 'center' }}>
-              <span style={{ display: 'inline-flex', width: 46, height: 46, borderRadius: 14, background: 'rgba(199,166,106,0.12)', color: GOLD_D, alignItems: 'center', justifyContent: 'center' }}><Film size={22} /></span>
+              <span style={{ display: 'inline-flex', width: 46, height: 46, borderRadius: 14, background: 'rgba(10,102,194,0.12)', color: GOLD_D, alignItems: 'center', justifyContent: 'center' }}><Film size={22} /></span>
               <span style={{ fontSize: 14, fontWeight: 800, color: INK }}>انتخاب فایل ویدیو</span>
               <span style={{ fontSize: 11.5, color: MUT }}>MP4/MOV/WebM — حداکثر {faDigits(MAX_MB)} مگابایت</span>
               <input type="file" accept="video/*" style={{ display: 'none' }} onChange={e => pickVideo(e.target.files?.[0])} />
@@ -342,7 +342,7 @@ export default function MediaUpload({ open, onClose, onUploaded }: { open: boole
           {err && <div style={{ fontSize: 12.5, fontWeight: 700, color: '#B23B2E', background: 'rgba(178,59,46,0.08)', border: '1px solid rgba(178,59,46,0.2)', borderRadius: 10, padding: '9px 12px' }}>{err}</div>}
 
           <button onClick={submit} disabled={busy || !videoUrl}
-            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '13px', borderRadius: 12, border: 'none', cursor: busy || !videoUrl ? 'not-allowed' : 'pointer', fontFamily: 'inherit', fontSize: 14, fontWeight: 800, background: videoUrl ? GOLD : '#EDE9E1', color: videoUrl ? '#241B08' : MUT, transition: 'background .2s' }}>
+            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '13px', borderRadius: 12, border: 'none', cursor: busy || !videoUrl ? 'not-allowed' : 'pointer', fontFamily: 'inherit', fontSize: 14, fontWeight: 800, background: videoUrl ? GOLD : '#EDE9E1', color: videoUrl ? '#FFFFFF' : MUT, transition: 'background .2s' }}>
             {busy ? <><Loader2 size={17} className="bm-spin" /> {phase || 'در حال آپلود…'}</> : <><Check size={17} /> انتشار ویدیو</>}
           </button>
           <style>{SPIN_CSS}</style>

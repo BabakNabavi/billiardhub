@@ -28,7 +28,7 @@ import {
 /* پهنای ثابت ستون برک: سرستون و خود فیلد هر دو از همین می‌گیرند،
    وگرنه عنوان دقیقا بالای کادر نمی‌نشیند. */
 const BRK_W = 66;
-const GOLD_D = '#8F6531', INK = '#1C1B17';
+const GOLD_D = '#0A66C2', INK = '#1C1B17';
 const MUT = '#6F6A5C', LINE = '#EAE5DA', BG = '#F7F6F2';
 
 export default function LiveControlPage() {
@@ -173,7 +173,7 @@ export default function LiveControlPage() {
           {target !== null && (
             <span style={{
               marginInlineStart: 'auto', fontSize: 11, fontWeight: 800, color: GOLD_D,
-              background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)',
+              background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)',
               borderRadius: 8, padding: '3px 9px',
             }}>تا {faDigits(target)} فریم</span>
           )}
@@ -323,7 +323,7 @@ export default function LiveControlPage() {
                   disabled={busy === m.id || !canFinish}
                   style={{
                     flex: 1, padding: '10px', borderRadius: 10,
-                    border: 'none', background: '#C7A66A', color: '#241B08',
+                    border: 'none', background: '#0A66C2', color: '#FFFFFF',
                     fontSize: 12.5, fontWeight: 800, fontFamily: 'inherit',
                     cursor: canFinish ? 'pointer' : 'not-allowed',
                     opacity: busy === m.id || !canFinish ? 0.45 : 1,
@@ -340,7 +340,7 @@ export default function LiveControlPage() {
 
 const stepBtn: React.CSSProperties = {
   width: 36, height: 36, borderRadius: 9, flexShrink: 0,
-  border: '1px solid rgba(199,166,106,0.4)', background: 'rgba(199,166,106,0.10)',
+  border: '1px solid rgba(10,102,194,0.4)', background: 'rgba(10,102,194,0.10)',
   color: GOLD_D, fontSize: 19, fontWeight: 800, cursor: 'pointer',
   fontFamily: 'inherit', lineHeight: 1,
 };

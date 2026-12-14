@@ -53,7 +53,7 @@ export default function NotFound() {
   return (
     <section className="relative overflow-hidden bg-paper">
       {/* لکه‌های محیطی — همان طلایی و سبزِ نمدیِ نوارِ «بیشتر ببینید» */}
-      <div aria-hidden className="pointer-events-none absolute -top-24 end-[8%] size-96 rounded-full bg-[radial-gradient(circle,rgba(199,166,106,0.26)_0%,transparent_65%)] blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute -top-24 end-[8%] size-96 rounded-full bg-[radial-gradient(circle,rgba(10,102,194,0.26)_0%,transparent_65%)] blur-3xl" />
       <div aria-hidden className="pointer-events-none absolute -bottom-16 start-[10%] size-80 rounded-full bg-[radial-gradient(circle,rgba(20,83,45,0.14)_0%,transparent_65%)] blur-3xl" />
 
       <div className="relative mx-auto grid max-w-screen-xl items-center gap-8 px-4 pb-12 pt-8 sm:px-6 sm:pt-12 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:pb-16 lg:pt-16">

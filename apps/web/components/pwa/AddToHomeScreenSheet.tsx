@@ -177,7 +177,7 @@ export default function AddToHomeScreenSheet({ onClose, persist = true }: { onCl
    کنتراست‌ها محاسبه شده‌اند (WCAG AA):
      #111 روی #FFF = ۱۸٫۹ : ۱ | #5B5B5B روی #FFF = ۶٫۸ : ۱
      #FFF روی #141413 = ۱۷٫۹ : ۱ | #8A6430 روی #F6F1E8 = ۴٫۷ : ۱
-   (طلایی برند #C7A66A با متن سفید فقط ۲٫۳ : ۱ می‌داد و رد شد.)
+   (طلایی برند #0A66C2 با متن سفید فقط ۲٫۳ : ۱ می‌داد و رد شد.)
    ───────────────────────────────────────────────────────────── */
 const CSS = `
 .bh-a2hs-scrim{
@@ -227,8 +227,8 @@ const CSS = `
 .bh-a2hs-badge{
   flex-shrink:0; width:56px; height:56px; border-radius:14px;
   display:flex; align-items:center; justify-content:center;
-  background:#FAF8F4; border:1px solid rgba(199,166,106,.30);
-  box-shadow:0 2px 8px rgba(160,120,64,.10); overflow:hidden;
+  background:#FAF8F4; border:1px solid rgba(10,102,194,.30);
+  box-shadow:0 2px 8px rgba(10,102,194,.10); overflow:hidden;
 }
 .bh-a2hs-badge img{ width:52px; height:52px; border-radius:11px; display:block; }
 .bh-a2hs-titles{ min-width:0; }      /* بدون این، متن بلند فلکس را پهن می‌کند */

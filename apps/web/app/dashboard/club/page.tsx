@@ -52,7 +52,7 @@ import {
   kindsFor, kindOf, optionsForKind, normalizeDiscipline, posterFor, type Discipline,
 } from '../../../lib/tournaments/formats';
 
-const GOLD = '#C7A66A';
+const GOLD = '#0A66C2';
 const DARK = '#1A1A18';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -150,7 +150,7 @@ const TABLE_TYPE_LABELS: Record<string, string> = {
 };
 
 const TYPE_CHIP_STYLE: Record<string, { bg: string; border: string; color: string }> = {
-  snooker:     { bg: 'rgba(199,166,106,0.12)', border: 'rgba(199,166,106,0.45)', color: '#7A5C20' },
+  snooker:     { bg: 'rgba(10,102,194,0.12)', border: 'rgba(10,102,194,0.45)', color: '#7A5C20' },
   pocket:      { bg: 'rgba(6,182,212,0.10)',   border: 'rgba(6,182,212,0.40)',   color: '#0e7490' },
   highball:    { bg: 'rgba(167,139,250,0.12)', border: 'rgba(167,139,250,0.45)', color: '#6d28d9' },
   vip_snooker: { bg: 'rgba(245,158,11,0.12)',  border: 'rgba(245,158,11,0.45)',  color: '#92600A' },
@@ -1517,14 +1517,14 @@ export default function ClubDashboardPage() {
                 <button type="button" onClick={() => startEditTournament(t)} style={{
                   display: 'inline-flex', alignItems: 'center', gap: 5,
                   padding: '6px 13px', borderRadius: 20, fontSize: 12, fontWeight: 700,
-                  border: '1px solid rgba(199,166,106,0.32)', background: 'rgba(199,166,106,0.08)',
-                  color: '#A07840', cursor: 'pointer', fontFamily: 'var(--font-base)',
+                  border: '1px solid rgba(10,102,194,0.32)', background: 'rgba(10,102,194,0.08)',
+                  color: '#0A66C2', cursor: 'pointer', fontFamily: 'var(--font-base)',
                 }}><Pencil size={12} /> ویرایش</button>
                 <Link href={`/tournaments/${t.id}/admin`} style={{
                   display: 'inline-flex', alignItems: 'center', gap: 5,
                   padding: '6px 13px', borderRadius: 20, fontSize: 12, fontWeight: 700,
                   textDecoration: 'none',
-                  border: '1px solid rgba(199,166,106,0.32)', background: 'rgba(199,166,106,0.08)', color: '#A07840',
+                  border: '1px solid rgba(10,102,194,0.32)', background: 'rgba(10,102,194,0.08)', color: '#0A66C2',
                 }}><Settings size={12} /> مدیریت و قرعه‌کشی</Link>
                 <button onClick={() => setDelTourn({ id: t.id, name: t.name })} style={{
                   display: 'inline-flex', alignItems: 'center', gap: 5,
@@ -1840,7 +1840,7 @@ export default function ClubDashboardPage() {
         <h2 style={{ fontSize: 18, fontWeight: 700, color: DARK, margin: '0 0 8px' }}>فهرست باشگاه‌ها خوانده نشد</h2>
         <p style={{ color: '#6B7280', fontSize: 14, marginBottom: 20 }}>اتصال را بررسی کنید و دوباره تلاش کنید</p>
         <button type="button" onClick={() => window.location.reload()} style={{
-          background: 'rgba(199,166,106,0.14)', color: '#A07840', border: '1px solid rgba(199,166,106,0.42)',
+          background: 'rgba(10,102,194,0.14)', color: '#0A66C2', border: '1px solid rgba(10,102,194,0.42)',
           padding: '10px 28px', borderRadius: 20, fontWeight: 700, fontSize: 14, cursor: 'pointer',
         }}>
           تلاش دوباره
@@ -1857,8 +1857,8 @@ export default function ClubDashboardPage() {
         <p style={{ color: '#6B7280', fontSize: 14, marginBottom: 24 }}>برای مدیریت باشگاه، ابتدا یک باشگاه ثبت کن</p>
         <Link href="/clubs/new" style={{
           display: 'inline-flex', alignItems: 'center', gap: 6,
-          background: 'rgba(199,166,106,0.14)', color: '#A07840',
-          border: '1px solid rgba(199,166,106,0.42)',
+          background: 'rgba(10,102,194,0.14)', color: '#0A66C2',
+          border: '1px solid rgba(10,102,194,0.42)',
           padding: '12px 32px', borderRadius: 20, fontWeight: 700, textDecoration: 'none', fontSize: 15,
         }}>
           <Plus size={15} /> ثبت باشگاه جدید
@@ -2148,9 +2148,9 @@ export default function ClubDashboardPage() {
         <div style={{
           marginBottom: 16, padding: '13px 16px', borderRadius: 14, lineHeight: 2,
           fontSize: 12.5, fontWeight: 600,
-          background: selectedClub.verificationStatus === 'rejected' ? 'rgba(178,59,46,0.06)' : 'rgba(199,166,106,0.09)',
-          border: `1px solid ${selectedClub.verificationStatus === 'rejected' ? 'rgba(178,59,46,0.26)' : 'rgba(199,166,106,0.32)'}`,
-          color: selectedClub.verificationStatus === 'rejected' ? '#B23B2E' : '#8F6531',
+          background: selectedClub.verificationStatus === 'rejected' ? 'rgba(178,59,46,0.06)' : 'rgba(10,102,194,0.09)',
+          border: `1px solid ${selectedClub.verificationStatus === 'rejected' ? 'rgba(178,59,46,0.26)' : 'rgba(10,102,194,0.32)'}`,
+          color: selectedClub.verificationStatus === 'rejected' ? '#B23B2E' : '#0A66C2',
         }}>
           {selectedClub.verificationStatus === 'rejected' ? (
             <>
@@ -2193,9 +2193,9 @@ export default function ClubDashboardPage() {
               flex: '0 0 auto', display: 'flex', alignItems: 'center', gap: 6,
               padding: '8px 14px', borderRadius: 20, fontSize: 13, fontWeight: 600,
               cursor: 'pointer', whiteSpace: 'nowrap', transition: 'all 0.15s',
-              border: active ? `1px solid rgba(199,166,106,0.50)` : '1px solid transparent',
-              background: active ? 'rgba(199,166,106,0.14)' : 'transparent',
-              color: active ? '#A07840' : '#6B7280',
+              border: active ? `1px solid rgba(10,102,194,0.50)` : '1px solid transparent',
+              background: active ? 'rgba(10,102,194,0.14)' : 'transparent',
+              color: active ? '#0A66C2' : '#6B7280',
               fontFamily: 'var(--font-base)',
             }}>
               <tab.Icon size={15} strokeWidth={active ? 2.2 : 1.8} />
@@ -2260,12 +2260,12 @@ export default function ClubDashboardPage() {
               ].map(({ label, Icon, action }) => (
                 <button key={label} onClick={action} style={{
                   display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8,
-                  background: 'rgba(199,166,106,0.06)', border: '1px solid rgba(199,166,106,0.22)',
+                  background: 'rgba(10,102,194,0.06)', border: '1px solid rgba(10,102,194,0.22)',
                   borderRadius: 14, padding: '14px 10px', cursor: 'pointer',
                   fontFamily: 'var(--font-base)', transition: 'all 0.15s',
                 }}>
-                  <div style={{ width: 38, height: 38, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(199,166,106,0.14)', border: '1px solid rgba(199,166,106,0.28)' }}>
-                    <Icon size={18} strokeWidth={1.8} style={{ color: '#A07840' }} />
+                  <div style={{ width: 38, height: 38, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(10,102,194,0.14)', border: '1px solid rgba(10,102,194,0.28)' }}>
+                    <Icon size={18} strokeWidth={1.8} style={{ color: '#0A66C2' }} />
                   </div>
                   <div style={{ fontSize: 12, fontWeight: 600, color: DARK }}>{label}</div>
                 </button>
@@ -2441,7 +2441,7 @@ export default function ClubDashboardPage() {
                       height: 40, padding: '0 16px', borderRadius: 10, boxSizing: 'border-box',
                       fontFamily: 'var(--font-base)', fontSize: 12.5, fontWeight: 700, whiteSpace: 'nowrap',
                       cursor: (postalLocked || postalBusy || !/^\d{10}$/.test(clubInfo.postalCode)) ? 'not-allowed' : 'pointer',
-                      background: 'rgba(199,166,106,0.14)', border: '1px solid rgba(199,166,106,0.42)', color: '#A07840',
+                      background: 'rgba(10,102,194,0.14)', border: '1px solid rgba(10,102,194,0.42)', color: '#0A66C2',
                       opacity: (postalLocked || postalBusy || !/^\d{10}$/.test(clubInfo.postalCode)) ? 0.5 : 1,
                     }}>
                     {postalBusy ? <Loader2 size={14} style={{ animation: 'spin 1s linear infinite' }} />
@@ -2460,7 +2460,7 @@ export default function ClubDashboardPage() {
                   <div style={{ fontSize: 11, color: '#9CA3AF', marginTop: 5, lineHeight: 1.9 }}>
                     کد پستی استعلام و ثبت شده و قابل تغییر نیست، برای تغییر آن{' '}
                     <a href={`/contact?subject=${encodeURIComponent('درخواست تغییر کد پستی')}${selectedClub ? `&clubId=${selectedClub.id}` : ''}`}
-                      style={{ color: '#A07840', fontWeight: 800, textDecoration: 'underline' }}>
+                      style={{ color: '#0A66C2', fontWeight: 800, textDecoration: 'underline' }}>
                       به پشتیبانی تیکت بزنید
                     </a>.
                   </div>
@@ -2498,14 +2498,14 @@ export default function ClubDashboardPage() {
                         height: 38, padding: '0 15px', borderRadius: 10, boxSizing: 'border-box',
                         fontFamily: 'var(--font-base)', fontSize: 12.5, fontWeight: 700,
                         cursor: geoBusy ? 'not-allowed' : 'pointer', opacity: geoBusy ? 0.5 : 1,
-                        background: 'rgba(199,166,106,0.14)', border: '1px solid rgba(199,166,106,0.42)', color: '#A07840',
+                        background: 'rgba(10,102,194,0.14)', border: '1px solid rgba(10,102,194,0.42)', color: '#0A66C2',
                       }}>
                       {geoBusy ? <Loader2 size={14} style={{ animation: 'spin 1s linear infinite' }} /> : <MapPin size={14} />}
                       {geoBusy ? 'در حال دریافت…' : hasGeo ? 'به‌روزرسانی موقعیت' : 'ثبت موقعیت فعلی'}
                     </button>
                     {hasGeo && (
                       <a href={`https://maps.google.com/?q=${geo!.lat},${geo!.lon}`} target="_blank" rel="noopener noreferrer"
-                        style={{ fontSize: 12, fontWeight: 700, color: '#8F6531', textDecoration: 'none' }}>
+                        style={{ fontSize: 12, fontWeight: 700, color: '#0A66C2', textDecoration: 'none' }}>
                         دیدن روی نقشه ↗
                       </a>
                     )}
@@ -2717,13 +2717,13 @@ export default function ClubDashboardPage() {
             </p>
 
             {needsIdentity && (
-              <div style={{ marginBottom: 16, padding: '13px 15px', borderRadius: 13, background: 'rgba(199,166,106,0.10)', border: '1px solid rgba(199,166,106,0.34)' }}>
-                <div style={{ fontSize: 13, fontWeight: 800, color: '#A07840', marginBottom: 6 }}>ابتدا هویت خود را تأیید کنید</div>
+              <div style={{ marginBottom: 16, padding: '13px 15px', borderRadius: 13, background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.34)' }}>
+                <div style={{ fontSize: 13, fontWeight: 800, color: '#0A66C2', marginBottom: 6 }}>ابتدا هویت خود را تأیید کنید</div>
                 <p style={{ fontSize: 12, color: '#6B7280', margin: '0 0 11px', lineHeight: 1.95 }}>
                   حساب بانکی باید به نام خود صاحب باشگاه باشد، برای این بررسی، کد ملی و تاریخ تولد تأییدشده لازم است
                 </p>
                 <Link href="/profile/verify"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 16px', borderRadius: 10, textDecoration: 'none', fontSize: 12.5, fontWeight: 800, background: 'rgba(199,166,106,0.16)', border: '1px solid rgba(199,166,106,0.45)', color: '#A07840' }}>
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 16px', borderRadius: 10, textDecoration: 'none', fontSize: 12.5, fontWeight: 800, background: 'rgba(10,102,194,0.16)', border: '1px solid rgba(10,102,194,0.45)', color: '#0A66C2' }}>
                   تأیید کد ملی
                 </Link>
               </div>
@@ -2809,7 +2809,7 @@ export default function ClubDashboardPage() {
                   width: '100%', padding: '11px 16px', borderRadius: 11,
                   fontFamily: 'var(--font-base)', fontSize: 13.5, fontWeight: 800,
                   cursor: (bankLocked || ibanBusy || !isValidCard(clubInfo.bankCard)) ? 'not-allowed' : 'pointer',
-                  background: 'rgba(199,166,106,0.14)', border: '1px solid rgba(199,166,106,0.42)', color: '#A07840',
+                  background: 'rgba(10,102,194,0.14)', border: '1px solid rgba(10,102,194,0.42)', color: '#0A66C2',
                   opacity: (bankLocked || ibanBusy || !isValidCard(clubInfo.bankCard)) ? 0.5 : 1,
                 }}>
                 {ibanBusy ? <Loader2 size={15} style={{ animation: 'spin 1s linear infinite' }} /> : <Wallet size={15} />}
@@ -2869,8 +2869,8 @@ export default function ClubDashboardPage() {
             <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: DARK }}>میزهای باشگاه</h2>
             <button onClick={() => setShowTableForm(v => !v)} style={{
               display: 'inline-flex', alignItems: 'center', gap: 6,
-              background: 'rgba(199,166,106,0.14)', color: '#A07840',
-              border: '1px solid rgba(199,166,106,0.42)', borderRadius: 20,
+              background: 'rgba(10,102,194,0.14)', color: '#0A66C2',
+              border: '1px solid rgba(10,102,194,0.42)', borderRadius: 20,
               padding: '9px 18px', fontSize: 13, fontWeight: 700,
               cursor: 'pointer', fontFamily: 'var(--font-base)',
             }}><Plus size={14} /> میز جدید</button>
@@ -2879,9 +2879,9 @@ export default function ClubDashboardPage() {
           {(tablesSaving || tablesError) && (
             <div style={{
               marginBottom: 14, padding: '11px 14px', borderRadius: 12, fontSize: 12.5, lineHeight: 1.9,
-              background: tablesError ? 'rgba(178,59,46,0.07)' : 'rgba(199,166,106,0.10)',
-              border: `1px solid ${tablesError ? 'rgba(178,59,46,0.24)' : 'rgba(199,166,106,0.30)'}`,
-              color: tablesError ? '#B23B2E' : '#A07840', fontWeight: 700,
+              background: tablesError ? 'rgba(178,59,46,0.07)' : 'rgba(10,102,194,0.10)',
+              border: `1px solid ${tablesError ? 'rgba(178,59,46,0.24)' : 'rgba(10,102,194,0.30)'}`,
+              color: tablesError ? '#B23B2E' : '#0A66C2', fontWeight: 700,
             }}>
               {tablesError || 'در حال ذخیره‌ی میزها روی سرور…'}
             </div>
@@ -3119,11 +3119,11 @@ export default function ClubDashboardPage() {
               <div style={{ display: 'flex', gap: 10, marginTop: 20, paddingTop: 18, borderTop: '1px solid #F0EDE8' }}>
                 <button onClick={addTable} style={{
                   flex: 1, padding: '13px 0', borderRadius: 16, fontSize: 15, fontWeight: 800,
-                  border: '1px solid rgba(199,166,106,0.45)',
-                  background: 'linear-gradient(135deg,rgba(199,166,106,0.18),rgba(199,166,106,0.08))',
+                  border: '1px solid rgba(10,102,194,0.45)',
+                  background: 'linear-gradient(135deg,rgba(10,102,194,0.18),rgba(10,102,194,0.08))',
                   backdropFilter: 'blur(40px) saturate(220%)', WebkitBackdropFilter: 'blur(40px) saturate(220%)',
                   color: GOLD, cursor: 'pointer', fontFamily: 'var(--font-base)',
-                  boxShadow: 'inset 0 1px 0 rgba(199,166,106,0.22), 0 4px 16px rgba(199,166,106,0.10)',
+                  boxShadow: 'inset 0 1px 0 rgba(10,102,194,0.22), 0 4px 16px rgba(10,102,194,0.10)',
                   transition: 'all 0.2s',
                 }}>+ افزودن میز</button>
                 <button onClick={() => { setShowTableForm(false); setTableFormError(''); setTablePhotoDataUrl(''); setDiscounts([]); setDiscountForm({ startTime: '08:00', endTime: '12:00', percent: '20', label: '' }); }} style={{
@@ -3182,9 +3182,9 @@ export default function ClubDashboardPage() {
                       <button onClick={() => editingTableId === t.id ? setEditingTableId(null) : startEditTable(t)} style={{
                         display: 'inline-flex', alignItems: 'center', gap: 5,
                         padding: '6px 13px', borderRadius: 20, fontSize: 12, fontWeight: 600,
-                        border: `1px solid rgba(199,166,106,${editingTableId === t.id ? '0.55' : '0.32'})`,
-                        background: editingTableId === t.id ? 'rgba(199,166,106,0.22)' : 'rgba(199,166,106,0.08)',
-                        color: '#A07840', cursor: 'pointer', fontFamily: 'var(--font-base)',
+                        border: `1px solid rgba(10,102,194,${editingTableId === t.id ? '0.55' : '0.32'})`,
+                        background: editingTableId === t.id ? 'rgba(10,102,194,0.22)' : 'rgba(10,102,194,0.08)',
+                        color: '#0A66C2', cursor: 'pointer', fontFamily: 'var(--font-base)',
                       }}><Pencil size={12} /> ویرایش</button>
                       <button onClick={() => deleteTable(t.id)} style={{
                         display: 'inline-flex', alignItems: 'center', gap: 5,
@@ -3343,8 +3343,8 @@ export default function ClubDashboardPage() {
                         <button onClick={saveEditTable} style={{
                           flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
                           padding: '10px 0', borderRadius: 20, fontSize: 14, fontWeight: 700,
-                          border: 'rgba(199,166,106,0.42)', background: 'rgba(199,166,106,0.14)',
-                          color: '#A07840', cursor: 'pointer', fontFamily: 'var(--font-base)',
+                          border: 'rgba(10,102,194,0.42)', background: 'rgba(10,102,194,0.14)',
+                          color: '#0A66C2', cursor: 'pointer', fontFamily: 'var(--font-base)',
                         }}><Check size={14} /> ذخیره تغییرات</button>
                         <button onClick={() => setEditingTableId(null)} style={{
                           display: 'inline-flex', alignItems: 'center', gap: 5,
@@ -3385,7 +3385,7 @@ export default function ClubDashboardPage() {
               title={todayLocked ? 'رزرو «همیشه» بسته است — اول آن را باز کنید' : undefined}>
               <input type="checkbox" checked={closeToday} disabled={closeTodayBusy || todayLocked}
                 onChange={e => void saveCloseToday(e.target.checked)}
-                style={{ width: 17, height: 17, accentColor: '#C7A66A', flexShrink: 0, marginTop: 2,
+                style={{ width: 17, height: 17, accentColor: '#0A66C2', flexShrink: 0, marginTop: 2,
                   cursor: todayLocked ? 'not-allowed' : 'pointer' }} />
               <span style={{ minWidth: 0 }}>
                 <span style={{ display: 'block', fontSize: 14, fontWeight: 800, color: '#1C1C1A' }}>
@@ -3429,9 +3429,9 @@ export default function ClubDashboardPage() {
                     padding: '8px 14px', borderRadius: 10, fontSize: 12.5, fontWeight: 700,
                     cursor: off ? 'not-allowed' : 'pointer',
                     fontFamily: 'var(--font-base)',
-                    border: `1px solid ${on ? 'rgba(220,38,38,0.55)' : 'rgba(199,166,106,0.34)'}`,
-                    background: on ? 'rgba(220,38,38,0.14)' : 'rgba(199,166,106,0.12)',
-                    color: on ? '#B91C1C' : '#8F6531',
+                    border: `1px solid ${on ? 'rgba(220,38,38,0.55)' : 'rgba(10,102,194,0.34)'}`,
+                    background: on ? 'rgba(220,38,38,0.14)' : 'rgba(10,102,194,0.12)',
+                    color: on ? '#B91C1C' : '#0A66C2',
                     opacity: off ? 0.42 : 1,
                   }}>{on ? '● ' : ''}بستن برای {lbl}</button>
                 );
@@ -3475,8 +3475,8 @@ export default function ClubDashboardPage() {
                   style={{
                     padding: '9px 18px', borderRadius: 10, fontSize: 13, fontWeight: 800,
                     cursor: 'pointer', fontFamily: 'var(--font-base)',
-                    border: '1px solid rgba(199,166,106,0.34)', background: 'rgba(199,166,106,0.12)',
-                    color: '#8F6531', opacity: notifyBusy ? 0.6 : 1,
+                    border: '1px solid rgba(10,102,194,0.34)', background: 'rgba(10,102,194,0.12)',
+                    color: '#0A66C2', opacity: notifyBusy ? 0.6 : 1,
                   }}>ذخیره</button>
                 {notifyMsg && (
                   <span style={{ fontSize: 12, fontWeight: 700, color: notifyMsg.ok ? '#0E7A38' : '#B23B2E' }}>
@@ -3509,9 +3509,9 @@ export default function ClubDashboardPage() {
                 <button key={f.key} onClick={() => setBookingFilter(f.key)} style={{
                   flex: '0 0 auto', whiteSpace: 'nowrap',
                   padding: '8px 14px', borderRadius: 20, fontSize: 12.5, fontWeight: 600, cursor: 'pointer',
-                  border: `1px solid ${on ? 'rgba(199,166,106,0.50)' : 'transparent'}`,
-                  background: on ? 'rgba(199,166,106,0.14)' : 'transparent',
-                  color: on ? '#A07840' : '#6B7280',
+                  border: `1px solid ${on ? 'rgba(10,102,194,0.50)' : 'transparent'}`,
+                  background: on ? 'rgba(10,102,194,0.14)' : 'transparent',
+                  color: on ? '#0A66C2' : '#6B7280',
                   fontFamily: 'var(--font-base)',
                 }}>{f.label}</button>
               );
@@ -3617,9 +3617,9 @@ export default function ClubDashboardPage() {
               <button key={k} onClick={() => setTournamentTab(k)} style={{
                 display: 'inline-flex', alignItems: 'center', gap: 6,
                 padding: '9px 18px', borderRadius: 20, fontSize: 13, fontWeight: 700, cursor: 'pointer',
-                border: `1px solid ${tournamentTab === k ? 'rgba(199,166,106,0.50)' : 'rgba(0,0,0,0.12)'}`,
-                background: tournamentTab === k ? 'rgba(199,166,106,0.14)' : 'rgba(0,0,0,0.04)',
-                color: tournamentTab === k ? '#A07840' : '#6B7280',
+                border: `1px solid ${tournamentTab === k ? 'rgba(10,102,194,0.50)' : 'rgba(0,0,0,0.12)'}`,
+                background: tournamentTab === k ? 'rgba(10,102,194,0.14)' : 'rgba(0,0,0,0.04)',
+                color: tournamentTab === k ? '#0A66C2' : '#6B7280',
                 fontFamily: 'var(--font-base)',
               }}>
                 {isCreate && <Plus size={13} />}{l}
@@ -3647,8 +3647,8 @@ export default function ClubDashboardPage() {
                   <p style={{ color: '#6B7280', fontSize: 14 }}>هنوز مسابقه‌ای ثبت نشده</p>
                   <button onClick={() => setTournamentTab('create')} style={{
                     display: 'inline-flex', alignItems: 'center', gap: 6,
-                    background: 'rgba(199,166,106,0.14)', color: '#A07840',
-                    border: '1px solid rgba(199,166,106,0.42)', borderRadius: 20,
+                    background: 'rgba(10,102,194,0.14)', color: '#0A66C2',
+                    border: '1px solid rgba(10,102,194,0.42)', borderRadius: 20,
                     padding: '10px 24px', fontSize: 14, cursor: 'pointer',
                     fontFamily: 'var(--font-base)', fontWeight: 700, marginTop: 12,
                   }}><Plus size={14} /> ثبت اولین مسابقه</button>
@@ -3699,8 +3699,8 @@ export default function ClubDashboardPage() {
                                     width: '100%', display: 'flex', alignItems: 'center', gap: 10,
                                     padding: '11px 14px', borderRadius: 14, cursor: 'pointer',
                                     textAlign: 'right', fontFamily: 'var(--font-base)',
-                                    background: open ? 'rgba(199,166,106,0.07)' : '#fff',
-                                    border: `1px solid ${open ? 'rgba(199,166,106,0.34)' : 'rgba(0,0,0,0.07)'}`,
+                                    background: open ? 'rgba(10,102,194,0.07)' : '#fff',
+                                    border: `1px solid ${open ? 'rgba(10,102,194,0.34)' : 'rgba(0,0,0,0.07)'}`,
                                   }}>
                                   <div style={{ flex: 1, minWidth: 0 }}>
                                     <div style={{
@@ -3714,9 +3714,9 @@ export default function ClubDashboardPage() {
                                   </div>
                                   {t.champion && (
                                     <span style={{
-                                      fontSize: 11, fontWeight: 800, color: '#A07840',
-                                      background: 'rgba(199,166,106,0.12)',
-                                      border: '1px solid rgba(199,166,106,0.3)',
+                                      fontSize: 11, fontWeight: 800, color: '#0A66C2',
+                                      background: 'rgba(10,102,194,0.12)',
+                                      border: '1px solid rgba(10,102,194,0.3)',
                                       borderRadius: 8, padding: '3px 9px', whiteSpace: 'nowrap',
                                       overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: 150,
                                     }}>🏆 {t.champion}</span>
@@ -3832,9 +3832,9 @@ export default function ClubDashboardPage() {
                             flex: '1 1 160px', padding: '9px 14px', borderRadius: 10,
                             fontSize: 12.5, fontWeight: 700, cursor: 'pointer',
                             fontFamily: 'var(--font-base)',
-                            border: `1px solid ${on ? 'rgba(199,166,106,0.55)' : 'rgba(0,0,0,0.12)'}`,
-                            background: on ? 'rgba(199,166,106,0.12)' : '#fff',
-                            color: on ? '#8F6531' : '#6B7280',
+                            border: `1px solid ${on ? 'rgba(10,102,194,0.55)' : 'rgba(0,0,0,0.12)'}`,
+                            background: on ? 'rgba(10,102,194,0.12)' : '#fff',
+                            color: on ? '#0A66C2' : '#6B7280',
                           }}>{l}</button>
                       );
                     })}
@@ -3918,7 +3918,7 @@ export default function ClubDashboardPage() {
                               fontFamily: 'var(--font-base)', fontSize: 13, fontWeight: 700,
                               border: `1px solid ${on ? GOLD : '#E5E7EB'}`,
                               background: on ? '#FFFBF0' : '#FAFAFA',
-                              color: on ? '#A07840' : '#6B7280',
+                              color: on ? '#0A66C2' : '#6B7280',
                             }}>{o.label}</button>
                         );
                       })}
@@ -4135,7 +4135,7 @@ export default function ClubDashboardPage() {
                         onMouseEnter={e => { if (!locked) (e.currentTarget as HTMLDivElement).style.background = `${GOLD}0A`; }}
                         onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.background = ''; }}
                       >
-                        <div style={{ width: 36, height: 36, borderRadius: 10, background: `linear-gradient(135deg,${GOLD},#A07840)`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 900, fontSize: 15, flexShrink: 0 }}>
+                        <div style={{ width: 36, height: 36, borderRadius: 10, background: `linear-gradient(135deg,${GOLD},#0A66C2)`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 900, fontSize: 15, flexShrink: 0 }}>
                           {(c.firstName?.[0] ?? '?')}
                         </div>
                         <div style={{ flex: 1, minWidth: 0 }}>
@@ -4176,7 +4176,7 @@ export default function ClubDashboardPage() {
                 <Card key={c.id} style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
                   <div style={{
                     width: 48, height: 48, borderRadius: 14, flexShrink: 0,
-                    background: `linear-gradient(135deg,${GOLD},#A07840)`,
+                    background: `linear-gradient(135deg,${GOLD},#0A66C2)`,
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     fontSize: 20, fontWeight: 900, color: '#fff',
                   }}>

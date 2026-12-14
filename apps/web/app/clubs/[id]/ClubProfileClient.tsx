@@ -130,8 +130,8 @@ const tableTypes = [
   { key: 'snookerTables',    label: 'اسنوکر',       model: 'Viraka M1 Classic',  isVip: false, color: '#30C55A', rgb: '48,197,90',    price: '۱۸۰,۰۰۰' },
   { key: 'pocketTables',     label: 'پاکت بیلیارد', model: 'Star 110 Pro',        isVip: false, color: '#3b82f6', rgb: '59,130,246',   price: '۱۵۰,۰۰۰' },
   { key: 'highballTables',   label: 'هی‌بال',        model: 'Diamond Pro-Am 9ft',  isVip: false, color: '#8b5cf6', rgb: '139,92,246',   price: '۱۲۰,۰۰۰' },
-  { key: 'vipSnookerTables', label: 'اسنوکر VIP',    model: 'Viraka M1 Gold',      isVip: true,  color: '#C7A66A', rgb: '199,166,106',  price: '۳۵۰,۰۰۰' },
-  { key: 'vipPocketTables',  label: 'پاکت VIP',      model: 'Star 150 Premium',    isVip: true,  color: '#C7A66A', rgb: '199,166,106',  price: '۳۰۰,۰۰۰' },
+  { key: 'vipSnookerTables', label: 'اسنوکر VIP',    model: 'Viraka M1 Gold',      isVip: true,  color: '#0A66C2', rgb: '199,166,106',  price: '۳۵۰,۰۰۰' },
+  { key: 'vipPocketTables',  label: 'پاکت VIP',      model: 'Star 150 Premium',    isVip: true,  color: '#0A66C2', rgb: '199,166,106',  price: '۳۰۰,۰۰۰' },
   { key: 'airHockeyTables',  label: 'ایرهاکی',       model: 'Carrom Air Striker',  isVip: false, color: '#ef4444', rgb: '239,68,68',    price: '۱۰۰,۰۰۰' },
 ];
 
@@ -739,7 +739,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
      بیلیارد هاب ثبت شده؛ و ظرفیت هم عددی است که خودش می‌داند. به
      عددی که وارد می‌کند اعتماد می‌شود و جای دیگری ساخته نمی‌شود. */
   const statsRows = [
-    { label: 'اعضای فعال',  v: liveStats ? liveStats.members.toLocaleString('fa-IR') : null,     color: '#C7A66A' },
+    { label: 'اعضای فعال',  v: liveStats ? liveStats.members.toLocaleString('fa-IR') : null,     color: '#0A66C2' },
     { label: 'مسابقات',      v: liveStats ? liveStats.tournaments.toLocaleString('fa-IR') : null, color: '#f59e0b' },
     /* رزروِ پرداخت‌شده یا بازی‌شده — شمرده از bookings، نه اظهارِ باشگاه‌دار */
     { label: 'رزرو موفق',   v: liveStats ? liveStats.bookings.toLocaleString('fa-IR') : null,    color: '#30C55A' },
@@ -749,7 +749,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
 
   if (loading) return (
     <div style={{ minHeight: '100vh', background: '#0A0806', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 20, paddingTop: 72 }}>
-      <div style={{ width: 48, height: 48, border: '2px solid rgba(199,166,106,0.10)', borderTop: '2px solid #C7A66A', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+      <div style={{ width: 48, height: 48, border: '2px solid rgba(10,102,194,0.10)', borderTop: '2px solid #0A66C2', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
       <div style={{ fontSize: 15, color: 'rgba(255,255,255,0.35)', fontFamily: 'Vazirmatn, sans-serif' }}>در حال بارگذاری...</div>
       <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
     </div>
@@ -762,7 +762,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
       <p style={{ fontSize: 14.5, color: 'rgba(0,0,0,0.42)', margin: 0, lineHeight: 2 }}>
         ممکن است حذف شده باشد یا نشانی اشتباه باشد
       </p>
-      <Link href="/clubs" style={{ marginTop: 6, padding: '10px 24px', background: 'linear-gradient(135deg,#C7A66A,#A07840)', borderRadius: 12, color: '#fff', fontSize: 15, fontWeight: 700, textDecoration: 'none' }}>
+      <Link href="/clubs" style={{ marginTop: 6, padding: '10px 24px', background: 'linear-gradient(135deg,#0A66C2,#0A66C2)', borderRadius: 12, color: '#fff', fontSize: 15, fontWeight: 700, textDecoration: 'none' }}>
         فهرست باشگاه‌ها
       </Link>
     </div>
@@ -816,22 +816,22 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
           direction: ltr; font-family: inherit; font-size: 12px;
           overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;
         }
-        .cp-addr svg { color: #C7A66A; flex-shrink: 0; }
+        .cp-addr svg { color: #0A66C2; flex-shrink: 0; }
         .cp-addr:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.32); }
-        .cp-addr:focus-visible { outline: 2px solid #C7A66A; outline-offset: 3px; }
+        .cp-addr:focus-visible { outline: 2px solid #0A66C2; outline-offset: 3px; }
         @media (prefers-reduced-motion: reduce) { .cp-addr { transition: none; } }
 
         /* ── شماره‌ی تماس ──
            لینک بود ولی دقیقا شبیه متن ساده‌ی قبلی: کسی نمی‌فهمید
            زدنی است، حالا تینت طلایی CTA دارد و حلقه‌ی فوکوس. */
         .cp-tel {
-          color: #8F6531; text-decoration: none; font-weight: 700;
-          border-block-end: 1px dashed rgba(199,166,106,0.55);
+          color: #0A66C2; text-decoration: none; font-weight: 700;
+          border-block-end: 1px dashed rgba(10,102,194,0.55);
           padding-block-end: 1px; transition: color .2s, border-color .2s;
         }
-        .cp-tel:hover { color: #C7A66A; border-block-end-color: #C7A66A; }
+        .cp-tel:hover { color: #0A66C2; border-block-end-color: #0A66C2; }
         .cp-tel:focus-visible {
-          outline: 2px solid #C7A66A; outline-offset: 3px; border-radius: 4px;
+          outline: 2px solid #0A66C2; outline-offset: 3px; border-radius: 4px;
         }
 
         /* ── تب‌های جعبه‌ای با خط رنگی بالا ──
@@ -849,8 +849,8 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
         /* این سطح کنار کارت‌های شیشه‌ای می‌نشیند؛ سفید تخت وسطشان مثل
            وصله دیده می‌شد. */
         .coach-card { display:block;width:100%;text-align:start;font:inherit;color:inherit;padding:16px;background:rgba(255,255,255,0.62);border:1px solid rgba(255,255,255,0.70);backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);border-radius:16px;transition:all 0.3s;cursor:pointer }
-        .coach-card:hover { background:rgba(199,166,106,0.03);border-color:rgba(199,166,106,0.28);transform:translateY(-3px) }
-        .coach-card:focus-visible { outline:2px solid #C7A66A;outline-offset:3px }
+        .coach-card:hover { background:rgba(10,102,194,0.03);border-color:rgba(10,102,194,0.28);transform:translateY(-3px) }
+        .coach-card:focus-visible { outline:2px solid #0A66C2;outline-offset:3px }
 
         /* minmax(0,…) نه 1fr: کمینه‌ی «auto» یعنی ستون زیر عرض محتوا
            نمی‌رود، پس یک رشته‌ی بلند nowrap کل صفحه را پهن می‌کند. */
@@ -896,11 +896,11 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
           box-shadow:0 -1px 0 rgba(0,0,0,0.07);
         }
         @media(min-width:960px){ .book-fixed{display:none} }
-        .book-btn-desktop:hover { background:rgba(199,166,106,0.20) !important; }
+        .book-btn-desktop:hover { background:rgba(10,102,194,0.20) !important; }
 
         .table-card { background:rgba(255,255,255,0.62);border:1px solid rgba(255,255,255,0.70);backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);border-radius:18px;padding:18px 20px;transition:all 0.3s;cursor:pointer }
         .table-card:hover { transform:translateY(-3px); }
-        .table-card.vip { background:linear-gradient(135deg,rgba(199,166,106,0.06) 0%,rgba(199,166,106,0.02) 100%); }
+        .table-card.vip { background:linear-gradient(135deg,rgba(10,102,194,0.06) 0%,rgba(10,102,194,0.02) 100%); }
 
         .tourn-card { background:rgba(255,255,255,0.62);border:1px solid rgba(255,255,255,0.70);backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);border-radius:16px;padding:18px;transition:all 0.3s }
         .tourn-card:hover { transform:translateY(-2px); }
@@ -930,7 +930,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
               style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(0.46) saturate(0.68) contrast(1.06)', opacity: i === slide ? 1 : 0, transition: 'opacity 1.4s cubic-bezier(0.4,0,0.2,1)', transform: i === slide ? 'scale(1.03)' : 'scale(1.0)', transitionProperty: 'opacity, transform' }} />
           ))}
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom,rgba(4,2,8,0.72) 0%,transparent 28%,transparent 42%,rgba(4,2,8,0.98) 100%)', pointerEvents: 'none' }} />
-          <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 70% 60% at 18% 60%,rgba(199,166,106,0.07) 0%,transparent 100%)', pointerEvents: 'none' }} />
+          <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 70% 60% at 18% 60%,rgba(10,102,194,0.07) 0%,transparent 100%)', pointerEvents: 'none' }} />
 
           {/* بزرگ‌نمایی تصویر هیرو. نقطه‌ها، دکمه‌ی بازگشت و کارت نام
               بعد از این می‌آیند و رویش می‌نشینند، پس کلیکشان دزدیده
@@ -942,7 +942,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
           {images.length > 1 && (
             <div className="hero-dots" style={{ position: 'absolute', top: 14, left: '50%', transform: 'translateX(-50%)', display: 'flex', gap: 6, zIndex: 10 }}>
               {images.map((_, i) => (
-                <button key={i} onClick={() => setSlide(i)} style={{ width: i === slide ? 22 : 6, height: 6, borderRadius: 3, background: i === slide ? '#C7A66A' : 'rgba(255,255,255,0.3)', border: 'none', cursor: 'pointer', padding: 0, transition: 'all 0.4s ease', boxShadow: i === slide ? '0 0 8px rgba(199,166,106,0.6)' : 'none' }} />
+                <button key={i} onClick={() => setSlide(i)} style={{ width: i === slide ? 22 : 6, height: 6, borderRadius: 3, background: i === slide ? '#0A66C2' : 'rgba(255,255,255,0.3)', border: 'none', cursor: 'pointer', padding: 0, transition: 'all 0.4s ease', boxShadow: i === slide ? '0 0 8px rgba(10,102,194,0.6)' : 'none' }} />
               ))}
             </div>
           )}
@@ -976,7 +976,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                   /* اندازه با آواتار بقیه‌ی نقش‌ها یکی است — همان
                      clamp(106px,15vw,156px) که در profile-page.css
                      برای هیروی مربی و داور تعریف شده. */
-                  style={{ position: 'relative', zIndex: 2, width: 'clamp(106px,15vw,156px)', height: 'clamp(106px,15vw,156px)', padding: 0, borderRadius: '50%', background: club.logo ? 'transparent' : 'rgba(199,166,106,0.18)', border: hasStory ? 'none' : '2px solid rgba(199,166,106,0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 26, fontWeight: 900, color: '#C7A66A', fontFamily: 'inherit', backdropFilter: 'blur(20px)', overflow: 'hidden', cursor: (hasStory || club.logo) ? 'pointer' : 'default' }}>
+                  style={{ position: 'relative', zIndex: 2, width: 'clamp(106px,15vw,156px)', height: 'clamp(106px,15vw,156px)', padding: 0, borderRadius: '50%', background: club.logo ? 'transparent' : 'rgba(10,102,194,0.18)', border: hasStory ? 'none' : '2px solid rgba(10,102,194,0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 26, fontWeight: 900, color: '#0A66C2', fontFamily: 'inherit', backdropFilter: 'blur(20px)', overflow: 'hidden', cursor: (hasStory || club.logo) ? 'pointer' : 'default' }}>
                   {/* لوگوی آپلودشده، وگرنه نشان پیش‌فرض باشگاه —
                       پیش‌تر فقط حرف اول نام نوشته می‌شد. */}
                   <ClubLogo src={club.logo} name={club.name} size="100%" tone="dark" />
@@ -1092,8 +1092,8 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                   </h2>
                   <p style={{ fontSize: 15, color: 'rgba(0,0,0,0.50)', lineHeight: 1.9, margin: 0 }}>{club.description}</p>
                   {club.specialFeatures && (
-                    <div style={{ marginTop: 14, padding: '12px 14px', background: 'rgba(199,166,106,0.06)', border: '1px solid rgba(199,166,106,0.18)', borderRadius: 12 }}>
-                      <div style={{ fontSize: 13, color: '#C7A66A', fontWeight: 700, marginBottom: 5 }}>⭐ امکانات ویژه</div>
+                    <div style={{ marginTop: 14, padding: '12px 14px', background: 'rgba(10,102,194,0.06)', border: '1px solid rgba(10,102,194,0.18)', borderRadius: 12 }}>
+                      <div style={{ fontSize: 13, color: '#0A66C2', fontWeight: 700, marginBottom: 5 }}>⭐ امکانات ویژه</div>
                       <p style={{ fontSize: 14, color: 'rgba(0,0,0,0.45)', margin: 0, lineHeight: 1.7 }}>{club.specialFeatures}</p>
                     </div>
                   )}
@@ -1111,7 +1111,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                       { cond: club.hasCafe,              label: 'کافه و نوشیدنی',   color: '#f59e0b' },
                       { cond: club.hasParking,           label: 'پارکینگ اختصاصی', color: '#06b6d4' },
                       { cond: club.hasWifi,              label: 'اینترنت رایگان',   color: '#a78bfa' },
-                      { cond: club.hasProfessionalCoach, label: 'مربی',     color: '#C7A66A' },
+                      { cond: club.hasProfessionalCoach, label: 'مربی',     color: '#0A66C2' },
                     ].filter(a => a.cond).map((a, i) => (
                       <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '11px 13px', background: `${a.color}08`, border: `1px solid ${a.color}18`, borderRadius: 12 }}>
                         <Check size={13} style={{ color: a.color, flexShrink: 0 }} />
@@ -1123,16 +1123,16 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
 
                 {/* mobile-only: booking summary after amenities */}
                 <div className="mobile-only">
-                  <div style={{ background: '#FFFFFF', border: '1px solid rgba(199,166,106,0.22)', borderRadius: 20, padding: 20, position: 'relative', overflow: 'hidden' }}>
-                    <div style={{ position: 'absolute', top: -1, left: '50%', transform: 'translateX(-50%)', width: 120, height: 1, background: 'linear-gradient(90deg,transparent,rgba(199,166,106,0.6),transparent)' }} />
-                    <div style={{ fontSize: 15, color: 'rgba(199,166,106,0.85)', fontWeight: 800, marginBottom: 14, textAlign: 'center' }}>آمار میزها</div>
+                  <div style={{ background: '#FFFFFF', border: '1px solid rgba(10,102,194,0.22)', borderRadius: 20, padding: 20, position: 'relative', overflow: 'hidden' }}>
+                    <div style={{ position: 'absolute', top: -1, left: '50%', transform: 'translateX(-50%)', width: 120, height: 1, background: 'linear-gradient(90deg,transparent,rgba(10,102,194,0.6),transparent)' }} />
+                    <div style={{ fontSize: 15, color: 'rgba(10,102,194,0.85)', fontWeight: 800, marginBottom: 14, textAlign: 'center' }}>آمار میزها</div>
                     {(() => {
                       const types = [
                         { key: 'snookerTables',    label: 'اسنوکر',       color: '#30C55A', rgb: '48,197,90'   },
                         { key: 'pocketTables',     label: 'پاکت بیلیارد', color: '#3b82f6', rgb: '59,130,246'  },
                         { key: 'highballTables',   label: 'هی‌بال',         color: '#8b5cf6', rgb: '139,92,246'  },
-                        { key: 'vipSnookerTables', label: 'اسنوکر VIP',    color: '#C7A66A', rgb: '199,166,106' },
-                        { key: 'vipPocketTables',  label: 'پاکت VIP',      color: '#C7A66A', rgb: '199,166,106' },
+                        { key: 'vipSnookerTables', label: 'اسنوکر VIP',    color: '#0A66C2', rgb: '199,166,106' },
+                        { key: 'vipPocketTables',  label: 'پاکت VIP',      color: '#0A66C2', rgb: '199,166,106' },
                         { key: 'airHockeyTables',  label: 'ایرهاکی',       color: '#ef4444', rgb: '239,68,68'   },
                         { key: 'dartBoards',       label: 'دارت',           color: '#f59e0b', rgb: '245,158,11'  },
                         { key: 'playstations',     label: 'پلی‌استیشن',     color: '#a78bfa', rgb: '167,139,250' },
@@ -1183,7 +1183,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                           {/* عکس پروفایل اگر هست، وگرنه حرفِ اولِ نام.
                               `object-fit: cover` لازم است وگرنه عکسِ
                               غیرمربع کش می‌آید. */}
-                          <div style={{ width: 44, height: 44, borderRadius: 12, background: 'linear-gradient(135deg,#C7A66A,#A07840)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 19, fontWeight: 900, color: '#fff', flexShrink: 0, overflow: 'hidden' }}>
+                          <div style={{ width: 44, height: 44, borderRadius: 12, background: 'linear-gradient(135deg,#0A66C2,#0A66C2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 19, fontWeight: 900, color: '#fff', flexShrink: 0, overflow: 'hidden' }}>
                             {coachPhoto(c)
                               ? <img src={coachPhoto(c)} alt="" loading="lazy" decoding="async"
                                   style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -1216,12 +1216,12 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                       <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontSize: 15, color: 'rgba(0,0,0,0.45)' }}>
-                        <MapPin size={14} style={{ color: '#C7A66A', marginTop: 2, flexShrink: 0 }} />
+                        <MapPin size={14} style={{ color: '#0A66C2', marginTop: 2, flexShrink: 0 }} />
                         <span style={{ lineHeight: 1.6 }}>{club.address}، {club.city}</span>
                       </div>
                       {phoneDig && (
                         <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 15 }}>
-                          <Phone size={14} style={{ color: '#C7A66A', flexShrink: 0 }} />
+                          <Phone size={14} style={{ color: '#0A66C2', flexShrink: 0 }} />
                           {/* ── چرا لینک و چرا کد شهر ──
                               شماره متنِ ساده بود: روی موبایل زدنش هیچ
                               کاری نمی‌کرد. و چون بدونِ کد شهر ذخیره
@@ -1235,8 +1235,8 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                       )}
                       {club.website && (
                         <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 15 }}>
-                          <Globe size={14} style={{ color: '#C7A66A', flexShrink: 0 }} />
-                          <a href={club.website} target="_blank" rel="noopener noreferrer" style={{ color: '#C7A66A', textDecoration: 'none' }}>{club.website.replace('https://', '')}</a>
+                          <Globe size={14} style={{ color: '#0A66C2', flexShrink: 0 }} />
+                          <a href={club.website} target="_blank" rel="noopener noreferrer" style={{ color: '#0A66C2', textDecoration: 'none' }}>{club.website.replace('https://', '')}</a>
                         </div>
                       )}
                       {club.slug && (
@@ -1290,7 +1290,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                   </div>
                   <div style={{ padding: '12px 18px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
                     <div style={{ fontSize: 14, color: 'rgba(0,0,0,0.42)', display: 'flex', alignItems: 'center', gap: 6, flex: 1, minWidth: 0 }}>
-                      <MapPin size={12} style={{ color: '#C7A66A', flexShrink: 0 }} />
+                      <MapPin size={12} style={{ color: '#0A66C2', flexShrink: 0 }} />
                       {/* `overflow`/`text-overflow` روی عنصر inline اثر
                           ندارد — پس `nowrap` کل نشانی بلند را باز
                           می‌کرد و کمینه‌ی عرض ستون را به ۵۴۸ پیکسل
@@ -1327,16 +1327,16 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
 
               {/* Sidebar — desktop only */}
               <div className="sidebar-col">
-                <div style={{ background: '#FFFFFF', border: '1px solid rgba(199,166,106,0.22)', borderRadius: 20, padding: 20, position: 'relative', overflow: 'hidden' }}>
-                  <div style={{ position: 'absolute', top: -1, left: '50%', transform: 'translateX(-50%)', width: 120, height: 1, background: 'linear-gradient(90deg,transparent,rgba(199,166,106,0.6),transparent)' }} />
-                  <div style={{ fontSize: 12, color: 'rgba(199,166,106,0.70)', fontWeight: 700, marginBottom: 14, textAlign: 'center' }}>آمار میزها</div>
+                <div style={{ background: '#FFFFFF', border: '1px solid rgba(10,102,194,0.22)', borderRadius: 20, padding: 20, position: 'relative', overflow: 'hidden' }}>
+                  <div style={{ position: 'absolute', top: -1, left: '50%', transform: 'translateX(-50%)', width: 120, height: 1, background: 'linear-gradient(90deg,transparent,rgba(10,102,194,0.6),transparent)' }} />
+                  <div style={{ fontSize: 12, color: 'rgba(10,102,194,0.70)', fontWeight: 700, marginBottom: 14, textAlign: 'center' }}>آمار میزها</div>
                   {(() => {
                     const types = [
                       { key: 'snookerTables',    label: 'اسنوکر',       color: '#30C55A', rgb: '48,197,90'   },
                       { key: 'pocketTables',     label: 'پاکت بیلیارد', color: '#3b82f6', rgb: '59,130,246'  },
                       { key: 'highballTables',   label: 'هی‌بال',         color: '#8b5cf6', rgb: '139,92,246'  },
-                      { key: 'vipSnookerTables', label: 'اسنوکر VIP',    color: '#C7A66A', rgb: '199,166,106' },
-                      { key: 'vipPocketTables',  label: 'پاکت VIP',      color: '#C7A66A', rgb: '199,166,106' },
+                      { key: 'vipSnookerTables', label: 'اسنوکر VIP',    color: '#0A66C2', rgb: '199,166,106' },
+                      { key: 'vipPocketTables',  label: 'پاکت VIP',      color: '#0A66C2', rgb: '199,166,106' },
                       { key: 'airHockeyTables',  label: 'ایرهاکی',       color: '#ef4444', rgb: '239,68,68'   },
                       { key: 'dartBoards',       label: 'دارت',           color: '#f59e0b', rgb: '245,158,11'  },
                       { key: 'playstations',     label: 'پلی‌استیشن',     color: '#a78bfa', rgb: '167,139,250' },
@@ -1363,7 +1363,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                   })()}
                   <button className="book-btn-desktop" onClick={goBook} disabled={bookingClosed}
                     title={bookingClosed ? 'این باشگاه رزروها را تا اطلاع بعدی بسته است' : undefined}
-                    style={{ width: '100%', padding: '13px', background: bookingClosed ? 'rgba(220,38,38,0.08)' : 'rgba(199,166,106,0.12)', border: `1px solid ${bookingClosed ? 'rgba(220,38,38,0.28)' : 'rgba(199,166,106,0.35)'}`, borderRadius: 18, color: bookingClosed ? '#B91C1C' : '#C7A66A', fontSize: bookingClosed ? 13.5 : 16, fontWeight: 800, cursor: bookingClosed ? 'not-allowed' : 'pointer', fontFamily: 'inherit', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, transition: 'background 0.25s', lineHeight: 1.7 }}>
+                    style={{ width: '100%', padding: '13px', background: bookingClosed ? 'rgba(220,38,38,0.08)' : 'rgba(10,102,194,0.12)', border: `1px solid ${bookingClosed ? 'rgba(220,38,38,0.28)' : 'rgba(10,102,194,0.35)'}`, borderRadius: 18, color: bookingClosed ? '#B91C1C' : '#0A66C2', fontSize: bookingClosed ? 13.5 : 16, fontWeight: 800, cursor: bookingClosed ? 'not-allowed' : 'pointer', fontFamily: 'inherit', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, transition: 'background 0.25s', lineHeight: 1.7 }}>
                     {bookingClosed
                       ? <>رزروهای این باشگاه تا اطلاع بعدی بسته است</>
                       : <><Calendar size={15} /> رزرو آنلاین</>}
@@ -1376,20 +1376,20 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                     <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontSize: 15, color: 'rgba(0,0,0,0.45)' }}>
-                      <MapPin size={14} style={{ color: '#C7A66A', marginTop: 2, flexShrink: 0 }} />
+                      <MapPin size={14} style={{ color: '#0A66C2', marginTop: 2, flexShrink: 0 }} />
                       <span style={{ lineHeight: 1.6 }}>{club.address}، {club.city}</span>
                     </div>
                     {phoneDig && (
                       <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 15 }}>
-                        <Phone size={14} style={{ color: '#C7A66A', flexShrink: 0 }} />
+                        <Phone size={14} style={{ color: '#0A66C2', flexShrink: 0 }} />
                         <a href={`tel:${phoneHref}`} dir="ltr"
                           className="cp-tel" aria-label="تماس با باشگاه">{phoneText}</a>
                       </div>
                     )}
                     {club.website && (
                       <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 15 }}>
-                        <Globe size={14} style={{ color: '#C7A66A', flexShrink: 0 }} />
-                        <a href={club.website} target="_blank" rel="noopener noreferrer" style={{ color: '#C7A66A', textDecoration: 'none' }}>{club.website.replace('https://', '')}</a>
+                        <Globe size={14} style={{ color: '#0A66C2', flexShrink: 0 }} />
+                        <a href={club.website} target="_blank" rel="noopener noreferrer" style={{ color: '#0A66C2', textDecoration: 'none' }}>{club.website.replace('https://', '')}</a>
                       </div>
                     )}
                     {club.slug && (
@@ -1450,7 +1450,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
               {/* Stats row */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 12, marginBottom: 24 }}>
                 {[
-                  { icon: <Trophy size={20} style={{ color: '#C7A66A' }} />, v: toFa(clubTournaments.length), l: 'مسابقه برگزار شده', c: '#C7A66A', rgb: '199,166,106' },
+                  { icon: <Trophy size={20} style={{ color: '#0A66C2' }} />, v: toFa(clubTournaments.length), l: 'مسابقه برگزار شده', c: '#0A66C2', rgb: '199,166,106' },
                   { icon: <Users size={20} style={{ color: '#06b6d4' }} />,   v: toFa(clubTournaments.reduce((s,t) => s + t.registeredCount, 0)), l: 'شرکت‌کننده کل',  c: '#06b6d4', rgb: '6,182,212'   },
                   { icon: <Medal size={20} style={{ color: '#f59e0b' }} />,   v: toFa(clubTournaments.filter(t => t.status === 'finished').length), l: 'مسابقه پایان یافته', c: '#f59e0b', rgb: '245,158,11'  },
                 ].map((x, i) => (
@@ -1479,14 +1479,14 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                           <div style={{ fontSize: 17, fontWeight: 800, color: '#111111' }}>{t.name}</div>
                           {t.status === 'registration_open' ? (
                             <span style={{
-                              fontSize: 12, color: '#C7A66A',
-                              background: 'rgba(199,166,106,0.10)',
-                              border: '1px solid rgba(199,166,106,0.38)',
+                              fontSize: 12, color: '#0A66C2',
+                              background: 'rgba(10,102,194,0.10)',
+                              border: '1px solid rgba(10,102,194,0.38)',
                               borderRadius: 20, padding: '3px 12px', fontWeight: 800, flexShrink: 0,
                               display: 'inline-flex', alignItems: 'center', gap: 5,
                               animation: 'pulse 1.6s ease-in-out infinite',
                             }}>
-                              <span style={{ width: 5, height: 5, borderRadius: '50%', background: '#C7A66A', display: 'inline-block' }} />
+                              <span style={{ width: 5, height: 5, borderRadius: '50%', background: '#0A66C2', display: 'inline-block' }} />
                               در حال ثبت‌نام
                             </span>
                           ) : (
@@ -1497,10 +1497,10 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                         </div>
                         <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
                           <span style={{ fontSize: 14, color: 'rgba(0,0,0,0.42)', display: 'flex', alignItems: 'center', gap: 4 }}>
-                            <Clock size={11} style={{ color: '#C7A66A' }} /> {t.date}
+                            <Clock size={11} style={{ color: '#0A66C2' }} /> {t.date}
                           </span>
                           <span style={{ fontSize: 14, color: 'rgba(0,0,0,0.42)', display: 'flex', alignItems: 'center', gap: 4 }}>
-                            <Users size={11} style={{ color: '#C7A66A' }} /> {toFa(t.registeredCount)} نفر
+                            <Users size={11} style={{ color: '#0A66C2' }} /> {toFa(t.registeredCount)} نفر
                           </span>
                           <span style={{ fontSize: 14, color: '#888', display: 'flex', alignItems: 'center', gap: 4 }}>
                             {t.prizeInfo.split('|')[0]?.trim()}
@@ -1568,14 +1568,14 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                     if (!hours) return null;
                     const isToday = day === todayKey;
                     return (
-                      <div key={day} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '7px 10px', borderRadius: 9, background: isToday ? 'rgba(199,166,106,0.06)' : 'transparent', border: `1px solid ${isToday ? 'rgba(199,166,106,0.18)' : 'transparent'}` }}>
+                      <div key={day} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '7px 10px', borderRadius: 9, background: isToday ? 'rgba(10,102,194,0.06)' : 'transparent', border: `1px solid ${isToday ? 'rgba(10,102,194,0.18)' : 'transparent'}` }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                          <span style={{ fontWeight: isToday ? 800 : 500, color: isToday ? '#C7A66A' : 'rgba(0,0,0,0.50)', fontSize: 14, width: 52, flexShrink: 0 }}>{dayNames[day]}</span>
-                          {isToday && <span style={{ fontSize: 9, background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.25)', color: '#C7A66A', padding: '1px 6px', borderRadius: 20, fontWeight: 700, flexShrink: 0 }}>امروز</span>}
+                          <span style={{ fontWeight: isToday ? 800 : 500, color: isToday ? '#0A66C2' : 'rgba(0,0,0,0.50)', fontSize: 14, width: 52, flexShrink: 0 }}>{dayNames[day]}</span>
+                          {isToday && <span style={{ fontSize: 9, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.25)', color: '#0A66C2', padding: '1px 6px', borderRadius: 20, fontWeight: 700, flexShrink: 0 }}>امروز</span>}
                         </div>
                         {hours.isOpen ? (
                           <span style={{ fontSize: 13, color: 'rgba(0,0,0,0.45)', display: 'flex', alignItems: 'center', gap: 4 }}>
-                            <Clock size={9} style={{ color: '#C7A66A' }} />
+                            <Clock size={9} style={{ color: '#0A66C2' }} />
                             {toFa(hours.open)} — {toFa(hours.close)}
                           </span>
                         ) : (
@@ -1649,7 +1649,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
         {tab !== 'live' && <div className="book-fixed">
           <button onClick={goBook} disabled={bookingClosed}
             title={bookingClosed ? 'این باشگاه رزروها را تا اطلاع بعدی بسته است' : undefined}
-            style={{ width: '100%', padding: '10px 14px', border: `1px solid ${bookingClosed ? 'rgba(220,38,38,0.28)' : 'rgba(199,166,106,0.35)'}`, borderRadius: 16, background: bookingClosed ? 'rgba(220,38,38,0.08)' : 'rgba(199,166,106,0.14)', color: bookingClosed ? '#B91C1C' : '#C7A66A', fontSize: bookingClosed ? 13.5 : 15, fontWeight: 800, cursor: bookingClosed ? 'not-allowed' : 'pointer', fontFamily: 'inherit', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, lineHeight: 1.7 }}>
+            style={{ width: '100%', padding: '10px 14px', border: `1px solid ${bookingClosed ? 'rgba(220,38,38,0.28)' : 'rgba(10,102,194,0.35)'}`, borderRadius: 16, background: bookingClosed ? 'rgba(220,38,38,0.08)' : 'rgba(10,102,194,0.14)', color: bookingClosed ? '#B91C1C' : '#0A66C2', fontSize: bookingClosed ? 13.5 : 15, fontWeight: 800, cursor: bookingClosed ? 'not-allowed' : 'pointer', fontFamily: 'inherit', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, lineHeight: 1.7 }}>
           {bookingClosed
             ? <>رزروهای این باشگاه تا اطلاع بعدی بسته است</>
             : <><Calendar size={16} /> رزرو آنلاین میز</>}
@@ -1680,11 +1680,11 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
             fontFamily: 'Vazirmatn, sans-serif',
           }}>
             {/* Gold accent line */}
-            <div style={{ position: 'absolute', top: 0, left: '50%', transform: 'translateX(-50%)', width: 80, height: 2, background: 'linear-gradient(90deg,transparent,#C7A66A,transparent)', borderRadius: 2 }} />
+            <div style={{ position: 'absolute', top: 0, left: '50%', transform: 'translateX(-50%)', width: 80, height: 2, background: 'linear-gradient(90deg,transparent,#0A66C2,transparent)', borderRadius: 2 }} />
 
             {/* Avatar */}
             <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 16 }}>
-              <div style={{ width: 68, height: 68, borderRadius: 20, background: 'linear-gradient(135deg,#C7A66A,#A07840)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 29, fontWeight: 900, color: '#fff', overflow: 'hidden' }}>
+              <div style={{ width: 68, height: 68, borderRadius: 20, background: 'linear-gradient(135deg,#0A66C2,#0A66C2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 29, fontWeight: 900, color: '#fff', overflow: 'hidden' }}>
                 {coachPhoto(popupCoach)
                   ? <img src={coachPhoto(popupCoach)} alt={`عکس ${popupCoach.name}`} loading="lazy" decoding="async"
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -1712,7 +1712,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
               onClick={() => { if (!popupCoachSlug) return; setActiveCoach(null); router.push(`/coaches/${popupCoachSlug}`); }}
               disabled={!popupCoachSlug}
               title={popupCoachSlug ? undefined : 'این مربی هنوز نشانی عمومی ندارد'}
-              style={{ width: '100%', padding: '13px', background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.35)', borderRadius: 18, color: '#C7A66A', fontSize: 16, fontWeight: 800, cursor: 'pointer', fontFamily: 'inherit', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+              style={{ width: '100%', padding: '13px', background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.35)', borderRadius: 18, color: '#0A66C2', fontSize: 16, fontWeight: 800, cursor: 'pointer', fontFamily: 'inherit', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
               مشاهده صفحه مربی <ChevronLeft size={15} />
             </button>
 
@@ -1736,7 +1736,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
         }}>
           <span>© ۱۴۰۵ {club.name} — تمام حقوق محفوظ است</span>
           <Link href="/" style={{ color: 'inherit', textDecoration: 'none' }}>
-            قدرت‌گرفته از بیلیارد <span style={{ fontWeight: 700, color: '#C7A66A' }}>هاب</span>
+            قدرت‌گرفته از بیلیارد <span style={{ fontWeight: 700, color: '#0A66C2' }}>هاب</span>
           </Link>
         </div>
       </footer>

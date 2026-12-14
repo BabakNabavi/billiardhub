@@ -252,16 +252,16 @@ export default function NewClubPage() {
   const sectionStyle: React.CSSProperties = { background: '#fff', border: '1px solid #E7E2D6', borderRadius: '16px', padding: '24px', marginBottom: '20px' };
   const labelCls = 'block text-xs font-medium mb-1';
   const labelStyle: React.CSSProperties = { color: '#6F6A5C', fontWeight: 700 };
-  const headingStyle: React.CSSProperties = { fontSize: '17px', fontWeight: 800, color: '#8F6531', marginBottom: '16px' };
+  const headingStyle: React.CSSProperties = { fontSize: '17px', fontWeight: 800, color: '#0A66C2', marginBottom: '16px' };
 
   return (
     <>
       <style>{`
         .dark-input::placeholder { color: rgba(0,0,0,0.28); }
-        .dark-input:focus { border-color: rgba(199,166,106,0.55) !important; box-shadow: 0 0 0 3px rgba(199,166,106,0.10); }
+        .dark-input:focus { border-color: rgba(10,102,194,0.55) !important; box-shadow: 0 0 0 3px rgba(10,102,194,0.10); }
         .dark-file::file-selector-button {
-          background: rgba(199,166,106,0.12); border: 1px solid rgba(199,166,106,0.25);
-          color: #8F6531; border-radius: 8px; padding: 4px 12px; font-size: 12px;
+          background: rgba(10,102,194,0.12); border: 1px solid rgba(10,102,194,0.25);
+          color: #0A66C2; border-radius: 8px; padding: 4px 12px; font-size: 12px;
           cursor: pointer; margin-left: 8px; font-family: inherit;
         }
         @keyframes ncFade { from { opacity: 0 } to { opacity: 1 } }
@@ -430,8 +430,8 @@ export default function NewClubPage() {
               <button type="button" onClick={getLocation} disabled={locationLoading}
                 style={{
                   display: 'inline-flex', alignItems: 'center', gap: 6,
-                  background: 'rgba(199,166,106,0.10)', border: '1px solid rgba(199,166,106,0.32)',
-                  color: '#8F6531', padding: '9px 18px', borderRadius: '10px',
+                  background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.32)',
+                  color: '#0A66C2', padding: '9px 18px', borderRadius: '10px',
                   fontSize: '14px', fontWeight: 700,
                   cursor: locationLoading ? 'not-allowed' : 'pointer',
                   fontFamily: 'inherit', opacity: locationLoading ? 0.5 : 1,
@@ -458,12 +458,12 @@ export default function NewClubPage() {
               fontSize: 15, fontWeight: 800, color: '#1C1B17',
             }}>
               <span>اطلاعات تکمیلی <span style={{ fontWeight: 600, fontSize: 13, color: '#6F6A5C' }}>(اختیاری: جواز، میزها، امکانات، ساعت کاری، عکس و حساب بانکی)</span></span>
-              <span aria-hidden className="club-more-chev" style={{ fontSize: 18, color: '#8F6531' }}>▾</span>
+              <span aria-hidden className="club-more-chev" style={{ fontSize: 18, color: '#0A66C2' }}>▾</span>
             </summary>
-            <style>{`.club-more summary::-webkit-details-marker{display:none}.club-more[open] .club-more-chev{transform:rotate(180deg)}.club-more summary:focus-visible{outline:2px solid #8F6531;outline-offset:2px}.club-more[open] summary{margin-bottom:20px}`}</style>
+            <style>{`.club-more summary::-webkit-details-marker{display:none}.club-more[open] .club-more-chev{transform:rotate(180deg)}.club-more summary:focus-visible{outline:2px solid #0A66C2;outline-offset:2px}.club-more[open] summary{margin-bottom:20px}`}</style>
 
           {/* جواز کسب */}
-          <div style={{ ...sectionStyle, border: '1px solid rgba(199,166,106,0.35)', background: 'rgba(199,166,106,0.04)' }}>
+          <div style={{ ...sectionStyle, border: '1px solid rgba(10,102,194,0.35)', background: 'rgba(10,102,194,0.04)' }}>
             <h2 style={headingStyle}>جواز کسب / مدرک رسمی</h2>
 
             <label className={labelCls} style={labelStyle}>آپلود مدرک (JPG، PNG، PDF — حداکثر ۱۰ مگابایت)</label>
@@ -473,11 +473,11 @@ export default function NewClubPage() {
             {licenseFile && (
               /* انتخاب فایل یعنی «آماده‌ی ارسال»، نه «تأییدشده».
                  تیک سبز فقط پس از بررسی کارشناس داده می‌شود. */
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', background: 'rgba(199,166,106,0.08)', border: '1px solid rgba(199,166,106,0.3)', borderRadius: '10px', padding: '10px 14px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', background: 'rgba(10,102,194,0.08)', border: '1px solid rgba(10,102,194,0.3)', borderRadius: '10px', padding: '10px 14px' }}>
                 {licensePreview ? (
                   <img loading="lazy" decoding="async" src={licensePreview} alt="پیش‌نمایش مدرک" style={{ width: 56, height: 56, objectFit: 'cover', borderRadius: 8, border: '1px solid rgba(0,0,0,0.08)', flexShrink: 0 }} />
                 ) : (
-                  <div style={{ width: 56, height: 56, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(199,166,106,0.14)', borderRadius: 8, fontSize: 24, flexShrink: 0 }}>📄</div>
+                  <div style={{ width: 56, height: 56, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(10,102,194,0.14)', borderRadius: 8, fontSize: 24, flexShrink: 0 }}>📄</div>
                 )}
                 <div style={{ minWidth: 0 }}>
                   <div style={{ fontSize: 13, fontWeight: 700, color: '#1C1B17', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{licenseFile.name}</div>
@@ -530,7 +530,7 @@ export default function NewClubPage() {
                   <input type="checkbox" name={item.key}
                     checked={(form as unknown as Record<string, boolean>)[item.key]}
                     onChange={handleChange}
-                    style={{ width: '16px', height: '16px', accentColor: '#C7A66A' }} />
+                    style={{ width: '16px', height: '16px', accentColor: '#0A66C2' }} />
                   <span style={{ fontSize: '14px', color: '#5B564B' }}>{item.label}</span>
                 </label>
               ))}
@@ -604,7 +604,7 @@ export default function NewClubPage() {
           </details>
 
           {uploadProgress && (
-            <div style={{ background: 'rgba(199,166,106,0.08)', border: '1px solid rgba(199,166,106,0.25)', color: '#8F6531', padding: '12px 16px', borderRadius: '12px', marginBottom: '20px', fontSize: '14px', textAlign: 'center' }}>
+            <div style={{ background: 'rgba(10,102,194,0.08)', border: '1px solid rgba(10,102,194,0.25)', color: '#0A66C2', padding: '12px 16px', borderRadius: '12px', marginBottom: '20px', fontSize: '14px', textAlign: 'center' }}>
               {uploadProgress}
             </div>
           )}
@@ -616,9 +616,9 @@ export default function NewClubPage() {
               cursor: loading ? 'not-allowed' : 'pointer',
               fontFamily: 'inherit', transition: 'all 0.25s',
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 9,
-              background: loading ? 'rgba(199,166,106,0.25)' : 'linear-gradient(135deg,#E8CE96,#C7A66A 55%,#A8853F)',
-              color: loading ? '#6F6A5C' : '#241B08',
-              boxShadow: loading ? 'none' : '0 12px 30px rgba(199,166,106,0.32)',
+              background: loading ? 'rgba(10,102,194,0.25)' : 'linear-gradient(135deg,#378FE9,#0A66C2 55%,#004182)',
+              color: loading ? '#6F6A5C' : '#FFFFFF',
+              boxShadow: loading ? 'none' : '0 12px 30px rgba(10,102,194,0.32)',
             }}>
             {loading && <Loader2 size={17} className="animate-spin" />}
             {loading ? (uploadProgress || 'در حال ثبت…') : 'ثبت باشگاه'}

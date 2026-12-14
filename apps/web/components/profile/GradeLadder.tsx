@@ -44,7 +44,7 @@ export interface LadderGrade {
    درجاتِ مربی (`lib/coach-store`) فقط `dots` دارند. به‌جای رنگِ
    تصادفی، همان نردبانِ معناییِ داور تکرار می‌شود: هرچه بالاتر،
    گرم‌تر و پررنگ‌تر. */
-const BY_DOTS = ['#64748b', '#16A34A', '#C2410C', '#8F6531', '#7C3AED'] as const
+const BY_DOTS = ['#64748b', '#16A34A', '#C2410C', '#0A66C2', '#7C3AED'] as const
 const colorOf = (g: LadderGrade) => g.color ?? BY_DOTS[Math.min(Math.max(g.dots, 1), 5) - 1]
 
 export interface GradeLadderProps {

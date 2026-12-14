@@ -16,7 +16,7 @@ import { createPortal } from 'react-dom'
 import { CalendarDays, Check, ChevronDown, X } from 'lucide-react'
 import { J_MONTHS, toJalali, jalaliToGregorian, toFaDigits } from '../../lib/jalali'
 
-const GOLD = '#C7A66A', GOLD_D = '#8F6531', INK = '#1C1B17', MUT = '#6F6A5C', LINE = '#E7E2D6'
+const GOLD = '#0A66C2', GOLD_D = '#0A66C2', INK = '#1C1B17', MUT = '#6F6A5C', LINE = '#E7E2D6'
 const WD = ['ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج']
 
 const PANEL_W = 320
@@ -91,9 +91,9 @@ function Picker({ value, options, onChange, ariaLabel, width }: {
           width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6,
           padding: '9px 12px', borderRadius: 11, cursor: 'pointer', fontFamily: 'inherit',
           fontSize: 13.5, fontWeight: 700, color: INK, textAlign: 'right',
-          background: open ? 'rgba(199,166,106,0.08)' : '#FAFAF7',
-          border: `1px solid ${open ? 'rgba(199,166,106,0.55)' : LINE}`,
-          boxShadow: open ? '0 0 0 3px rgba(199,166,106,0.13)' : 'none',
+          background: open ? 'rgba(10,102,194,0.08)' : '#FAFAF7',
+          border: `1px solid ${open ? 'rgba(10,102,194,0.55)' : LINE}`,
+          boxShadow: open ? '0 0 0 3px rgba(10,102,194,0.13)' : 'none',
           transition: 'border-color .2s, box-shadow .2s, background .2s',
         }}>
         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{current}</span>
@@ -118,14 +118,14 @@ function Picker({ value, options, onChange, ariaLabel, width }: {
               <button
                 key={o.v} type="button" role="option" aria-selected={on} data-on={on ? '1' : '0'}
                 onClick={() => { onChange(o.v); setOpen(false) }}
-                onMouseEnter={e => { if (!on) e.currentTarget.style.background = 'rgba(199,166,106,0.09)' }}
+                onMouseEnter={e => { if (!on) e.currentTarget.style.background = 'rgba(10,102,194,0.09)' }}
                 onMouseLeave={e => { if (!on) e.currentTarget.style.background = 'transparent' }}
                 style={{
                   width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8,
                   padding: '9px 11px', border: 'none', borderRadius: 9, cursor: 'pointer',
                   fontFamily: 'inherit', fontSize: 13, fontWeight: on ? 800 : 600,
                   color: on ? GOLD_D : 'rgba(0,0,0,0.66)',
-                  background: on ? 'rgba(199,166,106,0.13)' : 'transparent',
+                  background: on ? 'rgba(10,102,194,0.13)' : 'transparent',
                   textAlign: 'right', transition: 'background .15s',
                 }}>
                 {o.label}
@@ -333,7 +333,7 @@ export default function JalaliDatePicker({
                 height: 34, borderRadius: 9, border: 'none', fontSize: 13, fontFamily: 'inherit',
                 fontWeight: isSel || isToday ? 800 : 500,
                 cursor: disabled ? 'not-allowed' : 'pointer',
-                background: isSel ? `linear-gradient(135deg,${GOLD},#A07840)` : isToday ? 'rgba(199,166,106,0.12)' : 'transparent',
+                background: isSel ? `linear-gradient(135deg,${GOLD},#0A66C2)` : isToday ? 'rgba(10,102,194,0.12)' : 'transparent',
                 color: isSel ? '#fff' : disabled ? 'rgba(0,0,0,0.18)' : isToday ? GOLD_D : 'rgba(0,0,0,0.62)',
                 opacity: disabled ? 0.45 : 1, transition: 'background .15s',
               }}>
@@ -361,8 +361,8 @@ export default function JalaliDatePicker({
           width: '100%', display: 'flex', alignItems: 'center', gap: 9, padding: '12px 14px',
           borderRadius: 12, cursor: 'pointer', fontFamily: 'inherit', fontSize: 14, textAlign: 'right',
           background: '#fff', color: display ? INK : '#A69F8E',
-          border: `1px solid ${error ? 'rgba(178,59,46,0.5)' : open ? 'rgba(199,166,106,0.55)' : LINE}`,
-          boxShadow: open ? '0 0 0 3px rgba(199,166,106,0.13)' : 'none',
+          border: `1px solid ${error ? 'rgba(178,59,46,0.5)' : open ? 'rgba(10,102,194,0.55)' : LINE}`,
+          boxShadow: open ? '0 0 0 3px rgba(10,102,194,0.13)' : 'none',
           transition: 'border-color .2s, box-shadow .2s',
         }}>
         <CalendarDays size={16} style={{ color: GOLD_D, flexShrink: 0 }} />

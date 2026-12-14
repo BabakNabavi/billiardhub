@@ -47,28 +47,28 @@ export default function CartPage() {
         @keyframes fadeOut { from{opacity:1;transform:scale(1)} to{opacity:0;transform:scale(0.95)} }
         .cart-item { animation: fadeUp 0.35s ease both; transition: opacity 0.3s, transform 0.3s; }
         .cart-item.removing { animation: fadeOut 0.3s ease forwards; }
-        .qty-btn:hover { background: rgba(199,166,106,0.15) !important; }
+        .qty-btn:hover { background: rgba(10,102,194,0.15) !important; }
         .rm-btn:hover { color: #ef4444 !important; border-color: rgba(239,68,68,0.3) !important; background: rgba(239,68,68,0.06) !important; }
         @media(max-width:900px){ .cart-layout { grid-template-columns: 1fr !important; } }
       `}</style>
 
       <div className="lq-stage" style={{ minHeight: '100vh', fontFamily: 'Vazirmatn,Tahoma,sans-serif', direction: 'rtl', color: '#111111' }}>
         {/* ambient orb */}
-        <div style={{ position: 'fixed', top: -100, right: -80, width: 500, height: 500, background: 'radial-gradient(circle,rgba(199,166,106,0.06)0%,transparent 65%)', filter: 'blur(60px)', pointerEvents: 'none', zIndex: 0 }} />
+        <div style={{ position: 'fixed', top: -100, right: -80, width: 500, height: 500, background: 'radial-gradient(circle,rgba(10,102,194,0.06)0%,transparent 65%)', filter: 'blur(60px)', pointerEvents: 'none', zIndex: 0 }} />
 
         <div style={{ position: 'relative', zIndex: 1, maxWidth: 1280, margin: '0 auto', padding: '32px 20px 80px' }}>
 
           {/* Header */}
           <div style={{ marginBottom: 36 }}>
             <Link href="/shop" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 14, color: 'rgba(0,0,0,0.45)', textDecoration: 'none', marginBottom: 16, transition: 'color 0.2s' }}
-              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = '#C7A66A' }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = '#0A66C2' }}
               onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = 'rgba(0,0,0,0.45)' }}>
               <Ti name="arrow-right" size={16} />
               بازگشت به فروشگاه
             </Link>
             <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-              <div style={{ width: 48, height: 48, borderRadius: 14, background: 'rgba(199,166,106,0.10)', border: '1px solid rgba(199,166,106,0.20)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Ti name="shopping-cart" size={24} color={'#A07840'} />
+              <div style={{ width: 48, height: 48, borderRadius: 14, background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.20)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Ti name="shopping-cart" size={24} color={'#0A66C2'} />
               </div>
               <div>
                 <h1 style={{ fontSize: 26, fontWeight: 900, color: '#111111', margin: '0 0 4px' }}>سبد خرید</h1>
@@ -87,7 +87,7 @@ export default function CartPage() {
               </div>
               <h2 style={{ fontSize: 22, fontWeight: 800, color: '#111111', margin: '0 0 10px' }}>سبد خرید خالی است</h2>
               <p style={{ fontSize: 16, color: 'rgba(0,0,0,0.45)', margin: '0 0 32px', lineHeight: 1.7 }}>هنوز محصولی به سبد اضافه نکرده‌اید<br/>به فروشگاه بروید و بهترین تجهیزات را انتخاب کنید</p>
-              <Link href="/shop" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'linear-gradient(135deg,#C7A66A,#A07840)', color: '#fff', padding: '14px 28px', borderRadius: 14, textDecoration: 'none', fontWeight: 800, fontSize: 17, boxShadow: '0 8px 28px rgba(199,166,106,0.35)' }}>
+              <Link href="/shop" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'linear-gradient(135deg,#0A66C2,#0A66C2)', color: '#fff', padding: '14px 28px', borderRadius: 14, textDecoration: 'none', fontWeight: 800, fontSize: 17, boxShadow: '0 8px 28px rgba(10,102,194,0.35)' }}>
                 <Ti name="shopping-bag" size={20} />
                 رفتن به فروشگاه
               </Link>
@@ -137,11 +137,11 @@ export default function CartPage() {
                           </Link>
                           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                             <span style={{ fontSize: 13, color: 'rgba(0,0,0,0.45)', display: 'flex', alignItems: 'center', gap: 3 }}>
-                              <Ti name="tag" size={13} color={'#A07840'} />
+                              <Ti name="tag" size={13} color={'#0A66C2'} />
                               {item.category}
                             </span>
                             <span style={{ fontSize: 13, color: 'rgba(0,0,0,0.45)', display: 'flex', alignItems: 'center', gap: 3 }}>
-                              <Ti name="map-pin" size={13} color={'#A07840'} />
+                              <Ti name="map-pin" size={13} color={'#0A66C2'} />
                               {item.city}
                             </span>
                           </div>
@@ -170,7 +170,7 @@ export default function CartPage() {
                                 {fmt(item.price * item.quantity)} تومان
                               </p>
                             )}
-                            <p style={{ fontSize: 20, fontWeight: 900, color: '#A07840', margin: 0, textShadow: '0 0 20px rgba(199,166,106,0.30)', textAlign: 'right' }}>
+                            <p style={{ fontSize: 20, fontWeight: 900, color: '#0A66C2', margin: 0, textShadow: '0 0 20px rgba(10,102,194,0.30)', textAlign: 'right' }}>
                               {fmt(fp * item.quantity)}
                               <span style={{ fontSize: 13, fontWeight: 400, color: 'rgba(0,0,0,0.45)', marginRight: 4 }}>تومان</span>
                             </p>
@@ -201,7 +201,7 @@ export default function CartPage() {
               <div style={{ position: 'sticky', top: 80, height: 'fit-content' }}>
                 <div style={{ background: 'rgba(255,255,255,0.78)', border: '1px solid rgba(0,0,0,0.07)', borderRadius: 24, overflow: 'hidden' }}>
                   {/* top neon line */}
-                  <div style={{ height: 1, background: 'linear-gradient(90deg,transparent,rgba(199,166,106,0.50),transparent)' }} />
+                  <div style={{ height: 1, background: 'linear-gradient(90deg,transparent,rgba(10,102,194,0.50),transparent)' }} />
 
                   <div style={{ padding: '24px' }}>
                     <h2 style={{ fontSize: 18, fontWeight: 800, color: '#111111', margin: '0 0 24px' }}>خلاصه سفارش</h2>
@@ -215,18 +215,18 @@ export default function CartPage() {
                           onChange={e => { setPromoCode(e.target.value); setPromoError('') }}
                           disabled={promoApplied}
                           placeholder="کد تخفیف را وارد کنید"
-                          style={{ flex: 1, background: '#F7F7F5', border: `1px solid ${promoError ? 'rgba(239,68,68,0.40)' : promoApplied ? 'rgba(199,166,106,0.40)' : 'rgba(0,0,0,0.10)'}`, borderRadius: 10, padding: '9px 12px', color: '#111111', fontSize: 14, fontFamily: 'inherit', outline: 'none' }}
+                          style={{ flex: 1, background: '#F7F7F5', border: `1px solid ${promoError ? 'rgba(239,68,68,0.40)' : promoApplied ? 'rgba(10,102,194,0.40)' : 'rgba(0,0,0,0.10)'}`, borderRadius: 10, padding: '9px 12px', color: '#111111', fontSize: 14, fontFamily: 'inherit', outline: 'none' }}
                         />
                         <button
                           onClick={handlePromo}
                           disabled={promoApplied}
-                          style={{ padding: '9px 14px', borderRadius: 10, background: promoApplied ? 'rgba(199,166,106,0.15)' : 'rgba(199,166,106,0.10)', border: `1px solid ${promoApplied ? 'rgba(199,166,106,0.40)' : 'rgba(199,166,106,0.25)'}`, color: '#A07840', fontSize: 14, fontWeight: 700, fontFamily: 'inherit', cursor: promoApplied ? 'default' : 'pointer', whiteSpace: 'nowrap' }}
+                          style={{ padding: '9px 14px', borderRadius: 10, background: promoApplied ? 'rgba(10,102,194,0.15)' : 'rgba(10,102,194,0.10)', border: `1px solid ${promoApplied ? 'rgba(10,102,194,0.40)' : 'rgba(10,102,194,0.25)'}`, color: '#0A66C2', fontSize: 14, fontWeight: 700, fontFamily: 'inherit', cursor: promoApplied ? 'default' : 'pointer', whiteSpace: 'nowrap' }}
                         >
                           {promoApplied ? '✓ اعمال شد' : 'اعمال'}
                         </button>
                       </div>
                       {promoError && <p style={{ fontSize: 13, color: '#ef4444', marginTop: 6 }}>{promoError}</p>}
-                      {promoApplied && <p style={{ fontSize: 13, color: '#A07840', marginTop: 6 }}>تخفیف ۱۰٪ اعمال شد!</p>}
+                      {promoApplied && <p style={{ fontSize: 13, color: '#0A66C2', marginTop: 6 }}>تخفیف ۱۰٪ اعمال شد!</p>}
                     </div>
 
                     {/* Price breakdown */}
@@ -238,15 +238,15 @@ export default function CartPage() {
                       {discount > 0 && (
                         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 15 }}>
                           <span style={{ color: 'rgba(0,0,0,0.45)' }}>تخفیف کد</span>
-                          <span style={{ color: '#A07840', fontWeight: 600 }}>− {fmt(discount)} تومان</span>
+                          <span style={{ color: '#0A66C2', fontWeight: 600 }}>− {fmt(discount)} تومان</span>
                         </div>
                       )}
                       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 15 }}>
                         <span style={{ color: 'rgba(0,0,0,0.45)', display: 'flex', alignItems: 'center', gap: 4 }}>
                           هزینه ارسال
-                          {shipping === 0 && <span style={{ fontSize: 12, background: 'rgba(199,166,106,0.10)', border: '1px solid rgba(199,166,106,0.20)', color: '#A07840', borderRadius: 20, padding: '1px 7px', fontWeight: 700 }}>رایگان</span>}
+                          {shipping === 0 && <span style={{ fontSize: 12, background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.20)', color: '#0A66C2', borderRadius: 20, padding: '1px 7px', fontWeight: 700 }}>رایگان</span>}
                         </span>
-                        <span style={{ color: shipping === 0 ? '#C7A66A' : '#e2e8f0', fontWeight: 600 }}>
+                        <span style={{ color: shipping === 0 ? '#0A66C2' : '#e2e8f0', fontWeight: 600 }}>
                           {shipping === 0 ? 'رایگان' : `${fmt(shipping)} تومان`}
                         </span>
                       </div>
@@ -256,22 +256,22 @@ export default function CartPage() {
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 0' }}>
                       <span style={{ fontSize: 17, fontWeight: 700, color: '#111111' }}>مجموع نهایی</span>
                       <div style={{ textAlign: 'left' }}>
-                        <p style={{ fontSize: 24, fontWeight: 900, color: '#A07840', margin: 0, textShadow: '0 0 24px rgba(199,166,106,0.30)' }}>{fmt(grand)}</p>
+                        <p style={{ fontSize: 24, fontWeight: 900, color: '#0A66C2', margin: 0, textShadow: '0 0 24px rgba(10,102,194,0.30)' }}>{fmt(grand)}</p>
                         <p style={{ fontSize: 13, color: 'rgba(0,0,0,0.45)', margin: '2px 0 0', textAlign: 'right' }}>تومان</p>
                       </div>
                     </div>
 
                     {/* Free shipping threshold */}
                     {shipping > 0 && (
-                      <div style={{ background: 'rgba(199,166,106,0.06)', border: '1px solid rgba(199,166,106,0.12)', borderRadius: 10, padding: '10px 12px', marginBottom: 16, fontSize: 14, color: 'rgba(0,0,0,0.45)' }}>
-                        <span style={{ color: '#A07840', fontWeight: 700 }}>{fmt(5000000 - total)} تومان</span> تا ارسال رایگان
+                      <div style={{ background: 'rgba(10,102,194,0.06)', border: '1px solid rgba(10,102,194,0.12)', borderRadius: 10, padding: '10px 12px', marginBottom: 16, fontSize: 14, color: 'rgba(0,0,0,0.45)' }}>
+                        <span style={{ color: '#0A66C2', fontWeight: 700 }}>{fmt(5000000 - total)} تومان</span> تا ارسال رایگان
                       </div>
                     )}
 
                     {/* Checkout CTA */}
-                    <Link href="/checkout" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, background: 'linear-gradient(135deg,#C7A66A,#A07840)', color: '#fff', padding: '15px', borderRadius: 14, textDecoration: 'none', fontWeight: 800, fontSize: 17, boxShadow: '0 8px 28px rgba(199,166,106,0.35)', transition: 'all 0.3s' }}
-                      onMouseEnter={e => { (e.currentTarget as HTMLElement).style.boxShadow = '0 12px 36px rgba(199,166,106,0.50)'; (e.currentTarget as HTMLElement).style.transform = 'translateY(-2px)' }}
-                      onMouseLeave={e => { (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 28px rgba(199,166,106,0.35)'; (e.currentTarget as HTMLElement).style.transform = 'none' }}>
+                    <Link href="/checkout" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, background: 'linear-gradient(135deg,#0A66C2,#0A66C2)', color: '#fff', padding: '15px', borderRadius: 14, textDecoration: 'none', fontWeight: 800, fontSize: 17, boxShadow: '0 8px 28px rgba(10,102,194,0.35)', transition: 'all 0.3s' }}
+                      onMouseEnter={e => { (e.currentTarget as HTMLElement).style.boxShadow = '0 12px 36px rgba(10,102,194,0.50)'; (e.currentTarget as HTMLElement).style.transform = 'translateY(-2px)' }}
+                      onMouseLeave={e => { (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 28px rgba(10,102,194,0.35)'; (e.currentTarget as HTMLElement).style.transform = 'none' }}>
                       <Ti name="lock" size={18} />
                       پرداخت امن
                     </Link>
@@ -284,7 +284,7 @@ export default function CartPage() {
                         { icon: 'ti-rotate', label: 'مرجوعی رایگان' },
                       ].map(b => (
                         <div key={b.label} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
-                          <Ti name={b.icon} size={18} color={'#A07840'} style={{ opacity: 0.7 }} />
+                          <Ti name={b.icon} size={18} color={'#0A66C2'} style={{ opacity: 0.7 }} />
                           <span style={{ fontSize: 10, color: 'rgba(0,0,0,0.38)', textAlign: 'center' }}>{b.label}</span>
                         </div>
                       ))}

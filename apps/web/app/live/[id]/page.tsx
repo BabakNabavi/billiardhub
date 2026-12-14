@@ -11,7 +11,7 @@ import { ArrowRight, Users, Building2 } from 'lucide-react';
 import LivePlayer from '../../../components/live/LivePlayer';
 import { fetchLiveSession, type LiveSession } from '../../../lib/live/client';
 
-const GOLD_DARK = '#A07840';
+const GOLD_DARK = '#0A66C2';
 const fa = (n: number) => Number(n || 0).toLocaleString('fa-IR');
 
 export default function LiveWatchPage() {

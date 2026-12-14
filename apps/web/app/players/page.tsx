@@ -20,8 +20,8 @@ import { fetchProfilesResult } from '../../lib/profiles/client'
 import { fetchRankedMembers, rankedMemberToPlayer, withDivision, type RankedMember } from '../../lib/ranked-players'
 import VerifiedBadge from '../../components/VerifiedBadge'
 
-const GOLD   = '#C7A66A'
-const GOLD_D = '#8F6531'
+const GOLD   = '#0A66C2'
+const GOLD_D = '#0A66C2'
 const TEXT   = '#1C1B17'
 const SEC    = '#5B564B'
 const MUT    = '#6F6A5C'
@@ -188,14 +188,14 @@ export default function PlayersPage() {
         .pl-card:hover .pl-glow { opacity: 1; }
         .pl-frame { position: absolute; inset: 10px; border: 1px solid rgba(255,255,255,0.13); border-radius: 15px;
           pointer-events: none; transition: border-color .35s, inset .35s; }
-        .pl-card:hover .pl-frame { border-color: rgba(199,166,106,0.5); }
+        .pl-card:hover .pl-frame { border-color: rgba(10,102,194,0.5); }
 
         .pl-rank { position: absolute; top: 2px; inset-inline-start: 12px; z-index: 1;
           font-weight: 900; font-size: clamp(64px, 7.2vw, 96px); line-height: 1;
           color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,0.22);
           letter-spacing: -0.04em; font-variant-numeric: tabular-nums; font-feature-settings: 'ss03';
           transition: -webkit-text-stroke-color .35s, color .35s; user-select: none; direction: ltr; }
-        .pl-card:hover .pl-rank { -webkit-text-stroke-color: rgba(199,166,106,0.65); }
+        .pl-card:hover .pl-rank { -webkit-text-stroke-color: rgba(10,102,194,0.65); }
         .pl-rank-hash { font-size: .42em; vertical-align: 1.05em; -webkit-text-stroke: 1px rgba(255,255,255,0.2); }
 
         .pl-top { position: absolute; top: 14px; inset-inline-end: 14px; display: flex; gap: 7px; align-items: center;
@@ -203,8 +203,8 @@ export default function PlayersPage() {
           flex-wrap: wrap; justify-content: flex-start; max-width: calc(100% - 20px); }
         .pl-dis { font-size: 9px; font-weight: 800; letter-spacing: .3em; color: rgba(255,255,255,0.75);
           border: 1px solid rgba(255,255,255,0.25); border-radius: 999px; padding: 4px 10px 3px; backdrop-filter: blur(6px); }
-        .pl-nat { font-size: 10px; font-weight: 800; color: #241B08; background: linear-gradient(135deg, ${GOLD}, #A8853F);
-          border-radius: 999px; padding: 4px 10px; box-shadow: 0 2px 10px rgba(199,166,106,0.4); white-space: nowrap; }
+        .pl-nat { font-size: 10px; font-weight: 800; color: #FFFFFF; background: linear-gradient(135deg, ${GOLD}, #004182);
+          border-radius: 999px; padding: 4px 10px; box-shadow: 0 2px 10px rgba(10,102,194,0.4); white-space: nowrap; }
 
         .pl-body { position: relative; padding: 18px 18px 16px;
           background: linear-gradient(180deg, transparent 0%, rgba(10,9,7,0.55) 45%, rgba(10,9,7,0.82) 100%); }
@@ -234,10 +234,10 @@ export default function PlayersPage() {
            موبایل ۲) و فهرست ۲۴تا۲۴تا می‌آید. */
         .pl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 16px; }
         .pl-grid .pl-card { content-visibility: auto; contain-intrinsic-size: auto 260px; }
-        .pl-more { border: 1px solid rgba(199,166,106,0.34); background: rgba(199,166,106,0.12); color: ${GOLD_D};
+        .pl-more { border: 1px solid rgba(10,102,194,0.34); background: rgba(10,102,194,0.12); color: ${GOLD_D};
           font-family: inherit; font-size: 13px; font-weight: 800; padding: 11px 22px; border-radius: 12px; cursor: pointer;
           transition: transform .2s, background .2s; }
-        .pl-more:hover { background: rgba(199,166,106,0.18); transform: translateY(-2px); }
+        .pl-more:hover { background: rgba(10,102,194,0.18); transform: translateY(-2px); }
         .pl-more:focus-visible { outline: 2px solid ${GOLD}; outline-offset: 2px; }
         @media (max-width: 820px)  { .pl-featured { grid-template-columns: 1fr; } .pl-fside { grid-template-rows: none; grid-template-columns: 1fr 1fr; } .pl-xl { aspect-ratio: 3/3.4; } }
         @media (max-width: 760px)  { .pl-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
@@ -268,8 +268,8 @@ export default function PlayersPage() {
           font-size: 12.5px; font-weight: 700; color: ${SEC}; background: transparent;
           padding: 9px 16px; border-radius: 10px; transition: all .22s ease; }
         .pl-seg:hover { color: ${GOLD_D}; }
-        .pl-seg.on { background: linear-gradient(135deg, rgba(199,166,106,0.16), rgba(199,166,106,0.10));
-          color: ${GOLD_D}; box-shadow: inset 0 0 0 1px rgba(199,166,106,0.36); }
+        .pl-seg.on { background: linear-gradient(135deg, rgba(10,102,194,0.16), rgba(10,102,194,0.10));
+          color: ${GOLD_D}; box-shadow: inset 0 0 0 1px rgba(10,102,194,0.36); }
 
         /* حالت فوکوس از کلاس مشترک lq-field می‌آید */
 
@@ -289,7 +289,7 @@ export default function PlayersPage() {
       {/* ═══ هیروی سینمایی ═══ */}
       <header className="pl-hero">
         <div className="pl-hero-shade" />
-        <div style={{ position: 'absolute', top: '-20%', bottom: '-20%', left: '38%', width: 1, background: 'linear-gradient(180deg,transparent,rgba(199,166,106,0.5),transparent)', transform: 'rotate(14deg)' }} />
+        <div style={{ position: 'absolute', top: '-20%', bottom: '-20%', left: '38%', width: 1, background: 'linear-gradient(180deg,transparent,rgba(10,102,194,0.5),transparent)', transform: 'rotate(14deg)' }} />
         <div className="pl-hero-word">PLAYERS</div>
         <div className="plx-wrap" style={{ position: 'relative', padding: 'clamp(40px,6vw,76px) clamp(16px,3vw,28px) clamp(34px,5vw,60px)' }}>
           {/* گوشه‌ی بالا-چپ تصویر، بیرون از جریان متن.
@@ -298,13 +298,13 @@ export default function PlayersPage() {
             position: 'absolute', top: 'clamp(14px,2vw,22px)', insetInlineEnd: 'clamp(16px,3vw,28px)',
             display: 'inline-flex', alignItems: 'center', gap: 8,
             fontSize: 11, fontWeight: 800, color: GOLD,
-            border: '1px solid rgba(199,166,106,0.4)', background: 'rgba(199,166,106,0.10)',
+            border: '1px solid rgba(10,102,194,0.4)', background: 'rgba(10,102,194,0.10)',
             borderRadius: 999, padding: '4px 11px',
           }}>
             بیلیارد هاب · نخبگان
           </span>
           <h1 style={{ fontSize: 'clamp(30px,5vw,56px)', fontWeight: 900, margin: 0, lineHeight: 1.2, letterSpacing: '-0.02em' }}>
-            ستارگان <span style={{ background: `linear-gradient(135deg,#E8CE96,${GOLD} 50%,#8A6020)`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>بیلیارد</span> ایران
+            ستارگان <span style={{ background: `linear-gradient(135deg,#378FE9,${GOLD} 50%,#004182)`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>بیلیارد</span> ایران
           </h1>
           <p style={{ margin: '14px 0 0', fontSize: 'clamp(12.5px,1.5vw,14.5px)', color: 'rgba(255,255,255,0.62)', maxWidth: 520, lineHeight: 2, animation: 'plFadeUp .5s .35s ease both' }}>
             {/* «ملی‌پوشان» و «رنکینگ» از متن رفتند چون هر دو فیلد
@@ -359,7 +359,7 @@ export default function PlayersPage() {
               <p style={{ fontSize: 15, fontWeight: 800, margin: '0 0 6px' }}>{loadFailed ? 'فهرست بارگذاری نشد' : 'بازیکنی پیدا نشد'}</p>
               <p style={{ fontSize: 12.5, color: MUT, margin: '0 0 18px' }}>{loadFailed ? 'اتصال اینترنت را بررسی کنید و صفحه را دوباره باز کنید' : 'دسته‌ی دیگری را انتخاب کنید'}</p>
               <button type="button" onClick={() => pickSeg('all')}
-                style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 18px', borderRadius: 10, cursor: 'pointer', fontFamily: 'inherit', fontSize: 13, fontWeight: 700, background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)', color: GOLD_D }}>
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 18px', borderRadius: 10, cursor: 'pointer', fontFamily: 'inherit', fontSize: 13, fontWeight: 700, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: GOLD_D }}>
                 نمایش همه بازیکنان
               </button>
             </div>
@@ -367,7 +367,7 @@ export default function PlayersPage() {
             <>
               {/* فهرستِ پروفایل‌ها نیامد ولی کارتِ رنکینگی‌ها آمد — نباید وانمود شود فهرست کامل است */}
               {loadFailed && (
-                <p role="status" style={{ fontSize: 12.5, color: GOLD_D, background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)', borderRadius: 12, padding: '8px 12px', margin: '0 0 16px' }}>
+                <p role="status" style={{ fontSize: 12.5, color: GOLD_D, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', borderRadius: 12, padding: '8px 12px', margin: '0 0 16px' }}>
                   فهرستِ کاملِ بازیکنان بارگذاری نشد؛ اتصال را بررسی کنید و صفحه را دوباره باز کنید.
                 </p>
               )}

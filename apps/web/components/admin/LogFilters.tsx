@@ -12,7 +12,7 @@ export type Tab = 'audit' | 'sessions'
 export interface Filters { action: string; actor: string; ip: string; from: string; to: string; live: boolean }
 export const EMPTY_FILTERS: Filters = { action: '', actor: '', ip: '', from: '', to: '', live: false }
 
-const FIELD = `w-full rounded-[10px] border border-[#E7E2D6] bg-white px-3 py-2.5 text-[12.5px] text-[#1C1B17] focus:border-[#C7A66A] ${RING}`
+const FIELD = `w-full rounded-[10px] border border-[#E7E2D6] bg-white px-3 py-2.5 text-[12.5px] text-[#1C1B17] focus:border-[#0A66C2] ${RING}`
 
 /* ⚠️ `ltr` و `latin` عمدا جدا هستند: نامِ کنش جهتِ لاتین می‌خواهد
    ولی رقم ندارد پس نباید فونتش عوض شود؛ IP هر دو را می‌خواهد. */
@@ -110,7 +110,7 @@ export function LogFilters({ tab, f, setF, actionOptions, names }: {
           {chips.map(c => (
             <button key={c.k} type="button" onClick={() => clearOne(c.k)}
               aria-label={`حذف فیلتر ${c.label}${c.value ? ` ${c.value}` : ''}`}
-              className={`inline-flex items-center gap-1 rounded-[8px] bg-[rgba(199,166,106,0.12)] px-2 py-1 text-[11.5px] font-semibold text-[#8F6531] transition hover:bg-[rgba(199,166,106,0.22)] ${RING}`}>
+              className={`inline-flex items-center gap-1 rounded-[8px] bg-[rgba(10,102,194,0.12)] px-2 py-1 text-[11.5px] font-semibold text-[#0A66C2] transition hover:bg-[rgba(10,102,194,0.22)] ${RING}`}>
               {/* دونقطه داخلِ همان span است تا فاصله‌ی flex بینشان
                   نیفتد؛ در فارسی دونقطه به برچسب می‌چسبد. */}
               <span>{c.label}{c.value ? ':' : ''}</span>

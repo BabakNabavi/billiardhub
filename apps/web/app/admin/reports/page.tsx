@@ -14,7 +14,7 @@ import { faDateTime, toFaDigits } from '../../../lib/jalali'
 import { apiFetch } from '../../../lib/http'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#EAE5DA'
-const GOLD_D = '#8F6531', FELT = '#0E7A38', RED = '#B23B2E'
+const GOLD_D = '#0A66C2', FELT = '#0E7A38', RED = '#B23B2E'
 
 interface R {
   id: string; target_type: string; target_id: string; target_title?: string | null; target_url?: string | null
@@ -25,7 +25,7 @@ interface R {
 
 const STATUS: Record<string, { label: string; color: string; bg: string }> = {
   OPEN:      { label: 'بررسی‌نشده', color: RED,    bg: 'rgba(178,59,46,0.08)' },
-  REVIEWING: { label: 'در حال بررسی', color: GOLD_D, bg: 'rgba(199,166,106,0.13)' },
+  REVIEWING: { label: 'در حال بررسی', color: GOLD_D, bg: 'rgba(10,102,194,0.13)' },
   RESOLVED:  { label: 'رسیدگی شد',   color: FELT,   bg: 'rgba(14,122,56,0.09)' },
   REJECTED:  { label: 'رد شد',       color: MUT,    bg: 'rgba(0,0,0,0.05)' },
 }
@@ -132,7 +132,7 @@ export default function AdminReports() {
           <button onClick={() => void savePhone()} disabled={savingPhone}
             style={{
               display: 'inline-flex', alignItems: 'center', gap: 6, borderRadius: 10, cursor: 'pointer',
-              border: '1px solid rgba(199,166,106,0.34)', background: 'rgba(199,166,106,0.12)',
+              border: '1px solid rgba(10,102,194,0.34)', background: 'rgba(10,102,194,0.12)',
               color: GOLD_D, fontSize: 12.5, fontWeight: 800, fontFamily: 'inherit', padding: '8px 14px',
             }}>
             {savingPhone ? <Loader2 size={13} className="animate-spin" /> : null} ذخیره
@@ -149,7 +149,7 @@ export default function AdminReports() {
         tabs={FILTERS.map(([k, label]) => ({ key: k, label }))} />
 
       {pending && (
-        <div style={{ padding: '12px 15px', borderRadius: 13, background: 'rgba(199,166,106,0.10)', border: '1px solid rgba(199,166,106,0.30)', color: GOLD_D, fontSize: 12.5, fontWeight: 700, marginBottom: 14, lineHeight: 1.9 }}>
+        <div style={{ padding: '12px 15px', borderRadius: 13, background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.30)', color: GOLD_D, fontSize: 12.5, fontWeight: 700, marginBottom: 14, lineHeight: 1.9 }}>
           جدول گزارش‌ها هنوز در دیتابیس ساخته نشده است (مایگریشن ۰۰۳ اجرا نشده)
         </div>
       )}

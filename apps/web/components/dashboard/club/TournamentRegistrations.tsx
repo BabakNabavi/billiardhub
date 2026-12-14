@@ -28,7 +28,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { UserPlus, Trash2, Phone, RefreshCw, Users, Loader2, AlertTriangle, Check, X } from 'lucide-react'
 import { apiFetch } from '../../../lib/http'
 
-const GOLD = '#C7A66A'
+const GOLD = '#0A66C2'
 const DARK = '#1A1A18'
 
 interface Reg {
@@ -257,8 +257,8 @@ export default function TournamentRegistrations({ tournamentId, onChanged }: {
         <span style={{ fontSize: 13, fontWeight: 800, color: DARK }}>ثبت‌نام‌کنندگان</span>
         <span style={{
           fontSize: 12, fontWeight: 800, borderRadius: 20, padding: '3px 10px',
-          background: taken >= max ? 'rgba(239,68,68,0.09)' : 'rgba(199,166,106,0.12)',
-          color: taken >= max ? '#B91C1C' : '#A07840',
+          background: taken >= max ? 'rgba(239,68,68,0.09)' : 'rgba(10,102,194,0.12)',
+          color: taken >= max ? '#B91C1C' : '#0A66C2',
         }}>{fa(taken)} از {fa(max)} نفر</span>
 
         {syncedAt && !refreshing && (
@@ -283,7 +283,7 @@ export default function TournamentRegistrations({ tournamentId, onChanged }: {
             title={full ? 'ظرفیت مسابقه تکمیل است' : undefined}
             style={full
               ? { ...actionBtn, border: '1px solid rgba(0,0,0,0.08)', background: 'rgba(0,0,0,0.04)', color: '#9CA3AF', cursor: 'not-allowed' }
-              : { ...actionBtn, border: `1px solid ${GOLD}`, background: '#FFFBF0', color: '#A07840' }}>
+              : { ...actionBtn, border: `1px solid ${GOLD}`, background: '#FFFBF0', color: '#0A66C2' }}>
             <UserPlus size={13} /> {full ? 'ظرفیت تکمیل' : 'ثبت‌نام حضوری'}
           </button>
         </span>
@@ -348,7 +348,7 @@ export default function TournamentRegistrations({ tournamentId, onChanged }: {
               style={{
                 padding: '8px 16px', borderRadius: 10, cursor: busy ? 'not-allowed' : 'pointer',
                 fontSize: 13, fontWeight: 700, fontFamily: 'var(--font-base)',
-                border: `1px solid ${GOLD}`, background: '#FFFBF0', color: '#A07840',
+                border: `1px solid ${GOLD}`, background: '#FFFBF0', color: '#0A66C2',
                 opacity: busy ? 0.6 : 1,
               }}>{busy ? 'در حال ثبت…' : 'افزودن'}</button>
             <button type="button" onClick={() => { setShowAdd(false); setErr('') }}

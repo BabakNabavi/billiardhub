@@ -19,7 +19,7 @@ import Link from 'next/link'
 import { Wrench, Hammer, Scissors, Settings, Truck, GraduationCap, ArrowLeft } from 'lucide-react'
 
 const SERVICES = [
-  { id: '1', Icon: Wrench,        title: 'نصب میز',          desc: 'نصب حرفه‌ای انواع میزهای بیلیارد در محل شما',              color: '#C7A66A' },
+  { id: '1', Icon: Wrench,        title: 'نصب میز',          desc: 'نصب حرفه‌ای انواع میزهای بیلیارد در محل شما',              color: '#0A66C2' },
   { id: '2', Icon: Hammer,        title: 'تعمیر و بازسازی',  desc: 'تعمیرات تخصصی چوب، تعویض تیپ و فرول',                     color: '#4A9EFF' },
   { id: '3', Icon: Scissors,      title: 'تعویض ماهوت',      desc: 'تعویض پارچه‌ی انواع میزهای بیلیاردی',                      color: '#30C55A' },
   { id: '4', Icon: Settings,      title: 'تنظیم باند و میز', desc: 'تراز و تنظیم انواع باند، میز و پاکت',                      color: '#B97BFF' },
@@ -31,7 +31,7 @@ export default function ServicesSection() {
   return (
     <section className="svc-section hm-defer" style={{
       position: 'relative', overflow: 'hidden',
-      background: 'radial-gradient(circle at 82% 0%, rgba(199,166,106,0.14), transparent 46%), linear-gradient(145deg, #0B0A08 0%, #171208 55%, #0B0A08 100%)',
+      background: 'radial-gradient(circle at 82% 0%, rgba(10,102,194,0.14), transparent 46%), linear-gradient(145deg, #0B0A08 0%, #171208 55%, #0B0A08 100%)',
       padding: 'clamp(52px,5vw,80px) clamp(16px,5%,80px) clamp(44px,4.2vw,68px)',
     }}>
       {/* هاور با CSS، نه با رویداد JS — همان افکت، بدون هیچ جاوااسکریپتی.
@@ -64,9 +64,9 @@ export default function ServicesSection() {
         }
       `}</style>
 
-      <div aria-hidden className="sec-hair" style={{ left: '30%', background: 'linear-gradient(180deg,transparent,rgba(199,166,106,0.45),transparent)' }} />
+      <div aria-hidden className="sec-hair" style={{ left: '30%', background: 'linear-gradient(180deg,transparent,rgba(10,102,194,0.45),transparent)' }} />
       <div aria-hidden style={{ position: 'absolute', bottom: 0, insetInline: 0, height: 3, display: 'flex' }}>
-        <i style={{ flex: 2.6, background: 'linear-gradient(90deg,#8A6020,#C7A66A)' }} />
+        <i style={{ flex: 2.6, background: 'linear-gradient(90deg,#004182,#0A66C2)' }} />
         <i style={{ flex: 1, background: '#B23B2E' }} />
         <i style={{ flex: 1.6, background: '#14532D' }} />
       </div>

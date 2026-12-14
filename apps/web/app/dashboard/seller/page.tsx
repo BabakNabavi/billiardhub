@@ -41,7 +41,7 @@ const CARD  = 'rounded-2xl border border-[#E7E2D6] bg-white p-5 sm:p-6'
 const LABEL = 'mb-1.5 block text-[12.5px] font-semibold text-[#5B564B]'
 const HINT  = 'mt-1 text-[11.5px] text-[#6F6A5C]'
 const INPUT = 'w-full rounded-[10px] border border-[#E7E2D6] bg-[#FAFAF7] px-3.5 py-2.5 text-[13.5px] text-[#1C1B17] placeholder:text-[#A69F8E] focus:border-[#14532D] focus:outline-none'
-const LQ_BTN = 'inline-flex items-center justify-center gap-2 rounded-[10px] border border-[rgba(199,166,106,0.34)] bg-[rgba(199,166,106,0.12)] px-4 py-2.5 text-[13px] font-bold text-[#8F6531] transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:translate-y-0'
+const LQ_BTN = 'inline-flex items-center justify-center gap-2 rounded-[10px] border border-[rgba(10,102,194,0.34)] bg-[rgba(10,102,194,0.12)] px-4 py-2.5 text-[13px] font-bold text-[#0A66C2] transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:translate-y-0'
 
 const Icon = {
   upload: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5-5 5 5"/><path d="M12 5v12"/></svg>,
@@ -489,7 +489,7 @@ export default function SellerDashboard() {
               </div>
               {form.phones.length < 4 && (
                 <button type="button" onClick={() => set('phones', [...form.phones, ''])}
-                  className="mt-2 inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#8F6531] transition hover:opacity-70">
+                  className="mt-2 inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#0A66C2] transition hover:opacity-70">
                   {Icon.plus} افزودن تلفن
                 </button>
               )}
@@ -646,7 +646,7 @@ export default function SellerDashboard() {
               <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#E7E2D6] bg-[#FAFAF7] p-3">
                 {form.certificate.url.startsWith('data:image')
                   ? <img loading="lazy" decoding="async" src={form.certificate.url} alt="" className="h-16 w-16 shrink-0 rounded-lg border border-[#E7E2D6] object-cover"/>
-                  : <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg border border-[#E7E2D6] bg-white text-[#8F6531]">{Icon.doc}</span>}
+                  : <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg border border-[#E7E2D6] bg-white text-[#0A66C2]">{Icon.doc}</span>}
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5 text-[13px] font-semibold text-[#14532D]">
                     <span className="text-[#057642]">{Icon.check}</span> جواز کسب آپلود شد
@@ -676,7 +676,7 @@ export default function SellerDashboard() {
               {saved && !err && <p className="me-auto text-[12.5px] font-semibold text-[#14532D]">ذخیره و منتشر شد ✓ — در صفحه‌ی «فروشگاه‌ها» نمایش داده می‌شود</p>}
               {/* دکمه به طرح LQ (طلایی) */}
               <button type="submit" disabled={busy}
-                className="inline-flex items-center gap-2 rounded-[10px] border border-[rgba(199,166,106,0.34)] bg-[rgba(199,166,106,0.12)] px-6 py-2.5 text-[13.5px] font-bold text-[#8F6531] transition hover:-translate-y-0.5 hover:bg-[rgba(199,166,106,0.18)] disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:translate-y-0">
+                className="inline-flex items-center gap-2 rounded-[10px] border border-[rgba(10,102,194,0.34)] bg-[rgba(10,102,194,0.12)] px-6 py-2.5 text-[13.5px] font-bold text-[#0A66C2] transition hover:-translate-y-0.5 hover:bg-[rgba(10,102,194,0.18)] disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:translate-y-0">
                 ذخیره‌ی تغییرات
               </button>
             </div>

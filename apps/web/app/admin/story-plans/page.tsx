@@ -23,7 +23,7 @@ import { toFaDigits } from '../../../lib/jalali'
 import Select from '../../../components/ui/Select'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#EAE5DA'
-const GOLD = '#C7A66A', GOLD_D = '#8F6531', FELT = '#0E7A38', RED = '#B23B2E'
+const GOLD = '#0A66C2', GOLD_D = '#0A66C2', FELT = '#0E7A38', RED = '#B23B2E'
 
 const CARD: React.CSSProperties = {
   background: '#fff', border: `1px solid ${LINE}`, borderRadius: 18,
@@ -36,7 +36,7 @@ const INPUT: React.CSSProperties = {
 const LABEL: React.CSSProperties = { display: 'block', fontSize: 12, fontWeight: 800, color: SEC, marginBottom: 7 }
 const BTN: React.CSSProperties = {
   display: 'inline-flex', alignItems: 'center', gap: 7, borderRadius: 10, cursor: 'pointer',
-  border: '1px solid rgba(199,166,106,0.34)', background: 'rgba(199,166,106,0.12)', color: GOLD_D,
+  border: '1px solid rgba(10,102,194,0.34)', background: 'rgba(10,102,194,0.12)', color: GOLD_D,
   fontSize: 13, fontWeight: 800, fontFamily: 'inherit', padding: '10px 16px', transition: 'transform .2s',
 }
 
@@ -334,7 +334,7 @@ function PlanRow({ p, busy, onPatch }: {
         <div style={{ display: 'flex', alignItems: 'center', gap: 7, flexWrap: 'wrap' }}>
           <span style={{ fontSize: 15, fontWeight: 900, color: INK }}>{p.name}</span>
           {p.badge && (
-            <span style={{ fontSize: 10.5, fontWeight: 800, color: GOLD_D, background: 'rgba(199,166,106,0.13)', borderRadius: 20, padding: '3px 9px' }}>{p.badge}</span>
+            <span style={{ fontSize: 10.5, fontWeight: 800, color: GOLD_D, background: 'rgba(10,102,194,0.13)', borderRadius: 20, padding: '3px 9px' }}>{p.badge}</span>
           )}
           {!p.isActive && (
             <span style={{ fontSize: 10.5, fontWeight: 800, color: MUT, background: 'rgba(0,0,0,0.05)', borderRadius: 20, padding: '3px 9px' }}>غیرفعال</span>

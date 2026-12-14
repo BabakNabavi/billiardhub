@@ -101,7 +101,7 @@ for (let h = 7; h <= 24; h++) {
 const GAME_TYPES = [
   { key: '8ball'   as GameType, label: 'ایت بال',  color: '#3b82f6', rgb: '59,130,246'  },
   { key: '9ball'   as GameType, label: 'ناین بال', color: '#30C55A', rgb: '48,197,90'   },
-  { key: 'snooker' as GameType, label: 'اسنوکر', color: '#C7A66A', rgb: '199,166,106' },
+  { key: 'snooker' as GameType, label: 'اسنوکر', color: '#0A66C2', rgb: '199,166,106' },
   { key: 'other'   as GameType, label: 'سایر',   color: '#8b5cf6', rgb: '139,92,246'  },
 ];
 /* فعلاً فقط اسنوکر — قوانین و شرایطِ بقیه هنوز نوشته نشده (آبان ۱۴۰۵).
@@ -127,7 +127,7 @@ function StepIndicator({ current }: { current: number }) {
             <div style={{
               width: 36, height: 36, borderRadius: '50%', display: 'flex', alignItems: 'center',
               justifyContent: 'center', fontWeight: 800, fontSize: 15, transition: 'all 0.2s',
-              background: i < current ? '#30C55A' : i === current ? 'linear-gradient(135deg,#C7A66A,#A07840)' : 'rgba(0,0,0,0.06)',
+              background: i < current ? '#30C55A' : i === current ? 'linear-gradient(135deg,#0A66C2,#0A66C2)' : 'rgba(0,0,0,0.06)',
               color: i <= current ? '#fff' : '#aaa',
               border: i > current ? '1.5px solid rgba(0,0,0,0.10)' : 'none',
             }}>
@@ -176,7 +176,7 @@ const textareaStyle: React.CSSProperties = {
 };
 
 // LQ button helper
-function lqBtn(active: boolean, rgb = '199,166,106', color = '#C7A66A'): React.CSSProperties {
+function lqBtn(active: boolean, rgb = '199,166,106', color = '#0A66C2'): React.CSSProperties {
   return {
     padding: '12px 26px', borderRadius: 20,
     border: `1px solid rgba(${rgb},${active ? '0.30' : '0.12'})`,
@@ -245,10 +245,10 @@ function DatePicker({ value, onChange, label, required }: {
             `kbd-ring`: حلقه‌ی فوکوسِ کیبورد — `inputStyle` خودش `outline: none` دارد. */}
         <div className="kbd-ring" {...pressable(() => setOpen(v => !v))} aria-expanded={open} aria-haspopup="dialog" style={{
           ...inputStyle, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 10,
-          borderColor: open ? 'rgba(199,166,106,0.55)' : 'rgba(0,0,0,0.10)',
+          borderColor: open ? 'rgba(10,102,194,0.55)' : 'rgba(0,0,0,0.10)',
           userSelect: 'none',
         } as React.CSSProperties}>
-          <Calendar size={15} color="#C7A66A" style={{ flexShrink: 0 }} />
+          <Calendar size={15} color="#0A66C2" style={{ flexShrink: 0 }} />
           <span style={{ flex: 1, color: selD ? '#111' : '#bbb', fontSize: 15 }}>
             {displayVal || 'انتخاب تاریخ'}
           </span>
@@ -303,9 +303,9 @@ function DatePicker({ value, onChange, label, required }: {
                   <button key={i} onClick={() => handleSelect(day as number)} style={{
                     height: 37, borderRadius: 9, border: 'none', fontSize: 14,
                     fontWeight: isSel ? 800 : 500, cursor: 'pointer', fontFamily: 'inherit',
-                    background: isSel ? 'linear-gradient(135deg,#C7A66A,#A07840)' : 'transparent',
+                    background: isSel ? 'linear-gradient(135deg,#0A66C2,#0A66C2)' : 'transparent',
                     color: isSel ? '#fff' : 'rgba(0,0,0,0.60)',
-                    boxShadow: isSel ? '0 3px 10px rgba(199,166,106,0.35)' : 'none',
+                    boxShadow: isSel ? '0 3px 10px rgba(10,102,194,0.35)' : 'none',
                     transition: 'all 0.14s',
                   }}>
                     {toFa(day as number)}
@@ -320,10 +320,10 @@ function DatePicker({ value, onChange, label, required }: {
       {/* Selected date badge */}
       {weekday && (
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6,
-          background: 'rgba(199,166,106,0.08)', border: '1px solid rgba(199,166,106,0.20)',
-          borderRadius: 20, padding: '4px 14px', fontSize: 13, fontWeight: 700, color: '#A07840',
+          background: 'rgba(10,102,194,0.08)', border: '1px solid rgba(10,102,194,0.20)',
+          borderRadius: 20, padding: '4px 14px', fontSize: 13, fontWeight: 700, color: '#0A66C2',
           alignSelf: 'flex-start' }}>
-          <Calendar size={11} color="#C7A66A" />
+          <Calendar size={11} color="#0A66C2" />
           {displayVal} — {weekday}
         </div>
       )}
@@ -359,10 +359,10 @@ function TimePicker({ value, onChange, label, required }: {
       <div ref={ref} style={{ position: 'relative' }}>
         <div ref={triggerRef} className="kbd-ring" {...pressable(() => setOpen(v => !v))} aria-expanded={open} aria-haspopup="listbox" style={{
           ...inputStyle, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 10,
-          borderColor: open ? 'rgba(199,166,106,0.55)' : 'rgba(0,0,0,0.10)',
+          borderColor: open ? 'rgba(10,102,194,0.55)' : 'rgba(0,0,0,0.10)',
           userSelect: 'none',
         } as React.CSSProperties}>
-          <Clock size={15} color="#C7A66A" style={{ flexShrink: 0 }} />
+          <Clock size={15} color="#0A66C2" style={{ flexShrink: 0 }} />
           <span style={{ flex: 1, color: value ? '#111' : '#bbb', fontSize: 15,
             direction: 'ltr', textAlign: 'right' }}>
             {value ? toFa(value) : 'انتخاب ساعت'}
@@ -381,8 +381,8 @@ function TimePicker({ value, onChange, label, required }: {
               <div key={t} {...pressable(() => { onChange(t); setOpen(false); triggerRef.current?.focus(); })} role="option" aria-selected={value === t} style={{
                 padding: '10px 16px', cursor: 'pointer', fontSize: 15,
                 fontWeight: value === t ? 800 : 500,
-                color: value === t ? '#C7A66A' : '#333',
-                background: value === t ? 'rgba(199,166,106,0.08)' : 'transparent',
+                color: value === t ? '#0A66C2' : '#333',
+                background: value === t ? 'rgba(10,102,194,0.08)' : 'transparent',
                 borderBottom: '1px solid rgba(0,0,0,0.04)',
                 transition: 'background 0.1s', direction: 'ltr', textAlign: 'center',
               }}>
@@ -512,9 +512,9 @@ export default function NewTournamentPage() {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 32 }}>
             <div style={{ width: 48, height: 48, borderRadius: 14,
-              background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.24)',
+              background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.24)',
               display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <Trophy size={22} color="#C7A66A" />
+              <Trophy size={22} color="#0A66C2" />
             </div>
             <div>
               <h1 style={{ fontSize: 20, fontWeight: 900, color: '#111', margin: 0 }}>ایجاد مسابقه</h1>
@@ -534,10 +534,10 @@ export default function NewTournamentPage() {
               </FormField>
 
               <FormField label="بنر / تصویر مسابقه">
-                <div style={{ border: '2px dashed rgba(199,166,106,0.28)', borderRadius: 14,
+                <div style={{ border: '2px dashed rgba(10,102,194,0.28)', borderRadius: 14,
                   padding: '32px 20px', textAlign: 'center', cursor: 'pointer',
-                  background: 'rgba(199,166,106,0.03)' }}>
-                  <Image size={28} color="#C7A66A" style={{ opacity: 0.55, marginBottom: 10 }} />
+                  background: 'rgba(10,102,194,0.03)' }}>
+                  <Image size={28} color="#0A66C2" style={{ opacity: 0.55, marginBottom: 10 }} />
                   <p style={{ fontSize: 14, color: '#888', margin: 0 }}>
                     کلیک کنید یا تصویر را اینجا بکشید
                   </p>
@@ -616,10 +616,10 @@ export default function NewTournamentPage() {
                   {MAX_PLAYERS.map(n => (
                     <button key={n} onClick={() => setMax(n)} style={{
                       padding: '14px 8px', borderRadius: 20, cursor: 'pointer',
-                      border: `1px solid rgba(199,166,106,${maxPlayers === n ? '0.35' : '0.12'})`,
-                      background: `rgba(199,166,106,${maxPlayers === n ? '0.12' : '0.03'})`,
+                      border: `1px solid rgba(10,102,194,${maxPlayers === n ? '0.35' : '0.12'})`,
+                      background: `rgba(10,102,194,${maxPlayers === n ? '0.12' : '0.03'})`,
                       fontFamily: 'inherit', fontSize: 16, fontWeight: 900,
-                      color: maxPlayers === n ? '#C7A66A' : '#bbb',
+                      color: maxPlayers === n ? '#0A66C2' : '#bbb',
                       transition: 'all 0.18s',
                     }}>
                       {toFa(n)}
@@ -634,10 +634,10 @@ export default function NewTournamentPage() {
                     <button key={key} onClick={() => setElimType(key)} style={{
                       padding: '16px 8px', borderRadius: 20, cursor: 'pointer', fontFamily: 'inherit',
                       textAlign: 'center', transition: 'all 0.18s',
-                      border: `1px solid rgba(199,166,106,${elimType === key ? '0.35' : '0.12'})`,
-                      background: `rgba(199,166,106,${elimType === key ? '0.12' : '0.03'})`,
+                      border: `1px solid rgba(10,102,194,${elimType === key ? '0.35' : '0.12'})`,
+                      background: `rgba(10,102,194,${elimType === key ? '0.12' : '0.03'})`,
                       fontSize: 15, fontWeight: 900,
-                      color: elimType === key ? '#C7A66A' : '#888',
+                      color: elimType === key ? '#0A66C2' : '#888',
                     }}>
                       {key === 'single' ? 'تک حذفی' : key === 'double' ? 'دو حذفی' : 'لیگ'}
                     </button>
@@ -679,15 +679,15 @@ export default function NewTournamentPage() {
                           width: '100%', padding: '13px 18px',
                           borderBottom: i < FORMATS.length - 1 ? '1px solid rgba(0,0,0,0.05)' : 'none',
                           border: 'none', cursor: 'pointer', fontFamily: 'inherit',
-                          background: matchFormat === f.key ? 'rgba(199,166,106,0.07)' : '#fff',
+                          background: matchFormat === f.key ? 'rgba(10,102,194,0.07)' : '#fff',
                           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                           transition: 'background 0.12s',
                         }}>
                           <span style={{ width: 20, display: 'flex', alignItems: 'center', flexShrink: 0 }}>
-                            {matchFormat === f.key && <Check size={15} color="#C7A66A" />}
+                            {matchFormat === f.key && <Check size={15} color="#0A66C2" />}
                           </span>
                           <span className="fmtlbl" style={{ fontSize: 15, fontWeight: 400,
-                            color: matchFormat === f.key ? '#C7A66A' : '#111' }}>
+                            color: matchFormat === f.key ? '#0A66C2' : '#111' }}>
                             {f.label}
                           </span>
                         </button>
@@ -713,7 +713,7 @@ export default function NewTournamentPage() {
                     fontSize: 13, color: '#bbb', fontWeight: 600 }}>تومان</span>
                 </div>
                 {entryFeeRaw && (
-                  <p style={{ fontSize: 13, color: '#A07840', margin: 0, fontWeight: 700 }}>
+                  <p style={{ fontSize: 13, color: '#0A66C2', margin: 0, fontWeight: 700 }}>
                     {numToWords(parseInt(entryFeeRaw, 10))} تومان
                   </p>
                 )}

@@ -38,14 +38,14 @@ function bubbles(social: SocialRow[], feed: FeedGroup[], now: number): Bubble[] 
     seen.add(owner)
     out.push({
       key: `srv-${owner}`, name: str(s.userName), avatar: str(s.logoUrl) || undefined,
-      roleColor: str(s.roleColor) || '#8F6531', official: s.roleKey === 'admin',
+      roleColor: str(s.roleColor) || '#0A66C2', official: s.roleKey === 'admin',
     })
   }
   for (const g of feed) {
     if (!g.stories.some(x => new Date(x.expiresAt).getTime() > now)) continue
     out.push({
       key: `api-${g.kind}-${g.id}`, name: g.name, avatar: g.logo || undefined,
-      roleColor: g.kind === 'club' ? '#8F6531' : '#f59e0b', official: false,
+      roleColor: g.kind === 'club' ? '#0A66C2' : '#f59e0b', official: false,
     })
   }
   return out

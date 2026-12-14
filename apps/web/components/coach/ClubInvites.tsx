@@ -19,7 +19,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Building2, Check, X, Loader2 } from 'lucide-react'
 import { apiFetch } from '../../lib/http'
 
-const GOLD_D = '#8F6531', TEXT = '#1C1B17', MUT = '#6F6A5C'
+const GOLD_D = '#0A66C2', TEXT = '#1C1B17', MUT = '#6F6A5C'
 const LINE = '1px solid #EFEBE1', GREEN = '#0E7A38', RED = '#B23B2E'
 
 interface Invite {
@@ -73,7 +73,7 @@ export default function ClubInvites() {
       padding: '22px 24px', boxShadow: '0 2px 16px rgba(17,17,16,0.05)',
     }}>
       <h2 style={{ fontSize: 15, fontWeight: 800, color: TEXT, marginBottom: 6, display: 'flex', alignItems: 'center', gap: 9 }}>
-        <span style={{ width: 24, height: 24, borderRadius: 8, background: 'rgba(199,166,106,0.14)', color: GOLD_D, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+        <span style={{ width: 24, height: 24, borderRadius: 8, background: 'rgba(10,102,194,0.14)', color: GOLD_D, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
           <Building2 size={13} />
         </span>
         باشگاه‌های محل تدریس
@@ -101,7 +101,7 @@ export default function ClubInvites() {
               <span style={{ fontSize: 11.5, fontWeight: 800, color: RED, background: 'rgba(178,59,46,0.09)', borderRadius: 999, padding: '3px 10px' }}>رد کرده‌اید</span>
             )}
             {i.status === 'pending' && (
-              <span style={{ fontSize: 11.5, fontWeight: 800, color: GOLD_D, background: 'rgba(199,166,106,0.13)', borderRadius: 999, padding: '3px 10px' }}>در انتظار پاسخ شما</span>
+              <span style={{ fontSize: 11.5, fontWeight: 800, color: GOLD_D, background: 'rgba(10,102,194,0.13)', borderRadius: 999, padding: '3px 10px' }}>در انتظار پاسخ شما</span>
             )}
 
             <span style={{ marginInlineStart: 'auto', display: 'inline-flex', gap: 7 }}>

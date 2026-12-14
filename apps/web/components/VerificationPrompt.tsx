@@ -29,7 +29,7 @@ export function verificationText(role: VerifiableRole): string {
     : `برای درخواست تیک تأیید و افزایش اعتبار پروفایل، لطفا ${DOC_LABEL[role]} را آپلود نمایید`
 }
 
-const GOLD_D = '#8F6531', FELT = '#0E7A38', LINE = '#EAE5DA'
+const GOLD_D = '#0A66C2', FELT = '#0E7A38', LINE = '#EAE5DA'
 
 export default function VerificationPrompt({
   role, done = false, verified = false, compact = false, style,
@@ -62,7 +62,7 @@ export default function VerificationPrompt({
   if (done) return (
     <div style={{
       display: 'flex', alignItems: 'center', gap: 9, padding: compact ? '10px 13px' : '13px 16px',
-      borderRadius: 13, background: 'rgba(199,166,106,0.09)', border: '1px solid rgba(199,166,106,0.32)',
+      borderRadius: 13, background: 'rgba(10,102,194,0.09)', border: '1px solid rgba(10,102,194,0.32)',
       fontSize: compact ? 12 : 12.5, fontWeight: 700, color: GOLD_D, lineHeight: 1.9, ...style,
     }}>
       <ShieldCheck size={16} style={{ flexShrink: 0 }} />
@@ -74,13 +74,13 @@ export default function VerificationPrompt({
     <div style={{
       display: 'flex', alignItems: 'flex-start', gap: 10, padding: compact ? '11px 13px' : '14px 16px',
       borderRadius: 13, lineHeight: 2, ...style,
-      background: required ? 'rgba(178,59,46,0.06)' : 'rgba(199,166,106,0.09)',
-      border: `1px solid ${required ? 'rgba(178,59,46,0.22)' : 'rgba(199,166,106,0.32)'}`,
+      background: required ? 'rgba(178,59,46,0.06)' : 'rgba(10,102,194,0.09)',
+      border: `1px solid ${required ? 'rgba(178,59,46,0.22)' : 'rgba(10,102,194,0.32)'}`,
     }}>
       <span style={{
         display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
         width: 30, height: 30, borderRadius: 9, marginTop: 1,
-        background: required ? 'rgba(178,59,46,0.10)' : 'rgba(199,166,106,0.16)',
+        background: required ? 'rgba(178,59,46,0.10)' : 'rgba(10,102,194,0.16)',
         color: required ? '#B23B2E' : GOLD_D,
       }}>
         {required ? <Upload size={15} /> : <ShieldCheck size={15} />}

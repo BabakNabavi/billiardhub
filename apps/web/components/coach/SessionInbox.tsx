@@ -18,7 +18,7 @@ import { CalendarClock, Check, X, Loader2 } from 'lucide-react'
 import { apiFetch } from '../../lib/http'
 import { faDateTime } from '../../lib/jalali'
 
-const GOLD_D = '#8F6531', TEXT = '#1C1B17', MUT = '#6F6A5C'
+const GOLD_D = '#0A66C2', TEXT = '#1C1B17', MUT = '#6F6A5C'
 const LINE = '1px solid #EFEBE1', GREEN = '#0E7A38', RED = '#B23B2E'
 
 const fa = (v: string | number) => String(v ?? '').replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[+d]!)
@@ -29,7 +29,7 @@ interface Session {
 }
 
 const LABEL: Record<string, { t: string; c: string; bg: string }> = {
-  requested: { t: 'در انتظار پاسخ شما', c: GOLD_D, bg: 'rgba(199,166,106,0.13)' },
+  requested: { t: 'در انتظار پاسخ شما', c: GOLD_D, bg: 'rgba(10,102,194,0.13)' },
   confirmed: { t: 'تأییدشده', c: GREEN, bg: 'rgba(14,122,56,0.10)' },
   rejected: { t: 'ردشده', c: RED, bg: 'rgba(178,59,46,0.09)' },
   cancelled: { t: 'لغوشده', c: MUT, bg: 'rgba(0,0,0,0.05)' },
@@ -88,7 +88,7 @@ export default function SessionInbox() {
   return (
     <div style={{ background: '#fff', border: LINE, borderRadius: 16, padding: '22px 24px', boxShadow: '0 2px 16px rgba(17,17,16,0.05)' }}>
       <h2 style={{ fontSize: 15, fontWeight: 800, color: TEXT, marginBottom: 6, display: 'flex', alignItems: 'center', gap: 9 }}>
-        <span style={{ width: 24, height: 24, borderRadius: 8, background: 'rgba(199,166,106,0.14)', color: GOLD_D, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+        <span style={{ width: 24, height: 24, borderRadius: 8, background: 'rgba(10,102,194,0.14)', color: GOLD_D, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
           <CalendarClock size={13} />
         </span>
         جلسه‌ها

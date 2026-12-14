@@ -126,8 +126,8 @@ function DocUploadStep({
       <div style={{ marginBottom: 20 }}>
         <div style={{
           display: 'inline-flex', alignItems: 'center', gap: 6,
-          background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.28)',
-          borderRadius: 20, padding: '4px 14px', fontSize: 13, color: '#C7A66A', marginBottom: 14,
+          background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.28)',
+          borderRadius: 20, padding: '4px 14px', fontSize: 13, color: '#0A66C2', marginBottom: 14,
         }}>
           <Ti name="upload" size={15} />
           آپلود مدرک تأیید هویت
@@ -175,7 +175,7 @@ function DocUploadStep({
                 <span style={{ fontSize: 13, color: file ? meta.color : '#475569', flex: 1 }}>
                   {file ? file.name : 'انتخاب فایل (JPG / PNG / PDF)'}
                 </span>
-                {st === 'done'  && <Ti name="check" size={16} color={'#C7A66A'} />}
+                {st === 'done'  && <Ti name="check" size={16} color={'#0A66C2'} />}
                 {st === 'error' && <Ti name="x" size={16} color={'#ef4444'} />}
                 <input
                   type="file"
@@ -190,11 +190,11 @@ function DocUploadStep({
 
         {rolesNoDoc.length > 0 && (
           <div style={{
-            background: 'rgba(199,166,106,0.06)', border: '1px solid rgba(199,166,106,0.2)',
+            background: 'rgba(10,102,194,0.06)', border: '1px solid rgba(10,102,194,0.2)',
             borderRadius: 12, padding: '12px 16px',
             display: 'flex', alignItems: 'center', gap: 10,
           }}>
-            <Ti name="info-circle" size={20} color={'#C7A66A'} />
+            <Ti name="info-circle" size={20} color={'#0A66C2'} />
             <span style={{ fontSize: 14, color: 'rgba(0,0,0,0.50)' }}>
               {rolesNoDoc.map(r => ROLE_MAP[r].label).join('، ')} نیازی به مدرک ندارند و سریع‌تر تأیید می‌شوند
             </span>
@@ -207,7 +207,7 @@ function DocUploadStep({
         disabled={uploading}
         style={{
           width: '100%', padding: '14px', borderRadius: 12, border: 'none',
-          background: uploading ? 'rgba(0,0,0,0.04)' : '#C7A66A',
+          background: uploading ? 'rgba(0,0,0,0.04)' : '#0A66C2',
           color: uploading ? 'rgba(0,0,0,0.35)' : '#FFFFFF',
           fontSize: 16, fontWeight: 700, fontFamily: 'inherit',
           cursor: uploading ? 'not-allowed' : 'pointer', transition: 'all 0.2s',
@@ -387,8 +387,8 @@ export default function RolePage() {
         position: 'relative', overflow: 'hidden',
       }}>
         {/* liquid orbs */}
-        <div style={{ position: 'fixed', width: 340, height: 340, background: 'radial-gradient(circle, rgba(199,166,106,0.18) 0%, transparent 70%)', top: -100, right: -80, pointerEvents: 'none', filter: 'blur(50px)', zIndex: 0 }} />
-        <div style={{ position: 'fixed', width: 280, height: 280, background: 'radial-gradient(circle, rgba(199,166,106,0.1) 0%, transparent 70%)', bottom: 100, left: -60, pointerEvents: 'none', filter: 'blur(60px)', zIndex: 0 }} />
+        <div style={{ position: 'fixed', width: 340, height: 340, background: 'radial-gradient(circle, rgba(10,102,194,0.18) 0%, transparent 70%)', top: -100, right: -80, pointerEvents: 'none', filter: 'blur(50px)', zIndex: 0 }} />
+        <div style={{ position: 'fixed', width: 280, height: 280, background: 'radial-gradient(circle, rgba(10,102,194,0.1) 0%, transparent 70%)', bottom: 100, left: -60, pointerEvents: 'none', filter: 'blur(60px)', zIndex: 0 }} />
 
         <div style={{ position: 'relative', zIndex: 1, maxWidth: 480, margin: '0 auto', padding: '36px 16px 100px' }}>
 
@@ -398,8 +398,8 @@ export default function RolePage() {
               <div style={{ textAlign: 'center', marginBottom: 24 }}>
                 <div style={{
                   display: 'inline-flex', alignItems: 'center', gap: 6,
-                  background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.28)',
-                  borderRadius: 20, padding: '4px 14px', fontSize: 13, color: '#C7A66A', marginBottom: 14,
+                  background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.28)',
+                  borderRadius: 20, padding: '4px 14px', fontSize: 13, color: '#0A66C2', marginBottom: 14,
                 }}>
                   <Ti name="shield-check" size={15} />
                   هویت حرفه‌ای شما
@@ -435,7 +435,7 @@ export default function RolePage() {
                   borderRadius: 14, padding: '14px 16px', marginBottom: 16,
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 10, fontSize: 12, color: 'rgba(0,0,0,0.45)' }}>
-                    <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#C7A66A', display: 'inline-block' }} />
+                    <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#0A66C2', display: 'inline-block' }} />
                     {toFarsiDigits(queued.size)} نقش جدید برای درخواست
                   </div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
@@ -467,7 +467,7 @@ export default function RolePage() {
                   boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 4 }}>
-                    <Ti name="chart-bar" size={17} color={'#C7A66A'} />
+                    <Ti name="chart-bar" size={17} color={'#0A66C2'} />
                     <span style={{ fontSize: 14, fontWeight: 700, color: '#111111' }}>مشخصات بازیکن</span>
                   </div>
                   <p style={{ fontSize: 12.5, color: 'rgba(0,0,0,0.45)', lineHeight: 1.7, marginBottom: 14 }}>
@@ -490,9 +490,9 @@ export default function RolePage() {
                   onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)' }}
                   style={{
                     width: '100%', padding: '14px', borderRadius: 12,
-                    border: `1px solid ${queued.size === 0 ? 'transparent' : 'rgba(199,166,106,0.34)'}`,
-                    background: queued.size === 0 ? 'rgba(0,0,0,0.04)' : 'rgba(199,166,106,0.12)',
-                    color: queued.size === 0 ? 'rgba(0,0,0,0.35)' : '#8F6531',
+                    border: `1px solid ${queued.size === 0 ? 'transparent' : 'rgba(10,102,194,0.34)'}`,
+                    background: queued.size === 0 ? 'rgba(0,0,0,0.04)' : 'rgba(10,102,194,0.12)',
+                    color: queued.size === 0 ? 'rgba(0,0,0,0.35)' : '#0A66C2',
                     fontSize: 16, fontWeight: 700, fontFamily: 'inherit',
                     cursor: queued.size === 0 ? 'not-allowed' : 'pointer',
                     transition: 'transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease',
@@ -531,9 +531,9 @@ export default function RolePage() {
         {toast && (
           <div style={{
             position: 'fixed', bottom: `calc(32px + env(safe-area-inset-bottom))`, left: '50%', transform: 'translateX(-50%)',
-            background: '#C7A66A', color: '#FFFFFF', fontSize: 14, fontWeight: 700,
+            background: '#0A66C2', color: '#FFFFFF', fontSize: 14, fontWeight: 700,
             fontFamily: 'Vazirmatn, Tahoma, sans-serif', padding: '10px 24px',
-            borderRadius: 24, boxShadow: '0 4px 24px rgba(199,166,106,0.35)',
+            borderRadius: 24, boxShadow: '0 4px 24px rgba(10,102,194,0.35)',
             zIndex: 100, whiteSpace: 'nowrap', maxWidth: '90vw', textAlign: 'center',
           }}>
             {toast}

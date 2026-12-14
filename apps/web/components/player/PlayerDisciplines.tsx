@@ -15,7 +15,7 @@ import {
 } from '../../lib/player-categories'
 
 const CHIP = 'rounded-[10px] border px-3 py-2.5 text-[12.5px] font-bold transition'
-const ON   = 'border-[rgba(199,166,106,0.4)] bg-[rgba(199,166,106,0.13)] text-[#8F6531]'
+const ON   = 'border-[rgba(10,102,194,0.4)] bg-[rgba(10,102,194,0.13)] text-[#0A66C2]'
 const OFF  = 'border-[#E7E2D6] bg-white text-[#5B564B]'
 const LABEL = 'mb-1.5 block text-[12.5px] font-bold text-[#5B564B]'
 

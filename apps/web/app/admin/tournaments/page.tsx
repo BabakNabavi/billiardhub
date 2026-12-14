@@ -17,7 +17,7 @@ import { apiFetch } from '../../../lib/http'
 import { Trophy, Loader2, AlertCircle, Users, Wallet, ExternalLink, Plus, Trash2, Star } from 'lucide-react'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#EAE5DA'
-const GOLD_D = '#8F6531', FELT = '#0E7A38'
+const GOLD_D = '#0A66C2', FELT = '#0E7A38'
 const fa = (n: unknown) => Math.round(Number(n) || 0).toLocaleString('fa-IR')
 const faDate = (iso?: unknown) => {
   try { return new Intl.DateTimeFormat('fa-IR', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(String(iso))) }
@@ -37,7 +37,7 @@ const STATUS: Record<string, { label: string; bg: string; fg: string }> = {
   draft:               { label: 'پیش‌نویس',        bg: 'rgba(0,0,0,0.05)',        fg: '#6B7280' },
   published:           { label: 'منتشرشده',        bg: 'rgba(29,78,216,0.10)',    fg: '#1D4ED8' },
   registration_open:   { label: 'ثبت‌نام باز',      bg: 'rgba(48,197,90,0.12)',    fg: FELT },
-  registration_closed: { label: 'ثبت‌نام بسته',     bg: 'rgba(199,166,106,0.16)',  fg: GOLD_D },
+  registration_closed: { label: 'ثبت‌نام بسته',     bg: 'rgba(10,102,194,0.16)',  fg: GOLD_D },
   ongoing:             { label: 'در حال برگزاری',  bg: 'rgba(239,68,68,0.10)',    fg: '#dc2626' },
   completed:           { label: 'تمام‌شده',         bg: 'rgba(0,0,0,0.06)',        fg: '#374151' },
   cancelled:           { label: 'لغوشده',          bg: 'rgba(239,68,68,0.08)',    fg: '#991B1B' },
@@ -269,7 +269,7 @@ export default function AdminTournaments() {
                 <span style={{
                   display: 'inline-flex', alignItems: 'center', gap: 4,
                   padding: '4px 11px', borderRadius: 999, fontSize: 11.5, fontWeight: 800,
-                  background: 'rgba(199,166,106,0.14)', color: GOLD_D, whiteSpace: 'nowrap',
+                  background: 'rgba(10,102,194,0.14)', color: GOLD_D, whiteSpace: 'nowrap',
                 }}><Star size={12} /> رویداد اصلی</span>
               )}
               <span style={{

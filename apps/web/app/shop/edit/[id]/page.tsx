@@ -680,19 +680,19 @@ export default function EditProductPage() {
   if (notFound) return (
     <div style={{ minHeight: '60vh', display: 'flex', flexDirection: 'column', gap: 14, alignItems: 'center', justifyContent: 'center', fontFamily: 'Vazirmatn,Tahoma,sans-serif', direction: 'rtl' }}>
       <p style={{ color: TEXT_SEC, margin: 0 }}>این آگهی پیدا نشد یا حذف شده است</p>
-      <Link href="/dashboard/shop" style={{ padding: '10px 18px', borderRadius: 12, fontSize: 13.5, fontWeight: 700, textDecoration: 'none', color: GOLD_D, background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)' }}>آگهی‌های من</Link>
+      <Link href="/dashboard/shop" style={{ padding: '10px 18px', borderRadius: 12, fontSize: 13.5, fontWeight: 700, textDecoration: 'none', color: GOLD_D, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)' }}>آگهی‌های من</Link>
     </div>
   )
 
   if (saved) return (
     <div style={{ minHeight: '70vh', display: 'flex', alignItems: 'center', justifyContent: 'center', direction: 'rtl', fontFamily: 'Vazirmatn,Tahoma,sans-serif' }}>
       <div style={{ textAlign: 'center' }}>
-        <div style={{ width: 82, height: 82, borderRadius: '50%', background: `linear-gradient(135deg,${GOLD},#A07840)`, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 22px', boxShadow: '0 12px 36px rgba(199,166,106,0.45)' }}>
+        <div style={{ width: 82, height: 82, borderRadius: '50%', background: `linear-gradient(135deg,${GOLD},#0A66C2)`, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 22px', boxShadow: '0 12px 36px rgba(10,102,194,0.45)' }}>
           <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </div>
         <h2 style={{ fontSize: 22, fontWeight: 900, color: TEXT, marginBottom: 10 }}>تغییرات ذخیره شد</h2>
         <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap', marginTop: 18 }}>
-          <Link href="/dashboard/shop" style={{ padding: '11px 20px', borderRadius: 12, fontSize: 13.5, fontWeight: 700, textDecoration: 'none', color: GOLD_D, background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)' }}>آگهی‌های من</Link>
+          <Link href="/dashboard/shop" style={{ padding: '11px 20px', borderRadius: 12, fontSize: 13.5, fontWeight: 700, textDecoration: 'none', color: GOLD_D, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)' }}>آگهی‌های من</Link>
           <button type="button" onClick={() => router.push(`/shop/${id}`)} style={{ padding: '11px 20px', borderRadius: 12, fontSize: 13.5, fontWeight: 700, cursor: 'pointer', color: TEXT_SEC, background: 'rgba(28,28,26,0.04)', border: '1px solid rgba(28,28,26,0.10)', fontFamily: 'Vazirmatn,Tahoma,sans-serif' }}>دیدن آگهی</button>
         </div>
       </div>
@@ -726,7 +726,7 @@ export default function EditProductPage() {
 
       <div style={{ minHeight: '100vh', background: '#F7F7F5', direction: 'rtl', fontFamily: 'Vazirmatn,Tahoma,sans-serif', color: TEXT, overflowX: 'hidden' }}>
         <div style={{ position: 'fixed', inset: 0, overflow: 'hidden', pointerEvents: 'none', zIndex: 0 }}>
-          <div style={{ position: 'absolute', top: -120, right: -80, width: 500, height: 500, background: 'radial-gradient(circle,rgba(199,166,106,0.08) 0%,transparent 65%)', filter: 'blur(70px)' }} />
+          <div style={{ position: 'absolute', top: -120, right: -80, width: 500, height: 500, background: 'radial-gradient(circle,rgba(10,102,194,0.08) 0%,transparent 65%)', filter: 'blur(70px)' }} />
         </div>
 
         <div style={{ position: 'relative', zIndex: 1, maxWidth: 1180, margin: '0 auto', padding: 'clamp(18px,3vw,32px) clamp(14px,3vw,28px) 80px' }}>
@@ -791,7 +791,7 @@ export default function EditProductPage() {
                     <input className="nf" type="text" value={form.typeOther}
                       onChange={e => set('typeOther', e.target.value)}
                       placeholder="توضیح دهید — مثال: توپ تمرینی نشانه‌دار"
-                      style={{ ...inp(errors.type), marginTop: 8, background: 'rgba(199,166,106,0.05)', borderColor: 'rgba(199,166,106,0.30)' }} />
+                      style={{ ...inp(errors.type), marginTop: 8, background: 'rgba(10,102,194,0.05)', borderColor: 'rgba(10,102,194,0.30)' }} />
                   )}
                   <ErrMsg msg={errors.type} />
                 </div>
@@ -821,7 +821,7 @@ export default function EditProductPage() {
                       {form.brand === 'سایر' && (
                         <input className="nf" type="text" placeholder="نام برند را وارد کنید..." value={form.brandOther}
                           onChange={e => set('brandOther', e.target.value)}
-                          style={{ ...inp(errors.brand), marginTop: 8, background: 'rgba(199,166,106,0.05)', borderColor: 'rgba(199,166,106,0.30)' }} />
+                          style={{ ...inp(errors.brand), marginTop: 8, background: 'rgba(10,102,194,0.05)', borderColor: 'rgba(10,102,194,0.30)' }} />
                       )}
                     </>
                   ) : (
@@ -841,7 +841,7 @@ export default function EditProductPage() {
                       {form.model === 'سایر' && (
                         <input className="nf" type="text" placeholder="مدل را وارد کنید..." value={form.modelOther}
                           onChange={e => set('modelOther', e.target.value)}
-                          style={{ ...inp(), marginTop: 8, background: 'rgba(199,166,106,0.05)', borderColor: 'rgba(199,166,106,0.30)' }} />
+                          style={{ ...inp(), marginTop: 8, background: 'rgba(10,102,194,0.05)', borderColor: 'rgba(10,102,194,0.30)' }} />
                       )}
                     </>
                   ) : (
@@ -860,7 +860,7 @@ export default function EditProductPage() {
               <div style={gloss} />
               <div style={{ position: 'relative', zIndex: 1 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 18 }}>
-                  <div style={{ width: 32, height: 32, borderRadius: 9, background: `linear-gradient(135deg,${GOLD},#A07840)`, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 12px rgba(199,166,106,0.32)', flexShrink: 0 }}>
+                  <div style={{ width: 32, height: 32, borderRadius: 9, background: `linear-gradient(135deg,${GOLD},#0A66C2)`, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 12px rgba(10,102,194,0.32)', flexShrink: 0 }}>
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.3" strokeLinecap="round">
                       <circle cx="12" cy="12" r="3" /><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83" />
                     </svg>
@@ -890,7 +890,7 @@ export default function EditProductPage() {
                     ))}
                   </div>
                 ) : (
-                  <div style={{ padding: '11px 14px', background: 'rgba(199,166,106,0.07)', border: '1px solid rgba(199,166,106,0.20)', borderRadius: 10, marginBottom: 18 }}>
+                  <div style={{ padding: '11px 14px', background: 'rgba(10,102,194,0.07)', border: '1px solid rgba(10,102,194,0.20)', borderRadius: 10, marginBottom: 18 }}>
                     <p style={{ fontSize: 13, color: TEXT_MUT, margin: 0 }}>⬆ ابتدا دسته‌بندی را انتخاب کنید تا مشخصات فنی نمایش یابد</p>
                   </div>
                 )}
@@ -979,7 +979,7 @@ export default function EditProductPage() {
               <div style={{ position: 'relative', zIndex: 1 }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
                   <SectionTitle>تصاویر محصول</SectionTitle>
-                  <span style={{ fontSize: 12, fontWeight: 700, color: totalImages >= 5 ? GOLD : TEXT_MUT, padding: '4px 10px', background: 'rgba(199,166,106,0.08)', border: '1px solid rgba(199,166,106,0.2)', borderRadius: 20 }}>
+                  <span style={{ fontSize: 12, fontWeight: 700, color: totalImages >= 5 ? GOLD : TEXT_MUT, padding: '4px 10px', background: 'rgba(10,102,194,0.08)', border: '1px solid rgba(10,102,194,0.2)', borderRadius: 20 }}>
                     {totalImages}/۵ تصویر
                   </span>
                 </div>
@@ -991,7 +991,7 @@ export default function EditProductPage() {
                     {existingImages.map((src, i) => (
                       <div key={`ex-${i}`} className="img-thumb" style={{ position: 'relative', borderRadius: 10, overflow: 'hidden', aspectRatio: '1', border: i === 0 ? `2px solid ${GOLD}` : '1.5px solid rgba(28,28,26,0.1)' }}>
                         <img loading="lazy" decoding="async" src={src} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-                        {i === 0 && <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: 'linear-gradient(to top,rgba(199,166,106,0.85),transparent)', padding: '10px 4px 4px', textAlign: 'center', fontSize: 10, fontWeight: 800, color: '#fff' }}>اصلی</div>}
+                        {i === 0 && <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: 'linear-gradient(to top,rgba(10,102,194,0.85),transparent)', padding: '10px 4px 4px', textAlign: 'center', fontSize: 10, fontWeight: 800, color: '#fff' }}>اصلی</div>}
                         <button type="button" onClick={() => setExistingImages(p => p.filter((_, j) => j !== i))}
                           style={{ position: 'absolute', top: 4, left: 4, width: 22, height: 22, borderRadius: '50%', background: 'rgba(0,0,0,0.65)', border: 'none', color: '#fff', fontSize: 14, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', lineHeight: 1, padding: 0 }}>×</button>
                       </div>
@@ -1012,7 +1012,7 @@ export default function EditProductPage() {
                     onDragOver={e => { e.preventDefault(); setDragging(true) }}
                     onDragLeave={() => setDragging(false)}
                     onDrop={e => { e.preventDefault(); setDragging(false); handleFiles(e.dataTransfer.files) }}
-                    style={{ border: `2px dashed ${dragging ? GOLD : 'rgba(28,28,26,0.16)'}`, borderRadius: 12, padding: totalImages > 0 ? 16 : '28px 16px', textAlign: 'center', cursor: 'pointer', background: dragging ? 'rgba(199,166,106,0.04)' : 'transparent' }}>
+                    style={{ border: `2px dashed ${dragging ? GOLD : 'rgba(28,28,26,0.16)'}`, borderRadius: 12, padding: totalImages > 0 ? 16 : '28px 16px', textAlign: 'center', cursor: 'pointer', background: dragging ? 'rgba(10,102,194,0.04)' : 'transparent' }}>
                     <p style={{ fontSize: 13, color: TEXT_SEC, margin: '0 0 3px', fontWeight: 600 }}>کلیک کنید یا بکشید و رها کنید</p>
                     <p style={{ fontSize: 12, color: TEXT_MUT, margin: 0 }}>PNG، JPG، WEBP — حداکثر ۵ مگابایت | تا {5 - totalImages} تصویر دیگر</p>
                   </div>
@@ -1132,9 +1132,9 @@ export default function EditProductPage() {
               <button type="submit" disabled={submitting}
                 style={{
                   flex: 1, minWidth: 0, padding: '12px 10px', borderRadius: 13, cursor: submitting ? 'not-allowed' : 'pointer',
-                  border: `1.5px solid ${GOLD}`, background: 'rgba(199,166,106,0.14)',
+                  border: `1.5px solid ${GOLD}`, background: 'rgba(10,102,194,0.14)',
                   color: GOLD_D, fontSize: 14, fontWeight: 800, fontFamily: 'Vazirmatn,Tahoma,sans-serif',
-                  opacity: submitting ? 0.65 : 1, boxShadow: '0 5px 18px rgba(199,166,106,0.20), inset 0 1px 0 rgba(255,255,255,0.55)',
+                  opacity: submitting ? 0.65 : 1, boxShadow: '0 5px 18px rgba(10,102,194,0.20), inset 0 1px 0 rgba(255,255,255,0.55)',
                 }}>
                 {submitting ? 'در حال ذخیره...' : 'ذخیره تغییرات'}
               </button>

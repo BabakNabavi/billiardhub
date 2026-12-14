@@ -8,7 +8,7 @@ import { useEffect } from 'react'
 import { reportClientError } from '../components/ErrorBeacon'
 
 const LINE = '#E7E2D6'
-const GOLD_D = '#8F6531'
+const GOLD_D = '#0A66C2'
 
 /* ⚠️ دکمه `retry` را صدا می‌زند نه `reset`: `reset` فقط همان دادهٔ سرور را
    دوباره رندر می‌کند، پس اگر خطا از Server Component آمده بود (مثلا قطعیِ
@@ -48,7 +48,7 @@ export default function Error({ error, retry }: {
           <button type="button" onClick={retry} style={{
             padding: '12px 22px', borderRadius: 12, cursor: 'pointer', fontFamily: 'inherit',
             fontSize: 13.5, fontWeight: 800, color: GOLD_D,
-            background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)',
+            background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)',
           }}>تلاش دوباره</button>
           <a href="/" style={{
             padding: '12px 22px', borderRadius: 12, textDecoration: 'none',

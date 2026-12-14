@@ -296,7 +296,7 @@ export default function RegisterPage() {
     .card{background:#fff;border-radius:20px;overflow:hidden;max-width:400px;width:100%;
           box-shadow:0 8px 40px rgba(0,0,0,0.12)}
     .hd{background:linear-gradient(135deg,#1a1a1a,#2a2a2a);padding:24px;text-align:center}
-    .logo{font-size:16px;font-weight:900;color:#C7A66A;letter-spacing:.12em;margin-bottom:4px}
+    .logo{font-size:16px;font-weight:900;color:#0A66C2;letter-spacing:.12em;margin-bottom:4px}
     .sub{font-size:12px;color:rgba(255,255,255,.45)}
     .tname{font-size:13px;color:rgba(255,255,255,.65);margin-top:6px;font-weight:700}
     .amt{text-align:center;padding:28px 24px 20px;border-bottom:1px solid #f0f0f0}
@@ -304,7 +304,7 @@ export default function RegisterPage() {
         border:2px solid rgba(48,197,90,.25);display:flex;align-items:center;
         justify-content:center;margin:0 auto 14px;font-size:26px;color:#30C55A}
     .ok{font-size:20px;font-weight:900;color:#111;margin-bottom:6px}
-    .price{font-size:34px;font-weight:900;color:#C7A66A}
+    .price{font-size:34px;font-weight:900;color:#0A66C2}
     .rows{padding:16px 24px}
     .row{display:flex;justify-content:space-between;padding:11px 0;
          border-bottom:1px solid #f5f5f5;font-size:14px}
@@ -358,8 +358,8 @@ export default function RegisterPage() {
     <div style={{ minHeight: '100vh', background: '#F7F7F5', display: 'flex',
       alignItems: 'center', justifyContent: 'center' }}>
       <div style={{ width: 36, height: 36, borderRadius: '50%',
-        border: '2px solid rgba(199,166,106,0.15)',
-        borderTop: '2px solid #C7A66A', animation: 'spin 0.8s linear infinite' }} />
+        border: '2px solid rgba(10,102,194,0.15)',
+        borderTop: '2px solid #0A66C2', animation: 'spin 0.8s linear infinite' }} />
       <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
     </div>
   );
@@ -374,8 +374,8 @@ export default function RegisterPage() {
         ممکن است برگزار شده باشد یا برگزارکننده آن را برداشته باشد
       </p>
       <Link href="/tournaments" style={{ padding: '11px 22px', borderRadius: 12, textDecoration: 'none',
-        fontSize: 13.5, fontWeight: 800, background: 'rgba(199,166,106,0.12)',
-        border: '1px solid rgba(199,166,106,0.34)', color: '#8F6531' }}>
+        fontSize: 13.5, fontWeight: 800, background: 'rgba(10,102,194,0.12)',
+        border: '1px solid rgba(10,102,194,0.34)', color: '#0A66C2' }}>
         همه‌ی مسابقات
       </Link>
     </div>
@@ -411,8 +411,8 @@ export default function RegisterPage() {
       <Header />
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 'calc(100vh - 62px)', padding: '20px' }}>
         <div style={{ background: '#fff', borderRadius: 24, padding: '40px 32px', maxWidth: 420, width: '100%', textAlign: 'center', boxShadow: '0 4px 30px rgba(0,0,0,0.08)' }}>
-          <div style={{ width: 64, height: 64, borderRadius: '50%', background: 'rgba(199,166,106,0.12)', border: '2px solid rgba(199,166,106,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
-            <CheckCircle2 size={30} color="#C7A66A" />
+          <div style={{ width: 64, height: 64, borderRadius: '50%', background: 'rgba(10,102,194,0.12)', border: '2px solid rgba(10,102,194,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
+            <CheckCircle2 size={30} color="#0A66C2" />
           </div>
           <div style={{ fontSize: 20, fontWeight: 900, color: '#111', marginBottom: 10 }}>قبلا ثبت‌نام کرده‌اید</div>
           <div style={{ fontSize: 14, color: '#888', lineHeight: 1.8, marginBottom: 28 }}>
@@ -423,12 +423,12 @@ export default function RegisterPage() {
             <button onClick={() => router.push('/dashboard')} style={{
               position: 'relative', overflow: 'hidden',
               padding: '12px 24px', borderRadius: 12,
-              background: 'rgba(199,166,106,0.06)',
+              background: 'rgba(10,102,194,0.06)',
               backdropFilter: 'blur(40px) saturate(240%)',
               WebkitBackdropFilter: 'blur(40px) saturate(240%)',
-              border: '1px solid rgba(199,166,106,0.22)',
-              boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.14), 0 8px 32px rgba(199,166,106,0.16)',
-              color: '#C7A66A', fontSize: 15, fontWeight: 700,
+              border: '1px solid rgba(10,102,194,0.22)',
+              boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.14), 0 8px 32px rgba(10,102,194,0.16)',
+              color: '#0A66C2', fontSize: 15, fontWeight: 700,
               cursor: 'pointer', fontFamily: 'inherit',
             }}>
               <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 1, background: 'linear-gradient(90deg,transparent,rgba(255,255,255,0.22),transparent)', pointerEvents: 'none' }} />
@@ -437,12 +437,12 @@ export default function RegisterPage() {
             <button onClick={() => router.push(`/tournaments/${t.id}`)} style={{
               position: 'relative', overflow: 'hidden',
               padding: '12px 24px', borderRadius: 12,
-              background: 'rgba(199,166,106,0.06)',
+              background: 'rgba(10,102,194,0.06)',
               backdropFilter: 'blur(40px) saturate(240%)',
               WebkitBackdropFilter: 'blur(40px) saturate(240%)',
-              border: '1px solid rgba(199,166,106,0.22)',
-              boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.14), 0 8px 32px rgba(199,166,106,0.16)',
-              color: '#C7A66A', fontSize: 15, fontWeight: 700,
+              border: '1px solid rgba(10,102,194,0.22)',
+              boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.14), 0 8px 32px rgba(10,102,194,0.16)',
+              color: '#0A66C2', fontSize: 15, fontWeight: 700,
               cursor: 'pointer', fontFamily: 'inherit',
             }}>
               <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 1, background: 'linear-gradient(90deg,transparent,rgba(255,255,255,0.22),transparent)', pointerEvents: 'none' }} />
@@ -458,7 +458,7 @@ export default function RegisterPage() {
   const TCard = () => (
     <div style={{
       background: '#fff', borderRadius: 20, padding: '14px 16px',
-      border: '1px solid rgba(199,166,106,0.22)',
+      border: '1px solid rgba(10,102,194,0.22)',
       display: 'flex', alignItems: 'center', gap: 14, marginBottom: 16,
     }}>
       <img loading="lazy" decoding="async" src={t.banner} alt="" style={{
@@ -476,7 +476,7 @@ export default function RegisterPage() {
           {t.date}{t.startTime ? ` — ساعت ${toFa(t.startTime)}` : ''} • {t.clubName}
         </div>
       </div>
-      <div style={{ fontSize: 19, fontWeight: 900, color: '#C7A66A', flexShrink: 0 }}>
+      <div style={{ fontSize: 19, fontWeight: 900, color: '#0A66C2', flexShrink: 0 }}>
         {formatFee(t.entryFee)}
       </div>
     </div>
@@ -504,7 +504,7 @@ export default function RegisterPage() {
               }}>{b}</div>
             ))}
           </div>
-          <Loader2 size={52} color="#C7A66A"
+          <Loader2 size={52} color="#0A66C2"
             style={{ animation: 'spin 1s linear infinite', marginBottom: 20 }} />
           <div style={{ fontSize: 17, fontWeight: 700, color: 'rgba(255,255,255,0.85)', marginBottom: 8 }}>
             در حال اتصال به درگاه…
@@ -531,7 +531,7 @@ export default function RegisterPage() {
           {/* Dark header */}
           <div style={{ background: 'linear-gradient(135deg,#1a1a1a,#2a2a2a)',
             padding: '22px 28px', textAlign: 'center' }}>
-            <div style={{ fontSize: 13, fontWeight: 900, color: '#C7A66A',
+            <div style={{ fontSize: 13, fontWeight: 900, color: '#0A66C2',
               letterSpacing: '0.12em', marginBottom: 4 }}>BILLIARD HUB</div>
             <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.40)', marginBottom: 6 }}>رسید ثبت‌نام</div>
             <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.65)', fontWeight: 700 }}>{t.name}</div>
@@ -551,7 +551,7 @@ export default function RegisterPage() {
             <div style={{ fontSize: 20, fontWeight: 900, color: '#111', marginBottom: 8 }}>
               پرداخت موفق
             </div>
-            <div style={{ fontSize: 36, fontWeight: 900, color: '#C7A66A' }}>
+            <div style={{ fontSize: 36, fontWeight: 900, color: '#0A66C2' }}>
               {formatFee(t.entryFee)}
             </div>
           </div>
@@ -609,12 +609,12 @@ export default function RegisterPage() {
         <button onClick={downloadReceipt} style={{
           position: 'relative', overflow: 'hidden',
           width: '100%', padding: '15px', borderRadius: 16,
-          background: 'rgba(199,166,106,0.06)',
+          background: 'rgba(10,102,194,0.06)',
           backdropFilter: 'blur(40px) saturate(240%)',
           WebkitBackdropFilter: 'blur(40px) saturate(240%)',
-          border: '1px solid rgba(199,166,106,0.22)',
-          boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.14), 0 8px 32px rgba(199,166,106,0.16)',
-          color: '#C7A66A', fontSize: 16, fontWeight: 800,
+          border: '1px solid rgba(10,102,194,0.22)',
+          boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.14), 0 8px 32px rgba(10,102,194,0.16)',
+          color: '#0A66C2', fontSize: 16, fontWeight: 800,
           cursor: 'pointer', fontFamily: 'inherit',
           display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
           marginBottom: 10,
@@ -631,12 +631,12 @@ export default function RegisterPage() {
         <button onClick={() => router.push('/tournaments')} style={{
           position: 'relative', overflow: 'hidden',
           width: '100%', padding: '14px', borderRadius: 16,
-          background: 'rgba(199,166,106,0.06)',
+          background: 'rgba(10,102,194,0.06)',
           backdropFilter: 'blur(40px) saturate(240%)',
           WebkitBackdropFilter: 'blur(40px) saturate(240%)',
-          border: '1px solid rgba(199,166,106,0.22)',
-          boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.14), 0 8px 32px rgba(199,166,106,0.16)',
-          color: '#C7A66A', fontSize: 15, fontWeight: 800,
+          border: '1px solid rgba(10,102,194,0.22)',
+          boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.14), 0 8px 32px rgba(10,102,194,0.16)',
+          color: '#0A66C2', fontSize: 15, fontWeight: 800,
           cursor: 'pointer', fontFamily: 'inherit',
         }}>
           <div style={{
@@ -649,7 +649,7 @@ export default function RegisterPage() {
 
         <p style={{ textAlign: 'center', fontSize: 14, color: '#555', marginTop: 14, lineHeight: 1.8 }}>
           جهت مشاهده وضعیت ثبت‌نام به{' '}
-          <Link href="/dashboard" style={{ color: '#C7A66A', fontWeight: 700 }}>
+          <Link href="/dashboard" style={{ color: '#0A66C2', fontWeight: 700 }}>
             پنل کاربری
           </Link>
           {' '}خود مراجعه کنید
@@ -668,11 +668,11 @@ export default function RegisterPage() {
         {/* پرداخت آنلاین هنوز فعال نیست */}
         {payUnavailable && (
           <div style={{
-            background: 'rgba(199,166,106,0.07)', border: '1px solid rgba(199,166,106,0.28)',
+            background: 'rgba(10,102,194,0.07)', border: '1px solid rgba(10,102,194,0.28)',
             borderRadius: 16, padding: '18px', marginBottom: 16,
             display: 'flex', alignItems: 'flex-start', gap: 12,
           }}>
-            <AlertCircle size={18} color="#8F6531" style={{ flexShrink: 0, marginTop: 2 }} />
+            <AlertCircle size={18} color="#0A66C2" style={{ flexShrink: 0, marginTop: 2 }} />
             <div>
               <div style={{ fontSize: 15, fontWeight: 800, color: '#111', marginBottom: 4 }}>
                 فعلا امکان پرداخت آنلاین نیست
@@ -704,12 +704,12 @@ export default function RegisterPage() {
                   <button style={{
                     position: 'relative', overflow: 'hidden',
                     padding: '9px 20px', borderRadius: 10,
-                    background: 'rgba(199,166,106,0.06)',
+                    background: 'rgba(10,102,194,0.06)',
                     backdropFilter: 'blur(40px) saturate(240%)',
                     WebkitBackdropFilter: 'blur(40px) saturate(240%)',
-                    border: '1px solid rgba(199,166,106,0.22)',
-                    boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.14), 0 4px 16px rgba(199,166,106,0.14)',
-                    color: '#C7A66A', fontSize: 14, fontWeight: 700,
+                    border: '1px solid rgba(10,102,194,0.22)',
+                    boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.14), 0 4px 16px rgba(10,102,194,0.14)',
+                    color: '#0A66C2', fontSize: 14, fontWeight: 700,
                     cursor: 'pointer', fontFamily: 'inherit',
                   }}>
                     <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 1, background: 'linear-gradient(90deg,transparent,rgba(255,255,255,0.22),transparent)', pointerEvents: 'none' }} />
@@ -720,12 +720,12 @@ export default function RegisterPage() {
                   <button style={{
                     position: 'relative', overflow: 'hidden',
                     padding: '9px 20px', borderRadius: 10,
-                    background: 'rgba(199,166,106,0.06)',
+                    background: 'rgba(10,102,194,0.06)',
                     backdropFilter: 'blur(40px) saturate(240%)',
                     WebkitBackdropFilter: 'blur(40px) saturate(240%)',
-                    border: '1px solid rgba(199,166,106,0.22)',
-                    boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.14), 0 4px 16px rgba(199,166,106,0.14)',
-                    color: '#C7A66A', fontSize: 14, fontWeight: 700,
+                    border: '1px solid rgba(10,102,194,0.22)',
+                    boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.14), 0 4px 16px rgba(10,102,194,0.14)',
+                    color: '#0A66C2', fontSize: 14, fontWeight: 700,
                     cursor: 'pointer', fontFamily: 'inherit',
                   }}>
                     <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 1, background: 'linear-gradient(90deg,transparent,rgba(255,255,255,0.22),transparent)', pointerEvents: 'none' }} />
@@ -748,9 +748,9 @@ export default function RegisterPage() {
               border: '1px solid rgba(0,0,0,0.06)',
             }}>
               <div style={{ width: 46, height: 46, borderRadius: '50%',
-                background: 'rgba(199,166,106,0.12)', border: '2px solid rgba(199,166,106,0.25)',
+                background: 'rgba(10,102,194,0.12)', border: '2px solid rgba(10,102,194,0.25)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                <User size={20} color="#C7A66A" />
+                <User size={20} color="#0A66C2" />
               </div>
               <div style={{ flex: 1 }}>
                 <div style={{ fontSize: 15, fontWeight: 800, color: '#111' }}>{userName}</div>
@@ -764,7 +764,7 @@ export default function RegisterPage() {
             alignItems: 'center', marginBottom: 24 }}>
             <div>
               <div style={{ fontSize: 14, color: '#aaa', marginBottom: 4 }}>مبلغ ورودی</div>
-              <div style={{ fontSize: 30, fontWeight: 900, color: '#C7A66A' }}>
+              <div style={{ fontSize: 30, fontWeight: 900, color: '#0A66C2' }}>
                 {formatFee(t.entryFee)}
               </div>
             </div>
@@ -815,8 +815,8 @@ export default function RegisterPage() {
               <Link href="/tournaments" style={{
                 display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginTop: 14,
                 height: 42, padding: '0 20px', borderRadius: 11, textDecoration: 'none',
-                fontSize: 13, fontWeight: 800, background: 'rgba(199,166,106,0.12)',
-                border: '1px solid rgba(199,166,106,0.34)', color: '#8F6531',
+                fontSize: 13, fontWeight: 800, background: 'rgba(10,102,194,0.12)',
+                border: '1px solid rgba(10,102,194,0.34)', color: '#0A66C2',
               }}>مسابقات دیگر</Link>
             </div>
           ) : full ? (
@@ -856,8 +856,8 @@ export default function RegisterPage() {
                   )}
                   <button onClick={joinWaitlist} disabled={wlBusy} style={{
                     padding: '11px 28px', borderRadius: 12,
-                    background: 'rgba(199,166,106,0.14)', color: '#8F6531',
-                    border: '1px solid rgba(199,166,106,0.42)',
+                    background: 'rgba(10,102,194,0.14)', color: '#0A66C2',
+                    border: '1px solid rgba(10,102,194,0.42)',
                     fontSize: 15, fontWeight: 800, cursor: wlBusy ? 'wait' : 'pointer', fontFamily: 'inherit',
                   }}>
                     {wlBusy ? 'در حال ثبت…' : 'ثبت در لیست انتظار'}
@@ -880,12 +880,12 @@ export default function RegisterPage() {
               <button onClick={handlePay} disabled={busy} aria-busy={busy} style={{
                 position: 'relative', overflow: 'hidden',
                 width: '100%', padding: '16px', borderRadius: 20,
-                background: 'rgba(199,166,106,0.06)',
+                background: 'rgba(10,102,194,0.06)',
                 backdropFilter: 'blur(40px) saturate(240%)',
                 WebkitBackdropFilter: 'blur(40px) saturate(240%)',
-                border: '1px solid rgba(199,166,106,0.22)',
-                boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.14), 0 8px 32px rgba(199,166,106,0.16)',
-                color: '#C7A66A', fontSize: 16, fontWeight: 800,
+                border: '1px solid rgba(10,102,194,0.22)',
+                boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.14), 0 8px 32px rgba(10,102,194,0.16)',
+                color: '#0A66C2', fontSize: 16, fontWeight: 800,
                 cursor: 'pointer', fontFamily: 'inherit',
                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
               }}>

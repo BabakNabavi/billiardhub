@@ -11,7 +11,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Check, ChevronDown } from 'lucide-react'
 
-const INK = '#1C1B17', MUT = '#6F6A5C', LINE = '#E7E2D6', GOLD_D = '#8F6531'
+const INK = '#1C1B17', MUT = '#6F6A5C', LINE = '#E7E2D6', GOLD_D = '#0A66C2'
 const LIST_H = 240
 
 export interface SelectOption<T extends string | number = string> {
@@ -98,9 +98,9 @@ export default function Select<T extends string | number = string>({
           fontSize: compact ? 12.5 : 13.5, fontWeight: 700,
           textAlign: center ? 'center' : 'right',
           color: current ? INK : MUT,
-          background: disabled ? 'rgba(0,0,0,0.03)' : open ? 'rgba(199,166,106,0.08)' : '#fff',
-          border: `1px solid ${open ? 'rgba(199,166,106,0.55)' : LINE}`,
-          boxShadow: open ? '0 0 0 3px rgba(199,166,106,0.13)' : 'none',
+          background: disabled ? 'rgba(0,0,0,0.03)' : open ? 'rgba(10,102,194,0.08)' : '#fff',
+          border: `1px solid ${open ? 'rgba(10,102,194,0.55)' : LINE}`,
+          boxShadow: open ? '0 0 0 3px rgba(10,102,194,0.13)' : 'none',
           cursor: disabled ? 'not-allowed' : 'pointer',
           opacity: disabled ? 0.6 : 1,
           transition: 'border-color .2s, box-shadow .2s, background .2s',
@@ -132,14 +132,14 @@ export default function Select<T extends string | number = string>({
               <button
                 key={String(o.value)} type="button" role="option" aria-selected={on} data-on={on ? '1' : '0'}
                 onClick={() => { onChange(o.value); setOpen(false) }}
-                onMouseEnter={e => { if (!on) e.currentTarget.style.background = 'rgba(199,166,106,0.09)' }}
+                onMouseEnter={e => { if (!on) e.currentTarget.style.background = 'rgba(10,102,194,0.09)' }}
                 onMouseLeave={e => { if (!on) e.currentTarget.style.background = 'transparent' }}
                 style={{
                   width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8,
                   padding: '9px 11px', border: 'none', borderRadius: 9, cursor: 'pointer',
                   fontFamily: 'inherit', fontSize: 13, fontWeight: on ? 800 : 600,
                   color: on ? GOLD_D : 'rgba(0,0,0,0.68)',
-                  background: on ? 'rgba(199,166,106,0.13)' : 'transparent',
+                  background: on ? 'rgba(10,102,194,0.13)' : 'transparent',
                   textAlign: 'right', transition: 'background .15s',
                 }}>
                 <span style={{ minWidth: 0 }}>

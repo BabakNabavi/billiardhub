@@ -46,7 +46,7 @@
 
 /* ── فوکوسِ یکدست ── */
 .admin-scope :is(button, a, select, input, textarea, [role="tab"], [tabindex]):not([class*="focus-visible:"]):focus-visible {
-  outline: 2px solid #8F6531;
+  outline: 2px solid #0A66C2;
   outline-offset: 2px;
 }
 
@@ -100,7 +100,7 @@
 
 /* ── دکمه‌ی بازگشتِ مشترک (components/admin/AdminBack) ── */
 .admin-back-btn { min-height: var(--ad-tap); }
-.admin-back-btn:hover { border-color: rgba(199,166,106,0.55) !important; color: #8F6531 !important; }
+.admin-back-btn:hover { border-color: rgba(10,102,194,0.55) !important; color: #0A66C2 !important; }
 
 /* ── selectِ یکدست ── */
 .admin-scope select {
@@ -120,11 +120,11 @@
   transition: border-color .2s ease, box-shadow .2s ease;
 }
 .admin-scope select:dir(ltr) { background-position: right 12px center; }
-.admin-scope select:hover { border-color: rgba(199,166,106,0.5) !important; }
+.admin-scope select:hover { border-color: rgba(10,102,194,0.5) !important; }
 .admin-scope select:focus {
   outline: none;
-  border-color: rgba(199,166,106,0.65) !important;
-  box-shadow: 0 0 0 3px rgba(199,166,106,0.14);
+  border-color: rgba(10,102,194,0.65) !important;
+  box-shadow: 0 0 0 3px rgba(10,102,194,0.14);
 }
 .admin-scope select:disabled { opacity: .55; cursor: not-allowed; }
 

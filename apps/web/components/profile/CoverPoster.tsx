@@ -23,7 +23,7 @@ import './cover-poster.css'
 export type PosterTone = RoleGlyphKind
 
 const TONES: Record<PosterTone, { a: string; b: string }> = {
-  coach:   { a: '#C7A66A', b: '#7A4F10' },
+  coach:   { a: '#0A66C2', b: '#7A4F10' },
   referee: { a: '#8FA6C7', b: '#2E4468' },
   /* تولیدکننده: سبزِ نمد — کارگاه و میز، نه مدال. */
   manufacturer: { a: '#6FA98A', b: '#194B35' },

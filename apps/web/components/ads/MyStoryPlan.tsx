@@ -13,7 +13,7 @@ import { apiFetch } from '../../lib/http'
 import { faDate, faNum } from '../../lib/jalali'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#E7E2D6'
-const GOLD = '#C7A66A', GOLD_D = '#8F6531', FELT = '#0E7A38'
+const GOLD = '#0A66C2', GOLD_D = '#0A66C2', FELT = '#0E7A38'
 
 type Period = 'day' | 'week' | 'month'
 const PERIOD_FA: Record<Period, string> = { day: 'روز', week: 'هفته', month: 'ماه' }
@@ -83,7 +83,7 @@ export default function MyStoryPlan({ compact = false }: { compact?: boolean }) 
           <div style={{ height: 7, borderRadius: 4, background: '#F0EDE4', overflow: 'hidden', marginBottom: 8 }}>
             <div style={{
               width: `${pct}%`, height: '100%', borderRadius: 4,
-              background: pct >= 100 ? '#B23B2E' : `linear-gradient(90deg,${GOLD},#8A6020)`,
+              background: pct >= 100 ? '#B23B2E' : `linear-gradient(90deg,${GOLD},#004182)`,
               transition: 'width .4s ease',
             }} />
           </div>
@@ -102,7 +102,7 @@ export default function MyStoryPlan({ compact = false }: { compact?: boolean }) 
       {quota.enabled && left === 0 && (
         <Link href="/story-plans" style={{
           display: 'inline-flex', alignItems: 'center', gap: 6, textDecoration: 'none',
-          background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)', color: GOLD_D,
+          background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: GOLD_D,
           borderRadius: 10, padding: '9px 16px', fontSize: 13, fontWeight: 800, marginBottom: 4,
         }}>
           خرید بسته <ArrowLeft size={14} />

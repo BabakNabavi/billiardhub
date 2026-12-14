@@ -20,7 +20,7 @@ import {
   type Bracket, type Match,
 } from '../../../../lib/tournaments/bracket-client';
 
-const GOLD_D = '#8F6531', INK = '#1C1B17';
+const GOLD_D = '#0A66C2', INK = '#1C1B17';
 const MUT = '#6F6A5C', LINE = '#EAE5DA', FELT = '#0E7A38';
 
 export function ResultsClient({ initial }: { initial: Bracket | null }) {
@@ -129,7 +129,7 @@ export function ResultsClient({ initial }: { initial: Bracket | null }) {
 
 function PodiumRow({ place, label, name }: { place: 1 | 2 | 3; label: string; name: string }) {
   const style = place === 1
-    ? { border: 'rgba(199,166,106,0.5)', bg: 'linear-gradient(135deg,rgba(199,166,106,0.13),rgba(199,166,106,0.03))', color: GOLD_D }
+    ? { border: 'rgba(10,102,194,0.5)', bg: 'linear-gradient(135deg,rgba(10,102,194,0.13),rgba(10,102,194,0.03))', color: GOLD_D }
     : place === 2
       ? { border: 'rgba(148,163,184,0.5)', bg: 'rgba(148,163,184,0.08)', color: '#64748B' }
       : { border: 'rgba(205,127,50,0.45)', bg: 'rgba(205,127,50,0.07)', color: '#B5651D' };

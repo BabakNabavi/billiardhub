@@ -25,7 +25,7 @@ import { apiFetch } from '../../lib/http'
 import { toFaDigits, faDate } from '../../lib/jalali'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#EAE5DA'
-const GOLD_D = '#8F6531', FELT = '#0E7A38'
+const GOLD_D = '#0A66C2', FELT = '#0E7A38'
 
 /* همان `faNum`ِ مشترک — ارقامِ فارسی با جداکننده‌ی «٬» */
 const fa = faNum
@@ -84,8 +84,8 @@ export default function ClubSchedule({ clubId }: { clubId: string }) {
 
       {/* ── گزارش فردا ── */}
       <div style={{
-        border: `1px solid ${tomorrow?.count ? 'rgba(199,166,106,0.34)' : LINE}`,
-        background: tomorrow?.count ? 'rgba(199,166,106,0.07)' : '#FAFAF7',
+        border: `1px solid ${tomorrow?.count ? 'rgba(10,102,194,0.34)' : LINE}`,
+        background: tomorrow?.count ? 'rgba(10,102,194,0.07)' : '#FAFAF7',
         borderRadius: 16, padding: '15px 17px', marginBottom: 18,
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 9, flexWrap: 'wrap' }}>
@@ -136,8 +136,8 @@ export default function ClubSchedule({ clubId }: { clubId: string }) {
               style={{
                 border: '1px solid', borderRadius: 12, padding: '9px 8px', cursor: 'pointer',
                 fontFamily: 'inherit', textAlign: 'center', lineHeight: 1.7,
-                borderColor: on ? 'rgba(199,166,106,0.5)' : busy ? 'rgba(14,122,56,0.24)' : LINE,
-                background: on ? 'rgba(199,166,106,0.14)' : busy ? 'rgba(14,122,56,0.05)' : '#fff',
+                borderColor: on ? 'rgba(10,102,194,0.5)' : busy ? 'rgba(14,122,56,0.24)' : LINE,
+                background: on ? 'rgba(10,102,194,0.14)' : busy ? 'rgba(14,122,56,0.05)' : '#fff',
               }}>
               <div style={{ fontSize: 10.5, color: MUT }}>
                 {i === 0 ? 'امروز' : i === 1 ? 'فردا' : weekdayOf(d.date)}

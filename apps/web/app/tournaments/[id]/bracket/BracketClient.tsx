@@ -21,7 +21,7 @@ import {
 } from '../../../../lib/tournaments/bracket-client';
 import BracketTree from '../../../../components/tournaments/BracketTree';
 
-const GOLD_D = '#8F6531', INK = '#1C1B17';
+const GOLD_D = '#0A66C2', INK = '#1C1B17';
 const MUT = '#6F6A5C', LINE = '#EAE5DA', RED = '#B23B2E';
 
 export function BracketClient({ initial }: { initial: Bracket | null }) {
@@ -115,8 +115,8 @@ export function BracketClient({ initial }: { initial: Bracket | null }) {
           {b.champion && (
             <div style={{
               ...card, display: 'flex', alignItems: 'center', gap: 12, marginBottom: 18, flexWrap: 'wrap',
-              borderColor: 'rgba(199,166,106,0.45)',
-              background: 'linear-gradient(135deg, rgba(199,166,106,0.10), rgba(199,166,106,0.03))',
+              borderColor: 'rgba(10,102,194,0.45)',
+              background: 'linear-gradient(135deg, rgba(10,102,194,0.10), rgba(10,102,194,0.03))',
             }}>
               <Trophy size={24} style={{ color: GOLD_D }} />
               <div style={{ minWidth: 0 }}>

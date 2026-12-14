@@ -6,8 +6,8 @@ import { useCartStore } from '../../store/cart.store'
 import ProvinceCitySelect from '../../components/ProvinceCitySelect'
 import Ti from '../../components/ui/Ti'
 
-const GOLD = '#C7A66A'
-const GOLD_DARK = '#A07840'
+const GOLD = '#0A66C2'
+const GOLD_DARK = '#0A66C2'
 
 function toFa(v: string | number) {
   return String(v).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[+d] ?? d)
@@ -32,22 +32,22 @@ function StepIndicator({ current }: { current: Step }) {
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
             <div style={{
               width: 40, height: 40, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center',
-              background: i < idx ? 'linear-gradient(135deg,#C7A66A,#A07840)' : i === idx ? 'rgba(199,166,106,0.15)' : 'rgba(0,0,0,0.04)',
-              border: i <= idx ? '2px solid rgba(199,166,106,0.60)' : '2px solid rgba(0,0,0,0.06)',
-              color: i <= idx ? '#A07840' : 'rgba(0,0,0,0.45)',
+              background: i < idx ? 'linear-gradient(135deg,#0A66C2,#0A66C2)' : i === idx ? 'rgba(10,102,194,0.15)' : 'rgba(0,0,0,0.04)',
+              border: i <= idx ? '2px solid rgba(10,102,194,0.60)' : '2px solid rgba(0,0,0,0.06)',
+              color: i <= idx ? '#0A66C2' : 'rgba(0,0,0,0.45)',
               fontSize: i < idx ? 16 : 18,
               transition: 'all 0.4s',
-              boxShadow: i === idx ? '0 0 20px rgba(199,166,106,0.30)' : 'none',
+              boxShadow: i === idx ? '0 0 20px rgba(10,102,194,0.30)' : 'none',
             }}>
               {i < idx
                 ? <Ti name="check" size={18} color={'#fff'} />
                 : <Ti name={s.icon} size={18} />
               }
             </div>
-            <span style={{ fontSize: 13, fontWeight: i === idx ? 700 : 400, color: i <= idx ? '#A07840' : 'rgba(0,0,0,0.45)' }}>{s.label}</span>
+            <span style={{ fontSize: 13, fontWeight: i === idx ? 700 : 400, color: i <= idx ? '#0A66C2' : 'rgba(0,0,0,0.45)' }}>{s.label}</span>
           </div>
           {i < steps.length - 1 && (
-            <div style={{ width: 80, height: 2, background: i < idx ? 'linear-gradient(90deg,#C7A66A,#A07840)' : 'rgba(0,0,0,0.05)', marginBottom: 20, transition: 'all 0.4s' }} />
+            <div style={{ width: 80, height: 2, background: i < idx ? 'linear-gradient(90deg,#0A66C2,#0A66C2)' : 'rgba(0,0,0,0.05)', marginBottom: 20, transition: 'all 0.4s' }} />
           )}
         </div>
       ))}
@@ -106,19 +106,19 @@ export default function CheckoutPage() {
   if (orderPlaced) return (
     <>      <div className="lq-stage" style={{ minHeight: '100vh', fontFamily: 'Vazirmatn,Tahoma,sans-serif', direction: 'rtl', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
         <div style={{ textAlign: 'center', maxWidth: 440 }}>
-          <div style={{ width: 90, height: 90, borderRadius: '50%', background: 'rgba(199,166,106,0.10)', border: '2px solid rgba(199,166,106,0.40)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 28px', boxShadow: '0 0 40px rgba(199,166,106,0.20)' }}>
-            <Ti name="check" size={44} color={'#C7A66A'} />
+          <div style={{ width: 90, height: 90, borderRadius: '50%', background: 'rgba(10,102,194,0.10)', border: '2px solid rgba(10,102,194,0.40)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 28px', boxShadow: '0 0 40px rgba(10,102,194,0.20)' }}>
+            <Ti name="check" size={44} color={'#0A66C2'} />
           </div>
           <h1 style={{ fontSize: 29, fontWeight: 900, color: '#111111', margin: '0 0 12px' }}>سفارش ثبت شد!</h1>
           <p style={{ fontSize: 16, color: 'rgba(0,0,0,0.45)', lineHeight: 1.7, margin: '0 0 24px' }}>
             سفارش شما با موفقیت ثبت شد<br />
-            کد پیگیری: <strong style={{ color: '#C7A66A', fontSize: 18 }}>{orderNum}</strong>
+            کد پیگیری: <strong style={{ color: '#0A66C2', fontSize: 18 }}>{orderNum}</strong>
           </p>
-          <p style={{ fontSize: 15, color: 'rgba(0,0,0,0.38)', margin: '0 0 32px', background: 'rgba(199,166,106,0.06)', border: '1px solid rgba(199,166,106,0.12)', borderRadius: 12, padding: '12px 16px' }}>
+          <p style={{ fontSize: 15, color: 'rgba(0,0,0,0.38)', margin: '0 0 32px', background: 'rgba(10,102,194,0.06)', border: '1px solid rgba(10,102,194,0.12)', borderRadius: 12, padding: '12px 16px' }}>
             پس از تأیید پرداخت، کالا در سریع‌ترین زمان ممکن ارسال خواهد شد
           </p>
           <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link href="/shop" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'linear-gradient(135deg,#C7A66A,#A07840)', color: '#fff', padding: '13px 24px', borderRadius: 14, textDecoration: 'none', fontWeight: 800, fontSize: 16, boxShadow: '0 8px 24px rgba(199,166,106,0.35)' }}>
+            <Link href="/shop" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'linear-gradient(135deg,#0A66C2,#0A66C2)', color: '#fff', padding: '13px 24px', borderRadius: 14, textDecoration: 'none', fontWeight: 800, fontSize: 16, boxShadow: '0 8px 24px rgba(10,102,194,0.35)' }}>
               <Ti name="shopping-bag" size={18} /> ادامه خرید
             </Link>
             <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(0,0,0,0.04)', border: '1px solid rgba(0,0,0,0.06)', color: 'rgba(0,0,0,0.50)', padding: '13px 24px', borderRadius: 14, textDecoration: 'none', fontSize: 16 }}>
@@ -135,7 +135,7 @@ export default function CheckoutPage() {
         <div style={{ textAlign: 'center' }}>
           <Ti name="shopping-cart-off" size={66} color={'rgba(0,0,0,0.35)'} style={{ display: 'block', marginBottom: 16 }} />
           <p style={{ fontSize: 18, color: 'rgba(0,0,0,0.45)', marginBottom: 20 }}>سبد خرید خالی است</p>
-          <Link href="/shop" style={{ background: 'linear-gradient(135deg,#C7A66A,#A07840)', color: '#fff', padding: '12px 24px', borderRadius: 12, textDecoration: 'none', fontWeight: 700 }}>
+          <Link href="/shop" style={{ background: 'linear-gradient(135deg,#0A66C2,#0A66C2)', color: '#fff', padding: '12px 24px', borderRadius: 12, textDecoration: 'none', fontWeight: 700 }}>
             رفتن به فروشگاه
           </Link>
         </div>
@@ -146,21 +146,21 @@ export default function CheckoutPage() {
   return (
     <>      <style>{`
         @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:none} }
-        input:focus, select:focus { border-color: rgba(199,166,106,0.50) !important; box-shadow: 0 0 0 3px rgba(199,166,106,0.08) !important; }
+        input:focus, select:focus { border-color: rgba(10,102,194,0.50) !important; box-shadow: 0 0 0 3px rgba(10,102,194,0.08) !important; }
         .next-btn { transition: all 0.3s !important; }
-        .next-btn:hover { transform: translateY(-2px) !important; box-shadow: 0 12px 36px rgba(199,166,106,0.45) !important; }
+        .next-btn:hover { transform: translateY(-2px) !important; box-shadow: 0 12px 36px rgba(10,102,194,0.45) !important; }
         @media(max-width:900px){ .checkout-grid { grid-template-columns: 1fr !important; } }
       `}</style>
 
       <div className="lq-stage" style={{ minHeight: '100vh', fontFamily: 'Vazirmatn,Tahoma,sans-serif', direction: 'rtl', color: '#111111' }}>
-        <div style={{ position: 'fixed', top: -100, right: -80, width: 500, height: 500, background: 'radial-gradient(circle,rgba(199,166,106,0.06)0%,transparent 65%)', filter: 'blur(60px)', pointerEvents: 'none', zIndex: 0 }} />
+        <div style={{ position: 'fixed', top: -100, right: -80, width: 500, height: 500, background: 'radial-gradient(circle,rgba(10,102,194,0.06)0%,transparent 65%)', filter: 'blur(60px)', pointerEvents: 'none', zIndex: 0 }} />
 
         <div style={{ position: 'relative', zIndex: 1, maxWidth: 1100, margin: '0 auto', padding: '32px 20px 80px' }}>
 
           {/* Header */}
           <div style={{ textAlign: 'center', marginBottom: 32 }}>
             <Link href="/cart" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 14, color: 'rgba(0,0,0,0.45)', textDecoration: 'none', marginBottom: 20, transition: 'color 0.2s' }}
-              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = '#C7A66A' }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = '#0A66C2' }}
               onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = 'rgba(0,0,0,0.45)' }}>
               <Ti name="arrow-right" size={16} />
               بازگشت به سبد خرید
@@ -175,15 +175,15 @@ export default function CheckoutPage() {
 
             {/* ── Left: Form ── */}
             <div style={{ background: 'rgba(255,255,255,0.78)', border: '1px solid rgba(0,0,0,0.07)', borderRadius: 24, overflow: 'hidden' }}>
-              <div style={{ height: 1, background: 'linear-gradient(90deg,transparent,rgba(199,166,106,0.50),transparent)' }} />
+              <div style={{ height: 1, background: 'linear-gradient(90deg,transparent,rgba(10,102,194,0.50),transparent)' }} />
               <div style={{ padding: '28px' }}>
 
                 {/* ─ STEP 1: Address ─ */}
                 {step === 'address' && (
                   <div style={{ animation: 'fadeUp 0.35s ease both' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 24 }}>
-                      <div style={{ width: 36, height: 36, borderRadius: 10, background: 'rgba(199,166,106,0.10)', border: '1px solid rgba(199,166,106,0.20)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                        <Ti name="map-pin" size={19} color={'#C7A66A'} />
+                      <div style={{ width: 36, height: 36, borderRadius: 10, background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.20)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <Ti name="map-pin" size={19} color={'#0A66C2'} />
                       </div>
                       <h2 style={{ fontSize: 18, fontWeight: 800, color: '#111111', margin: 0 }}>اطلاعات تحویل</h2>
                     </div>
@@ -236,7 +236,7 @@ export default function CheckoutPage() {
                     <button
                       className="next-btn"
                       onClick={() => { if (validateAddress()) setStep('payment') }}
-                      style={{ width: '100%', marginTop: 24, padding: '15px', borderRadius: 14, border: 'none', background: 'linear-gradient(135deg,#C7A66A,#A07840)', color: '#fff', fontSize: 17, fontWeight: 800, fontFamily: 'inherit', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, boxShadow: '0 8px 28px rgba(199,166,106,0.35)' }}
+                      style={{ width: '100%', marginTop: 24, padding: '15px', borderRadius: 14, border: 'none', background: 'linear-gradient(135deg,#0A66C2,#0A66C2)', color: '#fff', fontSize: 17, fontWeight: 800, fontFamily: 'inherit', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, boxShadow: '0 8px 28px rgba(10,102,194,0.35)' }}
                     >
                       ادامه — انتخاب روش پرداخت <Ti name="arrow-left" size={18} />
                     </button>
@@ -247,8 +247,8 @@ export default function CheckoutPage() {
                 {step === 'payment' && (
                   <div style={{ animation: 'fadeUp 0.35s ease both' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 24 }}>
-                      <div style={{ width: 36, height: 36, borderRadius: 10, background: 'rgba(199,166,106,0.10)', border: '1px solid rgba(199,166,106,0.20)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                        <Ti name="credit-card" size={19} color={'#C7A66A'} />
+                      <div style={{ width: 36, height: 36, borderRadius: 10, background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.20)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <Ti name="credit-card" size={19} color={'#0A66C2'} />
                       </div>
                       <h2 style={{ fontSize: 18, fontWeight: 800, color: '#111111', margin: 0 }}>روش پرداخت</h2>
                     </div>
@@ -262,16 +262,16 @@ export default function CheckoutPage() {
                       <div
                         key={pm.key}
                         onClick={() => set('payMethod', pm.key)}
-                        style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '16px', borderRadius: 14, border: `1px solid ${form.payMethod === pm.key ? 'rgba(199,166,106,0.40)' : 'rgba(0,0,0,0.07)'}`, background: form.payMethod === pm.key ? 'rgba(199,166,106,0.06)' : 'rgba(0,0,0,0.02)', cursor: 'pointer', marginBottom: 10, transition: 'all 0.2s' }}
+                        style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '16px', borderRadius: 14, border: `1px solid ${form.payMethod === pm.key ? 'rgba(10,102,194,0.40)' : 'rgba(0,0,0,0.07)'}`, background: form.payMethod === pm.key ? 'rgba(10,102,194,0.06)' : 'rgba(0,0,0,0.02)', cursor: 'pointer', marginBottom: 10, transition: 'all 0.2s' }}
                       >
-                        <div style={{ width: 40, height: 40, borderRadius: 10, background: form.payMethod === pm.key ? 'rgba(199,166,106,0.12)' : 'rgba(0,0,0,0.04)', border: `1px solid ${form.payMethod === pm.key ? 'rgba(199,166,106,0.30)' : 'rgba(0,0,0,0.07)'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                          <Ti name={pm.icon} size={20} color={form.payMethod === pm.key ? '#C7A66A' : 'rgba(0,0,0,0.45)'} />
+                        <div style={{ width: 40, height: 40, borderRadius: 10, background: form.payMethod === pm.key ? 'rgba(10,102,194,0.12)' : 'rgba(0,0,0,0.04)', border: `1px solid ${form.payMethod === pm.key ? 'rgba(10,102,194,0.30)' : 'rgba(0,0,0,0.07)'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                          <Ti name={pm.icon} size={20} color={form.payMethod === pm.key ? '#0A66C2' : 'rgba(0,0,0,0.45)'} />
                         </div>
                         <div style={{ flex: 1 }}>
                           <p style={{ fontSize: 16, fontWeight: 700, color: form.payMethod === pm.key ? '#111111' : 'rgba(0,0,0,0.50)', margin: '0 0 3px' }}>{pm.label}</p>
                           <p style={{ fontSize: 14, color: 'rgba(0,0,0,0.38)', margin: 0 }}>{pm.desc}</p>
                         </div>
-                        <div style={{ width: 18, height: 18, borderRadius: '50%', border: `2px solid ${form.payMethod === pm.key ? '#C7A66A' : 'rgba(0,0,0,0.12)'}`, background: form.payMethod === pm.key ? '#C7A66A' : 'none', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <div style={{ width: 18, height: 18, borderRadius: '50%', border: `2px solid ${form.payMethod === pm.key ? '#0A66C2' : 'rgba(0,0,0,0.12)'}`, background: form.payMethod === pm.key ? '#0A66C2' : 'none', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                           {form.payMethod === pm.key && <Ti name="check" size={12} color={'#fff'} />}
                         </div>
                       </div>
@@ -281,7 +281,7 @@ export default function CheckoutPage() {
                     {form.payMethod === 'card' && (
                       <div style={{ marginTop: 16, padding: '16px', background: 'rgba(0,0,0,0.02)', border: '1px solid rgba(0,0,0,0.05)', borderRadius: 14 }}>
                         <p style={{ fontSize: 14, color: 'rgba(0,0,0,0.45)', margin: '0 0 14px', display: 'flex', alignItems: 'center', gap: 6 }}>
-                          <Ti name="info-circle" size={16} color={'#C7A66A'} />
+                          <Ti name="info-circle" size={16} color={'#0A66C2'} />
                           شماره کارت فروشنده پس از تأیید سفارش برای شما ارسال می‌شود
                         </p>
                       </div>
@@ -294,7 +294,7 @@ export default function CheckoutPage() {
                       <button
                         className="next-btn"
                         onClick={() => setStep('confirm')}
-                        style={{ flex: 1, padding: '14px', borderRadius: 14, border: 'none', background: 'linear-gradient(135deg,#C7A66A,#A07840)', color: '#fff', fontSize: 17, fontWeight: 800, fontFamily: 'inherit', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, boxShadow: '0 8px 28px rgba(199,166,106,0.35)' }}
+                        style={{ flex: 1, padding: '14px', borderRadius: 14, border: 'none', background: 'linear-gradient(135deg,#0A66C2,#0A66C2)', color: '#fff', fontSize: 17, fontWeight: 800, fontFamily: 'inherit', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, boxShadow: '0 8px 28px rgba(10,102,194,0.35)' }}
                       >
                         بررسی نهایی سفارش <Ti name="arrow-left" size={18} />
                       </button>
@@ -306,8 +306,8 @@ export default function CheckoutPage() {
                 {step === 'confirm' && (
                   <div style={{ animation: 'fadeUp 0.35s ease both' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 24 }}>
-                      <div style={{ width: 36, height: 36, borderRadius: 10, background: 'rgba(199,166,106,0.10)', border: '1px solid rgba(199,166,106,0.20)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                        <Ti name="clipboard-check" size={19} color={'#C7A66A'} />
+                      <div style={{ width: 36, height: 36, borderRadius: 10, background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.20)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <Ti name="clipboard-check" size={19} color={'#0A66C2'} />
                       </div>
                       <h2 style={{ fontSize: 18, fontWeight: 800, color: '#111111', margin: 0 }}>بررسی نهایی</h2>
                     </div>
@@ -316,9 +316,9 @@ export default function CheckoutPage() {
                     <div style={{ background: 'rgba(0,0,0,0.02)', border: '1px solid rgba(0,0,0,0.05)', borderRadius: 14, padding: '16px 20px', marginBottom: 14 }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
                         <p style={{ fontSize: 14, fontWeight: 700, color: 'rgba(0,0,0,0.45)', margin: 0, display: 'flex', alignItems: 'center', gap: 5 }}>
-                          <Ti name="map-pin" size={15} color={'#C7A66A'} /> آدرس تحویل
+                          <Ti name="map-pin" size={15} color={'#0A66C2'} /> آدرس تحویل
                         </p>
-                        <button onClick={() => setStep('address')} style={{ fontSize: 13, color: '#C7A66A', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit' }}>ویرایش</button>
+                        <button onClick={() => setStep('address')} style={{ fontSize: 13, color: '#0A66C2', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit' }}>ویرایش</button>
                       </div>
                       <p style={{ fontSize: 16, fontWeight: 700, color: '#111111', margin: '0 0 4px' }}>{form.firstName} {form.lastName}</p>
                       <p style={{ fontSize: 15, color: 'rgba(0,0,0,0.50)', margin: '0 0 2px' }}>{form.province} — {form.city}</p>
@@ -330,9 +330,9 @@ export default function CheckoutPage() {
                     <div style={{ background: 'rgba(0,0,0,0.02)', border: '1px solid rgba(0,0,0,0.05)', borderRadius: 14, padding: '16px 20px', marginBottom: 24 }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
                         <p style={{ fontSize: 14, fontWeight: 700, color: 'rgba(0,0,0,0.45)', margin: 0, display: 'flex', alignItems: 'center', gap: 5 }}>
-                          <Ti name="credit-card" size={15} color={'#C7A66A'} /> روش پرداخت
+                          <Ti name="credit-card" size={15} color={'#0A66C2'} /> روش پرداخت
                         </p>
-                        <button onClick={() => setStep('payment')} style={{ fontSize: 13, color: '#C7A66A', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit' }}>ویرایش</button>
+                        <button onClick={() => setStep('payment')} style={{ fontSize: 13, color: '#0A66C2', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit' }}>ویرایش</button>
                       </div>
                       <p style={{ fontSize: 16, color: '#111111', margin: 0 }}>
                         {{ online: 'درگاه پرداخت آنلاین', cod: 'پرداخت در محل', card: 'کارت به کارت' }[form.payMethod]}
@@ -351,7 +351,7 @@ export default function CheckoutPage() {
                               <p style={{ fontSize: 15, fontWeight: 600, color: '#111111', margin: '0 0 2px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.title}</p>
                               <p style={{ fontSize: 13, color: 'rgba(0,0,0,0.45)', margin: 0 }}>{toFa(item.quantity)} عدد</p>
                             </div>
-                            <p style={{ fontSize: 16, fontWeight: 700, color: '#C7A66A', margin: 0, flexShrink: 0 }}>{fmt(fp * item.quantity)} ت</p>
+                            <p style={{ fontSize: 16, fontWeight: 700, color: '#0A66C2', margin: 0, flexShrink: 0 }}>{fmt(fp * item.quantity)} ت</p>
                           </div>
                         )
                       })}
@@ -363,7 +363,7 @@ export default function CheckoutPage() {
                       </button>
                       <button
                         onClick={placeOrder}
-                        style={{ flex: 1, padding: '15px', borderRadius: 14, border: 'none', background: 'linear-gradient(135deg,#C7A66A,#A07840)', color: '#fff', fontSize: 17, fontWeight: 900, fontFamily: 'inherit', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, boxShadow: '0 8px 28px rgba(199,166,106,0.40)' }}
+                        style={{ flex: 1, padding: '15px', borderRadius: 14, border: 'none', background: 'linear-gradient(135deg,#0A66C2,#0A66C2)', color: '#fff', fontSize: 17, fontWeight: 900, fontFamily: 'inherit', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, boxShadow: '0 8px 28px rgba(10,102,194,0.40)' }}
                       >
                         <Ti name="lock" size={20} />
                         ثبت نهایی و پرداخت — {fmt(grand)} تومان
@@ -377,10 +377,10 @@ export default function CheckoutPage() {
             {/* ── Right: Order Summary ── */}
             <div style={{ height: 'fit-content', position: 'sticky', top: 80 }}>
               <div style={{ background: 'rgba(255,255,255,0.78)', border: '1px solid rgba(0,0,0,0.07)', borderRadius: 24, overflow: 'hidden' }}>
-                <div style={{ height: 1, background: 'linear-gradient(90deg,transparent,rgba(199,166,106,0.50),transparent)' }} />
+                <div style={{ height: 1, background: 'linear-gradient(90deg,transparent,rgba(10,102,194,0.50),transparent)' }} />
                 <div style={{ padding: '20px' }}>
                   <h3 style={{ fontSize: 16, fontWeight: 800, color: '#111111', margin: '0 0 16px', display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <Ti name="receipt" size={18} color={'#C7A66A'} />
+                    <Ti name="receipt" size={18} color={'#0A66C2'} />
                     خلاصه سفارش
                   </h3>
 
@@ -408,14 +408,14 @@ export default function CheckoutPage() {
 
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 17, fontWeight: 700, paddingTop: 12, borderTop: '1px solid rgba(0,0,0,0.04)' }}>
                     <span style={{ color: '#111111' }}>مجموع نهایی</span>
-                    <span style={{ color: '#C7A66A' }}>{fmt(grand)} ت</span>
+                    <span style={{ color: '#0A66C2' }}>{fmt(grand)} ت</span>
                   </div>
                 </div>
               </div>
 
               {/* Security badges */}
-              <div style={{ marginTop: 16, padding: '16px', background: 'rgba(199,166,106,0.04)', border: '1px solid rgba(199,166,106,0.10)', borderRadius: 14, textAlign: 'center' }}>
-                <Ti name="shield-check" size={26} color={'#C7A66A'} style={{ display: 'block', marginBottom: 8 }} />
+              <div style={{ marginTop: 16, padding: '16px', background: 'rgba(10,102,194,0.04)', border: '1px solid rgba(10,102,194,0.10)', borderRadius: 14, textAlign: 'center' }}>
+                <Ti name="shield-check" size={26} color={'#0A66C2'} style={{ display: 'block', marginBottom: 8 }} />
                 <p style={{ fontSize: 14, fontWeight: 700, color: '#111111', margin: '0 0 4px' }}>خرید ۱۰۰٪ امن</p>
                 <p style={{ fontSize: 13, color: 'rgba(0,0,0,0.38)', margin: 0 }}>اطلاعات شما با رمزنگاری SSL محافظت می‌شود</p>
               </div>

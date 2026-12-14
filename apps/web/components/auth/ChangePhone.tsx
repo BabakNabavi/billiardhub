@@ -14,7 +14,7 @@ import { Loader2, Phone, ShieldCheck, X } from 'lucide-react'
 import { apiFetch } from '../../lib/http'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#E7E2D6'
-const GOLD_D = '#8F6531', FELT = '#0E7A38', RED = '#B23B2E'
+const GOLD_D = '#0A66C2', FELT = '#0E7A38', RED = '#B23B2E'
 
 const toFa = (v: string) => v.replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[+d] ?? d)
 const toEn = (v: string) => v.replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[^0-9]/g, '')
@@ -26,7 +26,7 @@ const INPUT: React.CSSProperties = {
 }
 const BTN: React.CSSProperties = {
   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
-  borderRadius: 10, border: '1px solid rgba(199,166,106,0.34)', background: 'rgba(199,166,106,0.12)',
+  borderRadius: 10, border: '1px solid rgba(10,102,194,0.34)', background: 'rgba(10,102,194,0.12)',
   color: GOLD_D, fontSize: 13, fontWeight: 800, fontFamily: 'inherit', padding: '10px 16px', cursor: 'pointer',
 }
 

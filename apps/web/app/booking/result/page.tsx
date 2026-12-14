@@ -12,7 +12,7 @@ import { apiFetch } from '../../../lib/http'
 import { clearPendingHold } from '../../../lib/bookings/pending-hold'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#EAE5DA'
-const GOLD_D = '#8F6531', FELT = '#0E7A38'
+const GOLD_D = '#0A66C2', FELT = '#0E7A38'
 const fa = faNum
 
 interface B {
@@ -92,7 +92,7 @@ function BookingResult() {
 
         <div style={{ display: 'flex', gap: 10, marginTop: 22 }}>
           <Link href="/clubs" style={{ flex: 1, padding: '12px', borderRadius: 13, textDecoration: 'none', fontSize: 13.5, fontWeight: 800, background: '#F4F3F1', border: `1px solid ${LINE}`, color: SEC }}>باشگاه‌ها</Link>
-          <Link href="/dashboard" style={{ flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '12px', borderRadius: 13, textDecoration: 'none', fontSize: 13.5, fontWeight: 800, background: 'rgba(199,166,106,0.14)', border: '1px solid rgba(199,166,106,0.4)', color: GOLD_D }}>
+          <Link href="/dashboard" style={{ flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '12px', borderRadius: 13, textDecoration: 'none', fontSize: 13.5, fontWeight: 800, background: 'rgba(10,102,194,0.14)', border: '1px solid rgba(10,102,194,0.4)', color: GOLD_D }}>
             رزروهای من <ArrowLeft size={14} />
           </Link>
         </div>

@@ -18,7 +18,7 @@ import {
 } from 'lucide-react'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#EAE5DA'
-const GOLD = '#C7A66A', GOLD_D = '#8F6531', FELT = '#0E7A38', GROUND = '#FAF8F3'
+const GOLD = '#0A66C2', GOLD_D = '#0A66C2', FELT = '#0E7A38', GROUND = '#FAF8F3'
 const fa = (n: unknown) => Math.round(Number(n) || 0).toLocaleString('fa-IR')
 const faDate = (iso?: unknown) => { try { return new Intl.DateTimeFormat('fa-IR', { day: 'numeric', month: 'long' }).format(new Date(String(iso))) } catch { return '—' } }
 
@@ -297,7 +297,7 @@ export default function AdminFinance() {
 }
 
 /* ── اجزا ── */
-const btnPrimary: React.CSSProperties = { padding: '6px 13px', borderRadius: 9, border: 'none', background: GOLD, color: '#241B08', fontSize: 11.5, fontWeight: 800, cursor: 'pointer', fontFamily: 'inherit' }
+const btnPrimary: React.CSSProperties = { padding: '6px 13px', borderRadius: 9, border: 'none', background: GOLD, color: '#FFFFFF', fontSize: 11.5, fontWeight: 800, cursor: 'pointer', fontFamily: 'inherit' }
 const btnGhost: React.CSSProperties = { padding: '6px 12px', borderRadius: 9, border: `1px solid ${LINE}`, background: '#fff', color: SEC, fontSize: 11.5, fontWeight: 800, cursor: 'pointer', fontFamily: 'inherit' }
 
 /* چیپ‌های میان‌بُرِ بازه — روشن/خاموش */
@@ -351,7 +351,7 @@ function Table({ head, rows, empty }: { head: string[]; rows: React.ReactNode[][
 const PayBadge = ({ s }: { s: string }) => {
   const map: Record<string, [string, string, string]> = {
     PAID: ['پرداخت‌شده', FELT, 'rgba(14,122,56,0.1)'],
-    PENDING: ['در انتظار', GOLD_D, 'rgba(199,166,106,0.13)'],
+    PENDING: ['در انتظار', GOLD_D, 'rgba(10,102,194,0.13)'],
     INITIATED: ['آغازشده', MUT, GROUND],
     FAILED: ['ناموفق', '#B23B2E', 'rgba(178,59,46,0.09)'],
     CANCELED: ['لغوشده', MUT, GROUND],
@@ -364,9 +364,9 @@ const PayBadge = ({ s }: { s: string }) => {
 const SettleBadge = ({ s }: { s: string }) => {
   const map: Record<string, [string, string, string]> = {
     COMPLETED: ['انجام‌شده', FELT, 'rgba(14,122,56,0.1)'],
-    PROCESSING: ['در حال انجام', GOLD_D, 'rgba(199,166,106,0.13)'],
-    PENDING: ['در انتظار', GOLD_D, 'rgba(199,166,106,0.13)'],
-    REQUESTED: ['درخواست‌شده', GOLD_D, 'rgba(199,166,106,0.13)'],
+    PROCESSING: ['در حال انجام', GOLD_D, 'rgba(10,102,194,0.13)'],
+    PENDING: ['در انتظار', GOLD_D, 'rgba(10,102,194,0.13)'],
+    REQUESTED: ['درخواست‌شده', GOLD_D, 'rgba(10,102,194,0.13)'],
     FAILED: ['ناموفق', '#B23B2E', 'rgba(178,59,46,0.09)'],
   }
   const [t, c, bg] = map[s] ?? [s, MUT, GROUND]

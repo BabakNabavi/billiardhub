@@ -20,7 +20,7 @@ import { ask } from '../../lib/ui/dialogs'
 import { Star, Loader2, Trash2, Pencil } from 'lucide-react'
 import { apiFetch } from '../../lib/http'
 
-const GOLD = '#C7A66A', GOLD_D = '#8F6531', INK = '#1C1B17'
+const GOLD = '#0A66C2', GOLD_D = '#0A66C2', INK = '#1C1B17'
 const MUT = '#6F6A5C', LINE = '#EAE5DA', RED = '#B23B2E'
 
 const fa = (v: string | number) => String(v ?? '').replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[+d]!)
@@ -166,7 +166,7 @@ export default function Reviews({ endpoint, subject }: {
               }} />
             {err && <p style={{ fontSize: 12.5, color: RED, fontWeight: 700, margin: '8px 0 0' }}>{err}</p>}
             <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
-              <button onClick={submit} disabled={busy} style={{ ...btn, background: GOLD, color: '#241B08', border: 'none' }}>
+              <button onClick={submit} disabled={busy} style={{ ...btn, background: GOLD, color: '#FFFFFF', border: 'none' }}>
                 {busy ? <Loader2 size={13} /> : <Star size={13} />} ثبت
               </button>
               <button onClick={() => { setOpen(false); setErr('') }} style={btn}>انصراف</button>
@@ -196,12 +196,12 @@ export default function Reviews({ endpoint, subject }: {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           {d.reviews.map(r => (
             <div key={r.id} style={{
-              background: '#fff', border: `1px solid ${r.isMine ? 'rgba(199,166,106,0.4)' : LINE}`,
+              background: '#fff', border: `1px solid ${r.isMine ? 'rgba(10,102,194,0.4)' : LINE}`,
               borderRadius: 14, padding: '12px 14px',
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6, flexWrap: 'wrap' }}>
                 <b style={{ fontSize: 13.5, color: INK }}>{r.author}</b>
-                {r.isMine && <span style={{ fontSize: 10.5, fontWeight: 800, color: GOLD_D, background: 'rgba(199,166,106,0.13)', borderRadius: 999, padding: '2px 8px' }}>نظر شما</span>}
+                {r.isMine && <span style={{ fontSize: 10.5, fontWeight: 800, color: GOLD_D, background: 'rgba(10,102,194,0.13)', borderRadius: 999, padding: '2px 8px' }}>نظر شما</span>}
                 <span style={{ marginInlineStart: 'auto', display: 'inline-flex', gap: 1, direction: 'ltr' }}>
                   {[1, 2, 3, 4, 5].map(s => (
                     <Star key={s} size={12} style={{ color: '#F5A623' }} fill={s <= r.rating ? '#F5A623' : 'none'} />

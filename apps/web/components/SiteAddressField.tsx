@@ -18,8 +18,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { persianToSlug, isValidSlug } from '@/lib/slug';
 
-const GOLD = '#C7A66A';
-const GOLD_D = '#8F6531';
+const GOLD = '#0A66C2';
+const GOLD_D = '#0A66C2';
 const OK = '#0E7A38';
 const BAD = '#B23B2E';
 
@@ -132,7 +132,7 @@ export default function SiteAddressField({
         </p>
       )}
       {!loading && locked && (
-        <p style={{ fontSize: 11.5, color: '#8F6531', background: 'rgba(199,166,106,0.10)', border: '1px solid rgba(199,166,106,0.26)', borderRadius: 9, padding: '7px 10px', margin: 0, lineHeight: 1.9 }}>
+        <p style={{ fontSize: 11.5, color: '#0A66C2', background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.26)', borderRadius: 9, padding: '7px 10px', margin: 0, lineHeight: 1.9 }}>
           این نشانی ثبت شده و دیگر قابل تغییر نیست — نشانی اینترنتی دائمی شماست
         </p>
       )}
@@ -173,7 +173,7 @@ export default function SiteAddressField({
             style={{
               flexShrink: 0, padding: '0 12px', borderRadius: 8, cursor: 'pointer',
               fontSize: 12, fontWeight: 700, whiteSpace: 'nowrap', fontFamily: 'var(--font-base)',
-              background: 'rgba(199,166,106,0.12)', border: `1px solid ${GOLD}55`, color: GOLD_D,
+              background: 'rgba(10,102,194,0.12)', border: `1px solid ${GOLD}55`, color: GOLD_D,
             }}>
             پیشنهاد
           </button>
@@ -190,8 +190,8 @@ export default function SiteAddressField({
           flex: 1, minWidth: 0, direction: 'ltr', textAlign: 'left',
           fontSize: 13, fontWeight: 700, lineHeight: 1.8,
           color: value ? '#1C1B17' : 'rgba(0,0,0,0.32)',
-          background: value ? 'rgba(199,166,106,0.08)' : 'rgba(0,0,0,0.03)',
-          border: `1px solid ${value ? 'rgba(199,166,106,0.22)' : 'rgba(0,0,0,0.07)'}`,
+          background: value ? 'rgba(10,102,194,0.08)' : 'rgba(0,0,0,0.03)',
+          border: `1px solid ${value ? 'rgba(10,102,194,0.22)' : 'rgba(0,0,0,0.07)'}`,
           borderRadius: 9, padding: '7px 11px', wordBreak: 'break-all',
           transition: 'background .15s, border-color .15s',
         }}>
@@ -225,8 +225,8 @@ export default function SiteAddressField({
             flexShrink: 0, width: 40, borderRadius: 9, cursor: value ? 'pointer' : 'not-allowed',
             fontFamily: 'inherit', fontSize: 11, fontWeight: 800,
             color: copied ? OK : GOLD_D,
-            background: copied ? 'rgba(14,122,56,0.10)' : 'rgba(199,166,106,0.12)',
-            border: `1px solid ${copied ? 'rgba(14,122,56,0.34)' : 'rgba(199,166,106,0.34)'}`,
+            background: copied ? 'rgba(14,122,56,0.10)' : 'rgba(10,102,194,0.12)',
+            border: `1px solid ${copied ? 'rgba(14,122,56,0.34)' : 'rgba(10,102,194,0.34)'}`,
             opacity: value ? 1 : 0.45,
             transition: 'background .15s, border-color .15s, color .15s',
           }}>

@@ -34,7 +34,7 @@ export type FilterKey = 'actor' | 'ip' | 'action'
 export type OnFilter = (k: FilterKey, v: string) => void
 
 export const RING =
-  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C7A66A]'
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A66C2]'
 
 /* ⚠️ `bh-latin` **دو کار** می‌کند و هر دو را باید دانست:
 
@@ -88,7 +88,7 @@ export function ActionBadge({ action, onFilter }: { action: string; onFilter: On
       className={`inline-flex items-center rounded-[8px] px-2 py-1 text-[11.5px] font-bold transition ${RING} ${
         isDanger(action)
           ? 'bg-[rgba(220,38,38,0.10)] text-[#B91C1C] hover:bg-[rgba(220,38,38,0.18)]'
-          : 'bg-[rgba(199,166,106,0.12)] text-[#8F6531] hover:bg-[rgba(199,166,106,0.2)]'
+          : 'bg-[rgba(10,102,194,0.12)] text-[#0A66C2] hover:bg-[rgba(10,102,194,0.2)]'
       }`}>
       {isDanger(action) && <ShieldAlert size={12} className="me-1" aria-hidden />}
       {action}

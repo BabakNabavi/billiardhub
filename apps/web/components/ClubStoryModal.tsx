@@ -94,7 +94,7 @@ export default function ClubStoryModal({ club, onClose, index = 0, count = 1, on
         borderRadius: 10,
         overflow: 'hidden',
         animation: 'csModalIn .3s cubic-bezier(.4,0,.2,1)',
-        boxShadow: '0 40px 100px rgba(0,0,0,0.8), 0 0 80px rgba(199,166,106,0.15)',
+        boxShadow: '0 40px 100px rgba(0,0,0,0.8), 0 0 80px rgba(10,102,194,0.15)',
       }}>
         {/* Media */}
         {club.storyType === 'video'
@@ -140,11 +140,11 @@ export default function ClubStoryModal({ club, onClose, index = 0, count = 1, on
         <div style={{ position: 'absolute', top: 28, left: 14, right: 14, zIndex: 10, display: 'flex', alignItems: 'center', gap: 10, paddingTop: 6 }}>
           <div style={{
             width: 44, height: 44, borderRadius: '50%', flexShrink: 0, overflow: 'hidden',
-            background: 'rgba(199,166,106,0.25)',
-            border: '2px solid rgba(199,166,106,0.7)',
+            background: 'rgba(10,102,194,0.25)',
+            border: '2px solid rgba(10,102,194,0.7)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             fontWeight: 900, color: '#fff', fontSize: 19,
-            boxShadow: '0 0 16px rgba(199,166,106,0.5)',
+            boxShadow: '0 0 16px rgba(10,102,194,0.5)',
           }}>
             {club.logo
               ? <img loading="lazy" decoding="async" src={club.logo} alt={club.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -153,7 +153,7 @@ export default function ClubStoryModal({ club, onClose, index = 0, count = 1, on
           <div style={{ flex: 1 }}>
             <div style={{ color: '#fff', fontWeight: 700, fontSize: 16 }}>{club.name}</div>
           </div>
-          <span style={{ fontSize: 12, color: '#C7A66A', background: 'rgba(199,166,106,0.18)', border: '1px solid rgba(199,166,106,0.4)', borderRadius: 20, padding: '4px 11px', fontWeight: 700, backdropFilter: 'blur(10px)' }}>
+          <span style={{ fontSize: 12, color: '#0A66C2', background: 'rgba(10,102,194,0.18)', border: '1px solid rgba(10,102,194,0.4)', borderRadius: 20, padding: '4px 11px', fontWeight: 700, backdropFilter: 'blur(10px)' }}>
             {club.badge ?? 'باشگاه'}
           </span>
           <button type="button" onClick={onClose} aria-label="بستن استوری" style={{

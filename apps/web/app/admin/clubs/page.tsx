@@ -12,7 +12,7 @@ import ReviewDetails from '../../../components/admin/ReviewDetails';
 import TabStrip from '../../../components/ui/TabStrip';
 import ScrollList from '../../../components/ui/ScrollList';
 
-const GOLD = '#C7A66A';
+const GOLD = '#0A66C2';
 
 interface ClubRow {
   id: string;
@@ -184,7 +184,7 @@ export default function AdminClubsPage() {
                       مسیر برمی‌گردند، پس این‌جا یک رفتار بیشتر نیست. */}
                   {club.licenseDocumentUrl || club.hasLicenseDoc ? (
                     <button type="button" onClick={() => void openLicenseDoc(club.id)}
-                      style={{ display: 'flex', alignItems: 'center', gap: 5, background: 'rgba(199,166,106,0.10)', border: '1px solid rgba(199,166,106,0.30)', color: GOLD, borderRadius: 10, padding: '6px 14px', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: 'var(--font-base)', flexShrink: 0 }}>
+                      style={{ display: 'flex', alignItems: 'center', gap: 5, background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.30)', color: GOLD, borderRadius: 10, padding: '6px 14px', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: 'var(--font-base)', flexShrink: 0 }}>
                       <ExternalLink size={12} /> مشاهده مدرک
                     </button>
                   ) : (
@@ -203,8 +203,8 @@ export default function AdminClubsPage() {
                       display: 'flex', alignItems: 'center', gap: 5, borderRadius: 10,
                       padding: '6px 14px', fontSize: 12, fontWeight: 600, cursor: 'pointer',
                       fontFamily: 'var(--font-base)', flexShrink: 0,
-                      border: `1px solid ${openClub === club.id ? 'rgba(199,166,106,0.30)' : '#e5e7eb'}`,
-                      background: openClub === club.id ? 'rgba(199,166,106,0.10)' : '#fff',
+                      border: `1px solid ${openClub === club.id ? 'rgba(10,102,194,0.30)' : '#e5e7eb'}`,
+                      background: openClub === club.id ? 'rgba(10,102,194,0.10)' : '#fff',
                       color: openClub === club.id ? GOLD : '#6b7280',
                     }}>
                     <FileText size={12} /> {openClub === club.id ? 'بستن' : 'جزئیات'}

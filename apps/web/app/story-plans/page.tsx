@@ -15,7 +15,7 @@ import { faDate, faNum } from '../../lib/jalali'
 import { useAuthStore } from '../../store/auth.store'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#E7E2D6'
-const GOLD = '#C7A66A', GOLD_D = '#8F6531', FELT = '#0E7A38'
+const GOLD = '#0A66C2', GOLD_D = '#0A66C2', FELT = '#0E7A38'
 
 type Period = 'day' | 'week' | 'month'
 const PERIOD_FA: Record<Period, string> = { day: 'روز', week: 'هفته', month: 'ماه' }
@@ -81,7 +81,7 @@ export default function StoryPlansPage() {
         <div style={{ textAlign: 'center', marginBottom: 26 }}>
           <span style={{
             display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5, fontWeight: 800,
-            color: GOLD_D, background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.28)',
+            color: GOLD_D, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.28)',
             borderRadius: 20, padding: '5px 14px', marginBottom: 14,
           }}>
             <Package size={15} /> بسته‌های استوری
@@ -131,7 +131,7 @@ export default function StoryPlansPage() {
 
         {quotaEnabled && !mine?.planName && (
           <div style={{
-            background: 'rgba(199,166,106,0.08)', border: '1px solid rgba(199,166,106,0.26)', borderRadius: 14,
+            background: 'rgba(10,102,194,0.08)', border: '1px solid rgba(10,102,194,0.26)', borderRadius: 14,
             padding: '13px 17px', marginBottom: 20, fontSize: 13, color: GOLD_D, lineHeight: 2,
           }}>
             {mine
@@ -162,7 +162,7 @@ export default function StoryPlansPage() {
             </p>
             <Link href="/dashboard" style={{
               display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 16, textDecoration: 'none',
-              background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)', color: GOLD_D,
+              background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: GOLD_D,
               borderRadius: 10, padding: '10px 18px', fontSize: 13, fontWeight: 800,
             }}>
               پنل من <ArrowLeft size={14} />
@@ -173,14 +173,14 @@ export default function StoryPlansPage() {
             {plans.map(p => (
               <article key={p.id} style={{
                 position: 'relative', background: 'rgba(255,255,255,0.78)', borderRadius: 18, padding: '22px 20px 20px',
-                border: `1px solid ${p.badge ? 'rgba(199,166,106,0.42)' : LINE}`,
-                boxShadow: p.badge ? '0 10px 30px rgba(199,166,106,0.14)' : '0 2px 10px rgba(28,27,23,0.05)',
+                border: `1px solid ${p.badge ? 'rgba(10,102,194,0.42)' : LINE}`,
+                boxShadow: p.badge ? '0 10px 30px rgba(10,102,194,0.14)' : '0 2px 10px rgba(28,27,23,0.05)',
                 display: 'flex', flexDirection: 'column',
               }}>
                 {p.badge && (
                   <span style={{
                     position: 'absolute', top: -11, insetInlineStart: 20, fontSize: 11, fontWeight: 800,
-                    color: '#fff', background: `linear-gradient(135deg,${GOLD},#8A6020)`,
+                    color: '#fff', background: `linear-gradient(135deg,${GOLD},#004182)`,
                     borderRadius: 20, padding: '4px 12px',
                   }}>{p.badge}</span>
                 )}
@@ -210,7 +210,7 @@ export default function StoryPlansPage() {
                 <button onClick={() => void buy(p.id)} disabled={!!buying}
                   style={{
                     marginTop: 'auto', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7,
-                    background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)', color: GOLD_D,
+                    background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: GOLD_D,
                     borderRadius: 10, padding: '12px', fontSize: 14, fontWeight: 800, fontFamily: 'inherit',
                     cursor: buying ? 'not-allowed' : 'pointer', opacity: buying && buying !== p.id ? 0.55 : 1,
                     transition: 'transform .2s',
@@ -237,7 +237,7 @@ export default function StoryPlansPage() {
           </div>
           <Link href="/plans" style={{
             display: 'inline-flex', alignItems: 'center', gap: 6, textDecoration: 'none',
-            background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)', color: GOLD_D,
+            background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: GOLD_D,
             borderRadius: 10, padding: '10px 18px', fontSize: 13, fontWeight: 800,
           }}>
             بسته‌های آگهی <ArrowLeft size={14} />

@@ -38,7 +38,7 @@ export interface CoverageCitySelectProps {
   maxOptions?: number
 }
 
-const RING = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(199,166,106,0.55)]'
+const RING = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(10,102,194,0.55)]'
 
 export default function CoverageCitySelect({
   value, onChange, label = 'شهرهای تحت پوشش', maxOptions = 60,
@@ -104,7 +104,7 @@ export default function CoverageCitySelect({
               if (e.key === 'Escape') setOpen(false)
             }}
             placeholder="نام شهر یا استان را بنویسید…"
-            className={`w-full rounded-[10px] border border-[#E7E2D6] bg-[#FAFAF7] py-2 pe-3 ps-8 text-[13px] text-[#1C1B17] transition focus:border-[rgba(199,166,106,0.55)] ${RING}`} />
+            className={`w-full rounded-[10px] border border-[#E7E2D6] bg-[#FAFAF7] py-2 pe-3 ps-8 text-[13px] text-[#1C1B17] transition focus:border-[rgba(10,102,194,0.55)] ${RING}`} />
         </div>
         <button type="button" onClick={() => setOpen(o => !o)}
           aria-label="نمایش فهرست شهرها" aria-expanded={open}
@@ -115,7 +115,7 @@ export default function CoverageCitySelect({
         <div className="absolute inset-x-0 top-full z-50 mt-2 max-h-64 overflow-y-auto rounded-xl border border-[#E7E2D6] bg-white shadow-[0_12px_32px_rgba(28,27,23,0.14)]">
           {!allIran && (
             <button type="button" onClick={() => add(ALL_IRAN)}
-              className={`flex w-full items-center justify-between border-b border-[#F0EDE8] px-3 py-3 text-[13px] font-extrabold text-[#8F6531] transition hover:bg-[rgba(199,166,106,0.12)] ${RING}`}>
+              className={`flex w-full items-center justify-between border-b border-[#F0EDE8] px-3 py-3 text-[13px] font-extrabold text-[#0A66C2] transition hover:bg-[rgba(10,102,194,0.12)] ${RING}`}>
               {ALL_IRAN}
               <span className="text-[11px] font-semibold text-[#A69F8E]">همه‌ی استان‌ها</span>
             </button>
@@ -129,7 +129,7 @@ export default function CoverageCitySelect({
             <>
               {shown.map(r => (
                 <button key={`${r.province}/${r.city}`} type="button" onClick={() => add(r.city)}
-                  className={`flex w-full items-center justify-between px-3 py-2 text-[13px] text-[#1C1B17] transition hover:bg-[rgba(199,166,106,0.12)] ${RING}`}>
+                  className={`flex w-full items-center justify-between px-3 py-2 text-[13px] text-[#1C1B17] transition hover:bg-[rgba(10,102,194,0.12)] ${RING}`}>
                   {r.city}
                   <span className="text-[11px] text-[#A69F8E]">{r.province}</span>
                 </button>

@@ -142,7 +142,7 @@ function SR({
 const GOLD     = 'var(--brand)';
 const GOLD_D   = 'var(--brand)';
 /* رنگ متن دکمه‌های طلایی. از مهرِ ۱۴۰۵ `--brand` خودش طلاییِ متن است
-   (#7E5828، ۵٫۴:۱ روی تینتِ طلایی) و این نام فقط برای خوانایی مانده. */
+   (#004182، ۵٫۴:۱ روی تینتِ طلایی) و این نام فقط برای خوانایی مانده. */
 const CTA_INK  = 'var(--brand)';
 const GOLD_DIM = 'var(--brand)';
 const GOLD_BOR = 'var(--border)';
@@ -1400,7 +1400,7 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
           جایگاه market_featured_products_homepage غیرفعال ⇒ حذف سکشن */}
       {showProducts && (
       <section className="marketplace-section" style={{ position: 'relative', overflow: 'hidden', background: 'rgb(var(--c-paper))', padding: 'clamp(36px,3.5vw,52px) clamp(16px,5%,80px) clamp(20px,2vw,32px)' }}>
-        <div aria-hidden style={{ position: 'absolute', top: '-16%', left: '-5%', width: 'min(480px,46vw)', height: 400, borderRadius: '50%', background: 'radial-gradient(circle, rgba(160,120,64,0.09) 0%, transparent 62%)', filter: 'blur(50px)', pointerEvents: 'none' }} />
+        <div aria-hidden style={{ position: 'absolute', top: '-16%', left: '-5%', width: 'min(480px,46vw)', height: 400, borderRadius: '50%', background: 'radial-gradient(circle, rgba(10,102,194,0.09) 0%, transparent 62%)', filter: 'blur(50px)', pointerEvents: 'none' }} />
         <div aria-hidden style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(rgba(28,27,23,0.035) 1px, transparent 1px)', backgroundSize: '20px 20px', WebkitMaskImage: 'linear-gradient(100deg, transparent 55%, black 90%)', maskImage: 'linear-gradient(100deg, transparent 55%, black 90%)', pointerEvents: 'none' }} />
         <div style={{ maxWidth: '1340px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
           <SR>

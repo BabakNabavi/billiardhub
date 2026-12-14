@@ -134,7 +134,7 @@ export default function PrerollAd({ ad, onFinish }: { ad: PrerollAdData; onFinis
         position: 'absolute', top: 12, insetInlineStart: 12, display: 'flex', alignItems: 'center', gap: 8,
       }}>
         <span style={{
-          fontSize: 11, fontWeight: 900, color: '#241B08', background: '#C7A66A',
+          fontSize: 11, fontWeight: 900, color: '#FFFFFF', background: '#0A66C2',
           borderRadius: 5, padding: '3px 9px', letterSpacing: '0.02em',
         }}>تبلیغ</span>
         {remaining !== null && (

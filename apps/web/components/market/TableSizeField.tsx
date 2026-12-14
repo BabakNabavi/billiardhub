@@ -117,7 +117,7 @@ export default function TableSizeField({
           value={value.sizeCustom}
           onChange={e => set({ sizeId: CUE_OTHER, sizeCustom: e.target.value })}
           placeholder="سایز را وارد کنید (مثلا ۱۱ فوت)"
-          style={{ ...inp(error), marginTop: 8, background: 'rgba(199,166,106,0.05)', borderColor: 'rgba(199,166,106,0.30)' }} />
+          style={{ ...inp(error), marginTop: 8, background: 'rgba(10,102,194,0.05)', borderColor: 'rgba(10,102,194,0.30)' }} />
       )}
       <ErrMsg msg={error} />
     </div>

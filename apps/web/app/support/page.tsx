@@ -17,7 +17,7 @@ import Link from 'next/link';
 import { LifeBuoy, Loader2, MessageSquare, Plus } from 'lucide-react';
 import { apiFetch } from '../../lib/http';
 
-const GOLD = '#C7A66A', GOLD_D = '#8F6531';
+const GOLD = '#0A66C2', GOLD_D = '#0A66C2';
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C';
 
 interface Ticket {
@@ -26,7 +26,7 @@ interface Ticket {
 }
 
 const STATUS: Record<string, { label: string; bg: string; fg: string }> = {
-  open:        { label: 'در انتظار بررسی', bg: 'rgba(199,166,106,0.14)', fg: GOLD_D },
+  open:        { label: 'در انتظار بررسی', bg: 'rgba(10,102,194,0.14)', fg: GOLD_D },
   in_progress: { label: 'در حال بررسی',    bg: 'rgba(29,78,216,0.10)',   fg: '#1D4ED8' },
   resolved:    { label: 'رسیدگی شد',       bg: 'rgba(48,197,90,0.12)',   fg: '#166534' },
   rejected:    { label: 'پذیرفته نشد',     bg: 'rgba(239,68,68,0.10)',   fg: '#B23B2E' },
@@ -66,7 +66,7 @@ export default function MyTicketsPage() {
         <div style={{ marginBottom: 22 }}>
           <div style={{
             display: 'inline-flex', alignItems: 'center', gap: 7, marginBottom: 10,
-            background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.30)',
+            background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.30)',
             color: GOLD_D, fontSize: 11, fontWeight: 800, borderRadius: 20, padding: '4px 12px',
           }}>
             <LifeBuoy size={13} /> پشتیبانی
@@ -80,7 +80,7 @@ export default function MyTicketsPage() {
           <Link href="/contact" style={{
             display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 12,
             padding: '8px 16px', borderRadius: 20, textDecoration: 'none',
-            background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)',
+            background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)',
             color: GOLD_D, fontSize: 13, fontWeight: 700,
           }}>
             <Plus size={14} /> پیام تازه
@@ -124,7 +124,7 @@ export default function MyTicketsPage() {
                   {t.admin_note ? (
                     <div style={{
                       marginTop: 10, fontSize: 13, lineHeight: 2,
-                      background: 'rgba(199,166,106,0.07)', border: '1px solid rgba(199,166,106,0.26)',
+                      background: 'rgba(10,102,194,0.07)', border: '1px solid rgba(10,102,194,0.26)',
                       borderRadius: 10, padding: '10px 12px', whiteSpace: 'pre-wrap', wordBreak: 'break-word',
                     }}>
                       <div style={{
@@ -165,7 +165,7 @@ function Empty({ text, href, cta }: { text: string; href: string; cta: string })
       <p style={{ fontSize: 14, color: SEC, margin: '0 0 16px' }}>{text}</p>
       <Link href={href} style={{
         display: 'inline-block', padding: '9px 22px', borderRadius: 20, textDecoration: 'none',
-        background: 'rgba(199,166,106,0.12)', border: `1px solid ${GOLD}55`,
+        background: 'rgba(10,102,194,0.12)', border: `1px solid ${GOLD}55`,
         color: GOLD_D, fontSize: 13, fontWeight: 700,
       }}>{cta}</Link>
     </div>

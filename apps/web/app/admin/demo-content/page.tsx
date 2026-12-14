@@ -26,7 +26,7 @@ import ProvinceCitySelect from '../../../components/ProvinceCitySelect'
 import { Trash2, Plus, Loader2, Users, ExternalLink } from 'lucide-react'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#EAE5DA'
-const GOLD_D = '#8F6531', RED = '#B23B2E'
+const GOLD_D = '#0A66C2', RED = '#B23B2E'
 
 type Kind = 'coach' | 'referee' | 'seller' | 'manufacturer' | 'technician' | 'player' | 'club'
 
@@ -310,8 +310,8 @@ export default function DemoContentPage() {
                       style={{
                         padding: '6px 12px', borderRadius: 8, cursor: 'pointer', fontSize: 12, fontWeight: 700,
                         fontFamily: 'inherit',
-                        background: on ? 'rgba(199,166,106,0.14)' : '#fff',
-                        border: `1px solid ${on ? 'rgba(199,166,106,0.40)' : LINE}`,
+                        background: on ? 'rgba(10,102,194,0.14)' : '#fff',
+                        border: `1px solid ${on ? 'rgba(10,102,194,0.40)' : LINE}`,
                         color: on ? GOLD_D : SEC,
                       }}>{a.fa}</button>
                   )
@@ -333,8 +333,8 @@ export default function DemoContentPage() {
                     style={{
                       padding: '6px 12px', borderRadius: 8, cursor: 'pointer', fontSize: 12, fontWeight: 700,
                       fontFamily: 'inherit',
-                      background: on ? 'rgba(199,166,106,0.14)' : '#fff',
-                      border: `1px solid ${on ? 'rgba(199,166,106,0.40)' : LINE}`,
+                      background: on ? 'rgba(10,102,194,0.14)' : '#fff',
+                      border: `1px solid ${on ? 'rgba(10,102,194,0.40)' : LINE}`,
                       color: on ? GOLD_D : SEC,
                     }}>{d.fa}</button>
                 )
@@ -362,7 +362,7 @@ export default function DemoContentPage() {
         <button onClick={() => void create()} disabled={saving} style={{
           height: 38, padding: '0 18px', borderRadius: 10,
           cursor: saving ? 'default' : 'pointer', opacity: saving ? 0.6 : 1,
-          background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)',
+          background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)',
           color: GOLD_D, fontSize: 13, fontWeight: 800, fontFamily: 'inherit',
           display: 'flex', alignItems: 'center', gap: 6,
         }}>

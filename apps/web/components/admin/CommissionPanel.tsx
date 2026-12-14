@@ -16,7 +16,7 @@ import { apiFetch } from '../../lib/http'
 import { Percent, Loader2, Check, Trash2, AlertCircle, Plus } from 'lucide-react'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#EAE5DA'
-const GOLD_D = '#8F6531', FELT = '#0E7A38'
+const GOLD_D = '#0A66C2', FELT = '#0E7A38'
 const fa = (n: unknown) => Math.round(Number(n) || 0).toLocaleString('fa-IR')
 
 interface Rule {
@@ -106,7 +106,7 @@ export default function CommissionPanel() {
     display: 'inline-flex', alignItems: 'center', gap: 5,
     padding: '8px 16px', borderRadius: 20, fontSize: 12.5, fontWeight: 700,
     fontFamily: 'inherit', cursor: on ? 'pointer' : 'not-allowed', opacity: on ? 1 : 0.5,
-    border: '1px solid rgba(199,166,106,0.42)', background: 'rgba(199,166,106,0.14)', color: GOLD_D,
+    border: '1px solid rgba(10,102,194,0.42)', background: 'rgba(10,102,194,0.14)', color: GOLD_D,
   })
 
   return (

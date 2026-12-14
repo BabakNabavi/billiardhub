@@ -29,7 +29,7 @@ import { useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from '
 import { Radio, Trophy } from 'lucide-react'
 import { faDigits, slotLabel, isBye, type Bracket, type Match } from '../../lib/tournaments/bracket-client'
 
-const GOLD = '#C7A66A', GOLD_D = '#8F6531', INK = '#1C1B17'
+const GOLD = '#0A66C2', GOLD_D = '#0A66C2', INK = '#1C1B17'
 const MUT = '#6F6A5C', LINE = '#EAE5DA', FELT = '#0E7A38', RED = '#B23B2E'
 
 export interface BracketTreeProps {
@@ -352,7 +352,7 @@ function MatchBox({ m, stage, isFinal, active, mirror = false, onPick }: {
             <span style={{
               marginInlineStart: 'auto', display: 'inline-flex', alignItems: 'center', gap: 4,
               fontSize: stage ? 13 : 10.5, fontWeight: 900, color: GOLD_D,
-              background: 'rgba(199,166,106,0.14)', border: '1px solid rgba(199,166,106,0.32)',
+              background: 'rgba(10,102,194,0.14)', border: '1px solid rgba(10,102,194,0.32)',
               borderRadius: 8, padding: stage ? '2px 9px' : '1px 7px', whiteSpace: 'nowrap',
             }}>میز {faDigits(m.table_number)}</span>
           )}

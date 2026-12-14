@@ -15,7 +15,7 @@ import { Eye, Trash2, ShieldCheck, ShieldOff, Inbox, FileSearch } from 'lucide-r
 import ReviewDetails from '../../components/admin/ReviewDetails';
 import VerifiedBadge from '../../components/VerifiedBadge';
 
-const GOLD_D = '#8F6531';
+const GOLD_D = '#0A66C2';
 const TEXT   = '#1C1B17';
 const SEC    = '#5B564B';
 const MUT    = '#6F6A5C';
@@ -129,7 +129,7 @@ export default function ProfileAdmin({
               const on = tab === k;
               return (
                 <button key={k} type="button" aria-pressed={on} onClick={() => setTab(k)}
-                  style={actBtn({ border: `1px solid ${on ? 'rgba(199,166,106,0.5)' : LINE}`, background: on ? 'rgba(199,166,106,0.14)' : '#FAFAF7', color: on ? GOLD_D : SEC })}>
+                  style={actBtn({ border: `1px solid ${on ? 'rgba(10,102,194,0.5)' : LINE}`, background: on ? 'rgba(10,102,194,0.14)' : '#FAFAF7', color: on ? GOLD_D : SEC })}>
                   {label} ({n.toLocaleString('fa-IR')})
                 </button>
               );
@@ -156,7 +156,7 @@ export default function ProfileAdmin({
               .map(r => (
               <div key={r.slug} style={{ background: '#fff', border: `1px solid ${LINE}`, borderRadius: 14 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', padding: '12px 16px' }}>
-                <span style={{ width: 40, height: 40, borderRadius: '50%', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, fontWeight: 900, color: '#fff', background: 'linear-gradient(135deg,#C7A66A,#8A6020)' }}>
+                <span style={{ width: 40, height: 40, borderRadius: '50%', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, fontWeight: 900, color: '#fff', background: 'linear-gradient(135deg,#0A66C2,#004182)' }}>
                   {r.title.slice(0, 1)}
                 </span>
                 <div style={{ minWidth: 0, flex: 1 }}>
@@ -166,9 +166,9 @@ export default function ProfileAdmin({
                   <div style={{ fontSize: 11.5, color: MUT, marginTop: 3, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.subtitle}</div>
                 </div>
                 <span style={{ fontSize: 11, fontWeight: 800, borderRadius: 999, padding: '4px 12px', flexShrink: 0,
-                  color: r.status === 'approved' ? '#0E7A38' : r.status === 'pending' ? '#8F6531' : '#B23B2E',
-                  background: r.status === 'approved' ? 'rgba(14,122,56,0.08)' : r.status === 'pending' ? 'rgba(199,166,106,0.16)' : 'rgba(178,59,46,0.08)',
-                  border: `1px solid ${r.status === 'approved' ? 'rgba(14,122,56,0.25)' : r.status === 'pending' ? 'rgba(199,166,106,0.45)' : 'rgba(178,59,46,0.25)'}` }}>
+                  color: r.status === 'approved' ? '#0E7A38' : r.status === 'pending' ? '#0A66C2' : '#B23B2E',
+                  background: r.status === 'approved' ? 'rgba(14,122,56,0.08)' : r.status === 'pending' ? 'rgba(10,102,194,0.16)' : 'rgba(178,59,46,0.08)',
+                  border: `1px solid ${r.status === 'approved' ? 'rgba(14,122,56,0.25)' : r.status === 'pending' ? 'rgba(10,102,194,0.45)' : 'rgba(178,59,46,0.25)'}` }}>
                   {r.status === 'approved' ? 'منتشر شده' : r.status === 'pending' ? 'در انتظار بررسی' : 'معلق'}
                 </span>
                 {/* دکمه‌ها می‌شکنند: پیش‌تر flexShrink:0 بی wrap بود و روی ۳۶۰ پیکسل «تعلیق» و
@@ -183,8 +183,8 @@ export default function ProfileAdmin({
                       title="جزئیات کامل"
                       style={{
                         height: 34, padding: '0 12px', borderRadius: 10,
-                        border: `1px solid ${open === r.slug ? 'rgba(199,166,106,0.4)' : LINE}`,
-                        background: open === r.slug ? 'rgba(199,166,106,0.12)' : '#FAFAF7',
+                        border: `1px solid ${open === r.slug ? 'rgba(10,102,194,0.4)' : LINE}`,
+                        background: open === r.slug ? 'rgba(10,102,194,0.12)' : '#FAFAF7',
                         color: open === r.slug ? GOLD_D : SEC, cursor: 'pointer',
                         display: 'flex', alignItems: 'center', gap: 5,
                         fontSize: 12, fontWeight: 800, fontFamily: 'inherit',

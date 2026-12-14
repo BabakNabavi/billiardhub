@@ -45,7 +45,7 @@ export const PLAYER_CSS = `
     max-width: calc(72dvh * 16 / 9);
   }
 }
-.bpv:focus-visible { box-shadow: 0 0 0 3px rgba(199,166,106,0.75); }
+.bpv:focus-visible { box-shadow: 0 0 0 3px rgba(10,102,194,0.75); }
 
 .bpv video {
   width: 100%; height: 100%;
@@ -119,8 +119,8 @@ export const PLAYER_CSS = `
 }
 .bpv-btn:hover { background: rgba(255,255,255,0.16); }
 .bpv-btn:active { transform: scale(0.93); }
-.bpv-btn:focus-visible { outline: 2px solid #C7A66A; outline-offset: -2px; }
-.bpv-btn[aria-pressed="true"] { color: #C7A66A; }
+.bpv-btn:focus-visible { outline: 2px solid #0A66C2; outline-offset: -2px; }
+.bpv-btn[aria-pressed="true"] { color: #0A66C2; }
 .bpv-btn:disabled { opacity: 0.4; cursor: default; }
 
 .bpv-spacer { flex: 1 1 auto; }
@@ -133,7 +133,7 @@ export const PLAYER_CSS = `
 .bpv-vol input {
   width: 0; opacity: 0; margin: 0;
   transition: width 0.2s ease, opacity 0.2s ease, margin 0.2s ease;
-  accent-color: #C7A66A;
+  accent-color: #0A66C2;
   cursor: pointer;
   height: 4px;
 }
@@ -188,7 +188,7 @@ export const PLAYER_CSS = `
   transition: transform 0.18s cubic-bezier(0.22,1,0.36,1), background 0.18s;
 }
 .bpv-big:hover { transform: scale(1.07); background: rgba(0,0,0,0.75); }
-.bpv-big:focus-visible { outline: 2px solid #C7A66A; outline-offset: 3px; }
+.bpv-big:focus-visible { outline: 2px solid #0A66C2; outline-offset: 3px; }
 
 .bpv-msg { font-size: 13.5px; color: rgba(255,255,255,0.8); margin: 0; }
 .bpv-msg--lg { font-size: 16px; font-weight: 800; color: #fff; }
@@ -210,7 +210,7 @@ export const PLAYER_CSS = `
   transition: background 0.16s ease;
 }
 .bpv-unmute:hover { background: rgba(0,0,0,0.8); }
-.bpv-unmute:focus-visible { outline: 2px solid #C7A66A; outline-offset: 2px; }
+.bpv-unmute:focus-visible { outline: 2px solid #0A66C2; outline-offset: 2px; }
 
 /* ── دوربین‌ها ── */
 .bpv-angles {
@@ -231,9 +231,9 @@ export const PLAYER_CSS = `
   transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
 }
 .bpv-angle:hover { background: rgba(255,255,255,0.18); }
-.bpv-angle:focus-visible { outline: 2px solid #C7A66A; outline-offset: 2px; }
+.bpv-angle:focus-visible { outline: 2px solid #0A66C2; outline-offset: 2px; }
 .bpv-angle[aria-pressed="true"] {
-  background: #C7A66A; border-color: #C7A66A; color: #1C1B17;
+  background: #0A66C2; border-color: #0A66C2; color: #1C1B17;
 }
 
 /* ── پنل‌ها ── */
@@ -264,8 +264,8 @@ export const PLAYER_CSS = `
   transition: background 0.14s ease;
 }
 .bpv-row:hover { background: rgba(255,255,255,0.1); }
-.bpv-row:focus-visible { outline: 2px solid #C7A66A; outline-offset: -2px; }
-.bpv-row--on { color: #C7A66A; }
+.bpv-row:focus-visible { outline: 2px solid #0A66C2; outline-offset: -2px; }
+.bpv-row--on { color: #0A66C2; }
 
 /* ── آمار ──
    عددها لاتین و چپ‌به‌راست‌اند؛ این یک بلاک فنی است نه متن فارسی. */

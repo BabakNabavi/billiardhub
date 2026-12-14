@@ -34,7 +34,7 @@ import { adPath } from '@/lib/market/ad-url'
    نبودنشان صادقانه‌تر از نشان‌دادن عدد ساختگی است.
    ───────────────────────────────────────────────────────────── */
 
-const GOLD_D = '#8F6531';
+const GOLD_D = '#0A66C2';
 const LINE = 'rgba(0,0,0,0.07)';
 const SEC = 'rgba(0,0,0,0.45)';
 
@@ -59,7 +59,7 @@ const money = faNum
 const STATUS_FA: Record<string, { label: string; color: string; bg: string }> = {
   active:   { label: 'فعال',          color: '#0E7A38', bg: 'rgba(14,122,56,0.10)' },
   inactive: { label: 'غیرفعال',       color: SEC,       bg: 'rgba(0,0,0,0.05)' },
-  pending:  { label: 'در انتظار تأیید', color: '#B8860B', bg: 'rgba(199,166,106,0.12)' },
+  pending:  { label: 'در انتظار تأیید', color: '#B8860B', bg: 'rgba(10,102,194,0.12)' },
   expired:  { label: 'منقضی',         color: '#B23B2E', bg: 'rgba(178,59,46,0.08)' },
   rejected: { label: 'رد شده',        color: '#B23B2E', bg: 'rgba(178,59,46,0.08)' },
 };
@@ -119,10 +119,10 @@ function SellerContent() {
         .s-card { background:#fff; border:1px solid ${LINE}; border-radius:18px; padding:20px; }
         .prod-row { display:flex; align-items:center; gap:14px; padding:14px 16px; background:#fff;
           border:1px solid ${LINE}; border-radius:14px; transition:border-color .2s, box-shadow .2s; }
-        .prod-row:hover { border-color:rgba(199,166,106,0.35); box-shadow:0 4px 14px rgba(0,0,0,0.05); }
+        .prod-row:hover { border-color:rgba(10,102,194,0.35); box-shadow:0 4px 14px rgba(0,0,0,0.05); }
         .filter-pill { min-height:36px; padding:6px 15px; border-radius:20px; font-size:12.5px; font-weight:700;
           border:1px solid; cursor:pointer; font-family:inherit; transition:all .2s; white-space:nowrap; }
-        .filter-pill.on { background:rgba(199,166,106,0.12); border-color:rgba(199,166,106,0.34); color:${GOLD_D}; }
+        .filter-pill.on { background:rgba(10,102,194,0.12); border-color:rgba(10,102,194,0.34); color:${GOLD_D}; }
         .filter-pill:not(.on) { background:rgba(0,0,0,0.03); border-color:${LINE}; color:${SEC}; }
         .action-btn { width:36px; height:36px; border-radius:10px; border:1px solid ${LINE};
           background:rgba(0,0,0,0.03); cursor:pointer; display:flex; align-items:center; justify-content:center;
@@ -139,7 +139,7 @@ function SellerContent() {
           <header style={{ display: 'flex', alignItems: 'center', gap: 13, flexWrap: 'wrap', marginBottom: 22 }}>
             <span style={{
               width: 44, height: 44, borderRadius: 13, flexShrink: 0,
-              background: 'linear-gradient(135deg,#C7A66A,#A07840)', color: '#fff',
+              background: 'linear-gradient(135deg,#0A66C2,#0A66C2)', color: '#fff',
               display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 19, fontWeight: 900,
             }}>{user?.firstName?.[0] ?? 'ف'}</span>
             <div style={{ minWidth: 0, flex: 1 }}>
@@ -209,7 +209,7 @@ function SellerContent() {
               <span style={{
                 width: 56, height: 56, borderRadius: 17, margin: '0 auto 14px',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                background: 'rgba(199,166,106,0.10)', border: '1px solid rgba(199,166,106,0.28)', color: GOLD_D,
+                background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.28)', color: GOLD_D,
               }}><Store size={24} /></span>
               <div style={{ fontSize: 15, fontWeight: 800, color: '#111', marginBottom: 7 }}>
                 {all.length === 0 ? 'هنوز آگهی‌ای ثبت نکرده‌اید' : 'آگهی‌ای با این فیلتر نیست'}
@@ -274,7 +274,7 @@ function SellerContent() {
           )}
 
           {/* ── آنچه هنوز نیست ── */}
-          <div className="s-card" style={{ marginTop: 26, background: 'rgba(199,166,106,0.05)', borderColor: 'rgba(199,166,106,0.22)' }}>
+          <div className="s-card" style={{ marginTop: 26, background: 'rgba(10,102,194,0.05)', borderColor: 'rgba(10,102,194,0.22)' }}>
             <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
               <BarChart2 size={17} style={{ color: GOLD_D, flexShrink: 0, marginTop: 2 }} />
               <div>

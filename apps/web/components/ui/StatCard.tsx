@@ -11,7 +11,7 @@ interface StatCardProps {
   delay?:   number;
 }
 
-export function StatCard({ value, label, sub, color = '#C7A66A', icon, delay = 0 }: StatCardProps) {
+export function StatCard({ value, label, sub, color = '#0A66C2', icon, delay = 0 }: StatCardProps) {
   const [visible, setVisible] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 

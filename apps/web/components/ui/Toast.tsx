@@ -13,7 +13,7 @@ interface ToastProps {
 }
 
 const config = {
-  success: { icon: <CheckCircle size={16} />, color: '#C7A66A', bg: 'rgba(199,166,106,0.1)',  border: 'rgba(199,166,106,0.25)' },
+  success: { icon: <CheckCircle size={16} />, color: '#0A66C2', bg: 'rgba(10,102,194,0.1)',  border: 'rgba(10,102,194,0.25)' },
   error:   { icon: <XCircle size={16} />,     color: '#ef4444', bg: 'rgba(239,68,68,0.1)',   border: 'rgba(239,68,68,0.25)'  },
   warning: { icon: <AlertCircle size={16} />, color: '#f59e0b', bg: 'rgba(245,158,11,0.1)',  border: 'rgba(245,158,11,0.25)' },
   info:    { icon: <Info size={16} />,        color: '#06b6d4', bg: 'rgba(6,182,212,0.1)',   border: 'rgba(6,182,212,0.25)'  },

@@ -26,7 +26,7 @@ import { uploadFile } from '../../../lib/supabase';
 import ClubLogo from '../../club/ClubLogo';
 import { Card, SectionTitle } from './fields';
 
-const GOLD = '#C7A66A';
+const GOLD = '#0A66C2';
 const DARK = '#1A1A18';
 
 export interface ClubStory {
@@ -258,7 +258,7 @@ export default function GalleryTab({ club, onLogoChange }: {
                 display: 'inline-flex', alignItems: 'center', gap: 6, cursor: 'pointer',
                 padding: '7px 16px', borderRadius: 20,
                 background: `${GOLD}12`, border: `1px solid ${GOLD}44`,
-                fontSize: 13, fontWeight: 700, color: '#A07840',
+                fontSize: 13, fontWeight: 700, color: '#0A66C2',
                 opacity: storyUploading ? 0.5 : 1,
               }}>
                 {storyUploading ? <><Loader2 size={13} /> آپلود...</> : <><Upload size={13} /> استوری جدید</>}
@@ -317,23 +317,23 @@ export default function GalleryTab({ club, onLogoChange }: {
                   <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', marginBottom: 6, alignItems: 'center' }}>
                     <span style={{ fontSize: 11, color: '#6B7280' }}>اندازه:</span>
                     {([['S',11],['M',15],['L',20],['XL',28]] as [string,number][]).map(([lbl,sz]) => (
-                      <button key={lbl} onClick={() => setStoryTextSize(sz)} style={{ padding: '2px 8px', borderRadius: 6, fontSize: 11, fontWeight: 600, cursor: 'pointer', border: `1px solid ${storyTextSize === sz ? GOLD : '#E5E7EB'}`, background: storyTextSize === sz ? `${GOLD}20` : '#fff', color: storyTextSize === sz ? '#A07840' : '#6B7280' }}>{lbl}</button>
+                      <button key={lbl} onClick={() => setStoryTextSize(sz)} style={{ padding: '2px 8px', borderRadius: 6, fontSize: 11, fontWeight: 600, cursor: 'pointer', border: `1px solid ${storyTextSize === sz ? GOLD : '#E5E7EB'}`, background: storyTextSize === sz ? `${GOLD}20` : '#fff', color: storyTextSize === sz ? '#0A66C2' : '#6B7280' }}>{lbl}</button>
                     ))}
-                    <button onClick={() => setStoryTextBold(v => !v)} style={{ padding: '2px 10px', borderRadius: 6, fontSize: 13, fontWeight: 900, cursor: 'pointer', border: `1px solid ${storyTextBold ? GOLD : '#E5E7EB'}`, background: storyTextBold ? `${GOLD}20` : '#fff', color: storyTextBold ? '#A07840' : '#6B7280' }}>B</button>
+                    <button onClick={() => setStoryTextBold(v => !v)} style={{ padding: '2px 10px', borderRadius: 6, fontSize: 13, fontWeight: 900, cursor: 'pointer', border: `1px solid ${storyTextBold ? GOLD : '#E5E7EB'}`, background: storyTextBold ? `${GOLD}20` : '#fff', color: storyTextBold ? '#0A66C2' : '#6B7280' }}>B</button>
                   </div>
                   <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', alignItems: 'center' }}>
                     <span style={{ fontSize: 11, color: '#6B7280' }}>چینش:</span>
                     {([['راست','right'],['وسط','center'],['چپ','left']] as [string,'right'|'center'|'left'][]).map(([lbl,al]) => (
-                      <button key={al} onClick={() => setStoryTextAlign(al)} style={{ padding: '2px 7px', borderRadius: 6, fontSize: 11, cursor: 'pointer', border: `1px solid ${storyTextAlign === al ? GOLD : '#E5E7EB'}`, background: storyTextAlign === al ? `${GOLD}20` : '#fff', color: storyTextAlign === al ? '#A07840' : '#6B7280' }}>{lbl}</button>
+                      <button key={al} onClick={() => setStoryTextAlign(al)} style={{ padding: '2px 7px', borderRadius: 6, fontSize: 11, cursor: 'pointer', border: `1px solid ${storyTextAlign === al ? GOLD : '#E5E7EB'}`, background: storyTextAlign === al ? `${GOLD}20` : '#fff', color: storyTextAlign === al ? '#0A66C2' : '#6B7280' }}>{lbl}</button>
                     ))}
                     <span style={{ fontSize: 11, color: '#6B7280' }}>جایگاه:</span>
                     {([['↑','top'],['↕','center'],['↓','bottom']] as [string,'top'|'center'|'bottom'][]).map(([lbl,pos]) => (
-                      <button key={pos} onClick={() => setStoryTextPos(pos)} style={{ padding: '2px 8px', borderRadius: 6, fontSize: 13, cursor: 'pointer', border: `1px solid ${storyTextPos === pos ? GOLD : '#E5E7EB'}`, background: storyTextPos === pos ? `${GOLD}20` : '#fff', color: storyTextPos === pos ? '#A07840' : '#6B7280' }}>{lbl}</button>
+                      <button key={pos} onClick={() => setStoryTextPos(pos)} style={{ padding: '2px 8px', borderRadius: 6, fontSize: 13, cursor: 'pointer', border: `1px solid ${storyTextPos === pos ? GOLD : '#E5E7EB'}`, background: storyTextPos === pos ? `${GOLD}20` : '#fff', color: storyTextPos === pos ? '#0A66C2' : '#6B7280' }}>{lbl}</button>
                     ))}
                   </div>
                 </div>
                 <div style={{ display: 'flex', gap: 8 }}>
-                  <button onClick={() => uploadStory(storyDraft.file, storyDraft.text)} disabled={storyUploading} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 20px', borderRadius: 20, border: '1px solid rgba(199,166,106,0.50)', background: 'rgba(199,166,106,0.16)', color: '#A07840', fontSize: 13, fontWeight: 700, cursor: storyUploading ? 'not-allowed' : 'pointer', opacity: storyUploading ? 0.6 : 1, fontFamily: 'var(--font-base)' }}>{storyUploading ? <><Loader2 size={13} /> آپلود...</> : <><Upload size={13} /> اشتراک‌گذاری</>}</button>
+                  <button onClick={() => uploadStory(storyDraft.file, storyDraft.text)} disabled={storyUploading} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 20px', borderRadius: 20, border: '1px solid rgba(10,102,194,0.50)', background: 'rgba(10,102,194,0.16)', color: '#0A66C2', fontSize: 13, fontWeight: 700, cursor: storyUploading ? 'not-allowed' : 'pointer', opacity: storyUploading ? 0.6 : 1, fontFamily: 'var(--font-base)' }}>{storyUploading ? <><Loader2 size={13} /> آپلود...</> : <><Upload size={13} /> اشتراک‌گذاری</>}</button>
                   <button onClick={() => { URL.revokeObjectURL(storyDraft.previewUrl); setStoryDraft(null); }} disabled={storyUploading} style={{ padding: '8px 16px', borderRadius: 20, border: '1px solid rgba(0,0,0,0.11)', background: 'rgba(0,0,0,0.04)', color: '#6B7280', fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'var(--font-base)' }}>انصراف</button>
                 </div>
               </div>

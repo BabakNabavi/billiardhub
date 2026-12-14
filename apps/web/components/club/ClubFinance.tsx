@@ -14,7 +14,7 @@ import {
 } from 'lucide-react'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#EAE5DA'
-const GOLD_D = '#8F6531', FELT = '#0E7A38', GROUND = '#FAF8F3'
+const GOLD_D = '#0A66C2', FELT = '#0E7A38', GROUND = '#FAF8F3'
 const fa = (n: number) => Math.round(Number(n) || 0).toLocaleString('fa-IR')
 
 interface Finance {
@@ -380,7 +380,7 @@ function Head({ icon, title, action, desc }: { icon: React.ReactNode; title: str
 function Stat({ label, value, tone, strong, muted, count, hint, unit }: { label: string; value: number; tone?: 'gold' | 'felt'; strong?: boolean; muted?: boolean; count?: boolean; hint?: string; unit?: string }) {
   const color = tone === 'gold' ? GOLD_D : tone === 'felt' ? FELT : muted ? MUT : INK
   return (
-    <div style={{ background: '#fff', border: `1px solid ${tone === 'gold' ? 'rgba(199,166,106,0.4)' : LINE}`, borderRadius: 16, padding: '14px 16px' }}>
+    <div style={{ background: '#fff', border: `1px solid ${tone === 'gold' ? 'rgba(10,102,194,0.4)' : LINE}`, borderRadius: 16, padding: '14px 16px' }}>
       <div style={{ fontSize: 11.5, color: MUT, marginBottom: 6 }}>{label}</div>
       <div style={{ fontSize: strong ? 21 : 18, fontWeight: 900, color, fontVariantNumeric: 'tabular-nums', lineHeight: 1.3 }}>
         {fa(value)}
@@ -413,12 +413,12 @@ function Empty({ icon, title, desc }: { icon: React.ReactNode; title: string; de
 const badge = (s?: string): React.CSSProperties => ({
   display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11.5, fontWeight: 800, borderRadius: 999, padding: '4px 11px',
   color: s === 'VERIFIED' ? FELT : s === 'REJECTED' ? '#B23B2E' : GOLD_D,
-  background: s === 'VERIFIED' ? 'rgba(14,122,56,0.1)' : s === 'REJECTED' ? 'rgba(178,59,46,0.09)' : 'rgba(199,166,106,0.13)',
+  background: s === 'VERIFIED' ? 'rgba(14,122,56,0.1)' : s === 'REJECTED' ? 'rgba(178,59,46,0.09)' : 'rgba(10,102,194,0.13)',
 })
 const settleBadge = (s: string): React.CSSProperties => ({
   fontSize: 11, fontWeight: 800, borderRadius: 999, padding: '3px 10px',
   color: s === 'COMPLETED' ? FELT : s === 'FAILED' ? '#B23B2E' : GOLD_D,
-  background: s === 'COMPLETED' ? 'rgba(14,122,56,0.1)' : s === 'FAILED' ? 'rgba(178,59,46,0.09)' : 'rgba(199,166,106,0.13)',
+  background: s === 'COMPLETED' ? 'rgba(14,122,56,0.1)' : s === 'FAILED' ? 'rgba(178,59,46,0.09)' : 'rgba(10,102,194,0.13)',
 })
 const settleLabel = (s: string) => s === 'COMPLETED' ? 'واریز شد' : s === 'PROCESSING' ? 'در حال انجام' : s === 'FAILED' ? 'ناموفق' : 'در انتظار'
 const faDate = (iso: string) => { try { return new Intl.DateTimeFormat('fa-IR', { day: 'numeric', month: 'long' }).format(new Date(iso)) } catch { return '—' } }

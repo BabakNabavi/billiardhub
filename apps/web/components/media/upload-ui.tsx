@@ -17,7 +17,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 
 export const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#EAE5DA'
-export const GOLD = '#C7A66A', GOLD_D = '#8F6531'
+export const GOLD = '#0A66C2', GOLD_D = '#0A66C2'
 
 export const inp: CSSProperties = {
   width: '100%', boxSizing: 'border-box', padding: '10px 13px', borderRadius: 11, border: `1px solid ${LINE}`,

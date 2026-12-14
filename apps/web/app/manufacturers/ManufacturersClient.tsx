@@ -13,8 +13,8 @@ import { makeMatcher } from '@/lib/search/filter'
 import { ListSearch } from '@/components/ui/ListSearch'
 import { PIN_GREEN } from '@/lib/profile-cards'
 
-const GOLD     = '#C7A66A'
-const GOLD_D   = '#8F6531'
+const GOLD     = '#0A66C2'
+const GOLD_D   = '#0A66C2'
 /* هم‌رنگ پایه‌ی صحنه — وگرنه نوار چسبان وصله می‌شود */
 const TEXT     = '#1C1C1A'
 /* 0.52 measured 3.5:1 on white (Lighthouse contrast, Nov 2026); 0.66 passes 4.5:1 */
@@ -24,11 +24,11 @@ const TEXT_MUT = 'rgba(28,28,26,0.32)'
 
 /* ── Subtle sliding header posters (text-less, behind the hero elements) ── */
 const MFR_POSTERS = [
-  { bg:'linear-gradient(125deg,#0b1322 0%,#17253f 55%,#1e2f4d 100%)', glow:'rgba(199,166,106,0.30)', accent:'rgba(199,166,106,0.55)', motif:'cues'  },
-  { bg:'linear-gradient(130deg,#141414 0%,#272524 55%,#1a1a19 100%)', glow:'rgba(199,166,106,0.30)', accent:'rgba(199,166,106,0.55)', motif:'rack'  },
-  { bg:'linear-gradient(130deg,#07231a 0%,#0e3a2a 55%,#0a2f22 100%)', glow:'rgba(199,166,106,0.26)', accent:'rgba(199,166,106,0.50)', motif:'table' },
-  { bg:'linear-gradient(125deg,#1c0e13 0%,#341826 55%,#230f1a 100%)', glow:'rgba(199,166,106,0.26)', accent:'rgba(199,166,106,0.50)', motif:'eight' },
-  { bg:'linear-gradient(130deg,#08201f 0%,#0d3835 55%,#0a2a28 100%)', glow:'rgba(199,166,106,0.26)', accent:'rgba(199,166,106,0.50)', motif:'aim'   },
+  { bg:'linear-gradient(125deg,#0b1322 0%,#17253f 55%,#1e2f4d 100%)', glow:'rgba(10,102,194,0.30)', accent:'rgba(10,102,194,0.55)', motif:'cues'  },
+  { bg:'linear-gradient(130deg,#141414 0%,#272524 55%,#1a1a19 100%)', glow:'rgba(10,102,194,0.30)', accent:'rgba(10,102,194,0.55)', motif:'rack'  },
+  { bg:'linear-gradient(130deg,#07231a 0%,#0e3a2a 55%,#0a2f22 100%)', glow:'rgba(10,102,194,0.26)', accent:'rgba(10,102,194,0.50)', motif:'table' },
+  { bg:'linear-gradient(125deg,#1c0e13 0%,#341826 55%,#230f1a 100%)', glow:'rgba(10,102,194,0.26)', accent:'rgba(10,102,194,0.50)', motif:'eight' },
+  { bg:'linear-gradient(130deg,#08201f 0%,#0d3835 55%,#0a2a28 100%)', glow:'rgba(10,102,194,0.26)', accent:'rgba(10,102,194,0.50)', motif:'aim'   },
 ]
 
 function mfrMotif(motif: string) {
@@ -222,7 +222,7 @@ function MfrHeroSlider() {
                 می‌کند. با `left` روی نیمه‌ی روشنِ عکس می‌افتاد و
                 طلاییِ ۸٫۹ پیکسلی آن‌جا خوانده نمی‌شد. */}
             <div style={{ marginBottom: 11 }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 7, background: 'rgba(199,166,106,0.14)', border: '1px solid rgba(199,166,106,0.34)', color: '#D4A843', fontSize: 12, fontWeight: 800, borderRadius: 24, padding: '4px 11px', transform: 'translateY(-13px)', animation: 'softBlink 2.6s .7s ease-in-out infinite' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 7, background: 'rgba(10,102,194,0.14)', border: '1px solid rgba(10,102,194,0.34)', color: '#D4A843', fontSize: 12, fontWeight: 800, borderRadius: 24, padding: '4px 11px', transform: 'translateY(-13px)', animation: 'softBlink 2.6s .7s ease-in-out infinite' }}>
                 سازندگان تجهیزات · بیلیارد هاب
               </div>
             </div>
@@ -240,7 +240,7 @@ function MfrHeroSlider() {
             <button key={i} type="button" onClick={() => advance(i)}
               aria-label={`اسلاید ${toFaDigits(String(i + 1))}`}
               aria-current={i === active ? 'true' : undefined}
-              style={{ width: i === active ? 24 : 7, height: 7, borderRadius: 4, border: 'none', cursor: 'pointer', padding: 0, background: i === active ? '#C7A66A' : 'rgba(255,255,255,0.32)', transition: 'all 0.4s cubic-bezier(0.22,1,0.36,1)' }} />
+              style={{ width: i === active ? 24 : 7, height: 7, borderRadius: 4, border: 'none', cursor: 'pointer', padding: 0, background: i === active ? '#0A66C2' : 'rgba(255,255,255,0.32)', transition: 'all 0.4s cubic-bezier(0.22,1,0.36,1)' }} />
           ))}
         </div>
       </section>
@@ -291,7 +291,7 @@ function MfrCard({ mfr, view }: { mfr: MockManufacturer; view: 'grid' | 'list' }
   /* جنسِ سطح از lq-pcard، مثلِ باشگاه و فروشگاه — سه کارتِ هم‌خانواده یک ماده دارند */
   const shell: React.CSSProperties = {
     overflow: 'hidden', cursor: 'pointer',
-    borderColor: hov ? 'rgba(199,166,106,0.55)' : undefined,
+    borderColor: hov ? 'rgba(10,102,194,0.55)' : undefined,
   }
 
   /* ⚠️ شهر این‌جا نیست: روی خودِ بنر نشسته، همان‌جا که کارتِ باشگاه
@@ -339,14 +339,14 @@ function MfrCard({ mfr, view }: { mfr: MockManufacturer; view: 'grid' | 'list' }
     <div className="mfr-spec" style={{ display: 'flex', gap: 4, flexWrap: 'wrap', alignItems: 'center' }}>
       <span style={{ fontSize: 11.5, fontWeight: 700, color: TEXT_MUT }}>تخصص:</span>
       {mfr.specialties.slice(0, 3).map(s => (
-        <span key={s} style={{ fontSize: 11.5, fontWeight: 600, color: GOLD_D, background: 'rgba(199,166,106,0.10)', border: '1px solid rgba(199,166,106,0.26)', borderRadius: 20, padding: '2px 9px' }}>{s}</span>
+        <span key={s} style={{ fontSize: 11.5, fontWeight: 600, color: GOLD_D, background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.26)', borderRadius: 20, padding: '2px 9px' }}>{s}</span>
       ))}
     </div>
   )
   const viewBtn = (
     <Link href={`/manufacturers/${mfr.id}`} onClick={e => e.stopPropagation()} style={{
       padding: '10px 18px', borderRadius: 10, textAlign: 'center', textDecoration: 'none',
-      background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)', color: GOLD_D,
+      background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: GOLD_D,
       fontSize: 13, fontWeight: 700, whiteSpace: 'nowrap',
     }}>
       مشاهده تولیدکننده
@@ -379,7 +379,7 @@ function MfrCard({ mfr, view }: { mfr: MockManufacturer; view: 'grid' | 'list' }
             : <MfrPoster variant={mfr.sinceYear} />}
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to left, rgba(0,0,0,0.05), rgba(0,0,0,0.35))' }} />
           {mfr.elite && (
-            <div style={{ position: 'absolute', top: 10, right: 10, background: 'rgba(199,166,106,0.94)', color: '#3a2800', fontSize: 10.5, fontWeight: 800, borderRadius: 20, padding: '3px 9px', display: 'flex', alignItems: 'center', gap: 4 }}>
+            <div style={{ position: 'absolute', top: 10, right: 10, background: 'rgba(10,102,194,0.94)', color: '#ffffff', fontSize: 10.5, fontWeight: 800, borderRadius: 20, padding: '3px 9px', display: 'flex', alignItems: 'center', gap: 4 }}>
               <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               رسمی
             </div>
@@ -414,7 +414,7 @@ function MfrCard({ mfr, view }: { mfr: MockManufacturer; view: 'grid' | 'list' }
             : <MfrPoster variant={mfr.sinceYear} />}
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(0,0,0,0.10) 0%, rgba(0,0,0,0.45) 100%)' }} />
         {mfr.elite && (
-          <div style={{ position: 'absolute', top: 10, right: 12, background: 'rgba(199,166,106,0.94)', backdropFilter: 'blur(8px)', color: '#3a2800', fontSize: 11, fontWeight: 800, borderRadius: 20, padding: '3px 10px', display: 'flex', alignItems: 'center', gap: 4 }}>
+          <div style={{ position: 'absolute', top: 10, right: 12, background: 'rgba(10,102,194,0.94)', backdropFilter: 'blur(8px)', color: '#ffffff', fontSize: 11, fontWeight: 800, borderRadius: 20, padding: '3px 10px', display: 'flex', alignItems: 'center', gap: 4 }}>
             <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
             تولیدکننده‌ی رسمی
           </div>
@@ -446,7 +446,7 @@ function MfrCard({ mfr, view }: { mfr: MockManufacturer; view: 'grid' | 'list' }
           <div style={{ flex: 1 }}>
             <Link href={`/manufacturers/${mfr.id}`} onClick={e => e.stopPropagation()} style={{
               display: 'block', padding: '10px 0', borderRadius: 10, textAlign: 'center', textDecoration: 'none',
-              background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)', color: GOLD_D,
+              background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: GOLD_D,
               fontSize: 13, fontWeight: 700,
             }}>
               مشاهده تولیدکننده
@@ -485,7 +485,7 @@ function Dropdown({ label, options, value, onChange, minWidth = 150 }: {
           display: 'flex', alignItems: 'center', gap: 8, minWidth, padding: '9px 13px', borderRadius: 12,
           background: open ? '#fff' : 'rgba(255,255,255,0.7)', cursor: 'pointer', fontFamily: 'Vazirmatn,Tahoma,sans-serif',
           border: open ? `1.5px solid ${GOLD}` : '1px solid rgba(28,28,26,0.1)', fontSize: 12.5, color: TEXT,
-          boxShadow: open ? '0 4px 14px rgba(199,166,106,0.12)' : 'none', transition: 'all .18s',
+          boxShadow: open ? '0 4px 14px rgba(10,102,194,0.12)' : 'none', transition: 'all .18s',
         }}>
         {label && <span className="dd-label" style={{ color: TEXT_MUT, fontWeight: 500 }}>{label}</span>}
         <span style={{ fontWeight: 700 }}>{current.label}</span>
@@ -506,7 +506,7 @@ function Dropdown({ label, options, value, onChange, minWidth = 150 }: {
               style={{
                 display: 'flex', width: '100%', alignItems: 'center', justifyContent: 'space-between', gap: 10,
                 padding: '10px 14px', border: 'none', cursor: 'pointer', fontFamily: 'Vazirmatn,Tahoma,sans-serif', fontSize: 12.5, textAlign: 'right',
-                background: sel ? 'rgba(199,166,106,0.14)' : 'transparent', color: sel ? GOLD_D : TEXT_SEC, fontWeight: sel ? 800 : 500,
+                background: sel ? 'rgba(10,102,194,0.14)' : 'transparent', color: sel ? GOLD_D : TEXT_SEC, fontWeight: sel ? 800 : 500,
               }}>
               {o.label}
               {sel && <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke={GOLD_D} strokeWidth="2.6"><path d="M20 6L9 17l-5-5"/></svg>}
@@ -624,7 +624,7 @@ export function ManufacturersClient({ initialProfiles }: { initialProfiles: Remo
         .sel-card-link { color: inherit; text-decoration: none; }
         .sel-card-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
         .sel-card-link:focus-visible { outline: none; }
-        .sel-card-link:focus-visible::after { outline: 2px solid #8F6531; outline-offset: -3px; border-radius: 14px; }
+        .sel-card-link:focus-visible::after { outline: 2px solid #0A66C2; outline-offset: -3px; border-radius: 14px; }
         .sel-card a:not(.sel-card-link), .sel-card button { position: relative; z-index: 2; }
         @media(max-width:640px){
           .dd-label { display: none !important; }
@@ -662,7 +662,7 @@ export function ManufacturersClient({ initialProfiles }: { initialProfiles: Remo
           border: 1px solid rgba(28,28,26,0.10);
           transition: border-color .3s, box-shadow .3s;
         }
-        .mfr-tb-srch:focus-within { border-color: rgba(199,166,106,0.45); box-shadow: 0 0 0 3px rgba(199,166,106,0.10); }
+        .mfr-tb-srch:focus-within { border-color: rgba(10,102,194,0.45); box-shadow: 0 0 0 3px rgba(10,102,194,0.10); }
         .mfr-tb-srch > svg { flex-shrink: 0; color: rgba(0,0,0,0.30); }
         .mfr-tb-srch input {
           flex: 1; min-width: 0; border: 0; background: none; outline: none;
@@ -683,16 +683,16 @@ export function ManufacturersClient({ initialProfiles }: { initialProfiles: Remo
           border: 1px solid rgba(0,0,0,0.09); background: #fff; color: rgba(0,0,0,0.55);
           transition: all .2s;
         }
-        .mfr-tb-btn:hover { border-color: rgba(199,166,106,0.40); background: rgba(199,166,106,0.06); }
+        .mfr-tb-btn:hover { border-color: rgba(10,102,194,0.40); background: rgba(10,102,194,0.06); }
         .mfr-tb-btn:focus-visible, .mfr-tb-vbtn:focus-visible, .mfr-tb-srch > button:focus-visible {
           outline: 2px solid #14532D; outline-offset: 2px;
         }
         .mfr-tb-btn:disabled { cursor: not-allowed; opacity: .6; }
-        .mfr-tb-btn.on { border-color: rgba(199,166,106,0.40); background: rgba(199,166,106,0.10); color: #A07840; }
+        .mfr-tb-btn.on { border-color: rgba(10,102,194,0.40); background: rgba(10,102,194,0.10); color: #0A66C2; }
         .mfr-tb-btn.bad { border-color: rgba(239,68,68,0.40); color: #dc2626; }
         .mfr-tb-spin {
           width: 14px; height: 14px; border-radius: 50%; display: inline-block;
-          border: 2px solid rgba(199,166,106,0.3); border-top-color: #C7A66A;
+          border: 2px solid rgba(10,102,194,0.3); border-top-color: #0A66C2;
           animation: spin .8s linear infinite;
         }
 
@@ -703,8 +703,8 @@ export function ManufacturersClient({ initialProfiles }: { initialProfiles: Remo
           border: 1px solid rgba(28,28,26,0.10); background: #fff; color: rgba(0,0,0,0.42);
           transition: all .2s;
         }
-        .mfr-tb-vbtn:hover { border-color: rgba(199,166,106,0.36); background: rgba(199,166,106,0.06); }
-        .mfr-tb-vbtn.on { border-color: rgba(199,166,106,0.40); background: rgba(199,166,106,0.12); color: #A07840; }
+        .mfr-tb-vbtn:hover { border-color: rgba(10,102,194,0.36); background: rgba(10,102,194,0.06); }
+        .mfr-tb-vbtn.on { border-color: rgba(10,102,194,0.40); background: rgba(10,102,194,0.12); color: #0A66C2; }
         @media (prefers-reduced-motion: reduce) {
           .mfr-tb-btn, .mfr-tb-vbtn, .mfr-tb-srch { transition: none; }
           .mfr-tb-spin { animation: none; }

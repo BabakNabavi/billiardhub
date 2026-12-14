@@ -25,9 +25,9 @@ const key = (c: UserChannel | null | undefined) => c?.id ?? c?.handle ?? ''
 const chip = (on: boolean): React.CSSProperties => ({
   display: 'inline-flex', alignItems: 'center', gap: 7, minHeight: 44, padding: '8px 12px',
   borderRadius: 999, cursor: 'pointer', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 800,
-  color: on ? '#241B08' : SEC,
-  background: on ? 'rgba(199,166,106,0.20)' : '#F4F3F1',
-  border: `1px solid ${on ? 'rgba(199,166,106,0.55)' : LINE}`,
+  color: on ? '#FFFFFF' : SEC,
+  background: on ? 'rgba(10,102,194,0.20)' : '#F4F3F1',
+  border: `1px solid ${on ? 'rgba(10,102,194,0.55)' : LINE}`,
 })
 
 /** نوار انتخاب کانال مقصد — بالای فرم ویدیو. */
@@ -119,7 +119,7 @@ export function ChannelCreate({
       <div role="alert" style={{ padding: 20, textAlign: 'center', display: 'flex', flexDirection: 'column', gap: 12 }}>
         <span style={{ fontSize: 13, color: INK, fontWeight: 700 }}>{err || 'فهرست کانال‌ها خوانده نشد'}</span>
         <button type="button" onClick={onRetry}
-          style={{ alignSelf: 'center', minHeight: 44, padding: '0 18px', borderRadius: 11, cursor: 'pointer', fontFamily: 'inherit', fontSize: 13, fontWeight: 800, background: GOLD, color: '#241B08', border: 'none' }}>
+          style={{ alignSelf: 'center', minHeight: 44, padding: '0 18px', borderRadius: 11, cursor: 'pointer', fontFamily: 'inherit', fontSize: 13, fontWeight: 800, background: GOLD, color: '#FFFFFF', border: 'none' }}>
           تلاش دوباره
         </button>
       </div>
@@ -132,8 +132,8 @@ export function ChannelCreate({
     <div style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 14 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, background: '#FAF8F3', border: `1px solid ${LINE}`, borderRadius: 16, padding: 14 }}>
         <span style={{ width: 46, height: 46, borderRadius: 14, flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 19, fontWeight: 900,
-          color: name ? '#241B08' : MUT,
-          background: name ? 'linear-gradient(135deg,#E8CE96,#8A6020)' : '#EDE9E1' }}>
+          color: name ? '#FFFFFF' : MUT,
+          background: name ? 'linear-gradient(135deg,#378FE9,#004182)' : '#EDE9E1' }}>
           {name ? name.slice(0, 1) : <Tv size={20} />}
         </span>
         <div style={{ minWidth: 0 }}>
@@ -166,7 +166,7 @@ export function ChannelCreate({
       {/* ⚠️ دکمه باید *دیده شود* که خاموش است؛ طلایی همیشگی به کاربر
           می‌گفت بزن، و زدن هیچ کاری نمی‌کرد. */}
       <button type="button" onClick={onCreate} disabled={!can}
-        style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 44, padding: '13px', borderRadius: 12, border: 'none', cursor: can ? 'pointer' : 'not-allowed', fontFamily: 'inherit', fontSize: 14, fontWeight: 800, background: can ? GOLD : '#EDE9E1', color: can ? '#241B08' : MUT, transition: 'background .2s' }}>
+        style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 44, padding: '13px', borderRadius: 12, border: 'none', cursor: can ? 'pointer' : 'not-allowed', fontFamily: 'inherit', fontSize: 14, fontWeight: 800, background: can ? GOLD : '#EDE9E1', color: can ? '#FFFFFF' : MUT, transition: 'background .2s' }}>
         {busy ? <><Loader2 size={17} className="bm-spin" /> در حال ساخت…</> : <><Tv size={17} /> ساخت کانال و ادامه</>}
       </button>
 

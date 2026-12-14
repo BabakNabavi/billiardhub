@@ -43,8 +43,8 @@
   --rule-strong: #C9C5BC;
 
   /* ── لهجه ── */
-  --gold: var(--brand, #7E5828);
-  --gold-ink: var(--brand, #7E5828);
+  --gold: var(--brand, #004182);
+  --gold-ink: var(--brand, #004182);
   /* قرمز فوری — عمدا کدر و روزنامه‌ای، نه قرمز هشدار نرم‌افزار */
   --urgent: #A8281E;
 
@@ -191,7 +191,7 @@
   padding: 2px 7px; border: 1px solid var(--rule-strong); color: var(--ink-2);
   font-family: 'Dana', Tahoma, sans-serif;
 }
-.nr-flag--gold { border-color: rgb(199 166 106 / .55); color: var(--gold-ink); }
+.nr-flag--gold { border-color: rgb(10 102 194 / .55); color: var(--gold-ink); }
 
 /* ── متادیتای ریز ── */
 .nr-meta {

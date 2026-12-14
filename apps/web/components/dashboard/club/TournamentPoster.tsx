@@ -23,7 +23,7 @@ import { ImageIcon, Upload, X, Loader2 } from 'lucide-react'
 import { apiFetch } from '../../../lib/http'
 import { posterFor, type Discipline } from '../../../lib/tournaments/formats'
 
-const GOLD = '#C7A66A'
+const GOLD = '#0A66C2'
 
 export default function TournamentPoster({ clubId, discipline, value, onChange }: {
   clubId: string
@@ -73,7 +73,7 @@ export default function TournamentPoster({ clubId, discipline, value, onChange }
       <div style={{
         position: 'relative', width: '100%', aspectRatio: '16 / 9',
         borderRadius: 14, overflow: 'hidden',
-        border: `1px solid ${isDefault ? 'rgba(0,0,0,0.10)' : 'rgba(199,166,106,0.45)'}`,
+        border: `1px solid ${isDefault ? 'rgba(0,0,0,0.10)' : 'rgba(10,102,194,0.45)'}`,
         background: '#0D1512',
       }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -106,7 +106,7 @@ export default function TournamentPoster({ clubId, discipline, value, onChange }
             display: 'inline-flex', alignItems: 'center', gap: 6, flex: '1 1 auto',
             justifyContent: 'center',
             padding: '9px 14px', borderRadius: 10, fontSize: 12.5, fontWeight: 700,
-            border: `1px solid ${GOLD}`, background: '#FFFBF0', color: '#A07840',
+            border: `1px solid ${GOLD}`, background: '#FFFBF0', color: '#0A66C2',
             cursor: busy ? 'not-allowed' : 'pointer', fontFamily: 'var(--font-base)',
             opacity: busy ? 0.6 : 1,
           }}>

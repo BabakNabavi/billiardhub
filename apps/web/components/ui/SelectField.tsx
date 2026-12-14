@@ -8,7 +8,7 @@ import { createPortal } from 'react-dom'
 import { ChevronDown, Check, X } from 'lucide-react'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#EAE5DA'
-const GOLD_D = '#8F6531', GROUND = '#FAF8F3'
+const GOLD_D = '#0A66C2', GROUND = '#FAF8F3'
 
 export interface SelectOption { value: string; label: string; dot?: string }
 
@@ -67,7 +67,7 @@ export default function SelectField({
               display: 'flex', alignItems: 'center', gap: 10, width: '100%', textAlign: 'right',
               padding: mobile ? '14px 18px' : '11px 14px', border: 'none', cursor: 'pointer',
               fontFamily: 'inherit', fontSize: mobile ? 14.5 : 13.5, fontWeight: on ? 800 : 500,
-              background: on ? 'rgba(199,166,106,0.11)' : 'transparent', color: on ? GOLD_D : INK,
+              background: on ? 'rgba(10,102,194,0.11)' : 'transparent', color: on ? GOLD_D : INK,
             }}>
             {o.dot && <span style={{ width: 9, height: 9, borderRadius: '50%', background: o.dot, flexShrink: 0, boxShadow: `0 0 6px ${o.dot}66` }} />}
             <span style={{ flex: 1, minWidth: 0 }}>{o.label}</span>
@@ -91,9 +91,9 @@ export default function SelectField({
         style={{
           width: '100%', boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 9,
           padding: '11px 13px', borderRadius: 12, cursor: disabled ? 'default' : 'pointer', fontFamily: 'inherit', fontSize: 13.5,
-          background: GROUND, border: `1px solid ${open ? 'rgba(199,166,106,0.55)' : LINE}`,
+          background: GROUND, border: `1px solid ${open ? 'rgba(10,102,194,0.55)' : LINE}`,
           color: selected ? INK : MUT, textAlign: 'right', transition: 'border-color .2s',
-          boxShadow: open ? '0 0 0 3px rgba(199,166,106,0.13)' : 'none',
+          boxShadow: open ? '0 0 0 3px rgba(10,102,194,0.13)' : 'none',
           opacity: disabled ? 0.6 : 1,
         }}>
         {selected?.dot && <span style={{ width: 9, height: 9, borderRadius: '50%', background: selected.dot, flexShrink: 0 }} />}

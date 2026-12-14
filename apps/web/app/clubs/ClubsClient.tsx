@@ -142,7 +142,7 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
     t => t.status === 'registration_open' || t.status === 'live' || t.status === 'upcoming'
   );
   const tournBadge = activeTournament ? ({
-    registration_open: { label: '● در حال ثبت‌نام مسابقه', color: '#C7A66A', bg: 'rgba(199,166,106,0.10)', border: 'rgba(199,166,106,0.30)', pulse: true  },
+    registration_open: { label: '● در حال ثبت‌نام مسابقه', color: '#0A66C2', bg: 'rgba(10,102,194,0.10)', border: 'rgba(10,102,194,0.30)', pulse: true  },
     live:              { label: '● مسابقه زنده',         color: '#ef4444', bg: 'rgba(239,68,68,0.10)',   border: 'rgba(239,68,68,0.30)',   pulse: true  },
     upcoming:          { label: 'مسابقه به زودی',        color: '#8b5cf6', bg: 'rgba(139,92,246,0.10)', border: 'rgba(139,92,246,0.28)', pulse: false },
     bracket_ready:     { label: 'براکت آماده',           color: '#f59e0b', bg: 'rgba(245,158,11,0.10)', border: 'rgba(245,158,11,0.28)', pulse: false },
@@ -158,7 +158,7 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
         className="lq-pcard lc-list"
         style={{
           display: 'flex', alignItems: 'stretch', overflow: 'hidden',
-          borderColor: hov ? 'rgba(199,166,106,0.50)' : undefined,
+          borderColor: hov ? 'rgba(10,102,194,0.50)' : undefined,
         }}
       >
         {/* thumbnail */}
@@ -199,7 +199,7 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'rgba(0,0,0,0.45)' }}>
             <MapPin size={10} color={PIN_GREEN} />{club.city}
-            {club.distance !== undefined && <span style={{ color: '#A07840' }}>· {faDistance(club.distance)}</span>}
+            {club.distance !== undefined && <span style={{ color: '#0A66C2' }}>· {faDistance(club.distance)}</span>}
           </div>
           {/* توضیح مثلِ ردیفِ فروشگاه و تولیدکننده — فقط دسکتاپ */}
           {club.description && (
@@ -212,7 +212,7 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
               </span>
             ))}
             {/* دکمه رزرو — same pill style as table type badges */}
-            <span className="lc-hide-sm" style={{ fontSize: 12, color: '#C7A66A', background: 'rgba(199,166,106,0.10)', border: '1px solid rgba(199,166,106,0.22)', borderRadius: 20, padding: '2px 8px', fontWeight: 700, flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+            <span className="lc-hide-sm" style={{ fontSize: 12, color: '#0A66C2', background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.22)', borderRadius: 20, padding: '2px 8px', fontWeight: 700, flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
               رزرو <span style={{ lineHeight: 1 }}>←</span>
             </span>
           </div>
@@ -240,10 +240,10 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
         className="lq-pcard"
         style={{
           overflow: 'hidden',
-          borderColor: hov ? 'rgba(199,166,106,0.50)' : undefined,
+          borderColor: hov ? 'rgba(10,102,194,0.50)' : undefined,
           /* درخشش لبه‌ی شیشه باید بماند، وگرنه کارت دقیقا موقع hover
              جنسش را از دست می‌دهد. */
-          boxShadow: hov ? 'inset 0 1px 0 rgba(255,255,255,0.95), 0 0 0 3px rgba(199,166,106,0.10), 0 20px 44px -18px rgba(199,166,106,0.30)' : undefined,
+          boxShadow: hov ? 'inset 0 1px 0 rgba(255,255,255,0.95), 0 0 0 3px rgba(10,102,194,0.10), 0 20px 44px -18px rgba(10,102,194,0.30)' : undefined,
           height: '100%', display: 'flex', flexDirection: 'column',
         }}
       >
@@ -272,9 +272,9 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
           <div className="lc-hide-sm" style={{
             position: 'absolute', bottom: 10, insetInlineEnd: 10,
             fontSize: 12, fontWeight: 700,
-            color: '#C7A66A',
-            background: 'rgba(199,166,106,0.10)',
-            border: '1px solid rgba(199,166,106,0.22)',
+            color: '#0A66C2',
+            background: 'rgba(10,102,194,0.10)',
+            border: '1px solid rgba(10,102,194,0.22)',
             borderRadius: 20, padding: '2px 8px',
           }}>
             رزرو آنلاین
@@ -344,7 +344,7 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
               <Users size={11} color={PIN_GREEN} aria-hidden />{toFa(club.memberCount ?? 0)} عضو
             </span>
             {club.distance !== undefined && (
-              <span style={{ fontSize: 13, color: '#8F6531', display: 'flex', alignItems: 'center', gap: 3 }}><MapPin size={10} />{faDistance(club.distance)}</span>
+              <span style={{ fontSize: 13, color: '#0A66C2', display: 'flex', alignItems: 'center', gap: 3 }}><MapPin size={10} />{faDistance(club.distance)}</span>
             )}
           </div>
         </div>
@@ -511,7 +511,7 @@ export function ClubsClient({ initialClubs }: { initialClubs: Club[] | null }) {
         .srch-inp { background:transparent;border:none;outline:none;color:#111111;font-size:14px;font-family:inherit;width:100% }
         .srch-inp::placeholder { color:rgba(0,0,0,0.28) }
         .city-scroll::-webkit-scrollbar { height:0 }
-        .dd-item:hover { background:rgba(199,166,106,0.08)!important;color:#A07840!important }
+        .dd-item:hover { background:rgba(10,102,194,0.08)!important;color:#0A66C2!important }
 
         /* شبکه از lc-grid؛ گونه‌ی جمع‌وجور و وسط‌چینِ کارت (lc-grid--compact، lc-media-tall،
            lc-body-center، lc-foot) در globals.css — با تولیدکنندگان مشترک */
@@ -542,18 +542,18 @@ export function ClubsClient({ initialClubs }: { initialClubs: Club[] | null }) {
               </div>
 
               {/* Near me — order 3, no arrow icon */}
-              <button className="tb-ctl" onClick={getLocation} title="نزدیک‌ترین باشگاه‌ها" style={{ order: 3, height: 44, borderRadius: 12, padding: '0 16px', border: `1px solid ${sortBy === 'distance' ? 'rgba(199,166,106,0.40)' : 'rgba(0,0,0,0.09)'}`, background: sortBy === 'distance' ? 'rgba(199,166,106,0.10)' : '#FFFFFF', color: sortBy === 'distance' ? '#A07840' : 'rgba(0,0,0,0.55)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 7, justifyContent: 'center', flexShrink: 0, transition: 'all 0.2s', fontFamily: 'inherit', fontSize: 14, fontWeight: 700, whiteSpace: 'nowrap' }}>
+              <button className="tb-ctl" onClick={getLocation} title="نزدیک‌ترین باشگاه‌ها" style={{ order: 3, height: 44, borderRadius: 12, padding: '0 16px', border: `1px solid ${sortBy === 'distance' ? 'rgba(10,102,194,0.40)' : 'rgba(0,0,0,0.09)'}`, background: sortBy === 'distance' ? 'rgba(10,102,194,0.10)' : '#FFFFFF', color: sortBy === 'distance' ? '#0A66C2' : 'rgba(0,0,0,0.55)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 7, justifyContent: 'center', flexShrink: 0, transition: 'all 0.2s', fontFamily: 'inherit', fontSize: 14, fontWeight: 700, whiteSpace: 'nowrap' }}>
                 {locLoading
-                  ? <div style={{ width: 14, height: 14, border: '2px solid rgba(199,166,106,0.3)', borderTop: '2px solid #C7A66A', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+                  ? <div style={{ width: 14, height: 14, border: '2px solid rgba(10,102,194,0.3)', borderTop: '2px solid #0A66C2', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
                   : <Navigation size={15} />}
                 نزدیک من
               </button>
 
               {/* Filter — order 1 */}
               <div ref={filterRef} style={{ position: 'relative', flexShrink: 0, order: 1 }}>
-                <button className="tb-ctl" onClick={() => { setFilterOpen(p => !p); setSortOpen(false); }} style={{ height: 44, display: 'flex', alignItems: 'center', gap: 6, padding: '0 14px', borderRadius: 12, border: `1px solid ${filterOpen || activeFilters > 0 ? 'rgba(199,166,106,0.40)' : 'rgba(0,0,0,0.09)'}`, background: filterOpen || activeFilters > 0 ? 'rgba(199,166,106,0.10)' : '#FFFFFF', color: filterOpen || activeFilters > 0 ? '#A07840' : 'rgba(0,0,0,0.55)', fontSize: 14, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit', transition: 'all 0.2s' }}>
+                <button className="tb-ctl" onClick={() => { setFilterOpen(p => !p); setSortOpen(false); }} style={{ height: 44, display: 'flex', alignItems: 'center', gap: 6, padding: '0 14px', borderRadius: 12, border: `1px solid ${filterOpen || activeFilters > 0 ? 'rgba(10,102,194,0.40)' : 'rgba(0,0,0,0.09)'}`, background: filterOpen || activeFilters > 0 ? 'rgba(10,102,194,0.10)' : '#FFFFFF', color: filterOpen || activeFilters > 0 ? '#0A66C2' : 'rgba(0,0,0,0.55)', fontSize: 14, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit', transition: 'all 0.2s' }}>
                   <SlidersHorizontal size={13} /> فیلتر
-                  {activeFilters > 0 && <span style={{ width: 16, height: 16, borderRadius: '50%', background: '#C7A66A', color: '#fff', fontSize: 10, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{toFa(activeFilters)}</span>}
+                  {activeFilters > 0 && <span style={{ width: 16, height: 16, borderRadius: '50%', background: '#0A66C2', color: '#fff', fontSize: 10, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{toFa(activeFilters)}</span>}
                 </button>
 
                 {filterOpen && (
@@ -581,7 +581,7 @@ export function ClubsClient({ initialClubs }: { initialClubs: Club[] | null }) {
                       <div style={{ fontSize: 12, color: 'rgba(0,0,0,0.62)', fontWeight: 700, marginBottom: 8 }}>امکانات</div>
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                         {AMENITIES.map(a => (
-                          <button key={a.key} onClick={() => toggleAmen(a.key)} style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '5px 10px', borderRadius: 20, fontSize: 13, fontWeight: 600, border: `1px solid ${selectedAmens.includes(a.key) ? 'rgba(199,166,106,0.40)' : 'rgba(0,0,0,0.09)'}`, background: selectedAmens.includes(a.key) ? 'rgba(199,166,106,0.10)' : 'transparent', color: selectedAmens.includes(a.key) ? '#A07840' : 'rgba(0,0,0,0.66)', cursor: 'pointer', fontFamily: 'inherit', transition: 'all 0.2s' }}>
+                          <button key={a.key} onClick={() => toggleAmen(a.key)} style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '5px 10px', borderRadius: 20, fontSize: 13, fontWeight: 600, border: `1px solid ${selectedAmens.includes(a.key) ? 'rgba(10,102,194,0.40)' : 'rgba(0,0,0,0.09)'}`, background: selectedAmens.includes(a.key) ? 'rgba(10,102,194,0.10)' : 'transparent', color: selectedAmens.includes(a.key) ? '#0A66C2' : 'rgba(0,0,0,0.66)', cursor: 'pointer', fontFamily: 'inherit', transition: 'all 0.2s' }}>
                             {a.icon}{a.label}
                           </button>
                         ))}
@@ -599,7 +599,7 @@ export function ClubsClient({ initialClubs }: { initialClubs: Club[] | null }) {
                       ].map((tog, i) => (
                         <button type="button" role="switch" aria-checked={tog.val} key={i} onClick={() => tog.set((p: boolean) => !p)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', cursor: 'pointer', padding: '6px 0', width: '100%', background: 'none', border: 'none', fontFamily: 'inherit', textAlign: 'start' }}>
                           <span style={{ fontSize: 15, color: 'rgba(0,0,0,0.70)', fontWeight: 500 }}>{tog.label}</span>
-                          <span style={{ display: 'block', width: 36, height: 20, borderRadius: 10, background: tog.val ? '#C7A66A' : 'rgba(0,0,0,0.12)', position: 'relative', transition: 'all 0.3s', flexShrink: 0 }}>
+                          <span style={{ display: 'block', width: 36, height: 20, borderRadius: 10, background: tog.val ? '#0A66C2' : 'rgba(0,0,0,0.12)', position: 'relative', transition: 'all 0.3s', flexShrink: 0 }}>
                             <span style={{ display: 'block', position: 'absolute', top: 3, width: 14, height: 14, borderRadius: '50%', background: '#fff', transition: 'all 0.3s', left: tog.val ? 19 : 3, boxShadow: '0 2px 4px rgba(0,0,0,0.20)' }} />
                           </span>
                         </button>
@@ -611,7 +611,7 @@ export function ClubsClient({ initialClubs }: { initialClubs: Club[] | null }) {
 
               {/* Sort — order 2 */}
               <div ref={sortRef} style={{ position: 'relative', flexShrink: 0, order: 2 }}>
-                <button className="tb-ctl" onClick={() => { setSortOpen(p => !p); setFilterOpen(false); }} style={{ height: 44, display: 'flex', alignItems: 'center', gap: 7, padding: '0 14px', borderRadius: 12, border: `1px solid ${sortOpen ? 'rgba(199,166,106,0.40)' : 'rgba(0,0,0,0.09)'}`, background: sortOpen ? 'rgba(199,166,106,0.08)' : '#FFFFFF', color: 'rgba(0,0,0,0.65)', fontSize: 14, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit', transition: 'all 0.2s', whiteSpace: 'nowrap' }}>
+                <button className="tb-ctl" onClick={() => { setSortOpen(p => !p); setFilterOpen(false); }} style={{ height: 44, display: 'flex', alignItems: 'center', gap: 7, padding: '0 14px', borderRadius: 12, border: `1px solid ${sortOpen ? 'rgba(10,102,194,0.40)' : 'rgba(0,0,0,0.09)'}`, background: sortOpen ? 'rgba(10,102,194,0.08)' : '#FFFFFF', color: 'rgba(0,0,0,0.65)', fontSize: 14, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit', transition: 'all 0.2s', whiteSpace: 'nowrap' }}>
                   {currentSort.label}
                   <ChevronDown size={11} style={{ transition: 'transform 0.3s', transform: sortOpen ? 'rotate(180deg)' : 'none', color: 'rgba(0,0,0,0.35)' }} />
                 </button>
@@ -619,9 +619,9 @@ export function ClubsClient({ initialClubs }: { initialClubs: Club[] | null }) {
                   <div style={{ position: 'absolute', top: 'calc(100% + 10px)', right: 0, minWidth: 170, background: 'rgba(255,255,255,0.985)', border: '1px solid rgba(0,0,0,0.10)', borderRadius: 14, padding: 6, zIndex: 9999, boxShadow: '0 24px 70px rgba(0,0,0,0.20)', backdropFilter: 'blur(28px) saturate(1.4)', WebkitBackdropFilter: 'blur(28px) saturate(1.4)', animation: 'fadeUp 0.2s ease both' }}>
                     {availSorts.map(opt => (
                       <button key={opt.value} className="dd-item" onClick={() => { setSortBy(opt.value); setSortOpen(false); }}
-                        style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 10, padding: '9px 12px', borderRadius: 9, border: 'none', background: sortBy === opt.value ? 'rgba(199,166,106,0.10)' : 'transparent', color: sortBy === opt.value ? '#A07840' : 'rgba(0,0,0,0.65)', fontSize: 15, fontWeight: sortBy === opt.value ? 700 : 500, cursor: 'pointer', fontFamily: 'inherit', transition: 'all 0.15s', textAlign: 'right' }}>
+                        style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 10, padding: '9px 12px', borderRadius: 9, border: 'none', background: sortBy === opt.value ? 'rgba(10,102,194,0.10)' : 'transparent', color: sortBy === opt.value ? '#0A66C2' : 'rgba(0,0,0,0.65)', fontSize: 15, fontWeight: sortBy === opt.value ? 700 : 500, cursor: 'pointer', fontFamily: 'inherit', transition: 'all 0.15s', textAlign: 'right' }}>
                         {opt.label}
-                        {sortBy === opt.value && <span style={{ marginRight: 'auto', width: 6, height: 6, borderRadius: '50%', background: '#C7A66A' }} />}
+                        {sortBy === opt.value && <span style={{ marginRight: 'auto', width: 6, height: 6, borderRadius: '50%', background: '#0A66C2' }} />}
                       </button>
                     ))}
                   </div>
@@ -631,7 +631,7 @@ export function ClubsClient({ initialClubs }: { initialClubs: Club[] | null }) {
               {/* View toggle — order 4, beside نزدیک من */}
               <div style={{ display: 'flex', gap: 4, order: 4, flexShrink: 0 }}>
                 {([['grid', <Grid3X3 size={14} />], ['list', <AlignJustify size={14} />]] as const).map(([v, icon]) => (
-                  <button key={v} type="button" aria-label={v === 'grid' ? 'نمایش شبکه‌ای' : 'نمایش فهرستی'} aria-pressed={view === v} onClick={() => setView(v)} style={{ width: 36, height: 36, borderRadius: 9, border: `1px solid ${view === v ? 'rgba(199,166,106,0.35)' : 'rgba(0,0,0,0.09)'}`, background: view === v ? 'rgba(199,166,106,0.10)' : '#FFFFFF', color: view === v ? '#A07840' : 'rgba(0,0,0,0.40)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s' }}>
+                  <button key={v} type="button" aria-label={v === 'grid' ? 'نمایش شبکه‌ای' : 'نمایش فهرستی'} aria-pressed={view === v} onClick={() => setView(v)} style={{ width: 36, height: 36, borderRadius: 9, border: `1px solid ${view === v ? 'rgba(10,102,194,0.35)' : 'rgba(0,0,0,0.09)'}`, background: view === v ? 'rgba(10,102,194,0.10)' : '#FFFFFF', color: view === v ? '#0A66C2' : 'rgba(0,0,0,0.40)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s' }}>
                     {icon}
                   </button>
                 ))}
@@ -649,9 +649,9 @@ export function ClubsClient({ initialClubs }: { initialClubs: Club[] | null }) {
                 </div>
               ) : (
                 <button type="button" onClick={getLocation}
-                  style={{ width: '100%', fontFamily: 'inherit', fontWeight: 400, textAlign: 'start', marginTop: 8, display: 'flex', alignItems: 'center', gap: 8, padding: '7px 12px', background: 'rgba(199,166,106,0.06)', border: '1px solid rgba(199,166,106,0.18)', borderRadius: 10, cursor: 'pointer' }}>
-                  <Navigation size={12} color="#C7A66A" />
-                  <span style={{ fontSize: 13, color: '#8F6531' }}>برای نمایش نزدیک‌ترین باشگاه‌ها، مکان‌یابی را فعال کنید</span>
+                  style={{ width: '100%', fontFamily: 'inherit', fontWeight: 400, textAlign: 'start', marginTop: 8, display: 'flex', alignItems: 'center', gap: 8, padding: '7px 12px', background: 'rgba(10,102,194,0.06)', border: '1px solid rgba(10,102,194,0.18)', borderRadius: 10, cursor: 'pointer' }}>
+                  <Navigation size={12} color="#0A66C2" />
+                  <span style={{ fontSize: 13, color: '#0A66C2' }}>برای نمایش نزدیک‌ترین باشگاه‌ها، مکان‌یابی را فعال کنید</span>
                 </button>
               )
             )}
@@ -662,14 +662,14 @@ export function ClubsClient({ initialClubs }: { initialClubs: Club[] | null }) {
         <div style={{ maxWidth: 1280, margin: '0 auto', padding: 'clamp(20px,3vw,36px) clamp(16px,3vw,32px)' }}>
           {loading ? (
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, padding: '80px', color: 'rgba(0,0,0,0.40)', fontSize: 16 }}>
-              <div style={{ width: 22, height: 22, border: '2px solid rgba(199,166,106,0.20)', borderTop: '2px solid #C7A66A', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+              <div style={{ width: 22, height: 22, border: '2px solid rgba(10,102,194,0.20)', borderTop: '2px solid #0A66C2', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
               در حال بارگذاری...
             </div>
           ) : loadError ? (
             <div style={{ textAlign: 'center', padding: '80px 24px' }}>
               <h3 style={{ fontSize: 19, fontWeight: 800, color: '#111111', margin: '0 0 8px' }}>فهرست باشگاه‌ها بارگذاری نشد</h3>
               <div style={{ fontSize: 15, color: 'rgba(0,0,0,0.55)', margin: '0 0 20px' }}>اتصال اینترنت را بررسی کنید و دوباره امتحان کنید</div>
-              <button type="button" onClick={() => { setLoading(true); setReloadKey(n => n + 1); }} style={{ padding: '10px 24px', background: 'linear-gradient(135deg,#C7A66A,#A07840)', borderRadius: 12, color: '#fff', fontSize: 15, fontWeight: 700, border: 'none', cursor: 'pointer', fontFamily: 'inherit' }}>تلاش دوباره</button>
+              <button type="button" onClick={() => { setLoading(true); setReloadKey(n => n + 1); }} style={{ padding: '10px 24px', background: 'linear-gradient(135deg,#0A66C2,#0A66C2)', borderRadius: 12, color: '#fff', fontSize: 15, fontWeight: 700, border: 'none', cursor: 'pointer', fontFamily: 'inherit' }}>تلاش دوباره</button>
             </div>
           ) : filtered.length === 0 ? (
             /* «هیچ باشگاهی ثبت نشده» با «فیلتر چیزی پیدا نکرد» فرق دارد؛
@@ -682,7 +682,7 @@ export function ClubsClient({ initialClubs }: { initialClubs: Club[] | null }) {
                   <div style={{ fontSize: 15, color: 'rgba(0,0,0,0.40)', margin: '0 0 20px', lineHeight: 2 }}>
                     اگر باشگاه دارید، می‌توانید همین حالا ثبتش کنید
                   </div>
-                  <Link href="/dashboard/club" style={{ display: 'inline-block', padding: '10px 24px', background: 'linear-gradient(135deg,#C7A66A,#A07840)', borderRadius: 12, color: '#fff', fontSize: 15, fontWeight: 700, textDecoration: 'none' }}>
+                  <Link href="/dashboard/club" style={{ display: 'inline-block', padding: '10px 24px', background: 'linear-gradient(135deg,#0A66C2,#0A66C2)', borderRadius: 12, color: '#fff', fontSize: 15, fontWeight: 700, textDecoration: 'none' }}>
                     ثبت باشگاه
                   </Link>
                 </>
@@ -690,7 +690,7 @@ export function ClubsClient({ initialClubs }: { initialClubs: Club[] | null }) {
                 <>
                   <h3 style={{ fontSize: 19, fontWeight: 800, color: '#111111', margin: '0 0 8px' }}>باشگاهی یافت نشد</h3>
                   <div style={{ fontSize: 15, color: 'rgba(0,0,0,0.40)', margin: '0 0 20px' }}>فیلترها یا جستجو را تغییر دهید</div>
-                  <button onClick={clearFilters} style={{ padding: '10px 24px', background: 'linear-gradient(135deg,#C7A66A,#A07840)', borderRadius: 12, color: '#fff', fontSize: 15, fontWeight: 700, border: 'none', cursor: 'pointer', fontFamily: 'inherit' }}>پاک کردن فیلترها</button>
+                  <button onClick={clearFilters} style={{ padding: '10px 24px', background: 'linear-gradient(135deg,#0A66C2,#0A66C2)', borderRadius: 12, color: '#fff', fontSize: 15, fontWeight: 700, border: 'none', cursor: 'pointer', fontFamily: 'inherit' }}>پاک کردن فیلترها</button>
                 </>
               )}
             </div>

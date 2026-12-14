@@ -82,7 +82,7 @@ function CategoryDropdown({
           open ? 'border-[#14532D] shadow-[0_0_0_3px_rgba(20,83,45,0.10)]' : 'border-[#E7E2D6] hover:border-[#14532D]/45'
         }`}
       >
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[rgba(199,166,106,0.14)] text-[#8F6531]">{Icon.funnel}</span>
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[rgba(10,102,194,0.14)] text-[#0A66C2]">{Icon.funnel}</span>
         <span className="flex-1">
           <span className="block text-[10.5px] text-[#6F6A5C]">دسته‌بندی</span>
           <span className="block text-[14px] font-bold text-[#1C1B17]">{label}</span>
@@ -624,8 +624,8 @@ export function ManufacturerProfileClient({ initial, initialManager = '' }: {
           object-fit: cover; border: 1px solid rgba(0,0,0,0.07); background: #F4F2EC;
         }
         .mfr-shop-logo--none {
-          display: grid; place-items: center; color: #8F6531;
-          background: rgba(199,166,106,0.14); border-color: rgba(199,166,106,0.28);
+          display: grid; place-items: center; color: #0A66C2;
+          background: rgba(10,102,194,0.14); border-color: rgba(10,102,194,0.28);
         }
         .mfr-shop-txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
         .mfr-shop-kicker { font-size: 12px; color: rgba(0,0,0,0.40); }
@@ -635,20 +635,20 @@ export function ManufacturerProfileClient({ initial, initialManager = '' }: {
           display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0;
           padding: 12px 16px; border-radius: 12px;
           font-size: 13.5px; font-weight: 800; text-decoration: none;
-          color: #8F6531; background: rgba(199,166,106,0.12);
-          border: 1px solid rgba(199,166,106,0.34);
+          color: #0A66C2; background: rgba(10,102,194,0.12);
+          border: 1px solid rgba(10,102,194,0.34);
           transition: transform .18s ease, background .18s ease;
         }
-        .mfr-shop-go:hover { transform: translateY(-2px); background: rgba(199,166,106,0.2); }
-        .mfr-shop-go:focus-visible { outline: 2px solid #C7A66A; outline-offset: 2px; }
+        .mfr-shop-go:hover { transform: translateY(-2px); background: rgba(10,102,194,0.2); }
+        .mfr-shop-go:focus-visible { outline: 2px solid #0A66C2; outline-offset: 2px; }
         @media (max-width: 560px) { .mfr-shop-go { width: 100%; justify-content: center; } }
 
         /* دو حقیقت کوتاه که در نوار آمار هدر جا نشدند */
         .mfr-facts { list-style: none; margin: 16px 0 0; padding: 0;
           display: grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr)); gap: 10px; }
         .mfr-facts li { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border-radius: 12px;
-          background: rgba(199,166,106,0.06); border: 1px solid rgba(199,166,106,0.18); }
-        .mfr-facts li > span { font-size: 12px; font-weight: 700; color: #8F6531; }
+          background: rgba(10,102,194,0.06); border: 1px solid rgba(10,102,194,0.18); }
+        .mfr-facts li > span { font-size: 12px; font-weight: 700; color: #0A66C2; }
         .mfr-facts li > b { font-size: 14px; font-weight: 700; line-height: 1.7; color: rgba(0,0,0,0.55); }
 
         .mfr-feat { list-style: none; margin: 0; padding: 0;
@@ -684,8 +684,8 @@ export function ManufacturerProfileClient({ initial, initialManager = '' }: {
         .mfr-mapbox { margin: 0 0 12px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(0,0,0,0.07); background: #EDEBE4; }
         .mfr-mapbox iframe { display: block; width: 100%; height: 180px; border: none; }
         .mfr-map { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 12px;
-          font-size: 13px; font-weight: 700; text-decoration: none; color: #8F6531;
-          background: rgba(199,166,106,0.12); border: 1px solid rgba(199,166,106,0.34);
+          font-size: 13px; font-weight: 700; text-decoration: none; color: #0A66C2;
+          background: rgba(10,102,194,0.12); border: 1px solid rgba(10,102,194,0.34);
           transition: transform .2s cubic-bezier(.22,1,.36,1); }
         .mfr-map:hover { transform: translateY(-2px); }
 
@@ -719,8 +719,8 @@ export function ManufacturerProfileClient({ initial, initialManager = '' }: {
         .mfr-soc a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px;
           color: #6F6A5C; background: rgba(26,25,23,0.05); border: 1px solid #E7E2D6;
           transition: transform .2s, border-color .2s, background .2s, color .2s; }
-        .mfr-soc a:hover { transform: translateY(-2px); border-color: rgba(199,166,106,0.45);
-          background: rgba(199,166,106,0.12); color: #C7A66A; }
+        .mfr-soc a:hover { transform: translateY(-2px); border-color: rgba(10,102,194,0.45);
+          background: rgba(10,102,194,0.12); color: #0A66C2; }
 
         /* ── نوار ابزار محصولات ── */
         .mfr-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 18px; }
@@ -758,7 +758,7 @@ export function ManufacturerProfileClient({ initial, initialManager = '' }: {
           background: rgba(255,255,255,0.72); border: 1px solid rgba(17,17,16,0.07);
           box-shadow: 0 1px 2px rgba(17,17,16,0.04);
           transition: transform .28s cubic-bezier(.22,1,.36,1), box-shadow .28s, border-color .28s; }
-        .mfr-prod:hover { transform: translateY(-3px); border-color: rgba(199,166,106,0.42);
+        .mfr-prod:hover { transform: translateY(-3px); border-color: rgba(10,102,194,0.42);
           box-shadow: 0 18px 38px -16px rgba(17,17,16,0.26); }
         .mfr-prod:focus-visible { outline: 2px solid #14532D; outline-offset: 2px; }
         .mfr-prod-noimg { position: absolute; inset: 0; display: grid; place-items: center;
@@ -790,18 +790,18 @@ export function ManufacturerProfileClient({ initial, initialManager = '' }: {
         .mfr-prod-add {
           display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
           min-height: 190px; border-radius: 16px; cursor: pointer;
-          font: inherit; font-size: 12.5px; font-weight: 800; color: #8F6531;
-          background: rgba(199,166,106,0.07); border: 1.5px dashed rgba(199,166,106,0.50);
+          font: inherit; font-size: 12.5px; font-weight: 800; color: #0A66C2;
+          background: rgba(10,102,194,0.07); border: 1.5px dashed rgba(10,102,194,0.50);
           transition: background .2s, border-color .2s, transform .28s cubic-bezier(.22,1,.36,1);
         }
-        .mfr-prod-add:hover { transform: translateY(-3px); background: rgba(199,166,106,0.15); border-color: rgba(199,166,106,0.74); }
+        .mfr-prod-add:hover { transform: translateY(-3px); background: rgba(10,102,194,0.15); border-color: rgba(10,102,194,0.74); }
         .mfr-prod-add:focus-visible { outline: 2px solid #14532D; outline-offset: 2px; }
         .mfr-prod-add:disabled { cursor: not-allowed; opacity: .55; }
         @media (prefers-reduced-motion: reduce) {
           .mfr-prod-add { transition: none }
           .mfr-prod-add:hover { transform: none }
         }
-        .mfr-prod-more { margin-top: 6px; font-size: 11px; font-weight: 700; color: #8F6531; }
+        .mfr-prod-more { margin-top: 6px; font-size: 11px; font-weight: 700; color: #0A66C2; }
         .mfr-prod-img { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: #F1EFEA; }
         .mfr-prod-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
         /* ⚠️ inset-inline-start یعنی راست در RTL — همان جایی که نشان
@@ -809,9 +809,9 @@ export function ManufacturerProfileClient({ initial, initialManager = '' }: {
            می‌پرید و دو قاعده‌ی متفاوت برای یک نشان می‌ساخت
            (بک‌تیک در این کامنت ممنوع — داخل template literal است) */
         .mfr-prod-badge { position: absolute; inset-inline-start: 10px; top: 10px; padding: 4px 10px; border-radius: 999px;
-          font-size: 11px; font-weight: 800; color: #3a2800; background: rgba(199,166,106,0.94); }
+          font-size: 11px; font-weight: 800; color: #ffffff; background: rgba(10,102,194,0.94); }
         .mfr-prod-body { display: flex; flex: 1; flex-direction: column; gap: 4px; padding: 13px; }
-        .mfr-prod-cat { font-size: 11px; font-weight: 800; color: #8F6531; }
+        .mfr-prod-cat { font-size: 11px; font-weight: 800; color: #0A66C2; }
         .mfr-prod-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
           font-size: 13.5px; font-weight: 600; line-height: 1.5; color: #1C1C1A; }
         /* دو خط، نه یک خط بریده: حالا توضیح محصول این‌جا می‌آید و
@@ -822,7 +822,7 @@ export function ManufacturerProfileClient({ initial, initialManager = '' }: {
 
         .mfr-empty { margin: 0; padding: 40px 0; text-align: center; font-size: 13.5px; color: rgba(0,0,0,0.38); }
         .mfr-reset { margin-inline-start: 8px; border: 0; background: none; font: inherit; font-weight: 800;
-          color: #8F6531; cursor: pointer; }
+          color: #0A66C2; cursor: pointer; }
         .mfr-reset:hover { opacity: .7; }
         .mfr-pager { display: flex; justify-content: center; gap: 8px; margin-top: 28px; }
 

@@ -30,7 +30,7 @@ import {
   faDigits, type Bracket, type Match, type PoolPlayer,
 } from '../../lib/tournaments/bracket-client'
 
-const GOLD = '#C7A66A', GOLD_D = '#8F6531', INK = '#1C1B17'
+const GOLD = '#0A66C2', GOLD_D = '#0A66C2', INK = '#1C1B17'
 const MUT = '#6F6A5C', LINE = '#EAE5DA'
 
 /** یک جایگاه: کدام بازی، کدام طرف */
@@ -282,14 +282,14 @@ export default function BracketSeeding({ tournamentId, onChanged }: {
           style={{
             ...card, padding: 12, minHeight: 120,
             borderColor: hover === 'pool' ? GOLD : LINE,
-            background: hover === 'pool' ? 'rgba(199,166,106,0.06)' : '#fff',
+            background: hover === 'pool' ? 'rgba(10,102,194,0.06)' : '#fff',
           }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 10 }}>
             <Users size={13} color={GOLD_D} />
             <span style={{ fontSize: 12.5, fontWeight: 800, color: INK }}>چیده‌نشده</span>
             <span style={{
               marginInlineStart: 'auto', fontSize: 11, fontWeight: 800,
-              color: GOLD_D, background: 'rgba(199,166,106,0.12)',
+              color: GOLD_D, background: 'rgba(10,102,194,0.12)',
               borderRadius: 999, padding: '2px 8px',
             }}>{faDigits(pool.length)}</span>
           </div>
@@ -413,7 +413,7 @@ function HalfColumn({ title, matches, held, hover, setHover, setHeld, onDrop, on
                     fontSize: 12.5, fontWeight: name || isBye ? 700 : 500,
                     color: isHeld ? '#fff' : name ? INK : isBye ? '#B23B2E' : MUT,
                     background: isHeld ? GOLD_D
-                      : isHover ? 'rgba(199,166,106,0.14)'
+                      : isHover ? 'rgba(10,102,194,0.14)'
                       : isBye ? 'rgba(178,59,46,0.07)' : '#FAF8F3',
                     border: `1px dashed ${isHover ? GOLD : isBye ? 'rgba(178,59,46,0.4)' : 'transparent'}`,
                     cursor: started ? 'default' : 'pointer',
@@ -444,7 +444,7 @@ const card: React.CSSProperties = {
 const notice: React.CSSProperties = {
   display: 'flex', alignItems: 'flex-start', gap: 7,
   fontSize: 12, lineHeight: 1.95, color: '#6B5B3A',
-  background: 'rgba(199,166,106,0.08)', border: '1px solid rgba(199,166,106,0.26)',
+  background: 'rgba(10,102,194,0.08)', border: '1px solid rgba(10,102,194,0.26)',
   borderRadius: 11, padding: '9px 12px', marginBottom: 12,
 }
 function btn(on: boolean, ghost = false): React.CSSProperties {

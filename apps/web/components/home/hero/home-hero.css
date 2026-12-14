@@ -67,7 +67,7 @@
 @supports not (backdrop-filter: blur(1px)) {
   .hh-card { background: rgb(18 16 22 / .82) }
 }
-.hh-card:hover { border-color: rgb(199 166 106 / .5) }
+.hh-card:hover { border-color: rgb(10 102 194 / .5) }
 .hh-card:focus-visible { outline: 2px solid rgb(var(--c-gold-light)); outline-offset: 3px }
 
 /* ── شناوری ──

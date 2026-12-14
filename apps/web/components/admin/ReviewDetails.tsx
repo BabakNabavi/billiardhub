@@ -20,7 +20,7 @@ import { rejectLabel } from '../../lib/moderation/reasons'
 import { openAdminDoc } from '../../lib/admin/open-doc'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#EAE5DA'
-const GOLD_D = '#8F6531', FELT = '#0E7A38', RED = '#B23B2E'
+const GOLD_D = '#0A66C2', FELT = '#0E7A38', RED = '#B23B2E'
 
 export type ReviewType = 'profile' | 'club' | 'role'
 
@@ -356,8 +356,8 @@ export default function ReviewDetails({ type, id }: { type: ReviewType; id: stri
                   display: 'inline-flex', alignItems: 'center', gap: 6, borderRadius: 10,
                   padding: '9px 16px', fontSize: 12.5, fontWeight: 800, fontFamily: 'inherit',
                   cursor: !code.trim() || licBusy ? 'not-allowed' : 'pointer',
-                  border: `1px solid ${code.trim() ? 'rgba(199,166,106,0.34)' : LINE}`,
-                  background: code.trim() ? 'rgba(199,166,106,0.12)' : '#F7F6F2',
+                  border: `1px solid ${code.trim() ? 'rgba(10,102,194,0.34)' : LINE}`,
+                  background: code.trim() ? 'rgba(10,102,194,0.12)' : '#F7F6F2',
                   color: code.trim() ? GOLD_D : MUT,
                 }}>
                 {licBusy ? <Loader2 size={13} className="animate-spin" /> : <Search size={13} />}

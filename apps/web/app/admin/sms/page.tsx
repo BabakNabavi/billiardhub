@@ -19,7 +19,7 @@ import { apiFetch } from '../../../lib/http'
 import ScrollList from '../../../components/ui/ScrollList'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#EAE5DA'
-const GOLD_D = '#8F6531', FELT = '#0E7A38', RED = '#B23B2E'
+const GOLD_D = '#0A66C2', FELT = '#0E7A38', RED = '#B23B2E'
 
 /* برچسب فارسی و توضیح «کی فرستاده می‌شود» — ترتیب همان ترتیب
    سند docs/sms-patterns.md است تا ادمین بتواند سطر به سطر جلو برود. */
@@ -158,7 +158,7 @@ export default function AdminSms() {
           <span className="rounded-full px-3 py-1 text-xs font-semibold"
             style={{
               color: done === st.patterns.length ? FELT : GOLD_D,
-              background: done === st.patterns.length ? 'rgba(14,122,56,0.09)' : 'rgba(199,166,106,0.13)',
+              background: done === st.patterns.length ? 'rgba(14,122,56,0.09)' : 'rgba(10,102,194,0.13)',
             }}>
             {toFaDigits(done)} از {toFaDigits(st.patterns.length)} الگو آماده
           </span>
@@ -295,8 +295,8 @@ export default function AdminSms() {
                     title={!has ? 'اول کد متن را ذخیره کنید' : !phoneOk ? 'شماره‌ی آزمایش را وارد کنید' : 'ارسال آزمایشی'}
                     style={{
                       display: 'inline-flex', alignItems: 'center', gap: 6, border: '1px solid',
-                      borderColor: !has || !phoneOk ? LINE : 'rgba(199,166,106,0.34)',
-                      background: !has || !phoneOk ? '#F7F6F2' : 'rgba(199,166,106,0.12)',
+                      borderColor: !has || !phoneOk ? LINE : 'rgba(10,102,194,0.34)',
+                      background: !has || !phoneOk ? '#F7F6F2' : 'rgba(10,102,194,0.12)',
                       color: !has || !phoneOk ? MUT : GOLD_D, borderRadius: 10,
                       padding: '8px 13px', fontSize: 12.5, fontWeight: 800,
                       fontFamily: 'var(--font-base)', cursor: !has || !phoneOk ? 'not-allowed' : 'pointer',
@@ -324,8 +324,8 @@ export default function AdminSms() {
               onClick={() => void save()} disabled={!changed || saving}
               style={{
                 display: 'inline-flex', alignItems: 'center', gap: 7,
-                border: '1px solid', borderColor: changed ? 'rgba(199,166,106,0.34)' : LINE,
-                background: changed ? 'rgba(199,166,106,0.12)' : '#F7F6F2',
+                border: '1px solid', borderColor: changed ? 'rgba(10,102,194,0.34)' : LINE,
+                background: changed ? 'rgba(10,102,194,0.12)' : '#F7F6F2',
                 color: changed ? GOLD_D : MUT, borderRadius: 10, padding: '10px 18px',
                 fontSize: 13, fontWeight: 800, fontFamily: 'var(--font-base)',
                 cursor: changed && !saving ? 'pointer' : 'not-allowed',

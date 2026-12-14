@@ -60,12 +60,12 @@ export function FullTableSvg({ title, stages, players, updatedLabel }: Props) {
       {stages.map((s, i) => (
         <g key={i}>
           <text x={xStage(i)} y={TITLE_H + 22} textAnchor="middle" fontSize={13} fontWeight={800} fill="#fff">{s.title}</text>
-          <text x={xStage(i)} y={TITLE_H + 41} textAnchor="middle" fontSize={12} fontWeight={700} fill="#C7A66A">{s.city}</text>
+          <text x={xStage(i)} y={TITLE_H + 41} textAnchor="middle" fontSize={12} fontWeight={700} fill="#0A66C2">{s.city}</text>
           <text x={xStage(i)} y={TITLE_H + 59} textAnchor="middle" fontSize={11.5} fill="rgba(255,255,255,0.55)">{toFaDigits(s.date)}</text>
         </g>
       ))}
-      <rect x={0} y={TITLE_H} width={TOTAL_W} height={HEAD_H} fill="rgba(199,166,106,0.22)" />
-      <text x={xTotal} y={TITLE_H + 41} textAnchor="middle" fontSize={13} fontWeight={900} fill="#E8CE96">جمع امتیازات</text>
+      <rect x={0} y={TITLE_H} width={TOTAL_W} height={HEAD_H} fill="rgba(10,102,194,0.22)" />
+      <text x={xTotal} y={TITLE_H + 41} textAnchor="middle" fontSize={13} fontWeight={900} fill="#378FE9">جمع امتیازات</text>
 
       {/* ردیف‌ها */}
       {players.map((p, r) => {
@@ -73,7 +73,7 @@ export function FullTableSvg({ title, stages, players, updatedLabel }: Props) {
         const mid = y + ROW_H / 2 + 5
         return (
           <g key={p.rank}>
-            {r % 2 === 1 && <rect x={0} y={y} width={W} height={ROW_H} fill="rgba(199,166,106,0.06)" />}
+            {r % 2 === 1 && <rect x={0} y={y} width={W} height={ROW_H} fill="rgba(10,102,194,0.06)" />}
             <rect x={W - RANK_W + 10} y={y + 5} width={RANK_W - 20} height={ROW_H - 10} rx={6} fill={rankColor(p.rank)} />
             <text x={xRank} y={mid} textAnchor="middle" fontSize={14} fontWeight={900} fill="#fff">{toFaDigits(p.rank)}</text>
             <text x={xName} y={mid} textAnchor="middle" fontSize={14.5} fontWeight={800} fill="#1C1B17"
@@ -87,8 +87,8 @@ export function FullTableSvg({ title, stages, players, updatedLabel }: Props) {
                   fill={v ? '#3A372F' : 'rgba(28,27,23,0.32)'}>{v === null ? '—' : toFaDigits(v)}</text>
               )
             })}
-            <rect x={0} y={y} width={TOTAL_W} height={ROW_H} fill="rgba(199,166,106,0.10)" />
-            <text x={xTotal} y={mid} textAnchor="middle" fontSize={15} fontWeight={900} fill="#8F6531">{p.points.toLocaleString('fa-IR')}</text>
+            <rect x={0} y={y} width={TOTAL_W} height={ROW_H} fill="rgba(10,102,194,0.10)" />
+            <text x={xTotal} y={mid} textAnchor="middle" fontSize={15} fontWeight={900} fill="#0A66C2">{p.points.toLocaleString('fa-IR')}</text>
             <line x1={0} x2={W} y1={y + ROW_H} y2={y + ROW_H} stroke="#E7E2D6" strokeWidth={1} />
           </g>
         )

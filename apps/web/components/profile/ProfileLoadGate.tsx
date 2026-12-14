@@ -31,7 +31,7 @@ export function ProfileLoadSpinner({ bg = '#F7F5F0' }: { bg?: string }) {
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
         <span style={{
           width: 36, height: 36, borderRadius: '50%',
-          border: '2px solid rgba(199,166,106,0.28)', borderTopColor: '#C7A66A',
+          border: '2px solid rgba(10,102,194,0.28)', borderTopColor: '#0A66C2',
           animation: 'plgSpin .8s linear infinite',
         }} />
         <span style={{ fontSize: 13, color: 'rgba(17,17,16,0.42)' }}>در حال خواندن پروفایل…</span>
@@ -56,7 +56,7 @@ export function ProfileLoadError({ onRetry, bg = '#F7F5F0' }: { onRetry: () => v
             display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 7,
             marginTop: 14, padding: '11px 22px', borderRadius: 10, cursor: 'pointer',
             fontFamily: 'inherit', fontSize: 14, fontWeight: 700,
-            background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)', color: '#8F6531',
+            background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: '#0A66C2',
           }}
         >
           تلاش دوباره

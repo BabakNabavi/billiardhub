@@ -58,7 +58,7 @@ function toFa(v: string | number) {
 }
 
 /* ── radial progress ── */
-function Ring({ value, size = 64, stroke = 5, color = '#C7A66A', label }: { value: number; size?: number; stroke?: number; color?: string; label?: boolean; }) {
+function Ring({ value, size = 64, stroke = 5, color = '#0A66C2', label }: { value: number; size?: number; stroke?: number; color?: string; label?: boolean; }) {
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   return (
@@ -289,15 +289,15 @@ export default function DashboardPage() {
   const roleCards: RoleCardDef[] = [];
   if (isClubOwner && !clubLoading) {
     roleCards.push(myClub
-      ? { href: '/dashboard/club', icon: '🏢', title: 'مدیریت باشگاه', action: 'ورود به پنل', rgb: '199,166,106', cta: '#A07840', badge: { text: 'فعال', style: BADGE_OK } }
-      : { href: '/clubs/new', icon: '🏢', title: 'ایجاد باشگاه', action: 'ثبت باشگاه', rgb: '199,166,106', cta: '#A07840', dashed: true, badge: { text: 'ثبت نشده', style: BADGE_TODO } });
+      ? { href: '/dashboard/club', icon: '🏢', title: 'مدیریت باشگاه', action: 'ورود به پنل', rgb: '199,166,106', cta: '#0A66C2', badge: { text: 'فعال', style: BADGE_OK } }
+      : { href: '/clubs/new', icon: '🏢', title: 'ایجاد باشگاه', action: 'ثبت باشگاه', rgb: '199,166,106', cta: '#0A66C2', dashed: true, badge: { text: 'ثبت نشده', style: BADGE_TODO } });
   }
   if (isPlayer)       roleCards.push({ href: '/dashboard/player', icon: '🎱', title: 'پروفایل بازیکن', action: 'تکمیل پروفایل', rgb: '6,182,212', cta: '#0891b2' });
   if (isCoach)        roleCards.push({ href: '/dashboard/coach', icon: '👨‍🏫', title: 'پروفایل مربی', action: hasCoachProfile ? 'ویرایش پروفایل' : 'ساخت پروفایل', rgb: '167,139,250', cta: '#7c3aed' });
   if (isReferee)      roleCards.push({ href: '/referees/dashboard', icon: '🧑‍⚖️', title: 'پروفایل داور', action: hasRefereeProfile ? 'ویرایش پروفایل' : 'ساخت پروفایل', rgb: '8,145,178', cta: '#0891b2' });
   if (isSeller)       roleCards.push({ href: '/dashboard/seller', icon: '🏪', title: 'پنل فروشگاه', action: 'تنظیمات فروشگاه', rgb: '249,115,22', cta: '#ea580c' });
   if (isTechnician)   roleCards.push({ href: '/dashboard/technician', icon: '🔧', title: 'پنل خدمات فنی', action: 'تکمیل پروفایل', rgb: '6,182,212', cta: '#0891b2' });
-  if (isManufacturer) roleCards.push({ href: '/dashboard/manufacturer', icon: '🏭', title: 'پنل تولیدکننده', action: 'تکمیل پروفایل', rgb: '160,120,64', cta: '#A07840' });
+  if (isManufacturer) roleCards.push({ href: '/dashboard/manufacturer', icon: '🏭', title: 'پنل تولیدکننده', action: 'تکمیل پروفایل', rgb: '160,120,64', cta: '#0A66C2' });
   /* «افزودن نقش» هم دقیقا همان کارت است، نه یک استثنا */
   /* «حذف» هم در عنوان: مالک دکمه‌ی حذفِ نقش را پیدا نمی‌کرد (آذرِ ۱۴۰۵) */
   roleCards.push({ href: '/profile/role', icon: '➕', title: 'افزودن یا حذف نقش', action: 'مدیریت نقش‌ها', rgb: '28,28,26', cta: '#111111', dashed: true });
@@ -311,7 +311,7 @@ export default function DashboardPage() {
         @keyframes pulse    { 0%,100%{opacity:1;}50%{opacity:0.4;} }
         .role-card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(28,27,23,0.09); }
         @keyframes slideIn  { from{opacity:0;transform:translateX(12px);}to{opacity:1;transform:translateX(0);} }
-        @keyframes glow     { 0%,100%{box-shadow:0 0 8px rgba(199,166,106,0.25);}50%{box-shadow:0 0 20px rgba(199,166,106,0.45);} }
+        @keyframes glow     { 0%,100%{box-shadow:0 0 8px rgba(10,102,194,0.25);}50%{box-shadow:0 0 20px rgba(10,102,194,0.45);} }
 
         .dash-card {
           background: #FFFFFF;
@@ -349,7 +349,7 @@ export default function DashboardPage() {
         .quick-action:hover {
           transform: translateY(-4px);
           box-shadow: 0 12px 36px rgba(0,0,0,0.10);
-          border-color: rgba(199,166,106,0.30);
+          border-color: rgba(10,102,194,0.30);
         }
 
         /* .booking-row به globals.css رفت: همین کامپوننت در /booking هم
@@ -422,7 +422,7 @@ export default function DashboardPage() {
 
             {/* Left — greeting */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '14px', minWidth: 0 }}>
-              <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'linear-gradient(135deg,#C7A66A,#A07840)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '17px', fontWeight: 900, color: '#fff', flexShrink: 0, boxShadow: '0 4px 12px rgba(199,166,106,0.30)' }}>
+              <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'linear-gradient(135deg,#0A66C2,#0A66C2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '17px', fontWeight: 900, color: '#fff', flexShrink: 0, boxShadow: '0 4px 12px rgba(10,102,194,0.30)' }}>
                 {user.firstName?.[0] ?? 'U'}
               </div>
               <div style={{ minWidth: 0 }}>
@@ -435,7 +435,7 @@ export default function DashboardPage() {
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
               {/* Notifications */}
               <div style={{ position: 'relative' }}>
-                <button onClick={() => setNotifOpen(p => !p)} style={{ position: 'relative', width: '38px', height: '38px', borderRadius: '10px', background: notifOpen ? 'rgba(199,166,106,0.10)' : 'rgba(0,0,0,0.04)', border: `1px solid ${notifOpen ? 'rgba(199,166,106,0.30)' : 'rgba(0,0,0,0.08)'}`, cursor: 'pointer', color: notifOpen ? '#C7A66A' : 'rgba(0,0,0,0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s' }}>
+                <button onClick={() => setNotifOpen(p => !p)} style={{ position: 'relative', width: '38px', height: '38px', borderRadius: '10px', background: notifOpen ? 'rgba(10,102,194,0.10)' : 'rgba(0,0,0,0.04)', border: `1px solid ${notifOpen ? 'rgba(10,102,194,0.30)' : 'rgba(0,0,0,0.08)'}`, cursor: 'pointer', color: notifOpen ? '#0A66C2' : 'rgba(0,0,0,0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s' }}>
                   <Bell size={16} />
                   {unread > 0 && <span style={{ position: 'absolute', top: '6px', right: '6px', width: '8px', height: '8px', borderRadius: '50%', background: '#ef4444', border: '1.5px solid #F7F7F5', boxShadow: '0 0 6px #ef4444', animation: 'pulse 2s infinite' }} />}
                 </button>
@@ -453,9 +453,9 @@ export default function DashboardPage() {
                           اعلانی ندارید
                         </div>
                       ) : notifications.map(n => (
-                        <div key={n.id} style={{ display: 'flex', gap: '12px', padding: '12px', borderRadius: '12px', background: n.read ? 'transparent' : 'rgba(199,166,106,0.06)', marginBottom: '4px', transition: 'background 0.2s' }}>
-                          <div style={{ width: '34px', height: '34px', borderRadius: '10px', background: 'rgba(199,166,106,0.10)', border: '1px solid rgba(199,166,106,0.20)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                            <Bell size={14} style={{ color: '#C7A66A' }} />
+                        <div key={n.id} style={{ display: 'flex', gap: '12px', padding: '12px', borderRadius: '12px', background: n.read ? 'transparent' : 'rgba(10,102,194,0.06)', marginBottom: '4px', transition: 'background 0.2s' }}>
+                          <div style={{ width: '34px', height: '34px', borderRadius: '10px', background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.20)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                            <Bell size={14} style={{ color: '#0A66C2' }} />
                           </div>
                           <div style={{ flex: 1, minWidth: 0 }}>
                             <div style={{ fontSize: '14px', color: n.read ? 'rgba(0,0,0,0.45)' : '#111111', fontWeight: n.read ? 400 : 600, lineHeight: 1.5, marginBottom: '3px' }}>
@@ -463,7 +463,7 @@ export default function DashboardPage() {
                             </div>
                             <div style={{ fontSize: '12px', color: 'rgba(0,0,0,0.30)' }}>{timeAgo(n.at)}</div>
                           </div>
-                          {!n.read && <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#C7A66A', flexShrink: 0, marginTop: '6px', boxShadow: '0 0 6px rgba(199,166,106,0.60)' }} />}
+                          {!n.read && <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#0A66C2', flexShrink: 0, marginTop: '6px', boxShadow: '0 0 6px rgba(10,102,194,0.60)' }} />}
                         </div>
                       ))}
                     </div>
@@ -483,7 +483,7 @@ export default function DashboardPage() {
               هشدارِ زرد بود و می‌گفت «برای دسترسی کامل» نقش تعیین کنید، در حالی که
               حسابِ عادی از لحظه‌ی ثبت‌نام کامل و فعال است و تأییدی نمی‌خواهد. */}
           {isBasicUser && (
-            <div style={{ marginBottom: '28px', padding: '28px 24px', background: 'rgba(199,166,106,0.06)', border: '1px solid rgba(199,166,106,0.22)', borderRadius: '20px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '14px', textAlign: 'center', animation: 'fadeUp 0.5s ease both' }}>
+            <div style={{ marginBottom: '28px', padding: '28px 24px', background: 'rgba(10,102,194,0.06)', border: '1px solid rgba(10,102,194,0.22)', borderRadius: '20px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '14px', textAlign: 'center', animation: 'fadeUp 0.5s ease both' }}>
               <ShieldCheck size={32} color="var(--gold-text)" />
               <div>
                 <div style={{ fontSize: '17px', fontWeight: 700, color: '#111111', marginBottom: '8px' }}>
@@ -493,7 +493,7 @@ export default function DashboardPage() {
                   اگر باشگاه‌دار، بازیکن یا مربی هستید، می‌توانید نقش خود را اضافه کنید
                 </div>
               </div>
-              <Link href="/profile/role" style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '11px 28px', background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)', borderRadius: '10px', color: 'var(--gold-text)', fontSize: '16px', fontWeight: 700, textDecoration: 'none' }}>
+              <Link href="/profile/role" style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '11px 28px', background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', borderRadius: '10px', color: 'var(--gold-text)', fontSize: '16px', fontWeight: 700, textDecoration: 'none' }}>
                 افزودن نقش ←
               </Link>
             </div>
@@ -555,7 +555,7 @@ export default function DashboardPage() {
                   </div>
                   <div className="actions-row" style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: '10px' }}>
                     {[
-                      { href: '/clubs', icon: <MapPin size={20} />, label: 'باشگاه‌ها', color: '#C7A66A' },
+                      { href: '/clubs', icon: <MapPin size={20} />, label: 'باشگاه‌ها', color: '#0A66C2' },
                       { href: '/shop', icon: <ShoppingBag size={20} />, label: 'بیلیارد بازار', color: '#a78bfa' },
                       { href: '/sellers', icon: <Users size={20} />, label: 'فروشگاه‌ها', color: '#06b6d4' },
                       { href: '/coaches', icon: <Trophy size={20} />, label: 'مربیان', color: '#f59e0b' },
@@ -633,7 +633,7 @@ export default function DashboardPage() {
                     <div className="card-label" style={{ margin: 0 }}>
                       رزروهای شما
                     </div>
-                    <Link href="/booking" style={{ fontSize: '14px', color: '#C7A66A', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px', opacity: 0.7, transition: 'opacity 0.2s' }}>
+                    <Link href="/booking" style={{ fontSize: '14px', color: '#0A66C2', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px', opacity: 0.7, transition: 'opacity 0.2s' }}>
                       همه <ArrowLeft size={12} />
                     </Link>
                   </div>
@@ -642,9 +642,9 @@ export default function DashboardPage() {
 
 
                   {/* Add booking CTA */}
-                  <Link href="/clubs" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', marginTop: '14px', padding: '12px', background: 'rgba(199,166,106,0.06)', border: '1px dashed rgba(199,166,106,0.20)', borderRadius: '12px', color: '#A07840', fontSize: '15px', fontWeight: 600, textDecoration: 'none', transition: 'all 0.2s' }}
-                    onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(199,166,106,0.12)'; (e.currentTarget as HTMLElement).style.color = '#A07840'; }}
-                    onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(199,166,106,0.06)'; (e.currentTarget as HTMLElement).style.color = '#A07840'; }}>
+                  <Link href="/clubs" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', marginTop: '14px', padding: '12px', background: 'rgba(10,102,194,0.06)', border: '1px dashed rgba(10,102,194,0.20)', borderRadius: '12px', color: '#0A66C2', fontSize: '15px', fontWeight: 600, textDecoration: 'none', transition: 'all 0.2s' }}
+                    onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(10,102,194,0.12)'; (e.currentTarget as HTMLElement).style.color = '#0A66C2'; }}
+                    onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(10,102,194,0.06)'; (e.currentTarget as HTMLElement).style.color = '#0A66C2'; }}>
                     <Plus size={14} /> رزرو جدید
                   </Link>
                 </div>
@@ -672,7 +672,7 @@ export default function DashboardPage() {
                   <p style={{ fontSize: '14px', color: 'rgba(0,0,0,0.45)', lineHeight: 2, margin: '0 0 14px' }}>
                     جایگاه‌های تبلیغاتی سایت، کمپین‌های فعال و گزارش نمایش و کلیک
                   </p>
-                  <Link href="/advertise/dashboard" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '12px', background: 'rgba(199,166,106,0.10)', border: '1px solid rgba(199,166,106,0.28)', borderRadius: '12px', color: '#A07840', fontSize: '15px', fontWeight: 700, textDecoration: 'none' }}>
+                  <Link href="/advertise/dashboard" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '12px', background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.28)', borderRadius: '12px', color: '#0A66C2', fontSize: '15px', fontWeight: 700, textDecoration: 'none' }}>
                     پنل تبلیغات من
                   </Link>
                 </div>
@@ -699,7 +699,7 @@ export default function DashboardPage() {
                   <div className="card-label">                    تکمیل پروفایل
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '9px' }}>
-                    <Ring value={profilePct} size={52} stroke={5} color="#C7A66A" label />
+                    <Ring value={profilePct} size={52} stroke={5} color="#0A66C2" label />
                     <div>
                       <div style={{ fontSize: '17px', fontWeight: 800, color: '#111111', marginBottom: '4px' }}>{profilePct.toLocaleString('fa-IR')}٪ تکمیل شده</div>
                       <div style={{ fontSize: '14px', color: 'rgba(0,0,0,0.42)', lineHeight: 1.5 }}>
@@ -711,7 +711,7 @@ export default function DashboardPage() {
                     {profileSteps.map((r, i) => (
                       <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '14px', color: r.done ? '#111111' : 'rgba(0,0,0,0.40)' }}>
                         {r.done
-                          ? <CheckCircle size={14} style={{ color: '#C7A66A', flexShrink: 0 }} />
+                          ? <CheckCircle size={14} style={{ color: '#0A66C2', flexShrink: 0 }} />
                           : <Circle size={14} style={{ color: 'rgba(0,0,0,0.25)', flexShrink: 0 }} />
                         }
                         {r.label}

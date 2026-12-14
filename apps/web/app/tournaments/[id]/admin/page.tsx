@@ -32,7 +32,7 @@ import {
 } from '../../../../lib/tournaments/bracket-client';
 import { apiFetch } from '../../../../lib/http';
 
-const GOLD = '#C7A66A', GOLD_D = '#8F6531', INK = '#1C1B17';
+const GOLD = '#0A66C2', GOLD_D = '#0A66C2', INK = '#1C1B17';
 const MUT = '#6F6A5C', LINE = '#EAE5DA', FELT = '#0E7A38', RED = '#B23B2E';
 const GROUND = '#FAF8F3';
 
@@ -202,7 +202,7 @@ export default function TournamentAdminPage() {
             </>
           )}
           {b?.champion && (
-            <div style={{ ...card, gridColumn: '1 / -1', display: 'flex', alignItems: 'center', gap: 11, flexWrap: 'wrap', borderColor: 'rgba(199,166,106,0.45)', background: 'rgba(199,166,106,0.07)' }}>
+            <div style={{ ...card, gridColumn: '1 / -1', display: 'flex', alignItems: 'center', gap: 11, flexWrap: 'wrap', borderColor: 'rgba(10,102,194,0.45)', background: 'rgba(10,102,194,0.07)' }}>
               <Trophy size={20} style={{ color: GOLD_D }} />
               <span style={{ fontSize: 14.5, fontWeight: 900, color: INK }}>قهرمان: {b.champion.name}</span>
               {b.runnerUp && <span style={{ fontSize: 12.5, color: MUT }}>نایب‌قهرمان: {b.runnerUp.name}</span>}
@@ -380,7 +380,7 @@ export default function TournamentAdminPage() {
       <ConfirmDialog
         open={askFinish}
         tone="gold"
-        icon={<Trophy size={24} color="#A07840" />}
+        icon={<Trophy size={24} color="#0A66C2" />}
         title="اعلام پایان مسابقه"
         body={<>مسابقه به وضعیت <b style={{ color: '#1A1A18' }}>پایان یافته</b> می‌رود و
           در همان تب دیده می‌شود، پس از این، نتیجه‌ای ثبت یا اصلاح نمی‌شود</>}
@@ -496,7 +496,7 @@ function MatchEditor({
         {target !== null && ready && !bye && (
           <span style={{
             fontSize: 10.5, fontWeight: 800, color: GOLD_D,
-            background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.3)',
+            background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.3)',
             borderRadius: 8, padding: '3px 9px',
           }}>تا {faDigits(target)} فریم</span>
         )}
@@ -637,8 +637,8 @@ function StepBtn({ onClick, disabled, label, children }: {
       style={{
         width: 27, height: 27, borderRadius: 8, display: 'inline-flex',
         alignItems: 'center', justifyContent: 'center',
-        border: `1px solid ${disabled ? LINE : 'rgba(199,166,106,0.4)'}`,
-        background: disabled ? '#fff' : 'rgba(199,166,106,0.10)',
+        border: `1px solid ${disabled ? LINE : 'rgba(10,102,194,0.4)'}`,
+        background: disabled ? '#fff' : 'rgba(10,102,194,0.10)',
         color: disabled ? '#CFC9BB' : GOLD_D,
         cursor: disabled ? 'not-allowed' : 'pointer', padding: 0,
       }}>{children}</button>
@@ -703,15 +703,15 @@ const banner: React.CSSProperties = {
 const chip = (on: boolean): React.CSSProperties => ({
   flex: '0 0 auto',
   display: 'inline-flex', alignItems: 'center', gap: 5, padding: '8px 15px', borderRadius: 20,
-  border: `1px solid ${on ? 'rgba(199,166,106,0.5)' : 'transparent'}`,
-  background: on ? 'rgba(199,166,106,0.12)' : 'transparent',
+  border: `1px solid ${on ? 'rgba(10,102,194,0.5)' : 'transparent'}`,
+  background: on ? 'rgba(10,102,194,0.12)' : 'transparent',
   color: on ? GOLD_D : MUT, fontSize: 12.5, fontWeight: 800,
   cursor: 'pointer', fontFamily: 'inherit', whiteSpace: 'nowrap',
 });
 const btnGold = (dis: boolean): React.CSSProperties => ({
   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 7,
   marginTop: 12, padding: '11px 20px', borderRadius: 11, border: 'none',
-  background: dis ? '#DDD8CC' : GOLD, color: dis ? MUT : '#241B08',
+  background: dis ? '#DDD8CC' : GOLD, color: dis ? MUT : '#FFFFFF',
   fontSize: 13.5, fontWeight: 800, cursor: dis ? 'not-allowed' : 'pointer', fontFamily: 'inherit',
 });
 /* دکمه‌ی دوم کنار طلایی — همان اندازه ولی کم‌رنگ‌تر، چون انتخاب
@@ -719,7 +719,7 @@ const btnGold = (dis: boolean): React.CSSProperties => ({
 const btnGhost = (dis: boolean): React.CSSProperties => ({
   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 7,
   marginTop: 12, padding: '11px 20px', borderRadius: 11,
-  border: `1px solid ${dis ? LINE : 'rgba(199,166,106,0.45)'}`,
+  border: `1px solid ${dis ? LINE : 'rgba(10,102,194,0.45)'}`,
   background: dis ? '#F5F2EA' : '#FFFBF0', color: dis ? MUT : GOLD_D,
   fontSize: 13.5, fontWeight: 800, cursor: dis ? 'not-allowed' : 'pointer', fontFamily: 'inherit',
 });

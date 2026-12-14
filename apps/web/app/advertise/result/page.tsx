@@ -10,7 +10,7 @@ import { useSearchParams } from 'next/navigation'
 import { CheckCircle2, XCircle, ArrowLeft } from 'lucide-react'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#EAE5DA'
-const GOLD_D = '#8F6531', FELT = '#0E7A38', RED = '#B23B2E'
+const GOLD_D = '#0A66C2', FELT = '#0E7A38', RED = '#B23B2E'
 
 function Result() {
   const sp = useSearchParams()
@@ -38,7 +38,7 @@ function Result() {
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
         <Link href="/advertise/dashboard" style={{
           display: 'inline-flex', alignItems: 'center', gap: 6, textDecoration: 'none',
-          background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)',
+          background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)',
           color: GOLD_D, borderRadius: 10, padding: '10px 18px', fontSize: 13, fontWeight: 800,
         }}>
           تبلیغات من <ArrowLeft size={14} />

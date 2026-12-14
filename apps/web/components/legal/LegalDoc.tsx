@@ -10,7 +10,7 @@ import { ChevronLeft, ListOrdered, ChevronDown, FileText, ShieldCheck, ArrowUp, 
 import type { LegalDocument } from '../../lib/legal-content'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#EAE5DA'
-const GOLD = '#C7A66A', GOLD_D = '#8F6531', GROUND = '#FAF8F3', FELT = '#0E7A38'
+const GOLD = '#0A66C2', GOLD_D = '#0A66C2', GROUND = '#FAF8F3', FELT = '#0E7A38'
 const faNum = (n: number) => n.toLocaleString('fa-IR')
 
 export default function LegalDoc({ doc, icon = 'terms' }: { doc: LegalDocument; icon?: 'terms' | 'privacy' }) {
@@ -84,16 +84,16 @@ export default function LegalDoc({ doc, icon = 'terms' }: { doc: LegalDocument; 
         .lg-toc-btn { display:flex; align-items:center; gap:9px; width:100%; text-align:right; padding:9px 12px; border-radius:10px;
           border:none; background:transparent; cursor:pointer; font-family:inherit; font-size:13px; color:${SEC}; transition: all .18s; line-height:1.7; }
         .lg-toc-btn:hover { background:#fff; color:${INK}; }
-        .lg-toc-btn.on { background:rgba(199,166,106,0.13); color:${GOLD_D}; font-weight:800; }
+        .lg-toc-btn.on { background:rgba(10,102,194,0.13); color:${GOLD_D}; font-weight:800; }
         .lg-sec { scroll-margin-top: 96px; background:#fff; border:1px solid ${LINE}; border-radius:20px;
           padding: clamp(20px,2.6vw,30px); margin-bottom:16px; }
         .lg-sec h2 { display:flex; align-items:center; gap:12px; font-size:clamp(16.5px,2.1vw,20px); font-weight:900;
           margin:0 0 16px; letter-spacing:-0.02em; line-height:1.6; }
         .lg-num { flex-shrink:0; width:34px; height:34px; border-radius:11px; display:inline-flex; align-items:center; justify-content:center;
-          font-size:14px; font-weight:900; color:#241B08; background:linear-gradient(135deg,#E8CE96,#8A6020); }
+          font-size:14px; font-weight:900; color:#FFFFFF; background:linear-gradient(135deg,#378FE9,#004182); }
         .lg-sec p { font-size:14.5px; line-height:2.3; color:${SEC}; margin:0 0 14px; text-align:justify; }
         .lg-sec p:last-child { margin-bottom:0; }
-        .lg-hl { background:rgba(199,166,106,0.09); border:1px solid rgba(199,166,106,0.3); border-radius:14px;
+        .lg-hl { background:rgba(10,102,194,0.09); border:1px solid rgba(10,102,194,0.3); border-radius:14px;
           padding:14px 16px; margin:0 0 14px; }
         .lg-hl p { color:${INK}; font-weight:700; margin:0; }
         .lg-li { display:flex; align-items:flex-start; gap:10px; font-size:14.5px; line-height:2.2; color:${SEC}; margin-bottom:8px; }
@@ -107,7 +107,7 @@ export default function LegalDoc({ doc, icon = 'terms' }: { doc: LegalDocument; 
 
       {/* ── هدر ── */}
       <header style={{ position: 'relative', overflow: 'hidden', borderBottom: `1px solid ${LINE}`,
-        background: 'radial-gradient(circle at 84% 0%, rgba(199,166,106,0.13), transparent 48%), radial-gradient(circle at 8% 100%, rgba(14,122,56,0.06), transparent 44%)' }}>
+        background: 'radial-gradient(circle at 84% 0%, rgba(10,102,194,0.13), transparent 48%), radial-gradient(circle at 8% 100%, rgba(14,122,56,0.06), transparent 44%)' }}>
         <div className="lg-wrap" style={{ padding: 'clamp(24px,3.6vw,44px) clamp(18px,3.2vw,32px)' }}>
           <nav style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: MUT, marginBottom: 16 }}>
             <Link href="/" style={{ color: MUT, textDecoration: 'none' }}>خانه</Link>
@@ -117,7 +117,7 @@ export default function LegalDoc({ doc, icon = 'terms' }: { doc: LegalDocument; 
 
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14 }}>
             <span style={{ flexShrink: 0, width: 52, height: 52, borderRadius: 16, display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-              background: 'rgba(199,166,106,0.13)', border: '1px solid rgba(199,166,106,0.32)', color: GOLD_D }}>
+              background: 'rgba(10,102,194,0.13)', border: '1px solid rgba(10,102,194,0.32)', color: GOLD_D }}>
               <Icon size={24} />
             </span>
             <div style={{ minWidth: 0 }}>
@@ -186,14 +186,14 @@ export default function LegalDoc({ doc, icon = 'terms' }: { doc: LegalDocument; 
             ))}
 
             {/* تماس */}
-            <div style={{ background: 'linear-gradient(135deg, rgba(14,122,56,0.05), rgba(199,166,106,0.05))',
+            <div style={{ background: 'linear-gradient(135deg, rgba(14,122,56,0.05), rgba(10,102,194,0.05))',
               border: `1px solid ${LINE}`, borderRadius: 20, padding: 'clamp(20px,2.6vw,28px)', textAlign: 'center' }}>
               <p style={{ fontSize: 14.5, fontWeight: 800, color: INK, margin: '0 0 8px' }}>پرسشی دارید؟</p>
               <p style={{ fontSize: 13, color: SEC, margin: '0 0 16px', lineHeight: 2 }}>
                 برای دریافت پشتیبانی، ارسال درخواست یا گزارش تخلف با ما در ارتباط باشید
               </p>
               <Link href="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '11px 24px',
-                borderRadius: 12, textDecoration: 'none', fontSize: 13.5, fontWeight: 800, background: GOLD, color: '#241B08' }}>
+                borderRadius: 12, textDecoration: 'none', fontSize: 13.5, fontWeight: 800, background: GOLD, color: '#FFFFFF' }}>
                 تماس با ما <ChevronLeft size={15} />
               </Link>
             </div>
@@ -228,8 +228,8 @@ export default function LegalDoc({ doc, icon = 'terms' }: { doc: LegalDocument; 
                 flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
                 padding: '12px 22px', borderRadius: 12, cursor: accepted ? 'default' : 'pointer', fontFamily: 'inherit',
                 fontSize: 13.5, fontWeight: 800, transition: 'all .2s',
-                background: accepted ? 'rgba(14,122,56,0.10)' : 'rgba(199,166,106,0.14)',
-                border: `1px solid ${accepted ? 'rgba(14,122,56,0.34)' : 'rgba(199,166,106,0.45)'}`,
+                background: accepted ? 'rgba(14,122,56,0.10)' : 'rgba(10,102,194,0.14)',
+                border: `1px solid ${accepted ? 'rgba(14,122,56,0.34)' : 'rgba(10,102,194,0.45)'}`,
                 color: accepted ? FELT : GOLD_D,
               }}>
               {accepted

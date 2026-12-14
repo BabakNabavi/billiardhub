@@ -22,8 +22,8 @@ export default function FeatureDisabled({
       <span style={{
         width: 62, height: 62, borderRadius: 20, display: 'inline-flex',
         alignItems: 'center', justifyContent: 'center',
-        background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.32)',
-        color: '#8F6531',
+        background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.32)',
+        color: '#0A66C2',
       }}>
         <Clock size={26} />
       </span>

@@ -26,7 +26,7 @@ import Select from '../ui/Select'
 import { apiFetch } from '../../lib/http'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#E7E2D6'
-const GOLD_D = '#8F6531', FELT = '#0E7A38', RED = '#B23B2E'
+const GOLD_D = '#0A66C2', FELT = '#0E7A38', RED = '#B23B2E'
 
 const CARD: React.CSSProperties = { background: '#fff', border: `1px solid ${LINE}`, borderRadius: 18, padding: 22 }
 const INPUT: React.CSSProperties = {
@@ -215,8 +215,8 @@ export default function BuyPlacement({ userId }: { userId: string }) {
             <button key={o.key} type="button" onClick={() => setKey(on ? '' : o.key)}
               style={{
                 textAlign: 'right', cursor: soldOut ? 'not-allowed' : 'pointer', fontFamily: 'inherit',
-                background: on ? 'rgba(199,166,106,0.08)' : '#fff',
-                border: `1px solid ${on ? 'rgba(199,166,106,0.5)' : LINE}`,
+                background: on ? 'rgba(10,102,194,0.08)' : '#fff',
+                border: `1px solid ${on ? 'rgba(10,102,194,0.5)' : LINE}`,
                 borderRadius: 14, padding: '14px 15px', opacity: soldOut ? 0.55 : 1,
               }}
               disabled={soldOut}>
@@ -280,7 +280,7 @@ export default function BuyPlacement({ userId }: { userId: string }) {
                         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                           <span style={{ fontSize: 12.5, fontWeight: 800, color: INK }}>{p.name}</span>
                           {p.badge && (
-                            <span style={{ fontSize: 10, fontWeight: 800, color: GOLD_D, background: 'rgba(199,166,106,0.14)', borderRadius: 20, padding: '1px 7px' }}>{p.badge}</span>
+                            <span style={{ fontSize: 10, fontWeight: 800, color: GOLD_D, background: 'rgba(10,102,194,0.14)', borderRadius: 20, padding: '1px 7px' }}>{p.badge}</span>
                           )}
                         </div>
                         <div style={{ fontSize: 11.5, color: MUT, marginTop: 3 }}>{toFa(p.durationDays)} روز</div>
@@ -360,7 +360,7 @@ export default function BuyPlacement({ userId }: { userId: string }) {
                 <button type="button" onClick={() => void buy()} disabled={busy || upBusy || !plan}
                   style={{
                     display: 'inline-flex', alignItems: 'center', gap: 7,
-                    background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)',
+                    background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)',
                     color: GOLD_D, borderRadius: 10, padding: '12px 22px',
                     fontSize: 13.5, fontWeight: 800, fontFamily: 'inherit',
                     cursor: (busy || !plan) ? 'default' : 'pointer', opacity: (busy || !plan) ? 0.55 : 1,

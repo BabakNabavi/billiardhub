@@ -21,7 +21,7 @@ import { priceShort, type CoachCardData } from '@/lib/coach/list-card'
 import { toFaDigits } from '@/lib/jalali'
 import { cardCitiesLabel } from '@/lib/coach/cities'
 
-const GOLD = '#C7A66A'
+const GOLD = '#0A66C2'
 const TEXT = '#111110'
 /* 0.52 measured 3.9:1 on the card (Lighthouse contrast, Nov 2026); 0.64 passes 4.5:1 */
 const TEXT_S = 'rgba(17,17,16,0.64)'
@@ -105,7 +105,7 @@ export function CoachCard({ coach, view, idx }: { coach: CoachCardData; view: 'g
         </div>
         <Link href={href} className="btnConnect" aria-label={`مشاهده پروفایل ${coach.name}`} style={{
           flexShrink:0, textDecoration:'none', display:'flex', alignItems:'center', justifyContent:'center',
-          width:40, height:40, border:'1px solid rgba(199,166,106,0.34)', borderRadius:10, color:'#8F6531', background:'rgba(199,166,106,0.12)' }}>
+          width:40, height:40, border:'1px solid rgba(10,102,194,0.34)', borderRadius:10, color:'#0A66C2', background:'rgba(10,102,194,0.12)' }}>
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden><polyline points="15 18 9 12 15 6"/></svg>
         </Link>
       </article>
@@ -123,8 +123,8 @@ export function CoachCard({ coach, view, idx }: { coach: CoachCardData; view: 'g
       {/* cover — default coach poster */}
       <div style={{ position:'relative', paddingTop:'46%', flexShrink:0, overflow:'hidden', background:'linear-gradient(115deg,#0c1424 0%,#17253f 55%,#1e2f4d 100%)' }}>
         <div style={{ position:'absolute', inset:0, backgroundImage:'radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px)', backgroundSize:'14px 14px' }}/>
-        <div style={{ position:'absolute', left:'-12%', top:'-40%', width:'52%', height:'180%', background:'radial-gradient(ellipse, rgba(199,166,106,0.20) 0%, transparent 64%)', filter:'blur(14px)', pointerEvents:'none' }}/>
-        <div style={{ position:'absolute', top:'-20%', bottom:'-20%', left:'56%', width:'1px', background:'linear-gradient(180deg,transparent,rgba(199,166,106,0.5),transparent)', transform:'rotate(-12deg)', pointerEvents:'none' }}/>
+        <div style={{ position:'absolute', left:'-12%', top:'-40%', width:'52%', height:'180%', background:'radial-gradient(ellipse, rgba(10,102,194,0.20) 0%, transparent 64%)', filter:'blur(14px)', pointerEvents:'none' }}/>
+        <div style={{ position:'absolute', top:'-20%', bottom:'-20%', left:'56%', width:'1px', background:'linear-gradient(180deg,transparent,rgba(10,102,194,0.5),transparent)', transform:'rotate(-12deg)', pointerEvents:'none' }}/>
         <img loading="lazy" decoding="async" src="/images/Logo/bh-mark-white-v13.png" alt="" style={{ position:'absolute', top:'9px', insetInlineEnd:'10px', height:'22%', width:'auto', opacity:0.9 }}/>
         <div style={{ position:'absolute', bottom:0, left:0, right:0, height:'2px', background:`linear-gradient(90deg,transparent,${GOLD},transparent)`, opacity:0.55 }}/>
       </div>
@@ -150,7 +150,7 @@ export function CoachCard({ coach, view, idx }: { coach: CoachCardData; view: 'g
           <p className="m-0 text-xs font-bold text-ink"><PriceText c={coach} /></p>
         </div>
         <div style={{ flex:1 }}/>
-        <Link href={href} className="btnConnect" style={{ alignSelf:'stretch', textDecoration:'none', display:'flex', alignItems:'center', justifyContent:'center', gap:7, padding:'9px 12px', border:'1px solid rgba(199,166,106,0.34)', borderRadius:10, fontSize:13, fontWeight:700, color:'#8F6531', background:'rgba(199,166,106,0.12)' }}>
+        <Link href={href} className="btnConnect" style={{ alignSelf:'stretch', textDecoration:'none', display:'flex', alignItems:'center', justifyContent:'center', gap:7, padding:'9px 12px', border:'1px solid rgba(10,102,194,0.34)', borderRadius:10, fontSize:13, fontWeight:700, color:'#0A66C2', background:'rgba(10,102,194,0.12)' }}>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
           مشاهده پروفایل
         </Link>

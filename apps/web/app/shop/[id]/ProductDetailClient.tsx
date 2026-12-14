@@ -23,8 +23,8 @@ import { adIdFromParam, adPath } from '../../../lib/market/ad-url'
 
 /* ─── tokens (تم بازار: طلایی/برنزی روی کاغذ روشن) ─── */
 /* رنگ پایه‌ی صفحه حالا داخل کلاس مشترک lq-stage است */
-const GOLD  = '#C7A66A'
-const GOLDD = '#8F6531'
+const GOLD  = '#0A66C2'
+const GOLDD = '#0A66C2'
 const TEXT  = '#1C1C1A'
 /* 0.56 / 0.34 measured 3.8:1 and 2.1:1 on the page background (Lighthouse,
    Nov 2026). Both are text-only tokens here; these pass 4.5:1 on #F5F5F3. */
@@ -44,8 +44,8 @@ const glassPanel: React.CSSProperties = {
 }
 /* ── دکمه‌های LQ: طرح دکمه‌های «مشاهده و رزرو» صفحه‌ی اصلی ── */
 const lqGold: React.CSSProperties = {
-  background: 'rgba(199,166,106,0.12)',
-  border: '1px solid rgba(199,166,106,0.34)',
+  background: 'rgba(10,102,194,0.12)',
+  border: '1px solid rgba(10,102,194,0.34)',
   color: GOLDD, fontWeight: 700,
 }
 const lqGreen: React.CSSProperties = {
@@ -566,7 +566,7 @@ export function ProductDetailClient({ initialAd }: { initialAd: Record<string, u
                 آنکه خواندنش را سخت کند. */}
             {!!product.desc.trim() && (
               <div style={{ ...glassPanel, borderRadius: 20, padding: '16px 18px 18px', marginBottom: 20, position: 'relative', overflow: 'hidden' }}>
-                <span aria-hidden style={{ position: 'absolute', top: -18, insetInlineStart: 10, fontSize: 96, lineHeight: 1, color: 'rgba(199,166,106,0.13)', fontWeight: 900, pointerEvents: 'none', userSelect: 'none' }}>”</span>
+                <span aria-hidden style={{ position: 'absolute', top: -18, insetInlineStart: 10, fontSize: 96, lineHeight: 1, color: 'rgba(10,102,194,0.13)', fontWeight: 900, pointerEvents: 'none', userSelect: 'none' }}>”</span>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 9, marginBottom: 11, position: 'relative' }}>
                   <h2 style={{ fontSize: 14.5, fontWeight: 800, color: TEXT, margin: 0 }}>توضیحات محصول</h2>
                 </div>
@@ -592,7 +592,7 @@ export function ProductDetailClient({ initialAd }: { initialAd: Record<string, u
               <div style={{ ...glassPanel, borderRadius: 20, padding: '18px 18px 8px', marginBottom: 20 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 9, marginBottom: 14 }}>
                   <h2 style={{ fontSize: 14.5, fontWeight: 800, color: TEXT, margin: 0 }}>مشخصات فنی</h2>
-                  <span style={{ fontSize: 11, fontWeight: 700, color: GOLDD, background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.30)', borderRadius: 999, padding: '2px 9px' }}>
+                  <span style={{ fontSize: 11, fontWeight: 700, color: GOLDD, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.30)', borderRadius: 999, padding: '2px 9px' }}>
                     {specRows_.length.toLocaleString('fa-IR')} مورد
                   </span>
                 </div>
@@ -642,7 +642,7 @@ export function ProductDetailClient({ initialAd }: { initialAd: Record<string, u
               const tone: Record<string, { bg: string; bd: string; fg: string }> = {
                 new:          { bg: 'rgba(22,101,52,0.08)',  bd: 'rgba(22,101,52,0.22)',  fg: '#166534' },
                 like_new:     { bg: 'rgba(8,145,178,0.08)',  bd: 'rgba(8,145,178,0.22)',  fg: '#0E7490' },
-                used:         { bg: 'rgba(199,166,106,0.12)', bd: 'rgba(199,166,106,0.32)', fg: GOLDD },
+                used:         { bg: 'rgba(10,102,194,0.12)', bd: 'rgba(10,102,194,0.32)', fg: GOLDD },
                 needs_repair: { bg: 'rgba(180,83,9,0.08)',   bd: 'rgba(180,83,9,0.24)',   fg: '#B45309' },
               }
               const t = tone[cond] ?? tone.new!

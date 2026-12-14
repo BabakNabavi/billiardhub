@@ -81,7 +81,7 @@ function ProfileSetupInner() {
   if (loading) return (
     <div style={{ minHeight: '100vh', background: '#F7F7F5', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Vazirmatn, Tahoma, sans-serif' }}>
       <div style={{ textAlign: 'center', color: 'rgba(0,0,0,0.45)', fontSize: 15 }}>
-        <Ti name="loader-2" size={31} color={'#C7A66A'} style={{ display: 'block', marginBottom: 12 }} />
+        <Ti name="loader-2" size={31} color={'#0A66C2'} style={{ display: 'block', marginBottom: 12 }} />
         در حال بارگذاری...
       </div>
     </div>
@@ -93,7 +93,7 @@ function ProfileSetupInner() {
         <Ti name="lock" size={44} color={'rgba(0,0,0,0.35)'} style={{ display: 'block', marginBottom: 16 }} />
         <div style={{ color: '#111111', fontSize: 18, fontWeight: 700, marginBottom: 8 }}>هنوز نقشی انتخاب نشده</div>
         <div style={{ color: 'rgba(0,0,0,0.45)', fontSize: 15, marginBottom: 24, lineHeight: 1.7 }}>نقش خود را انتخاب کنید</div>
-        <button onClick={() => router.push('/profile/role')} style={{ background: '#C7A66A', color: '#FFFFFF', border: 'none', borderRadius: 12, padding: '12px 24px', fontSize: 15, fontWeight: 700, fontFamily: 'inherit', cursor: 'pointer' }}>
+        <button onClick={() => router.push('/profile/role')} style={{ background: '#0A66C2', color: '#FFFFFF', border: 'none', borderRadius: 12, padding: '12px 24px', fontSize: 15, fontWeight: 700, fontFamily: 'inherit', cursor: 'pointer' }}>
           انتخاب نقش
         </button>
       </div>
@@ -102,7 +102,7 @@ function ProfileSetupInner() {
 
   return (
     <div style={{ minHeight: '100vh', background: '#F7F7F5', fontFamily: 'Vazirmatn, Tahoma, sans-serif', direction: 'rtl', position: 'relative', overflow: 'hidden' }}>
-      <div style={{ position: 'fixed', width: 300, height: 300, background: 'radial-gradient(circle, rgba(199,166,106,0.15) 0%, transparent 70%)', top: -80, right: -60, pointerEvents: 'none', filter: 'blur(50px)', zIndex: 0 }} />
+      <div style={{ position: 'fixed', width: 300, height: 300, background: 'radial-gradient(circle, rgba(10,102,194,0.15) 0%, transparent 70%)', top: -80, right: -60, pointerEvents: 'none', filter: 'blur(50px)', zIndex: 0 }} />
 
       <div style={{ position: 'relative', zIndex: 1, maxWidth: 520, margin: '0 auto', padding: '24px 16px 100px' }}>
 
@@ -139,7 +139,7 @@ function ProfileSetupInner() {
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                       <span style={{ fontSize: 14.5, fontWeight: 800, color: '#111111' }}>{m.label}</span>
                       {primary === r && (
-                        <span style={{ fontSize: 10.5, fontWeight: 700, color: '#8F6531', background: 'rgba(199,166,106,0.14)', border: '1px solid rgba(199,166,106,0.32)', borderRadius: 8, padding: '1px 6px' }}>نقش اصلی</span>
+                        <span style={{ fontSize: 10.5, fontWeight: 700, color: '#0A66C2', background: 'rgba(10,102,194,0.14)', border: '1px solid rgba(10,102,194,0.32)', borderRadius: 8, padding: '1px 6px' }}>نقش اصلی</span>
                       )}
                     </div>
                     <div style={{ fontSize: 12, color: 'rgba(0,0,0,0.45)', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{m.description}</div>

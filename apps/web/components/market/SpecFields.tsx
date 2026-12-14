@@ -134,8 +134,8 @@ function CommonChips({
               padding: '4px 11px', borderRadius: 8, cursor: 'pointer', fontSize: 12,
               fontFamily: 'Vazirmatn,Tahoma,sans-serif',
               color: on ? GOLD_D : TEXT_MUT,
-              background: on ? 'rgba(199,166,106,0.14)' : 'rgba(28,28,26,0.04)',
-              border: `1px solid ${on ? 'rgba(199,166,106,0.42)' : 'rgba(28,28,26,0.08)'}`,
+              background: on ? 'rgba(10,102,194,0.14)' : 'rgba(28,28,26,0.04)',
+              border: `1px solid ${on ? 'rgba(10,102,194,0.42)' : 'rgba(28,28,26,0.08)'}`,
             }}>
             {toFa(v)}
           </button>
@@ -157,8 +157,8 @@ function Toggle({
         display: 'flex', alignItems: 'center', gap: 11, width: '100%', textAlign: 'start',
         padding: '11px 13px', borderRadius: 12, cursor: 'pointer',
         fontFamily: 'Vazirmatn,Tahoma,sans-serif',
-        background: on ? 'rgba(199,166,106,0.08)' : 'rgba(28,28,26,0.02)',
-        border: `1px solid ${on ? 'rgba(199,166,106,0.34)' : 'rgba(28,28,26,0.07)'}`,
+        background: on ? 'rgba(10,102,194,0.08)' : 'rgba(28,28,26,0.02)',
+        border: `1px solid ${on ? 'rgba(10,102,194,0.34)' : 'rgba(28,28,26,0.07)'}`,
       }}>
       <span aria-hidden style={{
         width: 38, height: 22, borderRadius: 11, flexShrink: 0, position: 'relative',
@@ -196,8 +196,8 @@ function MultiChips({
               padding: '7px 13px', borderRadius: 10, cursor: 'pointer', fontSize: 12.5,
               fontFamily: 'Vazirmatn,Tahoma,sans-serif',
               color: on ? GOLD_D : TEXT_SEC, fontWeight: on ? 700 : 500,
-              background: on ? 'rgba(199,166,106,0.12)' : 'rgba(28,28,26,0.03)',
-              border: `1px solid ${on ? 'rgba(199,166,106,0.40)' : 'rgba(28,28,26,0.08)'}`,
+              background: on ? 'rgba(10,102,194,0.12)' : 'rgba(28,28,26,0.03)',
+              border: `1px solid ${on ? 'rgba(10,102,194,0.40)' : 'rgba(28,28,26,0.08)'}`,
             }}>
             {o.label_fa}
           </button>
@@ -290,7 +290,7 @@ export function SpecFieldRow({
           <input className="nf" type="text" autoFocus maxLength={field.max_length ?? 60}
             value={otherValue} onChange={e => onOtherChange?.(e.target.value)}
             placeholder={`${field.label_fa} را وارد کنید`}
-            style={{ ...inp(error), marginTop: 8, background: 'rgba(199,166,106,0.05)', borderColor: 'rgba(199,166,106,0.30)' }} />
+            style={{ ...inp(error), marginTop: 8, background: 'rgba(10,102,194,0.05)', borderColor: 'rgba(10,102,194,0.30)' }} />
         )}
         <Help text={field.help_fa} id={helpId} />
         <ErrMsg msg={error} />

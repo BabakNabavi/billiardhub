@@ -114,7 +114,7 @@ const TYPE_LABEL: Record<string, string> = {
   highball: 'هی‌بال', vip_snooker: 'VIP اسنوکر', vip_pocket: 'VIP پاکت',
 };
 const TYPE_COLOR: Record<string, string> = {
-  snooker: '#C7A66A', pocket: '#06b6d4',
+  snooker: '#0A66C2', pocket: '#06b6d4',
   highball: '#a78bfa', vip_snooker: '#f59e0b', vip_pocket: '#f59e0b',
 };
 
@@ -196,10 +196,10 @@ function JalaliCalendar({ jYear, jMonth, selectedDay, todayJY, todayJM, todayJD,
               title={isClosed?'باشگاه رزرو این روز را بسته است':undefined} style={{
               height:'38px',borderRadius:'9px',border:'none',fontSize: '15px',
               fontWeight:isToday?800:500, cursor:isDisabled?'not-allowed':'pointer',
-              background:isSel?'linear-gradient(135deg,#C7A66A,#A07840)':isClosed?'rgba(239,68,68,0.07)':isToday?'rgba(199,166,106,0.1)':isFutureLocked?'rgba(0,0,0,0.02)':'transparent',
-              color:isSel?'#fff':isClosed?'rgba(220,38,38,0.55)':isDisabled?'rgba(0,0,0,0.12)':isToday?'#C7A66A':'rgba(0,0,0,0.55)',
-              boxShadow:isSel?'0 4px 12px rgba(199,166,106,0.35)':'none',
-              outline:isClosed?'1px solid rgba(239,68,68,0.20)':isToday&&!isSel?'1px solid rgba(199,166,106,0.3)':'none',
+              background:isSel?'linear-gradient(135deg,#0A66C2,#0A66C2)':isClosed?'rgba(239,68,68,0.07)':isToday?'rgba(10,102,194,0.1)':isFutureLocked?'rgba(0,0,0,0.02)':'transparent',
+              color:isSel?'#fff':isClosed?'rgba(220,38,38,0.55)':isDisabled?'rgba(0,0,0,0.12)':isToday?'#0A66C2':'rgba(0,0,0,0.55)',
+              boxShadow:isSel?'0 4px 12px rgba(10,102,194,0.35)':'none',
+              outline:isClosed?'1px solid rgba(239,68,68,0.20)':isToday&&!isSel?'1px solid rgba(10,102,194,0.3)':'none',
               opacity:isDisabled?(isClosed?0.85:isFutureLocked?0.22:0.4):1,
               textDecoration:isFutureLocked?'line-through':'none',
               transition:'all 0.18s',
@@ -474,14 +474,14 @@ function BookingContent() {
   const slotsReady = !!selectedTable && slotsFor === `${selectedTable.id}|${isoDate}`;
 
   const totalPrice   = Math.round(baseTotal*playerMultiplier(playerCount,surcharge));
-  const accentColor  = selectedTable?(TYPE_COLOR[selectedTable.type]??'#C7A66A'):'#C7A66A';
+  const accentColor  = selectedTable?(TYPE_COLOR[selectedTable.type]??'#0A66C2'):'#0A66C2';
   const dateLabel    = jDay?`${toFa(jDay)} ${jMonths[jMonth-1]} ${toFa(jYear)}`:'';
   const canConfirm   = !!selectedTable&&!!jDay&&selectedSlots.length>0;
 
   /* ── Loading ── */
   if(loading) return (
     <div className="lq-stage" style={{minHeight:'80vh',display:'flex',alignItems:'center',justifyContent:'center',flexDirection:'column',gap:'16px'}}>
-      <div style={{width:'40px',height:'40px',border:'2px solid rgba(199,166,106,0.1)',borderTop:'2px solid #C7A66A',borderRadius:'50%',animation:'spin 0.8s linear infinite'}}/>
+      <div style={{width:'40px',height:'40px',border:'2px solid rgba(10,102,194,0.1)',borderTop:'2px solid #0A66C2',borderRadius:'50%',animation:'spin 0.8s linear infinite'}}/>
       <style>{`@keyframes spin{to{transform:rotate(360deg);}}`}</style>
     </div>
   );
@@ -495,7 +495,7 @@ function BookingContent() {
   const gatewayWait = (
     <div className="lq-stage" style={{minHeight:'100vh',direction:'rtl',fontFamily:'var(--font-base)',display:'flex',alignItems:'center',justifyContent:'center',padding:24}}>
       <div style={{textAlign:'center'}}>
-        <div style={{width:52,height:52,border:'2px solid rgba(199,166,106,0.16)',borderTop:'2px solid #C7A66A',borderRadius:'50%',margin:'0 auto 18px',animation:'spin 0.85s linear infinite'}}/>
+        <div style={{width:52,height:52,border:'2px solid rgba(10,102,194,0.16)',borderTop:'2px solid #0A66C2',borderRadius:'50%',margin:'0 auto 18px',animation:'spin 0.85s linear infinite'}}/>
         <div style={{fontSize:16,fontWeight:800,color:'#111111',marginBottom:6}}>در حال انتقال به درگاه پرداخت…</div>
         <div style={{fontSize:13,color:'rgba(0,0,0,0.42)'}}>لطفا صفحه را نبندید</div>
       </div>
@@ -522,7 +522,7 @@ function BookingContent() {
         <p style={{fontSize:14,color:'rgba(0,0,0,0.55)',lineHeight:1.8,margin:'0 0 22px'}}>
           {club?.name ?? 'این باشگاه'} رزرو اینترنتی را تا اطلاع بعدی غیرفعال کرده است، برای رزرو، مستقیم با باشگاه تماس بگیرید
         </p>
-        <Link href={`/clubs/${clubId}`} style={{display:'inline-flex',alignItems:'center',gap:6,color:'#8F6531',fontSize:14,fontWeight:800,textDecoration:'none',background:'rgba(199,166,106,0.12)',border:'1px solid rgba(199,166,106,0.34)',borderRadius:12,padding:'11px 20px'}}>
+        <Link href={`/clubs/${clubId}`} style={{display:'inline-flex',alignItems:'center',gap:6,color:'#0A66C2',fontSize:14,fontWeight:800,textDecoration:'none',background:'rgba(10,102,194,0.12)',border:'1px solid rgba(10,102,194,0.34)',borderRadius:12,padding:'11px 20px'}}>
           بازگشت به صفحه‌ی باشگاه
         </Link>
       </div>
@@ -546,8 +546,8 @@ function BookingContent() {
         .slot-start { background:rgba(48,197,90,0.14);border-color:rgba(48,197,90,0.55);color:#30C55A; }
         .slot-range { background:rgba(48,197,90,0.12);border-color:rgba(48,197,90,0.40);color:#30C55A; }
         .slot-busy  { background:rgba(239,68,68,0.05);border-color:rgba(239,68,68,0.16);color:rgba(239,68,68,0.35);cursor:not-allowed; }
-        .player-btn { width:40px;height:40px;border-radius:50%;border:1px solid rgba(199,166,106,0.28);background:rgba(199,166,106,0.08);color:#C7A66A;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;transition:all 0.2s;box-shadow:inset 0 1px 0 rgba(199,166,106,0.18); }
-        .player-btn:hover:not(:disabled) { background:rgba(199,166,106,0.16);border-color:rgba(199,166,106,0.40);box-shadow:inset 0 1px 0 rgba(199,166,106,0.25),0 4px 12px rgba(199,166,106,0.12); }
+        .player-btn { width:40px;height:40px;border-radius:50%;border:1px solid rgba(10,102,194,0.28);background:rgba(10,102,194,0.08);color:#0A66C2;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;transition:all 0.2s;box-shadow:inset 0 1px 0 rgba(10,102,194,0.18); }
+        .player-btn:hover:not(:disabled) { background:rgba(10,102,194,0.16);border-color:rgba(10,102,194,0.40);box-shadow:inset 0 1px 0 rgba(10,102,194,0.25),0 4px 12px rgba(10,102,194,0.12); }
         .player-btn:disabled { opacity:0.25;cursor:not-allowed; }
         @media(max-width:640px){ .slot-grid{grid-template-columns:repeat(4,1fr)!important;} }
         @media(max-width:380px){ .slot-grid{grid-template-columns:repeat(3,1fr)!important;} }
@@ -558,11 +558,11 @@ function BookingContent() {
         {/* #18: Sticky header — back button with LQ style */}
         <div style={{background:'rgba(250,249,246,0.70)',borderBottom:'1px solid rgba(0,0,0,0.06)',padding:'0 clamp(16px,4vw,40px)',position:'sticky',top:'var(--nav-offset)',zIndex:90,backdropFilter:'blur(24px)'}}>
           <div style={{maxWidth:'720px',margin:'0 auto',height:'54px',display:'flex',alignItems:'center',gap:'14px'}}>
-            <Link href={`/clubs/${clubId}`} style={{display:'flex',alignItems:'center',gap:'6px',color:'#C7A66A',fontSize: '14px',textDecoration:'none',background:'rgba(199,166,106,0.10)',border:'1px solid rgba(199,166,106,0.28)',borderRadius:'20px',padding:'7px 16px',flexShrink:0,fontWeight:800}}>
+            <Link href={`/clubs/${clubId}`} style={{display:'flex',alignItems:'center',gap:'6px',color:'#0A66C2',fontSize: '14px',textDecoration:'none',background:'rgba(10,102,194,0.10)',border:'1px solid rgba(10,102,194,0.28)',borderRadius:'20px',padding:'7px 16px',flexShrink:0,fontWeight:800}}>
               <ChevronRight size={13}/> برگشت به باشگاه
             </Link>
             <div style={{flex:1,minWidth:0}}>
-              <div style={{fontSize: '11px',color:'rgba(199,166,106,0.55)',fontWeight:700}}>رزرو آنلاین</div>
+              <div style={{fontSize: '11px',color:'rgba(10,102,194,0.55)',fontWeight:700}}>رزرو آنلاین</div>
               <div style={{fontSize: '16px',fontWeight:800,color:'#111111',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{club?.name??'رزرو میز'}</div>
             </div>
           </div>
@@ -605,7 +605,7 @@ function BookingContent() {
                   این باشگاه میزهایش را در سیستم ثبت نکرده است، برای هماهنگی، مستقیم با باشگاه تماس بگیرید
                 </div>
                 {club?.phone && (
-                  <a href={`tel:${club.phone}`} style={{display:'inline-flex',marginTop:14,padding:'10px 22px',borderRadius:12,textDecoration:'none',fontSize:13.5,fontWeight:800,background:'rgba(199,166,106,0.14)',border:'1px solid rgba(199,166,106,0.4)',color:'#8F6531'}}>
+                  <a href={`tel:${club.phone}`} style={{display:'inline-flex',marginTop:14,padding:'10px 22px',borderRadius:12,textDecoration:'none',fontSize:13.5,fontWeight:800,background:'rgba(10,102,194,0.14)',border:'1px solid rgba(10,102,194,0.4)',color:'#0A66C2'}}>
                     تماس با باشگاه
                   </a>
                 )}
@@ -619,16 +619,16 @@ function BookingContent() {
                 <div key={type} style={{display:'flex',flexDirection:'column',gap:'8px'}}>
                   <div style={{
                     display:'flex',alignItems:'center',gap:8,margin:'6px 2px 0',
-                    fontSize:12.5,fontWeight:800,color:TYPE_COLOR[type]??'#8F6531',
+                    fontSize:12.5,fontWeight:800,color:TYPE_COLOR[type]??'#0A66C2',
                   }}>
-                    <span style={{width:6,height:6,borderRadius:3,background:TYPE_COLOR[type]??'#C7A66A',flexShrink:0}}/>
+                    <span style={{width:6,height:6,borderRadius:3,background:TYPE_COLOR[type]??'#0A66C2',flexShrink:0}}/>
                     {TYPE_LABEL[type]??type}
                     <span style={{fontSize:11,fontWeight:700,color:'rgba(0,0,0,0.35)'}}>
                       ({toFa(group.length)} میز)
                     </span>
                   </div>
                   {group.map(table=>{
-                const color = TYPE_COLOR[table.type]??'#C7A66A';
+                const color = TYPE_COLOR[table.type]??'#0A66C2';
                 const isSel = selectedTable?.id===table.id;
                 const disc  = table.morningDiscount??0;
                 return (
@@ -714,9 +714,9 @@ function BookingContent() {
               onPrev={prevMonth} onNext={nextMonth}
             />
             {jDay&&(
-              <div style={{marginTop:'14px',padding:'11px 14px',background:'rgba(199,166,106,0.07)',border:'1px solid rgba(199,166,106,0.2)',borderRadius:'11px',display:'flex',alignItems:'center',gap:'8px',animation:'fadeUp 0.3s ease both'}}>
-                <Check size={13} style={{color:'#C7A66A',flexShrink:0}}/>
-                <span style={{fontSize: '15px',color:'#C7A66A',fontWeight:600}}>{dateLabel}</span>
+              <div style={{marginTop:'14px',padding:'11px 14px',background:'rgba(10,102,194,0.07)',border:'1px solid rgba(10,102,194,0.2)',borderRadius:'11px',display:'flex',alignItems:'center',gap:'8px',animation:'fadeUp 0.3s ease both'}}>
+                <Check size={13} style={{color:'#0A66C2',flexShrink:0}}/>
+                <span style={{fontSize: '15px',color:'#0A66C2',fontWeight:600}}>{dateLabel}</span>
               </div>
             )}
           </div>
@@ -752,7 +752,7 @@ function BookingContent() {
               {/* ساعتِ کاریِ همان روز — شبکه فقط همین بازه را نشان می‌دهد */}
               {dayHours&&!(dayHours.closed&&!dayHours.hasSpill)&&(
                 <div style={{display:'flex',alignItems:'flex-start',gap:'8px',marginBottom:'14px',fontSize:'13px',lineHeight:1.7,color:'rgba(0,0,0,0.55)'}}>
-                  <Clock size={13} style={{color:'#C7A66A',flexShrink:0,marginTop:'4px'}}/>
+                  <Clock size={13} style={{color:'#0A66C2',flexShrink:0,marginTop:'4px'}}/>
                   <span>ساعت کاری این روز: {toFa(dayHours.text)}</span>
                 </div>
               )}
@@ -765,13 +765,13 @@ function BookingContent() {
 
               {slotsLoad?(
                 <div style={{display:'flex',alignItems:'center',justifyContent:'center',gap:'10px',padding:'36px',color:'rgba(0,0,0,0.35)',fontSize: '15px'}}>
-                  <div style={{width:'18px',height:'18px',border:'2px solid rgba(199,166,106,0.15)',borderTop:'2px solid #C7A66A',borderRadius:'50%',animation:'spin 0.7s linear infinite'}}/>
+                  <div style={{width:'18px',height:'18px',border:'2px solid rgba(10,102,194,0.15)',borderTop:'2px solid #0A66C2',borderRadius:'50%',animation:'spin 0.7s linear infinite'}}/>
                   در حال دریافت ساعات...
                 </div>
               ):slots.length===0&&slotsReady?(
                 /* روزی که طبقِ ساعتِ کاری هیچ خانه‌ی رزروشدنی ندارد */
                 <div role="status" style={{display:'flex',alignItems:'center',justifyContent:'center',gap:'8px',padding:'28px 12px',color:'rgba(0,0,0,0.5)',fontSize:'15px',textAlign:'center'}}>
-                  <Info size={15} style={{color:'#C7A66A',flexShrink:0}}/>
+                  <Info size={15} style={{color:'#0A66C2',flexShrink:0}}/>
                   {dayHours?.closed?'باشگاه در این روز تعطیل است؛ روز دیگری را انتخاب کنید':'برای این روز ساعت قابل رزروی در ساعت کاری باشگاه نیست'}
                 </div>
               ):(
@@ -879,10 +879,10 @@ function BookingContent() {
               <div style={{padding:'0 22px 12px'}}>
                 <label style={{display:'flex',alignItems:'flex-start',gap:9,cursor:'pointer'}}>
                   <input type="checkbox" checked={acceptTerms} onChange={e=>{setAcceptTerms(e.target.checked); setError('');}}
-                    style={{width:17,height:17,marginTop:2,accentColor:'#C7A66A',cursor:'pointer',flexShrink:0}}/>
+                    style={{width:17,height:17,marginTop:2,accentColor:'#0A66C2',cursor:'pointer',flexShrink:0}}/>
                   <span style={{fontSize:12.5,lineHeight:2,color:'rgba(0,0,0,0.62)'}}>
                     با ثبت رزرو،{' '}
-                    <Link href="/terms#cancellation" target="_blank" style={{color:'#8F6531',fontWeight:800,textDecoration:'none'}}>
+                    <Link href="/terms#cancellation" target="_blank" style={{color:'#0A66C2',fontWeight:800,textDecoration:'none'}}>
                       قوانین رزرو و شرایط لغو و بازگشت وجه
                     </Link>
                     {' '}را مطالعه و می‌پذیرم
@@ -897,21 +897,21 @@ function BookingContent() {
               <div style={{padding:'0 22px 22px'}}>
                 <button onClick={handleConfirm} disabled={booking} style={{
                   width:'100%',padding:'16px',borderRadius:'20px',
-                  border:booking?'1px solid rgba(199,166,106,0.12)':'1px solid rgba(199,166,106,0.45)',
+                  border:booking?'1px solid rgba(10,102,194,0.12)':'1px solid rgba(10,102,194,0.45)',
                   background:booking
-                    ?'rgba(199,166,106,0.05)'
-                    :'linear-gradient(135deg,rgba(199,166,106,0.16),rgba(199,166,106,0.06))',
+                    ?'rgba(10,102,194,0.05)'
+                    :'linear-gradient(135deg,rgba(10,102,194,0.16),rgba(10,102,194,0.06))',
                   backdropFilter:'blur(40px) saturate(240%)',
                   WebkitBackdropFilter:'blur(40px) saturate(240%)',
-                  boxShadow:booking?'none':'inset 0 1px 0 rgba(199,166,106,0.22),0 8px 32px rgba(199,166,106,0.12)',
-                  color:booking?'rgba(199,166,106,0.35)':'#C7A66A',
+                  boxShadow:booking?'none':'inset 0 1px 0 rgba(10,102,194,0.22),0 8px 32px rgba(10,102,194,0.12)',
+                  color:booking?'rgba(10,102,194,0.35)':'#0A66C2',
                   fontSize:'17px',fontWeight:900,
                   cursor:booking?'not-allowed':'pointer',
                   fontFamily:'inherit',transition:'all 0.25s',
                   display:'flex',alignItems:'center',justifyContent:'center',gap:'9px',
                 }}>
                   {booking
-                    ?<><div style={{width:'16px',height:'16px',border:'2px solid rgba(199,166,106,0.25)',borderTop:'2px solid #C7A66A',borderRadius:'50%',animation:'spin 0.7s linear infinite'}}/>در حال ثبت رزرو...</>
+                    ?<><div style={{width:'16px',height:'16px',border:'2px solid rgba(10,102,194,0.25)',borderTop:'2px solid #0A66C2',borderRadius:'50%',animation:'spin 0.7s linear infinite'}}/>در حال ثبت رزرو...</>
                     :<><CreditCard size={16}/> پرداخت و ثبت رزرو</>
                   }
                 </button>

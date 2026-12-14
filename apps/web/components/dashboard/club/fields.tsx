@@ -12,7 +12,7 @@ import Select from '../../ui/Select';
 import FaNumberInput from '../../ui/FaNumberInput';
 import FaTimeSelect from '../../ui/FaTimeSelect';
 
-const GOLD = '#C7A66A';
+const GOLD = '#0A66C2';
 const DARK = '#1A1A18';
 
 export function Card({ children, style, onClick }: {
@@ -195,8 +195,8 @@ export function SaveBtn({ onClick, loading, label = 'ذخیره تغییرات' 
   return (
     <button onClick={onClick} disabled={loading} style={{
       display: 'inline-flex', alignItems: 'center', gap: 7,
-      background: 'rgba(199,166,106,0.14)', color: '#A07840',
-      border: '1px solid rgba(199,166,106,0.42)', borderRadius: 20,
+      background: 'rgba(10,102,194,0.14)', color: '#0A66C2',
+      border: '1px solid rgba(10,102,194,0.42)', borderRadius: 20,
       padding: '10px 26px', fontSize: 14, fontWeight: 700,
       cursor: loading ? 'not-allowed' : 'pointer', opacity: loading ? 0.65 : 1,
       fontFamily: 'var(--font-base)', transition: 'all 0.15s',

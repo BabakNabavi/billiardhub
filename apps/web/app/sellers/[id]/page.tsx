@@ -7,6 +7,8 @@ import { toShopProduct, type ShopProduct } from '@/app/shop/products'
 import { TIMED_OUT, withTimeout } from '@/lib/seo/timeout'
 import { BizTracker } from '@/components/business/BizTracker'
 import { ClaimBanner } from '@/components/business/ClaimBanner'
+import { notFound } from 'next/navigation'
+import { loadProfile } from '@/lib/seo/profile-seo'
 
 /*
   همه‌ی فروشگاه‌ها یک قالب دارند: FlatShop.
@@ -41,6 +43,9 @@ const claimable = (p: unknown) => !!p && (p as { claimable?: unknown }).claimabl
 
 export default async function SellerPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
+  /* نامکی که قطعاً در دیتابیس نیست ⟵ ۴۰۴ِ واقعی (آذرِ ۱۴۰۵؛ پیش‌تر ۲۰۰ با صفحه‌ی خالی —
+     «۴۰۴ِ نرم» برای گوگل). «معلوم نشد» (خطا یا مهلت) ۴۰۴ نمی‌گیرد؛ همان خواندنِ کش‌شده‌ی سئو است. */
+  if ((await loadProfile('seller', id)).state === 'none') notFound()
   const [initial, products] = await Promise.all([
     loadPublicProfile<SellerProfile>('seller', id),
     loadSellerProducts(id),

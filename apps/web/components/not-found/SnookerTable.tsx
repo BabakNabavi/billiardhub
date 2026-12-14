@@ -83,7 +83,7 @@ export function SnookerTable() {
     <>
       {/* لبه‌ی چوبی با خطِ طلایی */}
       <rect x="10" y="10" width="420" height="240" rx="26" fill="url(#nf-rail)" />
-      <rect x="16.5" y="16.5" width="407" height="227" rx="21" fill="none" stroke="#C7A66A" strokeOpacity=".45" />
+      <rect x="16.5" y="16.5" width="407" height="227" rx="21" fill="none" stroke="#0A66C2" strokeOpacity=".45" />
 
       {/* ماهوت */}
       <rect x="34" y="34" width="372" height="192" rx="6" fill="url(#nf-felt)" />

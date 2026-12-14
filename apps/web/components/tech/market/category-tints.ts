@@ -25,7 +25,7 @@ export const TINTS: Record<TechCategoryIcon, Tint> = {
   'circle-dot': { color: '#F472B6', rgb: '244,114,182' },
   link:         { color: '#B97BFF', rgb: '185,123,255' },
   scale:        { color: '#30C55A', rgb: '48,197,90'   },
-  ruler:        { color: '#C7A66A', rgb: '199,166,106' },
+  ruler:        { color: '#0A66C2', rgb: '199,166,106' },
   layers:       { color: '#06b6d4', rgb: '6,182,212'   },
   truck:        { color: '#fb923c', rgb: '251,146,60'  },
   grip:         { color: '#ef4444', rgb: '239,68,68'   },

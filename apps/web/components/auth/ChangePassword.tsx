@@ -19,7 +19,7 @@ import { apiFetch } from '../../lib/http'
 import { passwordHint, capsFrom } from '../../lib/auth/password-hints'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#E7E2D6'
-const GOLD_D = '#8F6531', FELT = '#0E7A38', RED = '#B23B2E'
+const GOLD_D = '#0A66C2', FELT = '#0E7A38', RED = '#B23B2E'
 
 /* همان قواعدی که سرور در lib/auth/password.ts اعمال می‌کند */
 const RULES: { label: string; ok: (p: string) => boolean }[] = [
@@ -37,7 +37,7 @@ const INPUT: React.CSSProperties = {
 }
 const BTN: React.CSSProperties = {
   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
-  borderRadius: 10, border: '1px solid rgba(199,166,106,0.34)', background: 'rgba(199,166,106,0.12)',
+  borderRadius: 10, border: '1px solid rgba(10,102,194,0.34)', background: 'rgba(10,102,194,0.12)',
   color: GOLD_D, fontSize: 13, fontWeight: 800, fontFamily: 'inherit', padding: '10px 16px', cursor: 'pointer',
 }
 
@@ -222,10 +222,10 @@ export default function ChangePassword({ onChanged }: { onChanged?: () => void }
           <div style={{
             display: 'flex', alignItems: 'flex-start', gap: 7,
             padding: '9px 11px', borderRadius: 10, lineHeight: 1.9,
-            background: hint.persian ? 'rgba(178,59,46,0.07)' : 'rgba(199,166,106,0.10)',
-            border: `1px solid ${hint.persian ? 'rgba(178,59,46,0.28)' : 'rgba(199,166,106,0.32)'}`,
+            background: hint.persian ? 'rgba(178,59,46,0.07)' : 'rgba(10,102,194,0.10)',
+            border: `1px solid ${hint.persian ? 'rgba(178,59,46,0.28)' : 'rgba(10,102,194,0.32)'}`,
             fontSize: 12, fontWeight: 700,
-            color: hint.persian ? '#B23B2E' : '#8F6531',
+            color: hint.persian ? '#B23B2E' : '#0A66C2',
           }}>
             <AlertCircle size={14} style={{ flexShrink: 0, marginTop: 2 }} />
             <span>{hint.message}</span>

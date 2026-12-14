@@ -23,8 +23,8 @@ import { fetchTournaments } from '../../lib/tournaments/client'
 import { makeMatcher } from '@/lib/search/filter'
 import { ListSearch } from '@/components/ui/ListSearch'
 
-const GOLD   = '#C7A66A'
-const GOLD_D = '#8F6531'
+const GOLD   = '#0A66C2'
+const GOLD_D = '#0A66C2'
 const TEXT   = '#1C1B17'
 const SEC    = '#5B564B'
 const MUT    = '#6F6A5C'
@@ -61,9 +61,9 @@ function StatusChipLQ({ t }: { t: Tournament }) {
   return (
     <span style={{
       display: 'inline-flex', alignItems: 'center', gap: 6, flexShrink: 0,
-      fontSize: 11.5, fontWeight: 800, color: '#8F6531',
-      background: 'rgba(199,166,106,0.12)',
-      border: '1px solid rgba(199,166,106,0.34)',
+      fontSize: 11.5, fontWeight: 800, color: '#0A66C2',
+      background: 'rgba(10,102,194,0.12)',
+      border: '1px solid rgba(10,102,194,0.34)',
       borderRadius: 10, padding: '6px 12px', whiteSpace: 'nowrap',
     }}>
       <span style={{ width: 6, height: 6, borderRadius: '50%', background: c, flexShrink: 0 }} />
@@ -134,8 +134,8 @@ function TournamentCard({ t, i }: { t: Tournament; i: number }) {
         {t.status === 'upcoming' && t.regOpenDate && (
           <div style={{
             display: 'flex', alignItems: 'center', gap: 7, fontSize: 12,
-            fontWeight: 700, color: '#8F6531',
-            background: 'rgba(199,166,106,0.10)', border: '1px solid rgba(199,166,106,0.26)',
+            fontWeight: 700, color: '#0A66C2',
+            background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.26)',
             borderRadius: 9, padding: '6px 10px',
           }}>
             <Calendar size={12} style={{ flexShrink: 0 }} />
@@ -145,7 +145,7 @@ function TournamentCard({ t, i }: { t: Tournament; i: number }) {
 
         {/* نوار قهرمان برای پایان‌یافته‌ها / ظرفیت برای بقیه */}
         {t.status === 'finished' && t.champion ? (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'rgba(199,166,106,0.08)', border: '1px solid rgba(199,166,106,0.24)', borderRadius: 11, padding: '8px 12px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'rgba(10,102,194,0.08)', border: '1px solid rgba(10,102,194,0.24)', borderRadius: 11, padding: '8px 12px' }}>
             <Crown size={14} style={{ color: GOLD_D }} />
             <span style={{ fontSize: 12, color: MUT }}>قهرمان:</span>
             <span style={{ fontSize: 12.5, fontWeight: 900, color: TEXT }}>{t.champion}</span>
@@ -282,14 +282,14 @@ export function TournamentsClient({ initialRows }: { initialRows?: Tournament[] 
         .tn-stat { text-align: center; }
         .tn-stat b { display: block; font-size: clamp(21px,2.4vw,28.5px); font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; font-feature-settings: 'ss03'; }
         .tn-stat span { font-size: 11.5px; color: rgba(255,255,255,0.55); font-weight: 700; }
-        .tn-stat-sep { width: 1px; align-self: stretch; background: linear-gradient(180deg,transparent,rgba(199,166,106,0.4),transparent); }
+        .tn-stat-sep { width: 1px; align-self: stretch; background: linear-gradient(180deg,transparent,rgba(10,102,194,0.4),transparent); }
         @keyframes tnBlink { 0%,100% { opacity: 1; } 50% { opacity: .2; } }
 
         /* سوییچ نمایش: گرید / لیست */
         .tn-view { display: flex; gap: 2px; flex-shrink: 0; }
         .tn-view button { width: 34px; height: 34px; border-radius: 9px; border: none; background: transparent;
           color: ${SEC}; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all .2s; }
-        .tn-view button.on { background: rgba(199,166,106,0.14); color: ${GOLD_D}; box-shadow: inset 0 0 0 1px rgba(199,166,106,0.36); }
+        .tn-view button.on { background: rgba(10,102,194,0.14); color: ${GOLD_D}; box-shadow: inset 0 0 0 1px rgba(10,102,194,0.36); }
 
         /* حالت لیست */
         .tn-list { display: flex; flex-direction: column; gap: 10px; }
@@ -297,7 +297,7 @@ export function TournamentsClient({ initialRows }: { initialRows?: Tournament[] 
           border-radius: 14px; padding: 10px 14px; text-decoration: none; color: inherit;
           transition: transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s, border-color .25s;
           animation: tnFadeUp .45s ease both; }
-        .tn-lrow:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(28,27,23,0.10); border-color: rgba(199,166,106,0.4); }
+        .tn-lrow:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(28,27,23,0.10); border-color: rgba(10,102,194,0.4); }
         .lr-thumb { position: relative; width: 104px; aspect-ratio: 16/9; border-radius: 10px; overflow: hidden; flex-shrink: 0; background: #14120E; }
         .lr-thumb img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.78); }
 
@@ -312,14 +312,14 @@ export function TournamentsClient({ initialRows }: { initialRows?: Tournament[] 
         .tn-tab:hover { color: ${GOLD_D}; }
         /* داخلِ ظرفِ اسکرولی حلقه‌ی بیرونی بریده می‌شود — حلقه داخلِ دکمه */
         .tn-tab:focus-visible { outline: 2px solid ${GOLD_D}; outline-offset: -2px; }
-        .tn-tab.on { background: linear-gradient(135deg, rgba(199,166,106,0.16), rgba(199,166,106,0.10));
-          color: ${GOLD_D}; box-shadow: inset 0 0 0 1px rgba(199,166,106,0.36); }
+        .tn-tab.on { background: linear-gradient(135deg, rgba(10,102,194,0.16), rgba(10,102,194,0.10));
+          color: ${GOLD_D}; box-shadow: inset 0 0 0 1px rgba(10,102,194,0.36); }
         /* حالت فوکوس از کلاس مشترک lq-field می‌آید */
 
         /* ═══ بیلبورد رویداد اصلی ═══ */
         .tn-main { position: relative; display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr);
           border-radius: 22px; overflow: hidden; text-decoration: none; color: #fff; background: #0E0D0A;
-          border: 1px solid rgba(199,166,106,0.25); box-shadow: 0 18px 50px rgba(15,14,11,0.25);
+          border: 1px solid rgba(10,102,194,0.25); box-shadow: 0 18px 50px rgba(15,14,11,0.25);
           transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s; animation: tnFadeUp .55s ease both; }
         .tn-main:hover { transform: translateY(-4px); box-shadow: 0 28px 64px rgba(15,14,11,0.34); }
         .tn-main-img { position: relative; min-height: 250px; overflow: hidden; }
@@ -329,7 +329,7 @@ export function TournamentsClient({ initialRows }: { initialRows?: Tournament[] 
         .tn-main-img::after { content: ''; position: absolute; inset: 0;
           background: linear-gradient(270deg, rgba(14,13,10,0.92) 0%, transparent 55%); }
         .tn-main-body { position: relative; padding: clamp(20px,3vw,32px); display: flex; flex-direction: column; gap: 12px;
-          background: radial-gradient(circle at 12% 8%, rgba(199,166,106,0.14), transparent 50%); }
+          background: radial-gradient(circle at 12% 8%, rgba(10,102,194,0.14), transparent 50%); }
         @media (max-width: 780px) {
           .tn-main { grid-template-columns: 1fr; }
           .tn-main-img { min-height: 190px; }
@@ -342,7 +342,7 @@ export function TournamentsClient({ initialRows }: { initialRows?: Tournament[] 
           box-shadow: 0 2px 12px rgba(28,27,23,0.05);
           transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s, border-color .3s;
           animation: tnFadeUp .55s ease both; }
-        .tn-card:hover { transform: translateY(-5px); box-shadow: 0 20px 44px rgba(28,27,23,0.12); border-color: rgba(199,166,106,0.4); }
+        .tn-card:hover { transform: translateY(-5px); box-shadow: 0 20px 44px rgba(28,27,23,0.12); border-color: rgba(10,102,194,0.4); }
         /* ۱۶:۸٫۶ ← ۱۶:۷ — پوسترها متن خودشان را دارند و بریدن
            بیشترشان چیزی از دست نمی‌دهد، ولی کارت را کوتاه‌تر می‌کند */
         .tn-thumb { position: relative; aspect-ratio: 16/7; overflow: hidden; background: #14120E; }
@@ -380,15 +380,15 @@ export function TournamentsClient({ initialRows }: { initialRows?: Tournament[] 
       <header className="tn-hero">
         <div className="tn-hero-img" />
         <div className="tn-hero-grade" />
-        <div style={{ position: 'absolute', top: '-22%', bottom: '-22%', left: '30%', width: 1, background: 'linear-gradient(180deg,transparent,rgba(199,166,106,0.5),transparent)', transform: 'rotate(14deg)', pointerEvents: 'none' }} />
+        <div style={{ position: 'absolute', top: '-22%', bottom: '-22%', left: '30%', width: 1, background: 'linear-gradient(180deg,transparent,rgba(10,102,194,0.5),transparent)', transform: 'rotate(14deg)', pointerEvents: 'none' }} />
         <div className="tn-hero-word">CHAMPIONSHIP</div>
         <div className="tn-wrap" style={{ position: 'relative', padding: 'clamp(36px,5.4vw,70px) clamp(16px,3vw,28px) clamp(30px,4.6vw,54px)', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '20px 32px', flexWrap: 'wrap' }}>
           <div style={{ minWidth: 0 }}>
-            <span style={{ position: 'absolute', top: 'clamp(14px,2vw,24px)', insetInlineEnd: 'clamp(16px,3vw,28px)', display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11, fontWeight: 800, color: GOLD, border: '1px solid rgba(199,166,106,0.4)', background: 'rgba(199,166,106,0.10)', borderRadius: 999, padding: '4px 11px', }}>
+            <span style={{ position: 'absolute', top: 'clamp(14px,2vw,24px)', insetInlineEnd: 'clamp(16px,3vw,28px)', display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11, fontWeight: 800, color: GOLD, border: '1px solid rgba(10,102,194,0.4)', background: 'rgba(10,102,194,0.10)', borderRadius: 999, padding: '4px 11px', }}>
               <Trophy size={9} /> رویدادهای رسمی
             </span>
             <h1 style={{ fontSize: 'clamp(30px,5vw,54px)', fontWeight: 900, margin: 0, lineHeight: 1.2, letterSpacing: '-0.02em' }}>
-              مسابقات <span style={{ background: `linear-gradient(135deg,#E8CE96,${GOLD} 50%,#8A6020)`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>بیلیارد</span>
+              مسابقات <span style={{ background: `linear-gradient(135deg,#378FE9,${GOLD} 50%,#004182)`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>بیلیارد</span>
             </h1>
             <p style={{ margin: '14px 0 0', fontSize: 'clamp(12px,1.4vw,14px)', color: 'rgba(255,255,255,0.6)', maxWidth: 470, lineHeight: 2, animation: 'tnFadeUp .5s .35s ease both' }}>
               از لیگ‌های باشگاهی تا جام‌های قهرمانی ، رویدادها را در پلتفرم بیلیارد هاب را دنبال کنید
@@ -403,12 +403,12 @@ export function TournamentsClient({ initialRows }: { initialRows?: Tournament[] 
             <div className="tn-stat-sep" />
             <div className="tn-stat"><b style={{ color: '#FF8A80' }}>{toFa(liveCount)}</b><span>در حال برگزاری</span></div>
             <div className="tn-stat-sep" />
-            <div className="tn-stat"><b style={{ color: '#E8CE96' }}>{toFa(doneCount)}</b><span>پایان یافته</span></div>
+            <div className="tn-stat"><b style={{ color: '#378FE9' }}>{toFa(doneCount)}</b><span>پایان یافته</span></div>
           </div>
         </div>
         {/* نوار سه‌رنگ پایانی */}
         <div style={{ position: 'absolute', bottom: 0, insetInline: 0, height: 3, display: 'flex' }}>
-          <i style={{ flex: 2.6, background: `linear-gradient(90deg,#8A6020,${GOLD})` }} />
+          <i style={{ flex: 2.6, background: `linear-gradient(90deg,#004182,${GOLD})` }} />
           <i style={{ flex: 1, background: '#B23B2E' }} />
           <i style={{ flex: 1.6, background: '#14532D' }} />
         </div>
@@ -471,7 +471,7 @@ export function TournamentsClient({ initialRows }: { initialRows?: Tournament[] 
                   {mainEvent.description}
                 </p>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', marginTop: 'auto', paddingTop: 6 }}>
-                  <span style={{ fontSize: 14, fontWeight: 900, color: '#F3E7CF', background: 'rgba(199,166,106,0.16)', border: '1px solid rgba(199,166,106,0.4)', borderRadius: 10, padding: '7px 15px' }}>
+                  <span style={{ fontSize: 14, fontWeight: 900, color: '#F3E7CF', background: 'rgba(10,102,194,0.16)', border: '1px solid rgba(10,102,194,0.4)', borderRadius: 10, padding: '7px 15px' }}>
                     ورودی: {formatFee(mainEvent.entryFee)}
                   </span>
                   <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.65)', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
@@ -502,7 +502,7 @@ export function TournamentsClient({ initialRows }: { initialRows?: Tournament[] 
               <p style={{ fontSize: 15, fontWeight: 800, margin: '0 0 6px' }}>مسابقه‌ای یافت نشد</p>
               <p style={{ fontSize: 12.5, color: MUT, margin: '0 0 18px' }}>عبارت دیگری جستجو کنید یا وضعیت را تغییر دهید</p>
               <button onClick={() => { setSearch(''); setTab('all') }}
-                style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 18px', borderRadius: 10, cursor: 'pointer', fontFamily: 'inherit', fontSize: 13, fontWeight: 700, background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)', color: GOLD_D }}>
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 18px', borderRadius: 10, cursor: 'pointer', fontFamily: 'inherit', fontSize: 13, fontWeight: 700, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: GOLD_D }}>
                 نمایش همه مسابقات
               </button>
             </div>

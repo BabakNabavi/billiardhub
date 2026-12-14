@@ -14,7 +14,7 @@ import { Package, Megaphone, ArrowLeft } from 'lucide-react'
 import AdPackages from '../../components/advertise/AdPackages'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#E7E2D6'
-const GOLD_D = '#8F6531'
+const GOLD_D = '#0A66C2'
 
 export default function PlansPage() {
   return (
@@ -24,7 +24,7 @@ export default function PlansPage() {
         <div style={{ textAlign: 'center', marginBottom: 26 }}>
           <span style={{
             display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5, fontWeight: 800,
-            color: GOLD_D, background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.28)',
+            color: GOLD_D, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.28)',
             borderRadius: 20, padding: '5px 14px', marginBottom: 14,
           }}>
             <Package size={15} /> بسته‌های آگهی
@@ -55,7 +55,7 @@ export default function PlansPage() {
           </div>
           <Link href="/advertise" style={{
             display: 'inline-flex', alignItems: 'center', gap: 6, textDecoration: 'none',
-            background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)', color: GOLD_D,
+            background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: GOLD_D,
             borderRadius: 10, padding: '10px 18px', fontSize: 13, fontWeight: 800,
           }}>
             مرکز تبلیغات <ArrowLeft size={14} />

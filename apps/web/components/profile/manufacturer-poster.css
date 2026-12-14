@@ -41,8 +41,8 @@
   transform: rotate(-9deg);
   transform-origin: 0 100%;
   background: linear-gradient(190deg, rgba(255, 244, 222, 0.16) 0%, rgba(24, 30, 34, 0.05) 34%, transparent 70%);
-  border-block-end: 1px solid rgba(232, 205, 152, 0.55);
-  box-shadow: 0 10px 46px -6px rgba(199, 166, 106, 0.30);
+  border-block-end: 1px solid rgba(55, 143, 233, 0.55);
+  box-shadow: 0 10px 46px -6px rgba(10, 102, 194, 0.30);
 }
 
 /* ── هاله‌ی نمد ──
@@ -82,9 +82,9 @@
   background: linear-gradient(
     104deg,
     transparent 26%,
-    rgba(232, 203, 146, 0.20) 40%,
+    rgba(55, 143, 233, 0.20) 40%,
     rgba(255, 246, 224, 0.36) 47%,
-    rgba(232, 203, 146, 0.16) 55%,
+    rgba(55, 143, 233, 0.16) 55%,
     transparent 68%
   );
   filter: blur(16px);

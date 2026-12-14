@@ -9,7 +9,7 @@ import { CalendarDays, Plus } from 'lucide-react'
 import AuthGuard from '../../components/AuthGuard'
 import MyBookings from '../../components/booking/MyBookings'
 
-const INK = '#1C1B17', MUT = '#6F6A5C', LINE = '#E7E2D6', GOLD_D = '#8F6531'
+const INK = '#1C1B17', MUT = '#6F6A5C', LINE = '#E7E2D6', GOLD_D = '#0A66C2'
 
 export default function MyBookingsPage() {
   return (
@@ -37,7 +37,7 @@ export default function MyBookingsPage() {
           <Link href="/clubs" style={{
             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
             marginTop: 14, padding: 13, borderRadius: 13, textDecoration: 'none',
-            background: 'rgba(199,166,106,0.08)', border: '1px dashed rgba(199,166,106,0.32)',
+            background: 'rgba(10,102,194,0.08)', border: '1px dashed rgba(10,102,194,0.32)',
             color: GOLD_D, fontSize: 14.5, fontWeight: 700,
           }}>
             <Plus size={15} /> رزرو جدید

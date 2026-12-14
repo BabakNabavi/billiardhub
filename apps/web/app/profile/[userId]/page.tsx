@@ -68,7 +68,7 @@ const ROLES: RoleMeta[] = [
     ],
   },
   {
-    value: 'player', label: 'بازیکن رنکینگی', icon: 'ti-chart-bar', color: '#C7A66A',
+    value: 'player', label: 'بازیکن رنکینگی', icon: 'ti-chart-bar', color: '#0A66C2',
     description: 'رنکینگ ملی بیلیارد',
     profileFields: [
       { key: 'displayName', label: 'نام کامل', type: 'text', placeholder: 'نام و نام‌خانوادگی', required: true },
@@ -295,7 +295,7 @@ function RoleForm({ role, onSaved }: { role: RoleMeta; onSaved: () => void }) {
         disabled={saving || saved}
         style={{
           width: '100%', padding: '13px', borderRadius: 12, border: 'none',
-          background: saved ? '#C7A66A' : saving ? 'rgba(0,0,0,0.04)' : role.color,
+          background: saved ? '#0A66C2' : saving ? 'rgba(0,0,0,0.04)' : role.color,
           color: '#FFFFFF', fontSize: 15, fontWeight: 700, fontFamily: 'inherit',
           cursor: saving ? 'not-allowed' : 'pointer', transition: 'all 0.2s',
           display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
@@ -357,7 +357,7 @@ function ProfileSetupInner() {
   if (loading) return (
     <div style={{ minHeight: '100vh', background: '#F7F7F5', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Vazirmatn, Tahoma, sans-serif' }}>
       <div style={{ textAlign: 'center', color: 'rgba(0,0,0,0.45)', fontSize: 15 }}>
-        <Ti name="loader-2" size={31} color={'#C7A66A'} style={{ display: 'block', marginBottom: 12 }} />
+        <Ti name="loader-2" size={31} color={'#0A66C2'} style={{ display: 'block', marginBottom: 12 }} />
         در حال بارگذاری...
       </div>
     </div>
@@ -369,7 +369,7 @@ function ProfileSetupInner() {
 
   return (
     <>      <div style={{ minHeight: '100vh', background: '#F7F7F5', fontFamily: 'Vazirmatn, Tahoma, sans-serif', direction: 'rtl', position: 'relative', overflow: 'hidden' }}>
-        <div style={{ position: 'fixed', width: 300, height: 300, background: 'radial-gradient(circle, rgba(199,166,106,0.15) 0%, transparent 70%)', top: -80, right: -60, pointerEvents: 'none', filter: 'blur(50px)', zIndex: 0 }} />
+        <div style={{ position: 'fixed', width: 300, height: 300, background: 'radial-gradient(circle, rgba(10,102,194,0.15) 0%, transparent 70%)', top: -80, right: -60, pointerEvents: 'none', filter: 'blur(50px)', zIndex: 0 }} />
 
         <div style={{ position: 'relative', zIndex: 1, maxWidth: 480, margin: '0 auto', padding: '28px 16px 100px' }}>
 
@@ -421,7 +421,7 @@ function ProfileSetupInner() {
         </div>
 
         {toast && (
-          <div style={{ position: 'fixed', bottom: `calc(32px + env(safe-area-inset-bottom))`, left: '50%', transform: 'translateX(-50%)', background: '#C7A66A', color: '#FFFFFF', fontSize: 14, fontWeight: 700, fontFamily: 'Vazirmatn, Tahoma, sans-serif', padding: '10px 24px', borderRadius: 24, zIndex: 100, whiteSpace: 'nowrap' }}>
+          <div style={{ position: 'fixed', bottom: `calc(32px + env(safe-area-inset-bottom))`, left: '50%', transform: 'translateX(-50%)', background: '#0A66C2', color: '#FFFFFF', fontSize: 14, fontWeight: 700, fontFamily: 'Vazirmatn, Tahoma, sans-serif', padding: '10px 24px', borderRadius: 24, zIndex: 100, whiteSpace: 'nowrap' }}>
             ✓ {toast}
           </div>
         )}

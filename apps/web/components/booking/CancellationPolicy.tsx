@@ -7,11 +7,11 @@
 import { CANCELLATION_POLICY, CANCELLATION_TITLE, BOOKING_TITLE, BOOKING_RULES } from '../../lib/finance/cancellation'
 import { toFaDigits } from '../../lib/jalali'
 
-const GOLD_D = '#8F6531', FELT = '#0E7A38', RED = '#B23B2E', MUT = 'rgba(0,0,0,0.42)'
+const GOLD_D = '#0A66C2', FELT = '#0E7A38', RED = '#B23B2E', MUT = 'rgba(0,0,0,0.42)'
 
 const tone = (pct: number) => (pct === 100 ? FELT : pct === 0 ? RED : GOLD_D)
 const bg = (pct: number) =>
-  pct === 100 ? 'rgba(14,122,56,0.08)' : pct === 0 ? 'rgba(178,59,46,0.07)' : 'rgba(199,166,106,0.13)'
+  pct === 100 ? 'rgba(14,122,56,0.08)' : pct === 0 ? 'rgba(178,59,46,0.07)' : 'rgba(10,102,194,0.13)'
 
 export default function CancellationPolicy({ compact = false }: { compact?: boolean }) {
   return (

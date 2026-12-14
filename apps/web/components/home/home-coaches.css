@@ -55,7 +55,7 @@
 }
 .hco-poster::after {
   content: ''; position: absolute; inset-inline: 0; bottom: 0; height: 2px;
-  background: linear-gradient(90deg, transparent, #8F6531, transparent); opacity: .55;
+  background: linear-gradient(90deg, transparent, #0A66C2, transparent); opacity: .55;
 }
 .hco-poster-hair {
   position: absolute; top: -20%; bottom: -20%; left: 56%; width: 1px;

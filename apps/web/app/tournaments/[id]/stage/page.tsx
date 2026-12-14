@@ -32,7 +32,7 @@ import BracketTree from '../../../../components/tournaments/BracketTree';
    زمینه‌ی تیره را برای «نسوختن پروژکتور» گذاشته بودم. روی
    نمایشگرهای امروزی سالن نتیجه‌اش برعکس بود: جدول تیره در نور
    سالن کم‌کنتراست دیده می‌شد و با بقیه‌ی سایت هم یکی نبود. */
-const GOLD_D = '#8F6531', INK = '#1C1B17', MUT = '#6F6A5C', BG = '#F7F6F2';
+const GOLD_D = '#0A66C2', INK = '#1C1B17', MUT = '#6F6A5C', BG = '#F7F6F2';
 
 export default function StagePage() {
   const params = useParams();
@@ -152,7 +152,7 @@ export default function StagePage() {
             display: 'inline-flex', alignItems: 'center', gap: 6,
             padding: '7px 14px', borderRadius: 10, cursor: 'pointer',
             fontSize: 12.5, fontWeight: 700, fontFamily: 'inherit',
-            border: '1px solid rgba(199,166,106,0.34)', background: 'rgba(199,166,106,0.12)', color: GOLD_D,
+            border: '1px solid rgba(10,102,194,0.34)', background: 'rgba(10,102,194,0.12)', color: GOLD_D,
           }}><Maximize2 size={13} /> تمام‌صفحه</button>
         )}
       </header>
@@ -161,8 +161,8 @@ export default function StagePage() {
         <div style={{
           display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap',
           padding: '10px 16px', borderRadius: 14,
-          background: 'linear-gradient(135deg, rgba(199,166,106,0.16), rgba(199,166,106,0.05))',
-          border: '1px solid rgba(199,166,106,0.4)',
+          background: 'linear-gradient(135deg, rgba(10,102,194,0.16), rgba(10,102,194,0.05))',
+          border: '1px solid rgba(10,102,194,0.4)',
         }}>
           <Trophy size={22} color={GOLD_D} />
           <span style={{ fontSize: 'clamp(16px,2vw,24px)', fontWeight: 900, color: INK }}>

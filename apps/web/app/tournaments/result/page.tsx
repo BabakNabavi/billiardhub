@@ -29,8 +29,8 @@ import { useSearchParams } from 'next/navigation';
 import { CheckCircle2, XCircle, Clock, Loader2 } from 'lucide-react';
 import { apiFetch } from '../../../lib/http';
 
-const GOLD = '#C7A66A';
-const GOLD_D = '#8F6531';
+const GOLD = '#0A66C2';
+const GOLD_D = '#0A66C2';
 const INK = '#1C1B17';
 const MUT = '#6F6A5C';
 
@@ -223,8 +223,8 @@ function btn(primary: boolean): React.CSSProperties {
   return {
     padding: '11px 20px', borderRadius: 12, textDecoration: 'none',
     fontSize: 13.5, fontWeight: 800,
-    background: primary ? 'rgba(199,166,106,0.12)' : 'rgba(0,0,0,0.04)',
-    border: `1px solid ${primary ? 'rgba(199,166,106,0.34)' : 'rgba(0,0,0,0.10)'}`,
+    background: primary ? 'rgba(10,102,194,0.12)' : 'rgba(0,0,0,0.04)',
+    border: `1px solid ${primary ? 'rgba(10,102,194,0.34)' : 'rgba(0,0,0,0.10)'}`,
     color: primary ? GOLD_D : '#555',
   };
 }

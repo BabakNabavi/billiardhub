@@ -13,7 +13,7 @@ import { apiFetch } from '../lib/http'
 import { reportReasonsFor } from '../lib/moderation/reasons'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#EAE5DA'
-const GOLD_D = '#8F6531', FELT = '#0E7A38', RED = '#B23B2E'
+const GOLD_D = '#0A66C2', FELT = '#0E7A38', RED = '#B23B2E'
 
 
 interface Props {
@@ -177,8 +177,8 @@ export default function ReportButton({
                           display: 'flex', alignItems: 'center', gap: 9, width: '100%', textAlign: 'right',
                           padding: '11px 13px', borderRadius: 12, cursor: 'pointer', fontFamily: 'inherit',
                           fontSize: 13, fontWeight: on ? 800 : 600, color: on ? GOLD_D : SEC,
-                          background: on ? 'rgba(199,166,106,0.10)' : '#FAF8F3',
-                          border: `1px solid ${on ? 'rgba(199,166,106,0.42)' : LINE}`, transition: 'all .16s',
+                          background: on ? 'rgba(10,102,194,0.10)' : '#FAF8F3',
+                          border: `1px solid ${on ? 'rgba(10,102,194,0.42)' : LINE}`, transition: 'all .16s',
                         }}>
                         <span style={{
                           width: 15, height: 15, borderRadius: '50%', flexShrink: 0,
@@ -216,7 +216,7 @@ export default function ReportButton({
                     انصراف
                   </button>
                   <button onClick={submit} disabled={busy}
-                    style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: 12, borderRadius: 12, border: '1px solid rgba(199,166,106,0.45)', background: 'rgba(199,166,106,0.14)', color: GOLD_D, fontSize: 13.5, fontWeight: 800, cursor: busy ? 'not-allowed' : 'pointer', fontFamily: 'inherit' }}>
+                    style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: 12, borderRadius: 12, border: '1px solid rgba(10,102,194,0.45)', background: 'rgba(10,102,194,0.14)', color: GOLD_D, fontSize: 13.5, fontWeight: 800, cursor: busy ? 'not-allowed' : 'pointer', fontFamily: 'inherit' }}>
                     {busy ? <Loader2 size={15} style={{ animation: 'rbspin 1s linear infinite' }} /> : <Flag size={14} />} ثبت گزارش
                   </button>
                 </div>

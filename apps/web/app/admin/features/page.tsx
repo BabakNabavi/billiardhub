@@ -17,7 +17,7 @@ import { toast } from '../../../components/ui/Toast'
    کاربر غیرادمین هم به این آدرس برسد، درخواستش با ۴۰۳ برمی‌گردد.
    ───────────────────────────────────────────────────────────── */
 
-const GOLD_D = '#8F6531'
+const GOLD_D = '#0A66C2'
 const FELT = '#0E7A38'
 const LINE = 'rgba(0,0,0,0.08)'
 const SEC = '#5B5B5B'
@@ -165,7 +165,7 @@ export default function AdminFeaturesPage() {
               </div>
             </div>
 
-            <p style={{ display: 'flex', gap: 8, alignItems: 'flex-start', margin: '15px 0 0', padding: '10px 12px', background: 'rgba(199,166,106,0.07)', border: '1px solid rgba(199,166,106,0.22)', borderRadius: 10, fontSize: 12, lineHeight: 1.9, color: '#6B5225' }}>
+            <p style={{ display: 'flex', gap: 8, alignItems: 'flex-start', margin: '15px 0 0', padding: '10px 12px', background: 'rgba(10,102,194,0.07)', border: '1px solid rgba(10,102,194,0.22)', borderRadius: 10, fontSize: 12, lineHeight: 1.9, color: '#6B5225' }}>
               <Info size={14} style={{ flexShrink: 0, marginTop: 3 }} />
               <span>
                 خاموش‌کردن هیچ داده‌ای را حذف نمی‌کند، گفتگوها، پاسخ‌ها و اعلان‌های قبلی

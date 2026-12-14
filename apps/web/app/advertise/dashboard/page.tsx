@@ -14,7 +14,7 @@ import { apiFetch } from '../../../lib/http'
 import { toFaDigits, faDate, faDec } from '../../../lib/jalali'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#EAE5DA'
-const GOLD_D = '#8F6531', FELT = '#0E7A38', RED = '#B23B2E'
+const GOLD_D = '#0A66C2', FELT = '#0E7A38', RED = '#B23B2E'
 
 const CARD: React.CSSProperties = {
   background: '#fff', border: `1px solid ${LINE}`, borderRadius: 18,
@@ -24,7 +24,7 @@ const CARD: React.CSSProperties = {
 const STATUS_FA: Record<string, { label: string; color: string; bg: string }> = {
   DRAFT: { label: 'پیش‌نویس', color: MUT, bg: 'rgba(0,0,0,0.05)' },
   PENDING_PAYMENT: { label: 'در انتظار پرداخت', color: '#B7791F', bg: 'rgba(183,121,31,0.10)' },
-  PENDING_REVIEW: { label: 'در انتظار بررسی', color: GOLD_D, bg: 'rgba(199,166,106,0.13)' },
+  PENDING_REVIEW: { label: 'در انتظار بررسی', color: GOLD_D, bg: 'rgba(10,102,194,0.13)' },
   SCHEDULED: { label: 'زمان‌بندی‌شده', color: '#1D4ED8', bg: 'rgba(29,78,216,0.08)' },
   ACTIVE: { label: 'فعال', color: FELT, bg: 'rgba(14,122,56,0.09)' },
   EXPIRED: { label: 'منقضی', color: MUT, bg: 'rgba(0,0,0,0.05)' },
@@ -90,7 +90,7 @@ export default function AdvertiserDashboard() {
         <h1 style={{ fontSize: 21, fontWeight: 900, color: INK, margin: 0 }}>تبلیغات من</h1>
         <Link href="/advertise" style={{
           marginInlineStart: 'auto', display: 'inline-flex', alignItems: 'center', gap: 6,
-          background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)',
+          background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)',
           color: GOLD_D, borderRadius: 10, padding: '8px 14px', fontSize: 13, fontWeight: 800, textDecoration: 'none',
         }}>
           <Plus size={14} /> تبلیغ تازه
@@ -138,8 +138,8 @@ export default function AdvertiserDashboard() {
             <div style={{ display: 'flex', gap: 7, flexWrap: 'wrap', marginBottom: 14 }}>
               {TABS.map(t => (
                 <button key={t.key} onClick={() => setFilter(t.key)} style={{
-                  border: `1px solid ${filter === t.key ? 'rgba(199,166,106,0.45)' : LINE}`,
-                  background: filter === t.key ? 'rgba(199,166,106,0.13)' : '#fff',
+                  border: `1px solid ${filter === t.key ? 'rgba(10,102,194,0.45)' : LINE}`,
+                  background: filter === t.key ? 'rgba(10,102,194,0.13)' : '#fff',
                   color: filter === t.key ? GOLD_D : SEC,
                   borderRadius: 20, padding: '6px 13px', fontSize: 12, fontWeight: 800,
                   cursor: 'pointer', fontFamily: 'inherit',
@@ -158,7 +158,7 @@ export default function AdvertiserDashboard() {
               </p>
               <Link href="/advertise" style={{
                 display: 'inline-flex', alignItems: 'center', gap: 6, textDecoration: 'none',
-                background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)',
+                background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)',
                 color: GOLD_D, borderRadius: 10, padding: '10px 18px', fontSize: 13, fontWeight: 800,
               }}>
                 شروع تبلیغ <ArrowLeft size={14} />
@@ -176,7 +176,7 @@ export default function AdvertiserDashboard() {
                       <span style={{ fontSize: 13.5, fontWeight: 900, color: INK }}>{c.title || c.placementTitle}</span>
                       <span style={{ fontSize: 11.5, color: MUT }}>· {c.placementTitle}</span>
                       {c.planName && (
-                        <span style={{ fontSize: 10.5, fontWeight: 800, color: GOLD_D, background: 'rgba(199,166,106,0.13)', borderRadius: 20, padding: '2px 8px' }}>
+                        <span style={{ fontSize: 10.5, fontWeight: 800, color: GOLD_D, background: 'rgba(10,102,194,0.13)', borderRadius: 20, padding: '2px 8px' }}>
                           {c.planName}
                         </span>
                       )}

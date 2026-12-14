@@ -76,7 +76,7 @@ export default function ConfirmDialog({
 
   const c = tone === 'danger'
     ? { fg: '#dc2626', bg: 'rgba(239,68,68,0.09)', br: 'rgba(239,68,68,0.26)', solid: '#dc2626' }
-    : { fg: '#A07840', bg: 'rgba(199,166,106,0.12)', br: 'rgba(199,166,106,0.34)', solid: '#A07840' }
+    : { fg: '#0A66C2', bg: 'rgba(10,102,194,0.12)', br: 'rgba(10,102,194,0.34)', solid: '#0A66C2' }
 
   return (
     <div role="dialog" aria-modal="true" aria-labelledby={`${uid}-t`} aria-describedby={`${uid}-d`}

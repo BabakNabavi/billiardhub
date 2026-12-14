@@ -21,7 +21,7 @@ import { apiFetch } from '../../../lib/http'
 import { toFaDigits } from '../../../lib/jalali'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#EAE5DA'
-const GOLD_D = '#8F6531', FELT = '#0E7A38', RED = '#B23B2E'
+const GOLD_D = '#0A66C2', FELT = '#0E7A38', RED = '#B23B2E'
 
 const CARD: React.CSSProperties = {
   background: '#fff', border: `1px solid ${LINE}`, borderRadius: 18,
@@ -33,7 +33,7 @@ const INPUT: React.CSSProperties = {
 }
 const BTN: React.CSSProperties = {
   display: 'inline-flex', alignItems: 'center', gap: 7, borderRadius: 10, cursor: 'pointer',
-  border: '1px solid rgba(199,166,106,0.34)', background: 'rgba(199,166,106,0.12)', color: GOLD_D,
+  border: '1px solid rgba(10,102,194,0.34)', background: 'rgba(10,102,194,0.12)', color: GOLD_D,
   fontSize: 13, fontWeight: 800, fontFamily: 'inherit', padding: '9px 15px',
 }
 

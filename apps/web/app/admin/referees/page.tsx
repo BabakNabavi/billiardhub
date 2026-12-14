@@ -15,7 +15,7 @@ import VerifiedBadge from '../../../components/VerifiedBadge'
 
 const ADMIN_PHONE = '09121327283'
 
-const GOLD_D = '#8F6531'
+const GOLD_D = '#0A66C2'
 const BG     = '#F6F4F0'
 const TEXT   = '#111110'
 const TEXT_S = 'rgba(17,17,16,0.52)'
@@ -169,7 +169,7 @@ export default function AdminRefereesPage() {
                           <div style={{ fontSize: 11.5, fontWeight: 700, color: TEXT_M, marginBottom: 6 }}>درجات داوری</div>
                           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                             {certificationLines(c.grades).map((l, i) => (
-                              <span key={i} dir="auto" className={isLatinGrade(gradeKeyByLabel(l)) ? 'bh-latin' : undefined} style={{ fontSize: 12, color: GOLD_D, background: 'rgba(199,166,106,0.10)', border: '1px solid rgba(199,166,106,0.24)', borderRadius: 20, padding: '3px 10px', unicodeBidi: 'isolate' }}>{l}</span>
+                              <span key={i} dir="auto" className={isLatinGrade(gradeKeyByLabel(l)) ? 'bh-latin' : undefined} style={{ fontSize: 12, color: GOLD_D, background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.24)', borderRadius: 20, padding: '3px 10px', unicodeBidi: 'isolate' }}>{l}</span>
                             ))}
                           </div>
                         </div>
@@ -188,7 +188,7 @@ export default function AdminRefereesPage() {
                             مشاهده مدرک ({c.certificate.name.length > 22 ? c.certificate.name.slice(0, 22) + '…' : c.certificate.name})
                           </a>
                         )}
-                        <Link href={`/referees/${c.slug}`} style={btn('transparent', GOLD_D, '1px solid rgba(199,166,106,0.34)')}>مشاهده پروفایل</Link>
+                        <Link href={`/referees/${c.slug}`} style={btn('transparent', GOLD_D, '1px solid rgba(10,102,194,0.34)')}>مشاهده پروفایل</Link>
                       </div>
                     </div>
                   )}

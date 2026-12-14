@@ -23,8 +23,8 @@ import { fetchMyProfileResult, saveProfileRemote } from '../../../lib/profiles/c
 import { docTooBig, DOC_TOO_BIG } from '../../../lib/profiles/doc-limit'
 
 /* ─── Tokens ─── */
-const GOLD   = '#C7A66A'
-const GOLD_D = '#8F6531'
+const GOLD   = '#0A66C2'
+const GOLD_D = '#0A66C2'
 const BG     = '#F6F4F0'
 const TEXT   = '#111110'
 const TEXT_S = 'rgba(17,17,16,0.52)'
@@ -137,10 +137,10 @@ const hint: React.CSSProperties = { fontSize: 11.5, color: TEXT_M, marginTop: 5,
    برای هر فیلد دو بار جهت عوض می‌کند. برچسب هم چپ می‌رود تا بالای
    شروع همان متنی بنشیند که توصیفش می‌کند. */
 const lblLtr: React.CSSProperties = { ...lbl, textAlign: 'left', direction: 'ltr' }
-const lqBtn: React.CSSProperties = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 7, background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)', color: GOLD_D, borderRadius: 10, fontWeight: 700, fontSize: 14, padding: '11px 22px', cursor: 'pointer', fontFamily: 'inherit', textDecoration: 'none' }
+const lqBtn: React.CSSProperties = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 7, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: GOLD_D, borderRadius: 10, fontWeight: 700, fontSize: 14, padding: '11px 22px', cursor: 'pointer', fontFamily: 'inherit', textDecoration: 'none' }
 const sectionTitle = (t: string, n: number) => (
   <h2 style={{ fontSize: 15, fontWeight: 800, color: TEXT, marginBottom: 16, display: 'flex', alignItems: 'center', gap: 9 }}>
-    <span style={{ width: 24, height: 24, borderRadius: 8, background: 'rgba(199,166,106,0.14)', color: GOLD_D, fontSize: 12, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{n}</span>
+    <span style={{ width: 24, height: 24, borderRadius: 8, background: 'rgba(10,102,194,0.14)', color: GOLD_D, fontSize: 12, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{n}</span>
     {t}
   </h2>
 )
@@ -552,8 +552,8 @@ function safeRemote(raw: unknown): Partial<FormState> {
                   return (
                     <button key={d.key} type="button" onClick={() => toggleDiscipline(d.key)} style={{
                       padding: '8px 16px', borderRadius: 20, cursor: 'pointer', fontSize: 13, fontWeight: on ? 800 : 600, fontFamily: 'inherit',
-                      border: on ? '1px solid rgba(199,166,106,0.45)' : '1px solid rgba(17,17,16,0.12)',
-                      background: on ? 'rgba(199,166,106,0.14)' : '#fff', color: on ? GOLD_D : TEXT_S,
+                      border: on ? '1px solid rgba(10,102,194,0.45)' : '1px solid rgba(17,17,16,0.12)',
+                      background: on ? 'rgba(10,102,194,0.14)' : '#fff', color: on ? GOLD_D : TEXT_S,
                     }}>{d.label}</button>
                   )
                 })}
@@ -612,7 +612,7 @@ function safeRemote(raw: unknown): Partial<FormState> {
           {/* 3 — Refereeing grades */}
           <div style={card}>
             {sectionTitle('درجه داوری', 3)}
-            <div style={{ background: 'rgba(199,166,106,0.08)', border: '1px solid rgba(199,166,106,0.22)', borderRadius: 10, padding: '10px 14px', fontSize: 12.5, color: GOLD_D, lineHeight: 1.8, marginBottom: 14 }}>
+            <div style={{ background: 'rgba(10,102,194,0.08)', border: '1px solid rgba(10,102,194,0.22)', borderRadius: 10, padding: '10px 14px', fontSize: 12.5, color: GOLD_D, lineHeight: 1.8, marginBottom: 14 }}>
               مدارکی که دریافت کرده‌اید را به‌ترتیب انتخاب کنید و سال دریافت هر کدام را وارد نمایید
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -622,7 +622,7 @@ function safeRemote(raw: unknown): Partial<FormState> {
                 return (
                   /* سال زیر نام درجه، نه کنارش — دلیلش کنار همین بلوک
                      در پنل مربی نوشته شده. */
-                  <div key={g.key} style={{ padding: '9px 12px', borderRadius: 10, border: on ? '1px solid rgba(199,166,106,0.40)' : '1px solid rgba(17,17,16,0.10)', background: on ? 'rgba(199,166,106,0.07)' : '#fff' }}>
+                  <div key={g.key} style={{ padding: '9px 12px', borderRadius: 10, border: on ? '1px solid rgba(10,102,194,0.40)' : '1px solid rgba(17,17,16,0.10)', background: on ? 'rgba(10,102,194,0.07)' : '#fff' }}>
                     <button type="button" onClick={() => toggleGrade(idx)} style={{ display: 'flex', alignItems: 'center', gap: 9, background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit', width: '100%', textAlign: 'start', padding: 0 }}>
                       <span style={{ width: 19, height: 19, borderRadius: 6, flexShrink: 0, border: on ? 'none' : '1.5px solid rgba(17,17,16,0.22)', background: on ? GOLD : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         {on && <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>}
@@ -680,7 +680,7 @@ function safeRemote(raw: unknown): Partial<FormState> {
                     setForm(f => ({ ...f, certificate: null }))} style={{ background: 'none', border: 'none', cursor: 'pointer', color: TEXT_M, fontSize: 12, fontWeight: 700, fontFamily: 'inherit' }}>حذف</button>
               </div>
             )}
-            <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 9, border: `1.5px dashed ${errors.certificate ? 'rgba(239,68,68,0.5)' : 'rgba(199,166,106,0.45)'}`, borderRadius: 12, padding: '20px', cursor: 'pointer', color: GOLD_D, fontWeight: 700, fontSize: 13.5 }}>
+            <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 9, border: `1.5px dashed ${errors.certificate ? 'rgba(239,68,68,0.5)' : 'rgba(10,102,194,0.45)'}`, borderRadius: 12, padding: '20px', cursor: 'pointer', color: GOLD_D, fontWeight: 700, fontSize: 13.5 }}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={GOLD} strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg>
               {form.certificate ? 'آپلود مدرک جدید (جایگزین مدرک قبلی)' : 'انتخاب فایل مدرک داوری (تصویر یا PDF)'}
               <input type="file" accept="image/*,.pdf" hidden onChange={e => addCertificate(e.target.files?.[0])} />

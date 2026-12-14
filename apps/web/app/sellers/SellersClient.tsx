@@ -12,8 +12,8 @@ import { ListSearch } from '@/components/ui/ListSearch'
 import { PIN_GREEN } from '@/lib/profile-cards'
 import { thumbUrl } from '@/lib/media/thumb'
 
-const GOLD     = '#C7A66A'
-const GOLD_D   = '#8F6531'
+const GOLD     = '#0A66C2'
+const GOLD_D   = '#0A66C2'
 /* رنگ پایه‌ی صفحه حالا داخل کلاس مشترک lq-stage است */
 const TEXT     = '#1C1C1A'
 /* 0.52 measured 3.5:1 on white (Lighthouse contrast, Nov 2026); 0.66 passes 4.5:1 */
@@ -138,7 +138,7 @@ function SellerLogo({ name, logo, size = 62 }: { name: string; logo?: string; si
     <div className="slogo" style={{
       width: size, height: typeof size === 'number' ? size : 'auto', aspectRatio: '1', borderRadius: '50%', flexShrink: 0,
       padding: 2.5, background: `linear-gradient(135deg,${GOLD},${GOLD_D})`,
-      boxShadow: `0 6px 18px rgba(199,166,106,0.45)`,
+      boxShadow: `0 6px 18px rgba(10,102,194,0.45)`,
     }}>
       <div style={{
         width: '100%', height: '100%', borderRadius: '50%', overflow: 'hidden',
@@ -170,7 +170,7 @@ function SellerCard({ seller, view, eager = false }: { seller: typeof SELLERS[0]
      طلایی hover می‌ماند که نشانه‌ی همین فهرست است. */
   const shell: React.CSSProperties = {
     overflow: 'hidden', cursor: 'pointer',
-    borderColor: hov ? 'rgba(199,166,106,0.55)' : undefined,
+    borderColor: hov ? 'rgba(10,102,194,0.55)' : undefined,
   }
 
   const metaRow = (
@@ -199,14 +199,14 @@ function SellerCard({ seller, view, eager = false }: { seller: typeof SELLERS[0]
     <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', alignItems: 'center' }}>
       <span style={{ fontSize: 11.5, fontWeight: 700, color: TEXT_MUT }}>نمایندگی:</span>
       {seller.brands.map(b => (
-        <span key={b} style={{ fontSize: 11.5, fontWeight: 600, color: GOLD_D, background: 'rgba(199,166,106,0.10)', border: '1px solid rgba(199,166,106,0.26)', borderRadius: 20, padding: '2px 9px' }}>{b}</span>
+        <span key={b} style={{ fontSize: 11.5, fontWeight: 600, color: GOLD_D, background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.26)', borderRadius: 20, padding: '2px 9px' }}>{b}</span>
       ))}
     </div>
   )
   const viewBtn = (
     <Link href={`/sellers/${seller.id}`} style={{
       padding: '10px 18px', borderRadius: 10, textAlign: 'center', textDecoration: 'none',
-      background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)', color: GOLD_D,
+      background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', color: GOLD_D,
       fontSize: 13, fontWeight: 700, whiteSpace: 'nowrap',
     }}>
       مشاهده فروشگاه
@@ -238,7 +238,7 @@ function SellerCard({ seller, view, eager = false }: { seller: typeof SELLERS[0]
         <div className="sel-list-img lc-list-img" style={{ position: 'relative', flexShrink: 0, overflow: 'hidden' }}>
           <CoverArt seller={seller} eager={eager} />
           {seller.elite && (
-            <div style={{ position: 'absolute', top: 10, right: 10, background: 'rgba(199,166,106,0.94)', color: '#3a2800', fontSize: 10.5, fontWeight: 800, borderRadius: 20, padding: '3px 9px', display: 'flex', alignItems: 'center', gap: 4 }}>
+            <div style={{ position: 'absolute', top: 10, right: 10, background: 'rgba(10,102,194,0.94)', color: '#ffffff', fontSize: 10.5, fontWeight: 800, borderRadius: 20, padding: '3px 9px', display: 'flex', alignItems: 'center', gap: 4 }}>
               <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               رسمی
             </div>
@@ -359,7 +359,7 @@ function Dropdown({ label, options, value, onChange, minWidth = 150 }: {
           display: 'flex', alignItems: 'center', gap: 8, minWidth, padding: '9px 13px', borderRadius: 12,
           background: open ? '#fff' : 'rgba(255,255,255,0.7)', cursor: 'pointer', fontFamily: 'Vazirmatn,Tahoma,sans-serif',
           border: open ? `1.5px solid ${GOLD}` : '1px solid rgba(28,28,26,0.1)', fontSize: 12.5, color: TEXT,
-          boxShadow: open ? '0 4px 14px rgba(199,166,106,0.12)' : 'none', transition: 'all .18s',
+          boxShadow: open ? '0 4px 14px rgba(10,102,194,0.12)' : 'none', transition: 'all .18s',
         }}>
         {label && <span className="dd-label" style={{ color: TEXT_MUT, fontWeight: 500 }}>{label}</span>}
         <span style={{ fontWeight: 700 }}>{current.label}</span>
@@ -380,7 +380,7 @@ function Dropdown({ label, options, value, onChange, minWidth = 150 }: {
               style={{
                 display: 'flex', width: '100%', alignItems: 'center', justifyContent: 'space-between', gap: 10,
                 padding: '10px 14px', border: 'none', cursor: 'pointer', fontFamily: 'Vazirmatn,Tahoma,sans-serif', fontSize: 12.5, textAlign: 'right',
-                background: sel ? 'rgba(199,166,106,0.14)' : 'transparent', color: sel ? GOLD_D : TEXT_SEC, fontWeight: sel ? 800 : 500,
+                background: sel ? 'rgba(10,102,194,0.14)' : 'transparent', color: sel ? GOLD_D : TEXT_SEC, fontWeight: sel ? 800 : 500,
               }}>
               {o.label}
               {sel && <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke={GOLD_D} strokeWidth="2.6"><path d="M20 6L9 17l-5-5"/></svg>}
@@ -509,7 +509,7 @@ export function SellersClient({ initialProfiles }: { initialProfiles: RemoteProf
            — و این خرابی بی‌صداست، چون فقط با کیبورد دیده می‌شود. */
         .sel-card-link:focus-visible { outline: none; }
         .sel-card-link:focus-visible::after {
-          outline: 2px solid #8F6531; outline-offset: -3px; border-radius: 12px;
+          outline: 2px solid #0A66C2; outline-offset: -3px; border-radius: 12px;
         }
         /* هرچه خودش تعاملی است باید بالای روکش بماند */
         .sel-card a:not(.sel-card-link),
@@ -541,8 +541,8 @@ export function SellersClient({ initialProfiles }: { initialProfiles: RemoteProf
           transition: transform .28s cubic-bezier(.4,0,.2,1), box-shadow .28s, border-color .28s;
         }
         .scard:hover {
-          transform: translateY(-5px); border-color: rgba(199,166,106,0.38);
-          box-shadow: 0 0 0 3px rgba(199,166,106,0.08), 0 16px 40px rgba(28,28,26,0.12), 0 6px 16px rgba(0,0,0,0.06);
+          transform: translateY(-5px); border-color: rgba(10,102,194,0.38);
+          box-shadow: 0 0 0 3px rgba(10,102,194,0.08), 0 16px 40px rgba(28,28,26,0.12), 0 6px 16px rgba(0,0,0,0.06);
         }
         .scard-cover { position: relative; flex-shrink: 0; padding-top: 46%; overflow: hidden; background: #14110c; }
         .scard-img, .sel-list-img .scard-img {
@@ -554,17 +554,17 @@ export function SellersClient({ initialProfiles }: { initialProfiles: RemoteProf
         /* روی پوسترِ پیش‌فرض: پرده‌ی گرم‌تر و تیره‌تر تا نشانِ سفید خوانا بماند */
         .scard-shade--poster {
           background:
-            radial-gradient(ellipse 60% 90% at 0% 0%, rgba(199,166,106,0.22), transparent 62%),
+            radial-gradient(ellipse 60% 90% at 0% 0%, rgba(10,102,194,0.22), transparent 62%),
             linear-gradient(180deg, rgba(12,10,7,0.30) 0%, rgba(12,10,7,0.62) 100%);
         }
         .scard-mark { position: absolute; top: 8px; inset-inline-end: 12px; height: 22%; width: auto; opacity: .92; }
         /* قابِ نمای فهرستی بلند و باریک است؛ ۲۲٪ِ ارتفاعش نشان را درشت می‌کرد */
         .sel-list-img .scard-mark { top: 8px; inset-inline-end: 8px; height: auto; width: 34%; max-width: 64px; }
-        .scard-line { position: absolute; bottom: 0; inset-inline: 0; height: 2px; background: linear-gradient(90deg, transparent, #C7A66A, transparent); opacity: .7; }
+        .scard-line { position: absolute; bottom: 0; inset-inline: 0; height: 2px; background: linear-gradient(90deg, transparent, #0A66C2, transparent); opacity: .7; }
         .scard-elite {
           position: absolute; top: 8px; inset-inline-start: 8px; z-index: 1;
           display: flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 20px;
-          background: rgba(199,166,106,0.94); color: #3a2800; font-size: 11px; font-weight: 800;
+          background: rgba(10,102,194,0.94); color: #ffffff; font-size: 11px; font-weight: 800;
         }
         .scard-avatar { position: relative; display: flex; justify-content: center; margin-top: -26%; }
         .scard-avatar .slogo { transition: transform .35s cubic-bezier(.4,0,.2,1); }
@@ -586,10 +586,10 @@ export function SellersClient({ initialProfiles }: { initialProfiles: RemoteProf
           flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
           padding: 8px 12px; border-radius: 10px; text-decoration: none;
           font-size: 13px; font-weight: 700; color: ${GOLD_D};
-          background: rgba(199,166,106,0.12); border: 1px solid rgba(199,166,106,0.34);
+          background: rgba(10,102,194,0.12); border: 1px solid rgba(10,102,194,0.34);
           transition: transform .3s cubic-bezier(.22,1,.36,1), background .3s, box-shadow .3s;
         }
-        .scard-btn:hover { transform: translateY(-2px); background: rgba(199,166,106,0.20); box-shadow: 0 6px 16px rgba(199,166,106,0.24); }
+        .scard-btn:hover { transform: translateY(-2px); background: rgba(10,102,194,0.20); box-shadow: 0 6px 16px rgba(10,102,194,0.24); }
         .scard-call {
           flex: 0 0 auto; width: 40px; display: flex; align-items: center; justify-content: center;
           border-radius: 10px; color: ${TEXT}; background: rgba(28,28,26,0.04); border: 1px solid rgba(28,28,26,0.12);
@@ -676,10 +676,10 @@ export function SellersClient({ initialProfiles }: { initialProfiles: RemoteProf
             <button onClick={getLocation} title={locError ? 'دسترسی به موقعیت رد شد' : 'نزدیک‌ترین فروشگاه‌ها'} style={{
               display: 'flex', alignItems: 'center', gap: 7, padding: '9px 15px', borderRadius: 12, cursor: 'pointer', fontFamily: 'Vazirmatn,Tahoma,sans-serif', fontSize: 12.5, fontWeight: 700,
               border: nearMe ? `1.5px solid ${GOLD}` : locError ? '1px solid rgba(239,68,68,0.4)' : '1px solid rgba(28,28,26,0.1)',
-              background: nearMe ? 'rgba(199,166,106,0.14)' : 'rgba(255,255,255,0.7)', color: nearMe ? GOLD_D : locError ? '#ef4444' : TEXT_SEC, transition: 'all .2s',
+              background: nearMe ? 'rgba(10,102,194,0.14)' : 'rgba(255,255,255,0.7)', color: nearMe ? GOLD_D : locError ? '#ef4444' : TEXT_SEC, transition: 'all .2s',
             }}>
               {locLoading
-                ? <span style={{ width: 14, height: 14, border: '2px solid rgba(199,166,106,0.3)', borderTop: `2px solid ${GOLD}`, borderRadius: '50%', display: 'inline-block', animation: 'spin .8s linear infinite' }} />
+                ? <span style={{ width: 14, height: 14, border: '2px solid rgba(10,102,194,0.3)', borderTop: `2px solid ${GOLD}`, borderRadius: '50%', display: 'inline-block', animation: 'spin .8s linear infinite' }} />
                 : <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>}
               نزدیک من
             </button>
@@ -689,8 +689,8 @@ export function SellersClient({ initialProfiles }: { initialProfiles: RemoteProf
               {([['grid', <svg key="g" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>], ['list', <svg key="l" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1.5" fill="currentColor" stroke="none"/><circle cx="3.5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="3.5" cy="18" r="1.5" fill="currentColor" stroke="none"/></svg>]] as const).map(([v, icon]) => (
                 <button key={v} onClick={() => setView(v as 'grid'|'list')} aria-label={v === 'grid' ? 'نمای شبکه‌ای' : 'نمای لیستی'} style={{
                   width: 36, height: 36, borderRadius: 10, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all .2s',
-                  border: `1px solid ${view === v ? 'rgba(199,166,106,0.4)' : 'rgba(28,28,26,0.1)'}`,
-                  background: view === v ? 'rgba(199,166,106,0.12)' : '#fff', color: view === v ? GOLD_D : TEXT_MUT,
+                  border: `1px solid ${view === v ? 'rgba(10,102,194,0.4)' : 'rgba(28,28,26,0.1)'}`,
+                  background: view === v ? 'rgba(10,102,194,0.12)' : '#fff', color: view === v ? GOLD_D : TEXT_MUT,
                 }}>{icon}</button>
               ))}
             </div>

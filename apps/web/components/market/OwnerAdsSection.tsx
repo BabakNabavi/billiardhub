@@ -152,7 +152,7 @@ export default function OwnerAdsSection({
         .oa-catwrap {
           border-radius: 16px; padding: 9px 10px;
           background: linear-gradient(135deg, rgba(255,255,255,0.86) 0%, rgba(247,245,240,0.72) 100%);
-          border: 1px solid rgba(199,166,106,0.26);
+          border: 1px solid rgba(10,102,194,0.26);
           box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 6px 22px rgba(28,27,23,0.06);
           backdrop-filter: blur(18px) saturate(1.6);
           -webkit-backdrop-filter: blur(18px) saturate(1.6);
@@ -168,12 +168,12 @@ export default function OwnerAdsSection({
           background: #fff; border: 1px solid rgba(28,27,23,0.09);
           transition: transform .2s cubic-bezier(.22,1,.36,1), border-color .2s, box-shadow .2s, background .2s;
         }
-        .oa-chip:hover { transform: translateY(-2px); border-color: rgba(199,166,106,0.55); box-shadow: 0 8px 20px rgba(28,27,23,0.10); }
+        .oa-chip:hover { transform: translateY(-2px); border-color: rgba(10,102,194,0.55); box-shadow: 0 8px 20px rgba(28,27,23,0.10); }
         .oa-chip:focus-visible { outline: 2px solid #14532D; outline-offset: 2px; }
         .oa-chip.on {
-          background: linear-gradient(160deg, rgba(199,166,106,0.20), rgba(199,166,106,0.07));
-          border-color: rgba(199,166,106,0.70);
-          box-shadow: 0 6px 18px rgba(199,166,106,0.24);
+          background: linear-gradient(160deg, rgba(10,102,194,0.20), rgba(10,102,194,0.07));
+          border-color: rgba(10,102,194,0.70);
+          box-shadow: 0 6px 18px rgba(10,102,194,0.24);
         }
         .oa-ic {
           width: 38px; height: 38px; border-radius: 11px; display: flex;
@@ -182,11 +182,11 @@ export default function OwnerAdsSection({
           border: 1px solid rgba(28,27,23,0.07);
         }
         .oa-ic img { width: 30px; height: 30px; object-fit: contain; }
-        .oa-all { color: #8F6531; background: radial-gradient(circle at 34% 28%, #FFF6E4, #F3E6CB); }
+        .oa-all { color: #0A66C2; background: radial-gradient(circle at 34% 28%, #FFF6E4, #F3E6CB); }
         .oa-lb { font-size: 11px; font-weight: 700; color: #3E3A32; white-space: nowrap; }
         .oa-chip.on .oa-lb { color: #7A5626; }
         .oa-ct { font-size: 10px; font-weight: 700; color: #A69F8E; font-variant-numeric: tabular-nums; font-feature-settings: 'ss03'; }
-        .oa-chip.on .oa-ct { color: #8F6531; }
+        .oa-chip.on .oa-ct { color: #0A66C2; }
         .oa-ct-0 { opacity: .65; }
 
         .oa-skel {
@@ -203,7 +203,7 @@ export default function OwnerAdsSection({
       <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="h-5 w-[3px] rounded bg-gradient-to-b from-[#C7A66A] to-[#8A6020]" />
+            <span className="h-5 w-[3px] rounded bg-gradient-to-b from-[#0A66C2] to-[#004182]" />
             <h2 className="text-xl font-bold text-[#1C1B17] sm:text-2xl">{title}</h2>
           </div>
           <span className="ms-3 text-[12.5px] text-[#6F6A5C]">
@@ -271,7 +271,7 @@ export default function OwnerAdsSection({
               <button
                 type="button"
                 onClick={onRetry}
-                className="ms-2 font-bold text-[#8F6531] transition hover:opacity-70"
+                className="ms-2 font-bold text-[#0A66C2] transition hover:opacity-70"
               >
                 تلاش دوباره
               </button>
@@ -321,7 +321,7 @@ export default function OwnerAdsSection({
               <button
                 type="button"
                 onClick={() => { setCat('all'); setQuery('') }}
-                className="ms-2 font-bold text-[#8F6531] transition hover:opacity-70"
+                className="ms-2 font-bold text-[#0A66C2] transition hover:opacity-70"
               >
                 نمایش همه آگهی‌ها
               </button>

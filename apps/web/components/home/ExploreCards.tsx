@@ -34,7 +34,7 @@ export interface ExploreItem {
 export const EXPLORE_ITEMS: ExploreItem[] = [
   { Icon: Building2,     label: 'باشگاه‌ها',      desc: 'رزرو آنلاین میز',        href: '/clubs',         color: '#30C55A', rgb: '48,197,90'   },
   { Icon: Store,         label: 'فروشگاه‌ها',     desc: 'فروشگاه‌های تخصصی',     href: '/sellers',       color: '#06b6d4', rgb: '6,182,212'   },
-  { Icon: ShoppingBag,   label: 'بیلیارد بازار',  desc: 'خرید و فروش تجهیزات',   href: '/shop',          color: '#C7A66A', rgb: '199,166,106' },
+  { Icon: ShoppingBag,   label: 'بیلیارد بازار',  desc: 'خرید و فروش تجهیزات',   href: '/shop',          color: '#0A66C2', rgb: '199,166,106' },
   { Icon: Clapperboard,  label: 'بیلیارد مدیا',   desc: 'پلتفرم ویدیویی',        href: '/media',         color: '#ef4444', rgb: '239,68,68'   },
   { Icon: Factory,       label: 'تولیدکنندگان',   desc: 'سازندگان تجهیزات',      href: '/manufacturers', color: '#6366F1', rgb: '99,102,241'  },
   { Icon: GraduationCap, label: 'مربیان',         desc: 'مربیان بیلیارد',         href: '/coaches',       color: '#F472B6', rgb: '244,114,182' },

@@ -26,7 +26,7 @@ import {
   CheckCircle2, XCircle, ExternalLink,
 } from 'lucide-react';
 
-const GOLD_D = '#8F6531';
+const GOLD_D = '#0A66C2';
 const TEXT = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#E7E2D6';
 const RED = '#B23B2E', FELT = '#0E7A38';
 
@@ -136,8 +136,8 @@ export default function AdminMediaPage() {
         {FILTERS.map(f => (
           <button key={f.key} onClick={() => setFilter(f.key)} style={{
             ...btn, height: 32,
-            background: filter === f.key ? 'rgba(199,166,106,0.14)' : '#FAFAF7',
-            borderColor: filter === f.key ? 'rgba(199,166,106,0.40)' : LINE,
+            background: filter === f.key ? 'rgba(10,102,194,0.14)' : '#FAFAF7',
+            borderColor: filter === f.key ? 'rgba(10,102,194,0.40)' : LINE,
             color: filter === f.key ? GOLD_D : SEC,
           }}>{f.fa}</button>
         ))}
@@ -221,7 +221,7 @@ export default function AdminMediaPage() {
 
                   <button onClick={() => void patch(v.id, { featured: !v.featured })} disabled={isBusy}
                     style={{ ...btn, color: v.featured ? GOLD_D : SEC,
-                      background: v.featured ? 'rgba(199,166,106,0.14)' : '#FAFAF7' }}
+                      background: v.featured ? 'rgba(10,102,194,0.14)' : '#FAFAF7' }}
                     title={v.featured ? 'برداشتن از ویژه' : 'ویژه‌کردن'}>
                     <Star size={13} /> ویژه
                   </button>

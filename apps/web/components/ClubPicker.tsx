@@ -21,7 +21,7 @@ import { apiFetch } from '../lib/http'
 import { toFaDigits } from '../lib/jalali'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#EAE5DA'
-const GOLD_D = '#8F6531', FELT = '#0E7A38'
+const GOLD_D = '#0A66C2', FELT = '#0E7A38'
 
 export interface ClubPickerValue { id: string; name: string }
 
@@ -238,7 +238,7 @@ export default function ClubPicker({
           <span style={{
             width: 34, height: 34, borderRadius: 10, flexShrink: 0,
             display: 'grid', placeItems: 'center',
-            background: 'rgba(199,166,106,0.13)', color: GOLD_D,
+            background: 'rgba(10,102,194,0.13)', color: GOLD_D,
           }}><Building2 size={17} /></span>
           <span style={{ flex: 1, fontSize: 13.5, fontWeight: 700, color: SEC }}>
             انتخاب باشگاه
@@ -366,7 +366,7 @@ function Sheet({
                 <span style={{
                   width: 32, height: 32, borderRadius: 9, flexShrink: 0,
                   display: 'grid', placeItems: 'center', fontSize: 13, fontWeight: 900,
-                  background: on ? 'rgba(14,122,56,0.10)' : 'rgba(199,166,106,0.13)',
+                  background: on ? 'rgba(14,122,56,0.10)' : 'rgba(10,102,194,0.13)',
                   color: on ? FELT : GOLD_D,
                 }}>
                   {on ? <Check size={16} /> : c.name.trim().charAt(0)}

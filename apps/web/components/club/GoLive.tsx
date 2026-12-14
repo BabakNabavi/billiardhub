@@ -39,7 +39,7 @@ import FeedTile from './live/FeedTile'
 import AddCameraPanel from './live/AddCameraPanel'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#EAE5DA'
-const GOLD_D = '#8F6531', RED = '#ef4444', FELT = '#0E7A38', GROUND = '#FAF8F3'
+const GOLD_D = '#0A66C2', RED = '#ef4444', FELT = '#0E7A38', GROUND = '#FAF8F3'
 const fa = (n: number) => Number(n || 0).toLocaleString('fa-IR')
 
 const trackDeviceId = (s: MediaStream): string =>
@@ -296,7 +296,7 @@ export default function GoLive({ clubId, clubName, ownerKey }: { clubId: string;
 
   if (otherClub) {
     return (
-      <div role="status" style={{ display: 'flex', alignItems: 'flex-start', gap: 10, background: 'rgba(199,166,106,0.10)', border: '1px solid rgba(199,166,106,0.32)', borderRadius: 14, padding: '14px 16px' }}>
+      <div role="status" style={{ display: 'flex', alignItems: 'flex-start', gap: 10, background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.32)', borderRadius: 14, padding: '14px 16px' }}>
         <Radio size={16} style={{ color: GOLD_D, flexShrink: 0, marginTop: 2 }} aria-hidden />
         <span style={{ fontSize: 12.5, fontWeight: 700, color: INK, flex: 1, lineHeight: 1.9 }}>
           هم‌اکنون پخش باشگاه دیگری روی این دستگاه در جریان است، برای شروع پخش این باشگاه، اول آن را پایان دهید
@@ -350,7 +350,7 @@ export default function GoLive({ clubId, clubName, ownerKey }: { clubId: string;
 
       {/* ── این دستگاه مهمانِ پخشِ دیگری است ── */}
       {!st.session && joinable && (
-        <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, background: 'rgba(199,166,106,0.10)', border: '1px solid rgba(199,166,106,0.32)', borderRadius: 14, padding: '12px 14px' }}>
+        <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.32)', borderRadius: 14, padding: '12px 14px' }}>
           <Radio size={16} style={{ color: GOLD_D, flexShrink: 0, marginTop: 2 }} aria-hidden />
           <span style={{ fontSize: 12.5, fontWeight: 700, color: INK, flex: 1, lineHeight: 1.9 }}>
             «{joinable.title}» هم‌اکنون در حال پخش است، دوربین این دستگاه را به‌عنوان یک میز دیگر به همان پخش اضافه کنید
@@ -398,7 +398,7 @@ export default function GoLive({ clubId, clubName, ownerKey }: { clubId: string;
       )}
 
       {recovering && (
-        <div role="status" style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12.5, fontWeight: 700, color: GOLD_D, background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)', borderRadius: 12, padding: '10px 13px' }}>
+        <div role="status" style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12.5, fontWeight: 700, color: GOLD_D, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', borderRadius: 12, padding: '10px 13px' }}>
           <Loader2 size={15} className="gl-spin" aria-hidden /> دوربین قطع شد؛ در حال وصل دوباره…
         </div>
       )}

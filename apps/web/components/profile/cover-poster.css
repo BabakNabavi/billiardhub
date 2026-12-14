@@ -13,7 +13,7 @@
   position: absolute; inset: 0;
   background:
     radial-gradient(90% 130% at 24% 118%, rgba(31, 92, 66, 0.95), transparent 64%),
-    radial-gradient(70% 95% at 82% -12%, rgba(199, 166, 106, 0.30), transparent 60%),
+    radial-gradient(70% 95% at 82% -12%, rgba(10, 102, 194, 0.30), transparent 60%),
     linear-gradient(158deg, #1B4632 0%, #0F2A20 46%, #071310 100%);
 }
 .cp[data-tone='referee'] .cp-felt {

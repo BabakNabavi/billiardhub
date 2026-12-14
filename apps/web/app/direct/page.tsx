@@ -18,8 +18,8 @@ import { useSocialInteractions } from '../../components/features/FeatureFlags'
 import FeatureDisabled from '../../components/features/FeatureDisabled'
 import { publicDisplayName } from '../../lib/public-name'
 
-const GOLD = '#C7A66A'
-const GOLD_D = '#8F6531'
+const GOLD = '#0A66C2'
+const GOLD_D = '#0A66C2'
 const TEXT = '#1C1B17'
 const SEC = '#5B564B'
 const MUT = '#6F6A5C'
@@ -294,8 +294,8 @@ function DirectInner() {
             {/* بنر فعال‌سازی اعلان Web Push */}
             {pushState === 'default' && (
               <button onClick={askPush}
-                style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 10, textAlign: 'right', marginBottom: 12, background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.34)', borderRadius: 12, padding: '11px 14px', cursor: 'pointer', fontFamily: 'inherit', color: GOLD_D }}>
-                <span style={{ display: 'inline-flex', width: 34, height: 34, borderRadius: 9, background: 'rgba(199,166,106,0.18)', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><Bell size={17} /></span>
+                style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 10, textAlign: 'right', marginBottom: 12, background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.34)', borderRadius: 12, padding: '11px 14px', cursor: 'pointer', fontFamily: 'inherit', color: GOLD_D }}>
+                <span style={{ display: 'inline-flex', width: 34, height: 34, borderRadius: 9, background: 'rgba(10,102,194,0.18)', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><Bell size={17} /></span>
                 <span style={{ minWidth: 0 }}>
                   <span style={{ display: 'block', fontSize: 13.5, fontWeight: 800, color: TEXT }}>اعلان پیام‌ها را روشن کنید</span>
                   <span style={{ display: 'block', fontSize: 11.5, color: MUT, marginTop: 1 }}>تا وقتی اپ بسته است هم از پیام‌های جدید باخبر شوید</span>
@@ -304,7 +304,7 @@ function DirectInner() {
             )}
             {ready && convs.length === 0 ? (
               <div style={{ textAlign: 'center', padding: '70px 20px', background: '#fff', border: `1px solid ${LINE}`, borderRadius: 18 }}>
-                <span style={{ display: 'inline-flex', width: 62, height: 62, borderRadius: 18, background: 'rgba(199,166,106,0.1)', border: '1px solid rgba(199,166,106,0.3)', alignItems: 'center', justifyContent: 'center', color: GOLD_D, marginBottom: 16 }}>
+                <span style={{ display: 'inline-flex', width: 62, height: 62, borderRadius: 18, background: 'rgba(10,102,194,0.1)', border: '1px solid rgba(10,102,194,0.3)', alignItems: 'center', justifyContent: 'center', color: GOLD_D, marginBottom: 16 }}>
                   <Inbox size={26} />
                 </span>
                 <p style={{ fontSize: 15.5, fontWeight: 800, margin: '0 0 6px' }}>هنوز گفتگویی ندارید</p>
@@ -317,7 +317,7 @@ function DirectInner() {
                 {convs.map(c => (
                   <button key={c.convId} onClick={() => openConv(c)}
                     style={{ display: 'flex', alignItems: 'center', gap: 12, background: '#fff', border: `1px solid ${LINE}`, borderRadius: 14, padding: '12px 14px', cursor: 'pointer', fontFamily: 'inherit', textAlign: 'right', width: '100%' }}>
-                    <span style={{ width: 46, height: 46, borderRadius: '50%', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 17, fontWeight: 900, color: '#241B08', background: 'linear-gradient(135deg,#E8CE96,#8A6020)' }}>
+                    <span style={{ width: 46, height: 46, borderRadius: '50%', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 17, fontWeight: 900, color: '#FFFFFF', background: 'linear-gradient(135deg,#378FE9,#004182)' }}>
                       {c.otherName.charAt(0)}
                     </span>
                     <span style={{ minWidth: 0, flex: 1 }}>
@@ -356,8 +356,8 @@ function DirectInner() {
                 return (
                   <div key={m.id} style={{ display: 'flex', justifyContent: mine ? 'flex-start' : 'flex-end' }}>
                     <div style={{ maxWidth: '78%', padding: m.kind === 'reaction' ? '6px 12px' : '9px 13px', borderRadius: mine ? '14px 14px 14px 4px' : '14px 14px 4px 14px',
-                      background: mine ? 'linear-gradient(135deg,rgba(199,166,106,0.2),rgba(199,166,106,0.12))' : '#fff',
-                      border: `1px solid ${mine ? 'rgba(199,166,106,0.3)' : LINE}` }}>
+                      background: mine ? 'linear-gradient(135deg,rgba(10,102,194,0.2),rgba(10,102,194,0.12))' : '#fff',
+                      border: `1px solid ${mine ? 'rgba(10,102,194,0.3)' : LINE}` }}>
                       <div style={{ fontSize: m.kind === 'reaction' ? 22 : 13.5, lineHeight: 1.9, color: TEXT, wordBreak: 'break-word' }}>
                         {m.kind === 'like' ? '❤️' : m.text}
                       </div>
@@ -386,11 +386,11 @@ function DirectInner() {
                 style={{ flex: 1, minWidth: 0, padding: '11px 15px', borderRadius: 100, border: `1px solid ${LINE}`, background: '#FAFAF7', fontSize: 14, fontFamily: 'inherit', outline: 'none', color: TEXT }} />
               <button onClick={send} disabled={!draft.trim() || sending} aria-label="ارسال"
                 style={{ width: 52, height: 52, borderRadius: '50%', flexShrink: 0, cursor: draft.trim() ? 'pointer' : 'not-allowed',
-                  background: 'rgba(199,166,106,0.14)', border: '1px solid rgba(199,166,106,0.4)',
+                  background: 'rgba(10,102,194,0.14)', border: '1px solid rgba(10,102,194,0.4)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center', color: GOLD_D, opacity: draft.trim() ? 1 : 0.55,
-                  transition: 'transform .2s, background .2s, box-shadow .2s', boxShadow: draft.trim() ? '0 6px 18px rgba(199,166,106,0.22)' : 'none' }}
-                onMouseEnter={e => { if (draft.trim()) { (e.currentTarget as HTMLElement).style.background = 'rgba(199,166,106,0.24)'; (e.currentTarget as HTMLElement).style.transform = 'translateY(-1px)' } }}
-                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(199,166,106,0.14)'; (e.currentTarget as HTMLElement).style.transform = 'none' }}>
+                  transition: 'transform .2s, background .2s, box-shadow .2s', boxShadow: draft.trim() ? '0 6px 18px rgba(10,102,194,0.22)' : 'none' }}
+                onMouseEnter={e => { if (draft.trim()) { (e.currentTarget as HTMLElement).style.background = 'rgba(10,102,194,0.24)'; (e.currentTarget as HTMLElement).style.transform = 'translateY(-1px)' } }}
+                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(10,102,194,0.14)'; (e.currentTarget as HTMLElement).style.transform = 'none' }}>
                 <Send size={22} />
               </button>
             </div>

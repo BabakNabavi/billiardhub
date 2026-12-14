@@ -23,7 +23,7 @@ import { apiFetch } from '../../lib/http'
 import { useAuthStore } from '../../store/auth.store'
 
 const INK = '#1C1B17', MUT = '#6F6A5C', LINE = '#E7E2D6'
-const GOLD_D = '#8F6531', FELT = '#0E7A38', RED = '#B23B2E'
+const GOLD_D = '#0A66C2', FELT = '#0E7A38', RED = '#B23B2E'
 
 export interface BankResult {
   card: string
@@ -127,7 +127,7 @@ export default function BankCardVerify({ clubId, value, onChange }: {
             display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
             padding: '11px 20px', borderRadius: 10, cursor: busy ? 'default' : 'pointer',
             fontFamily: 'inherit', fontSize: 13.5, fontWeight: 800, color: GOLD_D,
-            background: 'rgba(199,166,106,0.12)', border: '1px solid rgba(199,166,106,0.4)',
+            background: 'rgba(10,102,194,0.12)', border: '1px solid rgba(10,102,194,0.4)',
             opacity: busy || digits.length !== 16 ? 0.55 : 1, whiteSpace: 'nowrap',
           }}>
           {busy ? <Loader2 size={14} className="animate-spin" /> : <ShieldCheck size={14} />}
@@ -198,7 +198,7 @@ export default function BankCardVerify({ clubId, value, onChange }: {
           }}>
             <input type="checkbox" checked={value.confirmed}
               onChange={e => onChange({ ...value, confirmed: e.target.checked })}
-              style={{ width: 16, height: 16, accentColor: '#C7A66A', flexShrink: 0, marginTop: 1 }} />
+              style={{ width: 16, height: 16, accentColor: '#0A66C2', flexShrink: 0, marginTop: 1 }} />
             <span style={{ fontSize: 12.5, color: INK, lineHeight: 1.9 }}>
               اطلاعات بانکی بالا را بررسی کردم و درست است، تسویه‌ی درآمد رزروها به همین شبا انجام شود
             </span>

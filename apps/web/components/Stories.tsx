@@ -145,7 +145,7 @@ const feedToGroups = (feed: FeedGroup[]): StoryGroup[] => feed.map((g): StoryGro
         userAvatar: g.name?.[0] ?? '؟',
         logoUrl: g.logo,
         userRole: 'club',
-        roleColor: '#8F6531',
+        roleColor: '#0A66C2',
         roleLabel: 'باشگاه',
         allSeen: false,
         stories,

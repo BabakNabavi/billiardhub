@@ -30,8 +30,8 @@ import VerificationBadges from '../../../components/VerificationBadges'
 import { Plus, Trash2, Images, Trophy, ArrowLeft, Check } from 'lucide-react'
 
 const CARD   = 'rounded-2xl border border-[#E7E2D6] bg-white p-5 shadow-[0_2px_10px_rgba(28,27,23,0.05)]'
-const LQ_BTN = 'inline-flex items-center gap-2 rounded-[10px] border border-[rgba(199,166,106,0.34)] bg-[rgba(199,166,106,0.12)] px-4 py-2.5 text-[13px] font-bold text-[#8F6531] transition hover:-translate-y-0.5'
-const INPUT  = 'w-full rounded-xl border border-[#E7E2D6] bg-[#FAFAF7] px-3.5 py-2.5 text-[13.5px] text-[#1C1B17] outline-none transition focus:border-[#C7A66A] placeholder:text-[11.5px] placeholder:text-[#A69F8E]'
+const LQ_BTN = 'inline-flex items-center gap-2 rounded-[10px] border border-[rgba(10,102,194,0.34)] bg-[rgba(10,102,194,0.12)] px-4 py-2.5 text-[13px] font-bold text-[#0A66C2] transition hover:-translate-y-0.5'
+const INPUT  = 'w-full rounded-xl border border-[#E7E2D6] bg-[#FAFAF7] px-3.5 py-2.5 text-[13.5px] text-[#1C1B17] outline-none transition focus:border-[#0A66C2] placeholder:text-[11.5px] placeholder:text-[#A69F8E]'
 const LABEL  = 'mb-1.5 block text-[12.5px] font-bold text-[#5B564B]'
 const rid = () => Math.random().toString(36).slice(2, 9)
 
@@ -395,7 +395,7 @@ export default function PlayerDashboard() {
                 const on = form.tone === k
                 return (
                   <button key={k} type="button" onClick={() => set('tone', k)}
-                    className={`inline-flex items-center gap-2 rounded-[10px] border px-3.5 py-2 text-[12.5px] font-bold transition ${on ? 'border-[rgba(199,166,106,0.5)] bg-[rgba(199,166,106,0.13)] text-[#8F6531]' : 'border-[#E7E2D6] bg-white text-[#5B564B]'}`}>
+                    className={`inline-flex items-center gap-2 rounded-[10px] border px-3.5 py-2 text-[12.5px] font-bold transition ${on ? 'border-[rgba(10,102,194,0.5)] bg-[rgba(10,102,194,0.13)] text-[#0A66C2]' : 'border-[#E7E2D6] bg-white text-[#5B564B]'}`}>
                     <span className="h-4 w-7 rounded-md" style={{ background: `linear-gradient(135deg, ${t.from}, ${t.to})` }} />
                     {TONE_LABEL[k]}
                     {on && <Check size={13} />}
@@ -473,7 +473,7 @@ export default function PlayerDashboard() {
               <div className="mb-4 space-y-2">
                 {form.highlights.map((h, i) => (
                   <div key={i} className="flex items-center gap-3 rounded-xl border border-[#EFEBE1] bg-[#FAFAF7] px-3 py-2.5">
-                    <span className="text-[13px] font-black text-[#8F6531]">{h.year}</span>
+                    <span className="text-[13px] font-black text-[#0A66C2]">{h.year}</span>
                     <span className="flex-1 text-[13px] font-bold">{h.title}</span>
                     <button aria-label={`حذف افتخار ${h.title}`} type="button" onClick={() => set('highlights', form.highlights.filter((_, x) => x !== i))}
                       className="rounded-lg p-1.5 text-[#B23B2E] transition hover:bg-[rgba(178,59,46,0.08)]"><Trash2 size={14} /></button>

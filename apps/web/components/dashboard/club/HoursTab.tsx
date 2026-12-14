@@ -14,7 +14,7 @@ import { Card, SectionTitle, SaveBtn } from './fields';
 export interface WorkingDay { isOpen: boolean; open: string; close: string }
 export type WorkingHours = Record<string, WorkingDay>;
 
-const GOLD = '#C7A66A';
+const GOLD = '#0A66C2';
 const DARK = '#1A1A18';
 
 const DAYS = [

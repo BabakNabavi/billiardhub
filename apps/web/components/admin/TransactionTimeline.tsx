@@ -17,7 +17,7 @@ import { Loader2, X, Clock3 } from 'lucide-react'
 import { LEDGER_LABEL } from '../../lib/finance/labels'
 
 const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#EAE5DA'
-const GOLD_D = '#8F6531', FELT = '#0E7A38'
+const GOLD_D = '#0A66C2', FELT = '#0E7A38'
 const fa = (n: unknown) => Math.round(Number(n) || 0).toLocaleString('fa-IR')
 const faDateTime = (iso?: unknown) => {
   try {

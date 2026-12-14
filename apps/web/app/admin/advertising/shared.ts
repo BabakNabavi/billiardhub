@@ -4,7 +4,7 @@ import type { CSSProperties } from 'react'
 import { toFaDigits } from '../../../lib/jalali'
 
 export const INK = '#1C1B17', SEC = '#5B564B', MUT = '#6F6A5C', LINE = '#EAE5DA'
-export const GOLD_D = '#8F6531', FELT = '#0E7A38', RED = '#B23B2E'
+export const GOLD_D = '#0A66C2', FELT = '#0E7A38', RED = '#B23B2E'
 
 export const CARD: CSSProperties = {
   background: '#fff', border: `1px solid ${LINE}`, borderRadius: 18,
@@ -17,7 +17,7 @@ export const INPUT: CSSProperties = {
 export const LABEL: CSSProperties = { display: 'block', fontSize: 12, fontWeight: 800, color: SEC, marginBottom: 6 }
 export const BTN: CSSProperties = {
   display: 'inline-flex', alignItems: 'center', gap: 7, borderRadius: 10, cursor: 'pointer',
-  border: '1px solid rgba(199,166,106,0.34)', background: 'rgba(199,166,106,0.12)', color: GOLD_D,
+  border: '1px solid rgba(10,102,194,0.34)', background: 'rgba(10,102,194,0.12)', color: GOLD_D,
   fontSize: 13, fontWeight: 800, fontFamily: 'inherit', padding: '9px 15px',
 }
 
@@ -28,7 +28,7 @@ export const MODE_OPTS = (['free', 'manual', 'paid'] as Mode[]).map(m => ({ valu
 export const STATUS_FA: Record<string, { label: string; color: string; bg: string }> = {
   DRAFT:           { label: 'پیش‌نویس',        color: MUT,     bg: 'rgba(0,0,0,0.05)' },
   PENDING_PAYMENT: { label: 'در انتظار پرداخت', color: '#B7791F', bg: 'rgba(183,121,31,0.10)' },
-  PENDING_REVIEW:  { label: 'در انتظار بررسی',  color: GOLD_D,  bg: 'rgba(199,166,106,0.13)' },
+  PENDING_REVIEW:  { label: 'در انتظار بررسی',  color: GOLD_D,  bg: 'rgba(10,102,194,0.13)' },
   SCHEDULED:       { label: 'زمان‌بندی‌شده',    color: '#1D4ED8', bg: 'rgba(29,78,216,0.08)' },
   ACTIVE:          { label: 'فعال',            color: FELT,    bg: 'rgba(14,122,56,0.09)' },
   EXPIRED:         { label: 'منقضی',           color: MUT,     bg: 'rgba(0,0,0,0.05)' },

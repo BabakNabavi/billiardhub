@@ -380,10 +380,10 @@ export default function CatalogSelector({
               value={value.brandCustom}
               onChange={e => set({ brandCustom: e.target.value })}
               placeholder="نام برند را وارد کنید"
-              style={{ ...inp(errors.brand), marginTop: 8, background: 'rgba(199,166,106,0.05)', borderColor: 'rgba(199,166,106,0.30)' }} />
+              style={{ ...inp(errors.brand), marginTop: 8, background: 'rgba(10,102,194,0.05)', borderColor: 'rgba(10,102,194,0.30)' }} />
             {dupBrand && (
               <button type="button" onClick={() => pickBrand(dupBrand.id)}
-                style={{ marginTop: 6, width: '100%', textAlign: 'start', padding: '9px 12px', borderRadius: 10, cursor: 'pointer', fontFamily: 'Vazirmatn,Tahoma,sans-serif', fontSize: 12.5, color: GOLD_D, background: 'rgba(199,166,106,0.10)', border: '1px solid rgba(199,166,106,0.32)' }}>
+                style={{ marginTop: 6, width: '100%', textAlign: 'start', padding: '9px 12px', borderRadius: 10, cursor: 'pointer', fontFamily: 'Vazirmatn,Tahoma,sans-serif', fontSize: 12.5, color: GOLD_D, background: 'rgba(10,102,194,0.10)', border: '1px solid rgba(10,102,194,0.32)' }}>
                 منظورتان <b>{dupBrand.name_en}</b> است؟ برای انتخاب از فهرست بزنید
               </button>
             )}
@@ -417,7 +417,7 @@ export default function CatalogSelector({
                 value={value.modelCustom}
                 onChange={e => set({ modelCustom: e.target.value })}
                 placeholder="نام مدل را وارد کنید"
-                style={{ ...inp(), marginTop: 8, background: 'rgba(199,166,106,0.05)', borderColor: 'rgba(199,166,106,0.30)' }} />
+                style={{ ...inp(), marginTop: 8, background: 'rgba(10,102,194,0.05)', borderColor: 'rgba(10,102,194,0.30)' }} />
             )}
           </>
         )}
@@ -425,7 +425,7 @@ export default function CatalogSelector({
       </div>
 
       {(brand || value.brandCustom.trim()) && (
-        <div style={{ padding: '11px 14px', borderRadius: 12, background: 'rgba(199,166,106,0.07)', border: '1px solid rgba(199,166,106,0.22)' }}>
+        <div style={{ padding: '11px 14px', borderRadius: 12, background: 'rgba(10,102,194,0.07)', border: '1px solid rgba(10,102,194,0.22)' }}>
           <div style={{ fontSize: 11, color: TEXT_MUT, marginBottom: 4 }}>ثبت می‌شود</div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 14, fontWeight: 700 }}>
             {brand && data && <Flag code={brand.country} countries={data.countries} />}

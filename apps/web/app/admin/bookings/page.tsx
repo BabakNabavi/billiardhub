@@ -18,7 +18,7 @@ import CancellationPolicy from '../../../components/booking/CancellationPolicy'
 import { apiFetch } from '../../../lib/http'
 
 const MUT = '#6F6A5C'
-const GOLD_D = '#8F6531', FELT = '#0E7A38', RED = '#B23B2E'
+const GOLD_D = '#0A66C2', FELT = '#0E7A38', RED = '#B23B2E'
 
 interface RefundPreview { refundPercent: number; refundAmount: number; label: string; hoursBefore: number; canCancel: boolean }
 interface B {
@@ -32,7 +32,7 @@ interface B {
 
 const STATUS: Record<string, { label: string; color: string; bg: string }> = {
   CONFIRMED:       { label: 'قطعی',             color: FELT,   bg: 'rgba(14,122,56,0.09)' },
-  PENDING_PAYMENT: { label: 'در انتظار پرداخت', color: GOLD_D, bg: 'rgba(199,166,106,0.13)' },
+  PENDING_PAYMENT: { label: 'در انتظار پرداخت', color: GOLD_D, bg: 'rgba(10,102,194,0.13)' },
   COMPLETED:       { label: 'انجام‌شده',         color: MUT,    bg: 'rgba(0,0,0,0.05)' },
   CANCELLED:       { label: 'لغو شده',           color: RED,    bg: 'rgba(178,59,46,0.08)' },
   EXPIRED:         { label: 'منقضی',             color: MUT,    bg: 'rgba(0,0,0,0.05)' },

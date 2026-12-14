@@ -16,7 +16,7 @@ import RoleGlyph, { type RoleGlyphKind } from './RoleGlyph'
 import { thumbUrl } from '../../lib/media/thumb'
 import { STORY_RING } from '../../lib/stories/ring'
 
-const GOLD_D = '#8F6531'
+const GOLD_D = '#0A66C2'
 
 /* The grid avatar is 58% of a card (about 175px at most); 360 covers 2x
    screens. Lighthouse (Nov 2026): the raw upload took 5.4s on /coaches. */
@@ -48,7 +48,7 @@ export default function RoleAvatar({ kind, photo, name, size, priority = false, 
             style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         ) : (
           <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center',
-            background: 'linear-gradient(150deg,rgba(199,166,106,0.16),rgba(255,255,255,0.55))', color: GOLD_D }}>
+            background: 'linear-gradient(150deg,rgba(10,102,194,0.16),rgba(255,255,255,0.55))', color: GOLD_D }}>
             <RoleGlyph kind={kind} size="58%" />
           </div>
         )}

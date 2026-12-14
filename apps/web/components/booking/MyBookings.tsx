@@ -11,7 +11,7 @@ import CancellationPolicy from './CancellationPolicy'
 import { apiFetch } from '../../lib/http'
 
 const INK = '#111111', SEC = '#5B564B', MUT = 'rgba(0,0,0,0.42)', LINE = '#EAE5DA'
-const GOLD = '#C7A66A', GOLD_D = '#8F6531', FELT = '#0E7A38', RED = '#B23B2E'
+const GOLD = '#0A66C2', GOLD_D = '#0A66C2', FELT = '#0E7A38', RED = '#B23B2E'
 const fa = faNum
 
 interface RefundPreview { refundPercent: number; refundAmount: number; label: string; hoursBefore: number }
@@ -24,7 +24,7 @@ interface B {
 
 const STATUS: Record<string, { label: string; color: string; bg: string }> = {
   CONFIRMED:       { label: 'قطعی',            color: FELT,   bg: 'rgba(14,122,56,0.09)' },
-  PENDING_PAYMENT: { label: 'در انتظار پرداخت', color: GOLD_D, bg: 'rgba(199,166,106,0.13)' },
+  PENDING_PAYMENT: { label: 'در انتظار پرداخت', color: GOLD_D, bg: 'rgba(10,102,194,0.13)' },
   COMPLETED:       { label: 'انجام‌شده',        color: MUT,    bg: 'rgba(0,0,0,0.05)' },
   CANCELLED:       { label: 'کنسل‌شده',         color: RED,    bg: 'rgba(178,59,46,0.08)' },
   EXPIRED:         { label: 'منقضی',            color: MUT,    bg: 'rgba(0,0,0,0.05)' },
@@ -62,7 +62,7 @@ export default function MyBookings() {
     <div style={{ textAlign: 'center', padding: '40px 20px' }}>
       <CalendarDays size={30} style={{ color: 'rgba(0,0,0,0.2)', marginBottom: 10 }} />
       <p style={{ fontSize: 15, color: MUT, margin: '0 0 14px' }}>هنوز رزروی ثبت نکرده‌اید</p>
-      <Link href="/clubs" style={{ display: 'inline-flex', padding: '10px 20px', borderRadius: 12, textDecoration: 'none', fontSize: 13.5, fontWeight: 800, background: 'rgba(199,166,106,0.14)', border: '1px solid rgba(199,166,106,0.4)', color: GOLD_D }}>
+      <Link href="/clubs" style={{ display: 'inline-flex', padding: '10px 20px', borderRadius: 12, textDecoration: 'none', fontSize: 13.5, fontWeight: 800, background: 'rgba(10,102,194,0.14)', border: '1px solid rgba(10,102,194,0.4)', color: GOLD_D }}>
         رزرو میز
       </Link>
     </div>

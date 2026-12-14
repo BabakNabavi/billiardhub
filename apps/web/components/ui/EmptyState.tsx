@@ -34,20 +34,20 @@ export function EmptyState({ icon = '🎱', title, desc, action }: EmptyStatePro
           <Link href={action.href} style={{
             display: 'inline-flex', alignItems: 'center', gap: '8px',
             marginTop: '8px', padding: '11px 24px', borderRadius: '12px',
-            background: 'linear-gradient(135deg,#C7A66A,#A07840)',
+            background: 'linear-gradient(135deg,#0A66C2,#0A66C2)',
             color: '#fff', fontSize: '15px', fontWeight: 700,
             textDecoration: 'none',
-            boxShadow: '0 8px 24px rgba(199,166,106,0.25)',
+            boxShadow: '0 8px 24px rgba(10,102,194,0.25)',
           }}>
             {action.label}
           </Link>
         ) : (
           <button onClick={action.onClick} style={{
             marginTop: '8px', padding: '11px 24px', borderRadius: '12px',
-            background: 'linear-gradient(135deg,#C7A66A,#A07840)',
+            background: 'linear-gradient(135deg,#0A66C2,#0A66C2)',
             color: '#fff', fontSize: '15px', fontWeight: 700,
             border: 'none', cursor: 'pointer', fontFamily: 'inherit',
-            boxShadow: '0 8px 24px rgba(199,166,106,0.25)',
+            boxShadow: '0 8px 24px rgba(10,102,194,0.25)',
           }}>
             {action.label}
           </button>

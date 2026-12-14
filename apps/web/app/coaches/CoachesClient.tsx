@@ -115,18 +115,18 @@ export function CoachesClient({ initialCards, generatedAt }: { initialCards: Coa
         .ccard{transition:transform .28s cubic-bezier(.4,0,.2,1),box-shadow .28s,border-color .28s;position:relative;}
         .ccard:hover{
           transform:translateY(-5px);
-          border-color:rgba(199,166,106,0.38)!important;
+          border-color:rgba(10,102,194,0.38)!important;
           box-shadow:
-            0 0 0 3px rgba(199,166,106,0.08),
+            0 0 0 3px rgba(10,102,194,0.08),
             0 16px 40px rgba(28,28,26,0.12),
             0 6px 16px rgba(0,0,0,0.06) !important;
         }
         .cavatar{transition:transform .35s cubic-bezier(.4,0,.2,1);}
         .ccard:hover .cavatar{transform:scale(1.04);}
         .ccard-list{transition:transform .2s,box-shadow .2s,border-color .2s;}
-        .ccard-list:hover{border-color:rgba(199,166,106,0.38)!important;box-shadow:0 6px 20px rgba(28,28,26,0.10)!important;}
+        .ccard-list:hover{border-color:rgba(10,102,194,0.38)!important;box-shadow:0 6px 20px rgba(28,28,26,0.10)!important;}
         .btnConnect{transition:all .3s cubic-bezier(0.22,1,0.36,1);}
-        .btnConnect:hover{transform:translateY(-2px);background:rgba(199,166,106,0.20)!important;box-shadow:0 6px 16px rgba(199,166,106,0.24)!important;}
+        .btnConnect:hover{transform:translateY(-2px);background:rgba(10,102,194,0.20)!important;box-shadow:0 6px 16px rgba(10,102,194,0.24)!important;}
 
         /* responsive */
         @media(max-width:1100px){.g5{grid-template-columns:repeat(3,1fr)!important;}}
@@ -176,10 +176,10 @@ export function CoachesClient({ initialCards, generatedAt }: { initialCards: Coa
                   return (
                     <button key={v} type="button" onClick={() => setView(v)} aria-pressed={on} aria-label={v === 'grid' ? 'نمای عادی' : 'نمای لیست'} style={{
                       width:38, height:38, borderRadius:10, cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0,
-                      border: on ? '1px solid rgba(199,166,106,0.40)' : '1px solid rgba(17,17,16,0.10)',
-                      background: on ? 'rgba(199,166,106,0.12)' : 'rgba(255,255,255,0.78)',
-                      color: on ? '#8F6531' : TEXT_S,
-                      boxShadow: on ? '0 4px 12px rgba(199,166,106,0.16)' : 'inset 0 1px 0 rgba(255,255,255,0.9)',
+                      border: on ? '1px solid rgba(10,102,194,0.40)' : '1px solid rgba(17,17,16,0.10)',
+                      background: on ? 'rgba(10,102,194,0.12)' : 'rgba(255,255,255,0.78)',
+                      color: on ? '#0A66C2' : TEXT_S,
+                      boxShadow: on ? '0 4px 12px rgba(10,102,194,0.16)' : 'inset 0 1px 0 rgba(255,255,255,0.9)',
                     }}>{icon}</button>
                   )
                 })}

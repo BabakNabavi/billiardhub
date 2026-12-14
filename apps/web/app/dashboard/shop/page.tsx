@@ -17,7 +17,7 @@ import { toFaDigits } from '../../../lib/jalali';
 import { adPath } from '@/lib/market/ad-url'
 
 /* طرح LQ (تینت طلایی) — همه‌ی دکمه‌های این صفحه از این استفاده می‌کنند */
-const LQ = 'bg-[rgba(199,166,106,0.12)] border border-[rgba(199,166,106,0.34)] text-[#8F6531] rounded-[10px] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[rgba(199,166,106,0.18)]';
+const LQ = 'bg-[rgba(10,102,194,0.12)] border border-[rgba(10,102,194,0.34)] text-[#0A66C2] rounded-[10px] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[rgba(10,102,194,0.18)]';
 const LQ_NEUTRAL = 'bg-[rgba(28,28,26,0.04)] border border-[rgba(28,28,26,0.1)] text-[#5B564B] rounded-[10px] transition-all duration-200 hover:-translate-y-0.5';
 
 /* محصول ثبت‌شده در localStorage → شکل Product این صفحه */
@@ -331,11 +331,11 @@ export default function MyShopPage() {
           ].map(tab => (
             <button key={tab.id} onClick={() => setActiveTab(tab.id)}
               className={`flex items-center justify-center gap-1.5 px-1 py-3 text-[11.5px] sm:text-sm font-bold border-b-2 transition-colors ${
-                activeTab === tab.id ? 'border-[#C7A66A] text-[#8F6531]' : 'border-transparent text-gray-500 hover:text-gray-700'
+                activeTab === tab.id ? 'border-[#0A66C2] text-[#0A66C2]' : 'border-transparent text-gray-500 hover:text-gray-700'
               }`}>
               <span className="truncate">{tab.label}</span>
               {tab.count > 0 && (
-                <span className={`text-[10px] px-1.5 py-0.5 rounded-full flex-shrink-0 ${activeTab === tab.id ? 'bg-[rgba(199,166,106,0.16)] text-[#8F6531]' : 'bg-gray-100 text-gray-500'}`}>
+                <span className={`text-[10px] px-1.5 py-0.5 rounded-full flex-shrink-0 ${activeTab === tab.id ? 'bg-[rgba(10,102,194,0.16)] text-[#0A66C2]' : 'bg-gray-100 text-gray-500'}`}>
                   {tab.count.toLocaleString('fa-IR')}
                 </span>
               )}
@@ -365,7 +365,7 @@ export default function MyShopPage() {
                دارد و بقیه‌ی صفحه سر جایش می‌ماند. */
             <div className="max-h-[62vh] overflow-y-auto overscroll-contain pl-1 space-y-2.5">
               {filtered.map(product => (
-                <div key={product.id} className="border border-gray-100 rounded-2xl p-3 hover:border-[rgba(199,166,106,0.45)] transition-colors">
+                <div key={product.id} className="border border-gray-100 rounded-2xl p-3 hover:border-[rgba(10,102,194,0.45)] transition-colors">
                   <div className="flex items-start gap-3">
                     {/* عکس */}
                     <div className="w-16 h-16 bg-gray-50 rounded-xl flex items-center justify-center flex-shrink-0 overflow-hidden">
@@ -456,7 +456,7 @@ export default function MyShopPage() {
                   {product.server && !(product.held && product.status === 'paused') && (() => {
                     const st = shownStatus(product);
                     const busy = acting === product.id;
-                    const btn = `${LQ_NEUTRAL} flex items-center justify-center gap-1 py-1.5 text-[11px] font-bold disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A66A]`;
+                    const btn = `${LQ_NEUTRAL} flex items-center justify-center gap-1 py-1.5 text-[11px] font-bold disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A66C2]`;
                     /* فعال‌کردنِ آگهیِ تاریخ‌گذشته بدونِ تمدید، آگهیِ «فعال» ولی
                        نامرئی می‌ساخت؛ پس همان‌جا تمدید هم می‌شود. */
                     const reactivate = pastExpiry(product) ? { status: 'active', renew: true } : { status: 'active' };
