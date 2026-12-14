@@ -31,7 +31,7 @@ function Switch({ label, on, onToggle }: { label: string; on: boolean; onToggle:
     <button type="button" role="switch" aria-checked={on} onClick={onToggle}
       className="flex min-h-11 w-full items-center justify-between gap-3 rounded-field text-start text-sm font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep">
       {label}
-      <span aria-hidden className={`relative block h-6 w-12 shrink-0 rounded-full transition-colors ${on ? 'bg-gold' : 'bg-line/[.14]'}`}>
+      <span aria-hidden className={`relative block h-6 w-12 shrink-0 rounded-full transition-colors ${on ? 'bg-[#34C759]' : 'bg-line/[.14]'}`}>
         <span className={`absolute top-1 block h-4 w-4 rounded-full bg-white shadow-sm transition-all ${on ? 'start-1' : 'start-6'}`} />
       </span>
     </button>

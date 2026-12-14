@@ -599,7 +599,7 @@ export function ClubsClient({ initialClubs }: { initialClubs: Club[] | null }) {
                       ].map((tog, i) => (
                         <button type="button" role="switch" aria-checked={tog.val} key={i} onClick={() => tog.set((p: boolean) => !p)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', cursor: 'pointer', padding: '6px 0', width: '100%', background: 'none', border: 'none', fontFamily: 'inherit', textAlign: 'start' }}>
                           <span style={{ fontSize: 15, color: 'rgba(0,0,0,0.70)', fontWeight: 500 }}>{tog.label}</span>
-                          <span style={{ display: 'block', width: 36, height: 20, borderRadius: 10, background: tog.val ? '#0A66C2' : 'rgba(0,0,0,0.12)', position: 'relative', transition: 'all 0.3s', flexShrink: 0 }}>
+                          <span style={{ display: 'block', width: 36, height: 20, borderRadius: 10, background: tog.val ? '#34C759' : 'rgba(0,0,0,0.12)', position: 'relative', transition: 'all 0.3s', flexShrink: 0 }}>
                             <span style={{ display: 'block', position: 'absolute', top: 3, width: 14, height: 14, borderRadius: '50%', background: '#fff', transition: 'all 0.3s', left: tog.val ? 19 : 3, boxShadow: '0 2px 4px rgba(0,0,0,0.20)' }} />
                           </span>
                         </button>

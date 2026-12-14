@@ -127,7 +127,7 @@ export default function WorkingHours({ value, onChange }: {
                 }}>
                 <span style={{
                   width: 34, height: 20, borderRadius: 20, flexShrink: 0, position: 'relative',
-                  background: v.isOpen ? 'rgba(14,122,56,0.85)' : '#D9D3C6', transition: 'background .2s',
+                  background: v.isOpen ? '#34C759' : '#D9D3C6', transition: 'background .2s',
                 }}>
                   <span style={{
                     position: 'absolute', top: 2, insetInlineStart: v.isOpen ? 16 : 2,

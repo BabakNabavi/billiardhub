@@ -162,7 +162,7 @@ function Toggle({
       }}>
       <span aria-hidden style={{
         width: 38, height: 22, borderRadius: 11, flexShrink: 0, position: 'relative',
-        background: on ? GOLD : 'rgba(28,28,26,0.16)', transition: 'background .18s',
+        background: on ? '#34C759' : 'rgba(28,28,26,0.16)', transition: 'background .18s',
       }}>
         {/* در RTL دسته باید از سمت راست حرکت کند، پس منطقی است نه چپ/راست */}
         <span style={{

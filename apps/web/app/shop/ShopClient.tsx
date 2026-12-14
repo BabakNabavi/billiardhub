@@ -779,7 +779,7 @@ export function ShopClient({ initialAds, renderedAt, orderSeed, intro }: {
           transition: background .3s; flex-shrink: 0; display: inline-block; }
         .mk-toggle i { position: absolute; top: 2.5px; right: 2.5px; width: 16px; height: 16px; border-radius: 50%;
           background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.2); transition: transform .3s cubic-bezier(.22,1,.36,1); }
-        .mk-toggle.on { background: ${GOLD}; }
+        .mk-toggle.on { background: #34C759; }
         .mk-toggle.on i { transform: translateX(-17px); }
 
         /* ── چیپ‌های فیلتر فعال ── */

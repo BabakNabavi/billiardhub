@@ -113,9 +113,12 @@ const TYPE_LABEL: Record<string, string> = {
   snooker: 'اسنوکر', pocket: 'پاکت بیلیارد',
   highball: 'هی‌بال', vip_snooker: 'VIP اسنوکر', vip_pocket: 'VIP پاکت',
 };
+/* رنگِ هر نوع = رنگِ پارچه‌ی میز (آذرِ ۱۴۰۵، خواستِ مالک): اسنوکر سبز، پاکت آبی، هی‌بال سبزِ
+   زیتونی (پارچه‌اش هم سبز است ولی باید از اسنوکر جدا خوانده شود). همان سبز و آبیِ برچسبِ میزِ
+   کارتِ باشگاه (.club-pill). قیمت، سرگروه و حالتِ انتخاب همه از همین می‌خوانند. */
 const TYPE_COLOR: Record<string, string> = {
-  snooker: '#0A66C2', pocket: '#06b6d4',
-  highball: '#a78bfa', vip_snooker: '#f59e0b', vip_pocket: '#f59e0b',
+  snooker: '#1B7A38', pocket: '#1D4ED8',
+  highball: '#4D7C0F', vip_snooker: '#1B7A38', vip_pocket: '#1D4ED8',
 };
 
 /* ⚠️ ساعتِ **تهران**، نه ساعتِ دستگاه. نسخه‌ی قبلی `new Date().getHours()`

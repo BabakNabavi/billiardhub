@@ -1954,10 +1954,12 @@ select:disabled { opacity: 0.55; cursor: not-allowed; }
 /* نامِ باشگاه کمی بالاتر (آذرِ ۱۴۰۵، خواستِ مالک) — فقط صفحه‌ی باشگاه‌ها؛ همان ۸px به پایینِ
    کارت داده می‌شود تا بلندیِ ۱۰٪ِ افزوده‌شده سرِ جایش بماند */
 .club-grid .lc-body-center { padding-top: 16px; }
-.club-grid .lc-foot { padding-bottom: 32px; }
+/* خط و «X عضو» پایین‌تر (آذرِ ۱۴۰۵، خواستِ مالک): فضای خالیِ زیرشان زیاد بود — همان مقدار به
+   بالای خط رفت تا بلندیِ کارت عوض نشود (دسکتاپ ۱۶+۳۲ ⟵ ۳۰+۱۸، موبایل ۱۲+۲۴ ⟵ ۲۲+۱۴) */
+.club-grid .lc-foot { padding-top: 30px; padding-bottom: 18px; }
 @media (max-width: 600px) {
   .club-grid .lc-body-center { padding-top: 16px; }
-  .club-grid .lc-foot { padding-bottom: 24px; }
+  .club-grid .lc-foot { padding-top: 22px; padding-bottom: 14px; }
 }
 .lc-list-img { width: 176px !important; }
 /* عکسِ ردیفِ فهرست قاب را پر می‌کند ولی قدِ کارت را تعیین نمی‌کند: با height:100%ِ بی‌مبنا
