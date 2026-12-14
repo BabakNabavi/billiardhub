@@ -27,7 +27,7 @@ export async function PATCH(req: NextRequest) {
 
   const { data, error } = await sb().from('business_claims').select('*').eq('id', id).maybeSingle();
   if (error) { console.error('[admin/business-claims] read:', error.message); return NextResponse.json({ message: 'خواندن درخواست انجام نشد' }, { status: 500 }); }
-  const c = data as { id: string; kind: 'club' | 'coach' | 'seller'; entity_id: string; user_id: string; status: string } | null;
+  const c = data as { id: string; kind: 'club' | 'coach' | 'seller' | 'referee' | 'player'; entity_id: string; user_id: string; status: string } | null;
   if (!c) return NextResponse.json({ message: 'درخواست پیدا نشد' }, { status: 404 });
   if (c.status !== 'pending') return NextResponse.json({ message: 'این درخواست پیش‌تر بررسی شده است' }, { status: 409 });
 

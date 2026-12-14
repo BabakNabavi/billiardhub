@@ -1,6 +1,8 @@
 import { RefereeProfileClient } from './RefereeProfileClient'
 import { loadPublicProfile } from '@/lib/profiles/public-detail'
 import type { RefereeProfile } from '@/lib/referee-store'
+import { BizTracker } from '@/components/business/BizTracker'
+import { ClaimBanner } from '@/components/business/ClaimBanner'
 
 /* ─────────────────────────────────────────────────────────────
    پوسته‌ی سرورِ پروفایل — پروفایلِ تأییدشده همراهِ HTML می‌آید تا صفحه
@@ -15,5 +17,13 @@ import type { RefereeProfile } from '@/lib/referee-store'
 export default async function RefereeProfilePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   const initial = await loadPublicProfile<RefereeProfile>('referee', id)
-  return <RefereeProfileClient key={id} initial={initial} />
+  /* شمارنده‌ی بازدید و کلیک، و «درخواست مالکیت» برای صفحه‌ی ساخته‌ی مدیر (مهاجرتِ ۱۲۲/۱۲۳) */
+  const claimable = !!initial && (initial as unknown as { claimable?: unknown }).claimable === true
+  return (
+    <>
+      <BizTracker kind="referee" id={id} />
+      <RefereeProfileClient key={id} initial={initial} />
+      {claimable && <ClaimBanner kind="referee" id={(initial as unknown as { id: string }).id} />}
+    </>
+  )
 }

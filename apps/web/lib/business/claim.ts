@@ -21,10 +21,11 @@ import { lockState } from '../roles/revoke'
 import { makeSlug, withDefaults } from '../profiles/defaults'
 import type { BusinessKind } from './completeness'
 
-export const CLAIM_KINDS: BusinessKind[] = ['club', 'coach', 'seller']
-export const ROLE_OF: Record<BusinessKind, string> = { club: 'club_owner', coach: 'coach', seller: 'seller' }
-export const KIND_LABEL: Record<BusinessKind, string> = { club: 'باشگاه', coach: 'مربی', seller: 'فروشگاه' }
-export const PUBLIC_PATH: Record<BusinessKind, string> = { club: '/clubs', coach: '/coaches', seller: '/sellers' }
+/* آذرِ ۱۴۰۵: داور و بازیکن هم (مهاجرتِ ۱۲۳) */
+export const CLAIM_KINDS: BusinessKind[] = ['club', 'coach', 'seller', 'referee', 'player']
+export const ROLE_OF: Record<BusinessKind, string> = { club: 'club_owner', coach: 'coach', seller: 'seller', referee: 'referee', player: 'player' }
+export const KIND_LABEL: Record<BusinessKind, string> = { club: 'باشگاه', coach: 'مربی', seller: 'فروشگاه', referee: 'داور', player: 'بازیکن' }
+export const PUBLIC_PATH: Record<BusinessKind, string> = { club: '/clubs', coach: '/coaches', seller: '/sellers', referee: '/referees', player: '/players' }
 
 /** پیامِ مشترک وقتی مهاجرتِ ۱۲۲ هنوز اجرا نشده */
 export const NOT_READY = 'این امکان هنوز فعال نشده است؛ چند روز دیگر دوباره سر بزنید'
@@ -32,7 +33,7 @@ export const NOT_READY = 'این امکان هنوز فعال نشده است؛ 
 export const missingSchema = (msg?: string | null) =>
   !!msg && /(does not exist|could not find|schema cache|claimable|business_claims)/i.test(msg)
 
-import { normalizeName } from './normalize'
+import { normalizeName, displayNameOf } from './normalize'
 export { normalizeName }
 const sameCity = (a: unknown, b: unknown) =>
   normalizeName(String(a ?? '')) !== '' && normalizeName(String(a ?? '')) === normalizeName(String(b ?? ''))
@@ -55,14 +56,13 @@ export async function findDuplicates(kind: BusinessKind, name: string, city: str
   return ((data ?? []) as Record<string, unknown>[])
     .filter(p => {
       const d = (p.data ?? {}) as Record<string, unknown>
-      const n = kind === 'seller' ? String(d.title ?? '') : `${d.firstNameFa ?? ''} ${d.lastNameFa ?? ''}`
-      return normalizeName(n) === key && sameCity(d.city, city)
+      return normalizeName(displayNameOf(kind, d)) === key && sameCity(d.city, city)
     })
     .map(p => {
       const d = (p.data ?? {}) as Record<string, unknown>
       return {
         kind, id: String(p.id), slug: String(p.slug), claimable: p.claimable === true,
-        name: kind === 'seller' ? String(d.title ?? '') : `${d.firstNameFa ?? ''} ${d.lastNameFa ?? ''}`.trim(),
+        name: displayNameOf(kind, d),
       }
     })
 }
@@ -84,9 +84,13 @@ export async function createClaimablePage(p: NewPage, adminId: string): Promise<
     const r = data as { id: string; slug: string | null }
     return { id: r.id, slug: r.slug }
   }
+  const geo = { city: s(p.city, 80), province: s(p.province, 80), phone: s(p.phone, 40) }
   const raw: Record<string, unknown> = p.kind === 'seller'
-    ? { title: s(p.name, 120), name: s(p.name, 120), city: s(p.city, 80), province: s(p.province, 80), address: s(p.address, 400), contactPhone: s(p.phone, 40), phone: s(p.phone, 40) }
-    : { firstNameFa: s(p.name, 60), lastNameFa: s(p.lastName, 60), city: s(p.city, 80), province: s(p.province, 80), phone: s(p.phone, 40) }
+    ? { ...geo, title: s(p.name, 120), name: s(p.name, 120), address: s(p.address, 400), contactPhone: s(p.phone, 40) }
+    /* بازیکن یک فیلدِ نام دارد (lib/player-store) */
+    : p.kind === 'player'
+      ? { ...geo, name: `${s(p.name, 60)} ${s(p.lastName, 60)}`.trim() }
+      : { ...geo, firstNameFa: s(p.name, 60), lastNameFa: s(p.lastName, 60) }
   const slug = makeSlug(p.kind === 'seller' ? s(p.name, 60) : '', p.kind)
   const d = withDefaults(p.kind, raw)
   /* withDefaults برای محتوای نمایشی «مربی آزاد» و بیوی پرشده می‌گذارد؛ صفحه‌ی واقعی خالی می‌ماند تا صاحبش بنویسد */

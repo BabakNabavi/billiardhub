@@ -407,6 +407,8 @@ function safeRemote(raw: unknown): Partial<FormState> {
     if (savedSlug === null) { setAlert({ title: 'یک لحظه', lines: ['نشانی اختصاصی هنوز خوانده نشده — چند لحظه صبر کنید یا صفحه را تازه کنید'] }); return }
     const res = await saveProfileRemote('referee', profile.slug, profile as unknown as Record<string, unknown>,
       { number: '', url: profile.certificate?.url ?? '' })
+    /* صفحه‌ی همین داور را مدیر پیش‌تر ساخته ⟵ به همان صفحه برای «درخواست مالکیت» (آذرِ ۱۴۰۵) */
+    if (!res.ok && res.claimHref) { window.location.assign(`${res.claimHref}#claim`); return }
     if (!res.ok) {
       setAlert({ title: 'ذخیره نشد', lines: [res.message ?? 'ذخیره روی سرور انجام نشد'] })
       if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' })

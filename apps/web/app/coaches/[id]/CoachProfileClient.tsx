@@ -473,7 +473,7 @@ export function CoachProfileClient({ initial, clubs = [], stories = [] }: { init
             {/* درخواستِ کلاس صفحه‌ی خودش را دارد (آذرِ ۱۴۰۵): شاگرد زمان تعیین
                 نمی‌کند، درخواست می‌فرستد و مربی با پیامک خبردار می‌شود */}
             {!edit.isOwner && !isDemo && (
-              <Link className="ch-hero-cta" href={`/coaches/${encodeURIComponent(coach.id)}/request`}>
+              <Link data-biz-event="request" className="ch-hero-cta" href={`/coaches/${encodeURIComponent(coach.id)}/request`}>
                 <MessageSquarePlus size={17} aria-hidden />درخواست کلاس یا مشاوره
               </Link>
             )}
@@ -563,7 +563,7 @@ export function CoachProfileClient({ initial, clubs = [], stories = [] }: { init
                       {sessionPrice > 0 ? `، هر جلسه ${priceShort(sessionPrice)}` : '، هزینه توافقی'}
                     </p>
                   </div>
-                  <Link className="ch-book-cta" href={`/coaches/${encodeURIComponent(coach.id)}/request`}>
+                  <Link data-biz-event="request" className="ch-book-cta" href={`/coaches/${encodeURIComponent(coach.id)}/request`}>
                     <MessageSquarePlus size={16} aria-hidden />درخواست کلاس یا مشاوره
                   </Link>
                 </section>

@@ -8,6 +8,7 @@ import { lockState, requeueAfterRegrant, LOCKED_MESSAGE } from '@/lib/roles/revo
 import { bustProfileCaches } from '@/lib/profiles/cache-bust';
 import { isValidSlug } from '@/lib/slug';
 import { findDuplicates, PUBLIC_PATH } from '@/lib/business/claim';
+import { displayNameOf } from '@/lib/business/normalize';
 import {
   PROFILE_KINDS, getProfileByOwner, getProfileBySlug, listProfiles, saveProfile, managerNameOf, initialStatus,
   MAX_DOC_BYTES, LicenseUploadError, type ProfileKind,
@@ -187,16 +188,16 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ kind: stri
      ساخته (claimable، هم‌نام در همان شهر)، صفحه‌ی دوم ساخته نمی‌شود و کاربر به
      «درخواست مالکیت» روی همان صفحه فرستاده می‌شود. هم‌نامِ صاحب‌دار جلوی ثبت را
      نمی‌گیرد (دو مربیِ هم‌نام در یک شهر ممکن است). ویرایشِ پروفایلِ موجود هرگز. */
-  if (kind === 'coach' || kind === 'seller') {
+  if (kind === 'coach' || kind === 'seller' || kind === 'referee' || kind === 'player') {
     const { data: mine } = await sb().from('profiles').select('id').eq('kind', kind).eq('owner_id', actor.id).limit(1);
     if (!(mine ?? []).length) {
-      const name = kind === 'seller' ? str(data.title, 120) : `${str(data.firstNameFa, 60)} ${str(data.lastNameFa, 60)}`.trim();
+      const name = displayNameOf(kind, data).slice(0, 120);
       const dup = (await findDuplicates(kind, name, str(data.city, 80))).find(d => d.claimable);
       if (dup) {
         return NextResponse.json({
           message: kind === 'seller'
             ? 'صفحه‌ی این فروشگاه پیش‌تر در سایت ساخته شده است. اگر صاحب آن هستید، از همان صفحه «درخواست مالکیت» بدهید'
-            : 'صفحه‌ی شما پیش‌تر در سایت ساخته شده است. از همان صفحه «درخواست مالکیت» بدهید تا در اختیارتان قرار بگیرد',
+            : 'صفحه‌ی شما پیش‌تر در سایت ساخته شده است. از همان صفحه «درخواست مالکیت» بدهید تا در اختیارتان قرار بگیرد',  // مربی، داور، بازیکن
           code: 'claimable_exists',
           href: `${PUBLIC_PATH[kind]}/${encodeURIComponent(dup.slug || dup.id)}`,
         }, { status: 409 });

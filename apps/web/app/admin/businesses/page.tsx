@@ -22,7 +22,7 @@ import { BusinessRows } from '../../../components/admin/business/BusinessRows'
 import { ClaimsPanel } from '../../../components/admin/business/ClaimsPanel'
 import { FunnelCards } from '../../../components/admin/business/FunnelCards'
 import { NewBusinessDialog } from '../../../components/admin/business/NewBusinessDialog'
-import { KIND_FA, dateFa, fa, type BizKind, type Report } from '../../../components/admin/business/types'
+import { BIZ_KINDS, KIND_FA, dateFa, fa, type BizKind, type Report } from '../../../components/admin/business/types'
 
 type Filter = 'all' | 'active' | 'inactive' | 'incomplete' | 'claimable'
 
@@ -68,11 +68,11 @@ export default function AdminBusinesses() {
       <AdminHeader
         icon={<Briefcase size={26} className="text-gold-text" aria-hidden />}
         title="گزارش کسب‌وکارها"
-        description="باشگاه‌ها، مربیان و فروشگاه‌ها: وضعیت، درصد تکمیل پروفایل و آمار واقعی ۳۰ روز اخیر"
+        description="باشگاه‌ها، مربیان، فروشگاه‌ها، داوران و بازیکنان: وضعیت، درصد تکمیل پروفایل و آمار واقعی ۳۰ روز اخیر"
         actions={
           <div className="adm-actions">
             <Button variant="secondary" icon={<RefreshCw size={15} aria-hidden />} onClick={() => void load()} loading={state === 'loading'}>بازخوانی</Button>
-            <Button icon={<Plus size={15} aria-hidden />} onClick={() => setCreating(true)}>ساخت صفحه‌ی کسب‌وکار</Button>
+            <Button icon={<Plus size={15} aria-hidden />} onClick={() => setCreating(true)}>ساخت صفحه</Button>
           </div>
         } />
 
@@ -106,7 +106,7 @@ export default function AdminBusinesses() {
               <select aria-label="نوع کسب‌وکار" value={kind} onChange={e => setKind(e.target.value as BizKind | 'all')}
                 className="min-h-11 rounded-field border border-line/20 bg-white px-3 text-base text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep">
                 <option value="all">همه‌ی انواع</option>
-                {(['club', 'coach', 'seller'] as BizKind[]).map(k => <option key={k} value={k}>{KIND_FA[k]}</option>)}
+                {BIZ_KINDS.map(k => <option key={k} value={k}>{KIND_FA[k]}</option>)}
               </select>
             </div>
             <TabStrip value={filter} onChange={k => setFilter(k as Filter)} tabs={[

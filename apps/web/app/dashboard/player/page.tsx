@@ -249,6 +249,8 @@ export default function PlayerDashboard() {
        اصلا نمی‌دید. */
     if (savedSlug === null) { setErr('نشانی اختصاصی هنوز خوانده نشده — چند لحظه صبر کنید یا صفحه را تازه کنید'); return }
     const res = await saveProfileRemote('player', profile.slug, profile as unknown as Record<string, unknown>)
+    /* صفحه‌ی همین بازیکن را مدیر پیش‌تر ساخته ⟵ به همان صفحه برای «درخواست مالکیت» (آذرِ ۱۴۰۵) */
+    if (!res.ok && res.claimHref) { window.location.assign(`${res.claimHref}#claim`); return }
     if (!res.ok) { setErr(res.message ?? 'ذخیره روی سرور انجام نشد'); return }
 
     /* از این لحظه نشانی منتشر شده و قفل می‌شود: هر تغییر بعدی

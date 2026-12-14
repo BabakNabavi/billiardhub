@@ -42,8 +42,8 @@ export function BusinessRows({ rows, incompleteBelow }: { rows: BizRow[]; incomp
               <p className="text-xs leading-6 text-ink-2">مانده: {r.missing.slice(0, 4).join('، ')}{r.missing.length > 4 ? ` و ${fa(r.missing.length - 4)} مورد دیگر` : ''}</p>
             )}
 
-            <dl className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-5">
-              {[['بازدید', r.stats.views], ['تماس', r.stats.call], ['نقشه', r.stats.map], ['شبکه/سایت', r.stats.social]].map(([k, v]) => (
+            <dl className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4 lg:grid-cols-7">
+              {[['بازدید', r.stats.views], ['تماس', r.stats.call], ['نقشه', r.stats.map], ['شبکه/سایت', r.stats.social], ['درخواست', r.stats.request ?? null], ['QR/اشتراک', r.stats.share ?? null]].map(([k, v]) => (
                 <div key={k as string} className="rounded-field bg-black/[.03] px-2 py-1.5"><dt className="text-ink-3">{k} ۳۰ روز</dt><dd className="font-bold text-ink">{statFa(v as number | null)}</dd></div>
               ))}
               <div className="rounded-field bg-black/[.03] px-2 py-1.5"><dt className="text-ink-3">ثبت</dt><dd className="font-bold text-ink">{dateFa(r.createdAt)}</dd></div>

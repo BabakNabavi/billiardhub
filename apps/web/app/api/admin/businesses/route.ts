@@ -5,7 +5,8 @@ import { sb, actorFromRequest, audit, clientIp } from '@/lib/finance/db';
 import { can } from '@/lib/admin/permissions';
 import { bustProfileCaches } from '@/lib/profiles/cache-bust';
 import { revalidateHomeFeatured } from '@/lib/home-featured';
-import { clubCompleteness, sellerCompleteness, coachBizCompleteness, INCOMPLETE_BELOW, type BusinessKind } from '@/lib/business/completeness';
+import { clubCompleteness, sellerCompleteness, coachBizCompleteness, refereeCompleteness, playerCompleteness, INCOMPLETE_BELOW, type BusinessKind } from '@/lib/business/completeness';
+import { displayNameOf } from '@/lib/business/normalize';
 import { createClaimablePage, findDuplicates, missingSchema, NOT_READY, PUBLIC_PATH } from '@/lib/business/claim';
 
 /* ─────────────────────────────────────────────────────────────
@@ -22,7 +23,12 @@ import { createClaimablePage, findDuplicates, missingSchema, NOT_READY, PUBLIC_P
 
 const DAY = 86_400_000;
 const tehranDay = (t: number) => new Date(t).toLocaleDateString('en-CA', { timeZone: 'Asia/Tehran' });
-const BIZ_ROLES = ['club_owner', 'coach', 'seller'];
+const BIZ_ROLES = ['club_owner', 'coach', 'seller', 'referee', 'player'];
+const PROFILE_KINDS = ['coach', 'seller', 'referee', 'player'];
+const COMPLETENESS: Record<string, (d: Row) => { score: number; items: { label: string; done: boolean }[] }> = {
+  coach: coachBizCompleteness, seller: sellerCompleteness, referee: refereeCompleteness, player: playerCompleteness,
+};
+const FALLBACK_NAME: Record<string, string> = { coach: 'مربی', seller: 'فروشگاه', referee: 'داور', player: 'بازیکن' };
 type Row = Record<string, unknown>;
 const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
 
@@ -41,7 +47,7 @@ export async function GET(req: NextRequest) {
 
   const [clubsR, profR, evR, cvR, usersR, rrR, claimsR] = await Promise.all([
     sb().from('clubs').select('*').eq('is_demo', false).order('createdAt', { ascending: false }).limit(2000),
-    sb().from('profiles').select('*').in('kind', ['coach', 'seller']).eq('is_demo', false).order('created_at', { ascending: false }).limit(4000),
+    sb().from('profiles').select('*').in('kind', PROFILE_KINDS).eq('is_demo', false).order('created_at', { ascending: false }).limit(4000),
     sb().from('business_events_daily').select('kind,entity_id,event,count').gte('day', since30).limit(50000),
     sb().from('profile_views_daily').select('profile_id,views').gte('day', since30).limit(50000),
     sb().from('users').select('id,"createdAt"').gte('createdAt', new Date(now - 182 * DAY).toISOString()).limit(20000),
@@ -92,11 +98,11 @@ export async function GET(req: NextRequest) {
     ...profs.map(p => {
       const kind = p.kind as BusinessKind;
       const d = (p.data ?? {}) as Row;
-      const comp = kind === 'seller' ? sellerCompleteness(d) : coachBizCompleteness(d);
+      const comp = COMPLETENESS[kind]!(d);
       const status = p.status === 'approved' ? 'active' : p.status === 'rejected' ? 'rejected' : 'pending';
       return {
         kind, id: str(p.id), slug: str(p.slug), city: str(d.city),
-        name: kind === 'seller' ? str(d.title) || 'فروشگاه' : `${str(d.firstNameFa)} ${str(d.lastNameFa)}`.trim() || 'مربی',
+        name: displayNameOf(kind, d) || FALLBACK_NAME[kind] || 'پروفایل',
         status, verified: p.verified === true, claimable: p.claimable === true,
         score: comp.score, missing: comp.items.filter(i => !i.done).map(i => i.label),
         createdAt: str(p.created_at), ownerId: str(p.owner_id),
@@ -115,13 +121,15 @@ export async function GET(req: NextRequest) {
         call: eventsReady ? s.call ?? 0 : null,
         map: eventsReady ? s.map ?? 0 : null,
         social: eventsReady ? (s.social ?? 0) + (s.website ?? 0) : null,
+        request: eventsReady ? s.request ?? 0 : null,
+        share: eventsReady ? s.share ?? 0 : null,
       };
     })(),
   })).sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
 
   /* نقشِ کسب‌وکار گرفته ولی صفحه‌ای نساخته — همان «ثبت‌نام کرده ولی تکمیل نکرده» */
   const hasPage = new Set(rows.filter(r => !r.claimable).map(r => `${r.kind}|${r.ownerId}`));
-  const roleKind: Record<string, BusinessKind> = { club_owner: 'club', coach: 'coach', seller: 'seller' };
+  const roleKind: Record<string, BusinessKind> = { club_owner: 'club', coach: 'coach', seller: 'seller', referee: 'referee', player: 'player' };
   const seen = new Set<string>();
   const noPage = ((rrR.data ?? []) as Row[])
     .map(r => ({ kind: roleKind[str(r.role)]!, userId: str(r.user_id), at: str(r.created_at) }))
@@ -132,11 +140,11 @@ export async function GET(req: NextRequest) {
 
   /* قیف و روندِ ماهانه — شمارِ واقعی از جدول‌ها */
   const monthOf = (iso: string) => new Date(iso).toLocaleDateString('fa-IR-u-ca-persian', { year: 'numeric', month: 'long', timeZone: 'Asia/Tehran' });
-  const months: { key: string; users: number; club: number; coach: number; seller: number }[] = [];
+  const months: { key: string; users: number; club: number; coach: number; seller: number; referee: number; player: number }[] = [];
   const mIdx = new Map<string, number>();
   for (let i = 5; i >= 0; i--) {
     const k = monthOf(new Date(now - i * 30.4 * DAY).toISOString());
-    if (!mIdx.has(k)) { mIdx.set(k, months.length); months.push({ key: k, users: 0, club: 0, coach: 0, seller: 0 }); }
+    if (!mIdx.has(k)) { mIdx.set(k, months.length); months.push({ key: k, users: 0, club: 0, coach: 0, seller: 0, referee: 0, player: 0 }); }
   }
   for (const u of (usersR.data ?? []) as Row[]) { const i = mIdx.get(monthOf(str(u.createdAt))); if (i !== undefined) months[i]!.users++; }
   for (const r of rows) { if (r.claimable || !r.createdAt) continue; const i = mIdx.get(monthOf(r.createdAt)); if (i !== undefined) months[i]![r.kind]++; }
@@ -176,7 +184,7 @@ export async function GET(req: NextRequest) {
 }
 
 const NewBody = z.object({
-  kind: z.enum(['club', 'coach', 'seller']),
+  kind: z.enum(['club', 'coach', 'seller', 'referee', 'player']),
   name: z.string().trim().min(2, 'نام را کامل بنویسید').max(120),
   lastName: z.string().trim().max(60).optional(),
   province: z.string().trim().min(1, 'استان را انتخاب کنید').max(80),
@@ -195,7 +203,7 @@ export async function POST(req: NextRequest) {
   const b = parsed.data;
   if (b.kind === 'club' && !b.address) return NextResponse.json({ message: 'آدرس باشگاه لازم است' }, { status: 400 });
 
-  const fullName = b.kind === 'coach' ? `${b.name} ${b.lastName ?? ''}`.trim() : b.name;
+  const fullName = b.kind === 'club' || b.kind === 'seller' ? b.name : `${b.name} ${b.lastName ?? ''}`.trim();
   const dups = await findDuplicates(b.kind, fullName, b.city);
   if (dups.length && !b.force) {
     return NextResponse.json({

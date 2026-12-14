@@ -16,7 +16,7 @@
 
 import { coachCompleteness } from '../coach/completeness'
 
-export type BusinessKind = 'club' | 'coach' | 'seller'
+export type BusinessKind = 'club' | 'coach' | 'seller' | 'referee' | 'player'
 
 export interface BizItem {
   key: string
@@ -99,6 +99,34 @@ export function sellerCompleteness(s: SellerInput): BizCompleteness {
     { key: 'social', label: 'اینستاگرام یا واتساپ', weight: 10, place: 'f-insta', done: filled(s.instagram) || filled(s.whatsapp) },
     { key: 'banner', label: 'بنر هدر', weight: 5, place: 'f-banner', done: list(s.banners).some(filled) },
     { key: 'license', label: 'جواز کسب (برای تیک آبی)', weight: 5, place: 'f-license', done: !!cert },
+  ]
+  return { score: total(items), items }
+}
+
+/* ── داور و بازیکن (آذرِ ۱۴۰۵) — فقط برای گزارشِ مدیر؛ place خالی یعنی پیوندِ پنل ندارد ── */
+const longest = (...vs: unknown[]) => Math.max(0, ...vs.map(v => (Array.isArray(v) ? [...v.filter(x => typeof x === 'string').join(' ').trim()].length : chars(v))))
+const withUrl = (xs: unknown) => list(xs).filter(x => filled((x as { url?: unknown } | null)?.url)).length
+
+export function refereeCompleteness(d: Record<string, unknown>): BizCompleteness {
+  const items: BizItem[] = [
+    { key: 'photo', label: 'عکس پروفایل', weight: 25, place: '', done: filled(d.photo) },
+    { key: 'bio', label: 'معرفی و سوابق داوری', weight: 25, place: '', done: longest(d.fullBio, d.shortBio) >= DESC_MIN },
+    { key: 'grades', label: 'درجه‌ی داوری', weight: 20, place: '', done: list(d.grades).length > 0 },
+    { key: 'gallery', label: `دست‌کم ${PHOTOS_MIN} عکس در گالری`, weight: 15, place: '', done: withUrl(d.gallery) >= PHOTOS_MIN },
+    { key: 'cover', label: 'عکس کاور', weight: 5, place: '', done: filled(d.coverImage) },
+    { key: 'cert', label: 'مدرک داوری (برای تیک آبی)', weight: 10, place: '', done: !!(d.certificate && typeof d.certificate === 'object' && filled((d.certificate as { url?: unknown }).url)) },
+  ]
+  return { score: total(items), items }
+}
+
+export function playerCompleteness(d: Record<string, unknown>): BizCompleteness {
+  const items: BizItem[] = [
+    { key: 'photo', label: 'عکس پروفایل', weight: 25, place: '', done: filled(d.photo) },
+    { key: 'bio', label: 'معرفی بازیکن', weight: 25, place: '', done: longest(d.bio, d.intro) >= DESC_MIN },
+    { key: 'record', label: 'افتخارات یا مسابقات', weight: 20, place: '', done: list(d.highlights).length > 0 || list(d.tournaments).length > 0 },
+    { key: 'gallery', label: `دست‌کم ${PHOTOS_MIN} عکس در گالری`, weight: 15, place: '', done: withUrl(d.gallery) >= PHOTOS_MIN },
+    { key: 'scene', label: 'تصویر پس‌زمینه', weight: 5, place: '', done: filled(d.scene) },
+    { key: 'club', label: 'باشگاه یا رنکینگ', weight: 10, place: '', done: filled(d.clubName) || filled(d.ranking) },
   ]
   return { score: total(items), items }
 }

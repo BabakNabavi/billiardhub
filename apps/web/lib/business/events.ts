@@ -3,18 +3,24 @@
    جدول و تابع در مهاجرتِ ۱۲۲ (business_events_daily) است.
    ───────────────────────────────────────────────────────────── */
 
-export const BIZ_KINDS = ['club', 'coach', 'seller'] as const
+export const BIZ_KINDS = ['club', 'coach', 'seller', 'referee', 'player'] as const
 export type BizKind = (typeof BIZ_KINDS)[number]
 
-export const BIZ_EVENTS = ['view', 'call', 'map', 'social', 'website'] as const
+/* request و share از مهاجرتِ ۱۲۳: دکمه‌های غیرلینکی با data-biz-event شمرده می‌شوند */
+export const BIZ_EVENTS = ['view', 'call', 'map', 'social', 'website', 'request', 'share'] as const
 export type BizEvent = (typeof BIZ_EVENTS)[number]
 
 export const BIZ_EVENT_LABEL: Record<BizEvent, string> = {
   view: 'بازدید', call: 'کلیک تماس', map: 'کلیک نقشه و مسیریابی', social: 'کلیک شبکه‌ی اجتماعی', website: 'کلیک وب‌سایت',
+  request: 'درخواست (کلاس و …)', share: 'کارت QR و اشتراک‌گذاری',
 }
 
 const MAP_HOSTS = /(^|\.)(google\.[a-z.]+|goo\.gl|neshan\.org|balad\.ir|waze\.com|openstreetmap\.org)$/i
 const SOCIAL_HOSTS = /(^|\.)(instagram\.com|wa\.me|whatsapp\.com|t\.me|telegram\.me|eitaa\.com|rubika\.ir|ble\.ir|aparat\.com|youtube\.com|linkedin\.com|x\.com|twitter\.com)$/i
+
+/** مقدارِ data-biz-event اگر رویدادِ شناخته‌شده باشد */
+export const asBizEvent = (v: string | null | undefined): BizEvent | null =>
+  (BIZ_EVENTS as readonly string[]).includes(String(v)) ? (v as BizEvent) : null
 
 /** لینکِ کلیک‌شده چه رویدادی است؛ null یعنی شمرده نمی‌شود (لینکِ داخلی و …) */
 export function classifyHref(href: string, siteHost: string): BizEvent | null {

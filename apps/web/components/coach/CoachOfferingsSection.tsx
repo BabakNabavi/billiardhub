@@ -88,7 +88,7 @@ export function CoachOfferingsSection({ offerings, packages, singlePrice, single
             <li key={r.key} className="border-b border-line/[.08] last:border-0">
               {href
                 ? (
-                  <Link href={href}
+                  <Link href={href} data-biz-event="request"
                     className="flex min-h-11 items-center gap-3 p-4 no-underline transition-colors hover:bg-gold/[.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold-deep">
                     <span className="sr-only">درخواست: </span>
                     {body}

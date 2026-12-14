@@ -135,4 +135,37 @@ check('تکراری برای مربی و فروشگاه: فقط ساختِ او�
   assert.ok(read('lib/profiles/client.ts').includes("j.href.startsWith('/')"), 'فقط نشانیِ داخلی')
 })
 
+check('داور و بازیکن: وزن‌ها ۱۰۰، خالی صفر، نامِ هر نوع از فیلدِ خودش', () => {
+  for (const f of [B.refereeCompleteness, B.playerCompleteness]) {
+    const { items, score } = f({})
+    assert.equal(items.reduce((s, i) => s + i.weight, 0), 100)
+    assert.equal(score, 0)
+  }
+  assert.equal(B.playerCompleteness({ bio: ['ب'.repeat(B.DESC_MIN)] }).items.find(i => i.key === 'bio').done, true, 'bioِ بازیکن آرایه است')
+  assert.equal(N.displayNameOf('player', { name: 'علی رضایی' }), 'علی رضایی')
+  assert.equal(N.displayNameOf('referee', { firstNameFa: 'سارا', lastNameFa: 'احمدی' }), 'سارا احمدی')
+  assert.equal(N.displayNameOf('seller', { title: 'کیو' }), 'کیو')
+})
+
+check('کلیکِ دکمه‌ی غیرلینکی با data-biz-event شمرده می‌شود و بر نشانی مقدم است', () => {
+  assert.equal(E.asBizEvent('request'), 'request')
+  assert.equal(E.asBizEvent('share'), 'share')
+  assert.equal(E.asBizEvent('hack'), null)
+  const t = read('components/business/BizTracker.tsx')
+  assert.ok(t.indexOf("closest?.('[data-biz-event]')") < t.indexOf("closest?.('a[href]')"))
+  assert.ok(read('components/business-card/BusinessCardButton.tsx').includes('data-biz-event="share"'))
+  assert.equal((read('app/coaches/[id]/CoachProfileClient.tsx').match(/data-biz-event="request"/g) ?? []).length, 2)
+  assert.ok(read('components/coach/CoachOfferingsSection.tsx').includes('data-biz-event="request"'))
+})
+
+check('داور و بازیکن در همه‌ی چرخه: صفحه، آمار، مالکیت، تکراری', () => {
+  assert.ok(read('app/referees/[id]/page.tsx').includes('<BizTracker kind="referee"') && read('app/referees/[id]/page.tsx').includes('<ClaimBanner kind="referee"'))
+  assert.ok(read('app/players/[id]/layout.tsx').includes('<BizTracker kind="player"') && read('app/players/[id]/layout.tsx').includes('<ClaimBanner kind="player"'))
+  assert.ok(read('lib/business/claim.ts').includes("referee: 'referee', player: 'player'"), 'نقشِ درست پس از تأییدِ مالکیت')
+  for (const d of ['app/referees/dashboard/page.tsx', 'app/dashboard/player/page.tsx']) assert.ok(read(d).includes('res.claimHref'), d)
+  const m = read('../../supabase/migrations/123_business_referee_player.sql').replace(/\/\*[\s\S]*?\*\//g, '')
+  assert.ok(!/\bDELETE\b|\bUPDATE\b|\bTRUNCATE\b|DROP TABLE|DROP COLUMN/i.test(m), 'فقط قیدها')
+  for (const v of ["'referee'", "'player'", "'request'", "'share'", "'register_start'", "'club'"]) assert.ok(m.includes(v), v)
+})
+
 console.log(`\n  نتیجه: ${count} موفق — بی‌شبکه و بی‌نوشتن در دیتابیس`)

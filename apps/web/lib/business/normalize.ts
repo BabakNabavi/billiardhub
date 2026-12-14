@@ -12,3 +12,11 @@ export function normalizeName(raw: string): string {
     .replace(GENERIC, '')
     .replace(/[\s‌‍\-_.،,()«»"'0-9۰-۹]/g, '')
 }
+
+/** نامِ نمایشیِ پروفایل از دادهٔ jsonbِ هر نوع — فروشگاه title، بازیکن name، بقیه نام و نام خانوادگی */
+export function displayNameOf(kind: string, d: Record<string, unknown>): string {
+  const s = (v: unknown) => (typeof v === 'string' ? v.trim() : '')
+  if (kind === 'seller') return s(d.title) || s(d.name)
+  if (kind === 'player') return s(d.name) || `${s(d.firstNameFa)} ${s(d.lastNameFa)}`.trim()
+  return `${s(d.firstNameFa)} ${s(d.lastNameFa)}`.trim() || s(d.name)
+}

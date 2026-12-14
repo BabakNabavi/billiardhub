@@ -12,7 +12,7 @@
    ───────────────────────────────────────────────────────────── */
 
 import { useEffect } from 'react'
-import { classifyHref, type BizEvent, type BizKind } from '../../lib/business/events'
+import { asBizEvent, classifyHref, type BizEvent, type BizKind } from '../../lib/business/events'
 
 function send(kind: BizKind, id: string, event: BizEvent) {
   const body = JSON.stringify({ kind, id, event })
@@ -38,6 +38,10 @@ export function BizTracker({ kind, id, views = true }: { kind: BizKind; id: stri
       }, 2500)
     }
     const onClick = (e: MouseEvent) => {
+      /* دکمه‌ی غیرلینکی (یا لینکِ داخلی) که خودش می‌گوید چه رویدادی است — بر نشانیِ لینک مقدم است */
+      const tagged = (e.target as Element | null)?.closest?.('[data-biz-event]')
+      const ev0 = asBizEvent(tagged?.getAttribute('data-biz-event'))
+      if (ev0) { send(kind, id, ev0); return }
       const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
       if (!a) return
       const ev = classifyHref(a.getAttribute('href') ?? '', location.hostname)

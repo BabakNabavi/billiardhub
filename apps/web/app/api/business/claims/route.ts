@@ -15,7 +15,7 @@ import { missingSchema, NOT_READY } from '@/lib/business/claim';
    ───────────────────────────────────────────────────────────── */
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const Kind = z.enum(['club', 'coach', 'seller']);
+const Kind = z.enum(['club', 'coach', 'seller', 'referee', 'player']);
 const MAX_OPEN = 3;
 
 async function pageOf(kind: string, id: string): Promise<{ owner: string; claimable: boolean } | null | 'not_ready'> {

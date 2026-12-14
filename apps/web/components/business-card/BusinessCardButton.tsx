@@ -34,7 +34,8 @@ export function BusinessCardButton({ card, fileBase, className = 'ch-hero-cta ch
   const close = useCallback(() => setOpen(false), [])
   return (
     <>
-      <button type="button" className={className} onClick={() => setOpen(true)} aria-haspopup="dialog">
+      {/* data-biz-event: بازکردنِ کارت در آمارِ صفحه شمرده می‌شود (components/business/BizTracker) */}
+      <button type="button" className={className} onClick={() => setOpen(true)} aria-haspopup="dialog" data-biz-event="share">
         <QrCode size={17} aria-hidden />{label}
       </button>
       {open && <BusinessCardDialog input={card} fileName={`${safeName(fileBase)}-billiardhub-card.png`} onClose={close} />}

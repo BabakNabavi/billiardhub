@@ -6,8 +6,8 @@ export function FunnelCards({ funnel, months }: Pick<Report, 'funnel' | 'months'
   const steps: [string, number | null, string][] = [
     ['شروع ثبت‌نام', funnel.registerStart, 'کد پیامکی ثبت‌نام فرستاده شد'],
     ['ثبت‌نام کامل', funnel.registered, 'حساب ساخته شد'],
-    ['انتخاب نقش کسب‌وکار', funnel.businessRole, 'باشگاه‌دار، مربی یا فروشنده'],
-    ['ساخت صفحه', funnel.pageCreated, 'صفحه‌ی باشگاه، مربی یا فروشگاه'],
+    ['انتخاب نقش حرفه‌ای', funnel.businessRole, 'باشگاه‌دار، مربی، فروشنده، داور یا بازیکن'],
+    ['ساخت صفحه', funnel.pageCreated, 'صفحه‌ی هر پنج نوع'],
     ['پروفایل ۸۰٪+', funnel.profileComplete, 'از صفحه‌های همین بازه'],
   ]
   return (
@@ -25,10 +25,10 @@ export function FunnelCards({ funnel, months }: Pick<Report, 'funnel' | 'months'
       <div className="adm-table-wrap">
         <table className="adm-table">
           <caption className="sr-only">ثبت‌نام در شش ماه اخیر</caption>
-          <thead><tr><th scope="col">ماه</th><th scope="col">کاربر تازه</th><th scope="col">باشگاه</th><th scope="col">مربی</th><th scope="col">فروشگاه</th></tr></thead>
+          <thead><tr><th scope="col">ماه</th><th scope="col">کاربر تازه</th><th scope="col">باشگاه</th><th scope="col">مربی</th><th scope="col">فروشگاه</th><th scope="col">داور</th><th scope="col">بازیکن</th></tr></thead>
           <tbody>
             {months.map(m => (
-              <tr key={m.key}><th scope="row" className="text-start text-sm font-bold">{m.key}</th><td>{fa(m.users)}</td><td>{fa(m.club)}</td><td>{fa(m.coach)}</td><td>{fa(m.seller)}</td></tr>
+              <tr key={m.key}><th scope="row" className="text-start text-sm font-bold">{m.key}</th><td>{fa(m.users)}</td><td>{fa(m.club)}</td><td>{fa(m.coach)}</td><td>{fa(m.seller)}</td><td>{fa(m.referee ?? 0)}</td><td>{fa(m.player ?? 0)}</td></tr>
             ))}
           </tbody>
         </table>

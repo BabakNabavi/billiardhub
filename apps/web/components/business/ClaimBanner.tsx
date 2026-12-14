@@ -14,8 +14,8 @@ import { usePathname } from 'next/navigation'
 import { BadgeCheck, Loader2 } from 'lucide-react'
 import { apiFetch } from '../../lib/http'
 
-const SUBJECT = { club: 'باشگاه', coach: 'مربی', seller: 'فروشگاه' } as const
-const OWNER = { club: 'مدیر این باشگاه', coach: 'خودِ این مربی', seller: 'صاحب این فروشگاه' } as const
+const SUBJECT = { club: 'باشگاه', coach: 'مربی', seller: 'فروشگاه', referee: 'داور', player: 'بازیکن' } as const
+const OWNER = { club: 'مدیر این باشگاه', coach: 'خودِ این مربی', seller: 'صاحب این فروشگاه', referee: 'خودِ این داور', player: 'خودِ این بازیکن' } as const
 
 const BTN = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border-[1.5px] border-[#0A66C2] bg-white px-5 text-sm font-bold text-[#0A66C2] transition-colors hover:bg-[#0A66C2]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A66C2] focus-visible:ring-offset-2 disabled:opacity-60'
 
@@ -60,7 +60,7 @@ export function ClaimBanner({ kind, id }: { kind: keyof typeof SUBJECT; id: stri
         <div className="min-w-0 flex-1">
           <h2 className="text-base font-bold text-ink">{OWNER[kind]} هستید؟</h2>
           <p className="mt-1 text-sm leading-7 text-ink-2">
-            این صفحه را بیلیارد هاب ساخته است. با درخواست مالکیت، پس از تأیید مدیر سایت، اطلاعات، عکس‌ها و راه‌های تماس این {SUBJECT[kind]} را خودتان مدیریت می‌کنید
+            این صفحه را بیلیارد هاب ساخته است. با درخواست مالکیت، پس از تأیید مدیر سایت، اطلاعات، عکس‌ها و راه‌های ارتباطی صفحه‌ی این {SUBJECT[kind]} را خودتان مدیریت می‌کنید
           </p>
         </div>
         {st.mine === 'pending' ? (
