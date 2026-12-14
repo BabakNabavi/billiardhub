@@ -213,7 +213,7 @@ export default function TransactionsReport({ from, to }: { from: string; to: str
         .tr-sel:focus-visible,.tr-csv:focus-visible,.tr-tl:focus-visible,
         .tr-pg button:focus-visible{outline:2px solid ${GOLD_D};outline-offset:2px}
         .tr-count{font-size:12px;color:${MUT};margin-inline-start:auto}
-        .tr-note{font-size:12px;font-weight:700;color:#8A5A12;background:rgba(10,102,194,.12);
+        .tr-note{font-size:12px;font-weight:700;color:#004182;background:rgba(10,102,194,.12);
           border:1px solid rgba(10,102,194,.34);border-radius:10px;padding:9px 12px;margin:0 0 12px}
         .tr-sums{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:11px 14px;
           background:${GROUND};border:1px solid ${LINE};border-radius:12px;margin-bottom:12px}

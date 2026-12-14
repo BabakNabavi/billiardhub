@@ -165,7 +165,7 @@ export default function AdminFeaturesPage() {
               </div>
             </div>
 
-            <p style={{ display: 'flex', gap: 8, alignItems: 'flex-start', margin: '15px 0 0', padding: '10px 12px', background: 'rgba(10,102,194,0.07)', border: '1px solid rgba(10,102,194,0.22)', borderRadius: 10, fontSize: 12, lineHeight: 1.9, color: '#6B5225' }}>
+            <p style={{ display: 'flex', gap: 8, alignItems: 'flex-start', margin: '15px 0 0', padding: '10px 12px', background: 'rgba(10,102,194,0.07)', border: '1px solid rgba(10,102,194,0.22)', borderRadius: 10, fontSize: 12, lineHeight: 1.9, color: '#004182' }}>
               <Info size={14} style={{ flexShrink: 0, marginTop: 3 }} />
               <span>
                 خاموش‌کردن هیچ داده‌ای را حذف نمی‌کند، گفتگوها، پاسخ‌ها و اعلان‌های قبلی
