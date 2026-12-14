@@ -14,6 +14,8 @@ export interface ClaimRow {
   id: string; kind: BizKind; entityId: string; note: string; createdAt: string
   page: { name: string; href: string; city: string } | null
   person: { name: string; phone: string } | null
+  /** درخواست‌دهنده از قبل پروفایلِ همین نوع را دارد — تأیید ممکن نیست */
+  conflict?: { href: string; status: string } | null
 }
 export interface Report {
   rows: BizRow[]; noPage: NoPageRow[]; claims: ClaimRow[]

@@ -5,7 +5,7 @@ import { sb, actorFromRequest, audit, clientIp } from '@/lib/finance/db';
 import { can } from '@/lib/admin/permissions';
 import { bustProfileCaches } from '@/lib/profiles/cache-bust';
 import { revalidateHomeFeatured } from '@/lib/home-featured';
-import { transferOwnership } from '@/lib/business/claim';
+import { transferOwnership, ownProfileOf, KIND_LABEL, STATUS_FA } from '@/lib/business/claim';
 
 /* PATCH {id, action: approve|reject, reason?} — بررسیِ درخواستِ مالکیت (کلیدِ «businesses»).
    تأیید: مالکیت منتقل می‌شود (lib/business/claim) و بقیه‌ی درخواست‌های بازِ همان
@@ -36,6 +36,15 @@ export async function PATCH(req: NextRequest) {
     await sb().from('business_claims').update({ status: 'rejected', reject_reason: reason || null, ...stamp }).eq('id', id).eq('status', 'pending');
     void audit({ actorId: actor.id, actorRole: 'admin', action: 'BUSINESS_CLAIM_REJECTED', entityType: c.kind, entityId: c.entity_id, newValue: { claim: id, reason }, ip: clientIp(req) ?? undefined });
     return NextResponse.json({ ok: true });
+  }
+
+  /* درخواست‌دهنده از قبل پروفایلی از همین نوع دارد ⟵ انتقال ممکن نیست (profiles_owner_uniq) */
+  const own = await ownProfileOf(c.kind, c.user_id);
+  if (own) {
+    return NextResponse.json({
+      message: `این کاربر از قبل یک پروفایل ${KIND_LABEL[c.kind]} دارد (نشانی ${own.slug}، ${STATUS_FA[own.status] ?? own.status}). هر حساب فقط یک پروفایل از هر نوع می‌تواند داشته باشد؛ درخواست را رد کنید یا اول پروفایل قبلی را تعیین تکلیف کنید`,
+      code: 'has_own_profile',
+    }, { status: 409 });
   }
 
   const moved = await transferOwnership(c.kind, c.entity_id, c.user_id);

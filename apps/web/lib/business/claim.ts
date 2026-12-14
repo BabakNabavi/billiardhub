@@ -104,6 +104,21 @@ export async function createClaimablePage(p: NewPage, adminId: string): Promise<
   return { id: r.id, slug: r.slug }
 }
 
+/* ── هر حساب یک پروفایل از هر نوع (profiles_owner_uniq روی kind, owner_id) ──
+   آزمونِ چرخه (آذرِ ۱۴۰۵) نشان داد: کسی که پیش‌تر خودش پروفایلی از همان نوع
+   ساخته — حتی ردشده یا پنهان — نمی‌تواند صاحبِ صفحه‌ی ساخته‌ی مدیر شود و تأیید
+   با «duplicate key» شکست می‌خورد. حالا هم هنگامِ درخواست و هم هنگامِ تأیید از پیش
+   سنجیده می‌شود. باشگاه چنین قیدی ندارد (یک نفر چند باشگاه می‌تواند داشته باشد). */
+export const STATUS_FA: Record<string, string> = { approved: 'منتشرشده', pending: 'در انتظار بررسی', rejected: 'ردشده یا پنهان' }
+export async function ownProfileOf(kind: BusinessKind, userId: string): Promise<{ slug: string; status: string } | null> {
+  if (kind === 'club') return null
+  const { data, error } = await sb().from('profiles').select('slug,status')
+    .eq('kind', kind).eq('owner_id', userId).eq('is_demo', false).limit(1)
+  if (error) { console.error('[business/claim] own profile:', error.message); return null }
+  const r = ((data ?? []) as { slug: string; status: string }[])[0]
+  return r ?? null
+}
+
 /** نقش را به ستون‌های کاربر می‌دهد (همان قاعده‌ی /api/roles/request) */
 async function grantRole(userId: string, role: string): Promise<void> {
   if (await lockState(userId, role) !== 'free') return

@@ -168,4 +168,20 @@ check('داور و بازیکن در همه‌ی چرخه: صفحه، آمار،
   for (const v of ["'referee'", "'player'", "'request'", "'share'", "'register_start'", "'club'"]) assert.ok(m.includes(v), v)
 })
 
+check('مالکیت: کسی که خودش پروفایلِ همان نوع را دارد، پیشاپیش رد می‌شود (profiles_owner_uniq)', () => {
+  const cl = read('lib/business/claim.ts')
+  assert.ok(cl.includes("if (kind === 'club') return null"), 'باشگاه قیدِ یک‌به‌یک ندارد')
+  const post = read('app/api/business/claims/route.ts')
+  assert.ok(post.indexOf('ownProfileOf(kind, actor.id)') < post.indexOf(".from('business_claims').insert("), 'پیش از ثبت')
+  const pat = read('app/api/admin/business-claims/route.ts')
+  assert.ok(pat.indexOf('ownProfileOf(c.kind, c.user_id)') < pat.indexOf('transferOwnership(c.kind'), 'پیش از انتقال')
+  assert.ok(read('components/admin/business/ClaimsPanel.tsx').includes('!!c.conflict'), 'دکمه‌ی تأیید خاموش')
+})
+
+check('بنر: صاحبِ فعلی دکمه‌ی درخواست نمی‌بیند و متن روی گوشی فشرده نمی‌شود', () => {
+  const b = read('components/business/ClaimBanner.tsx')
+  assert.ok(b.includes('st.isOwner ?') && b.includes('flex-[1_1_16rem]'))
+  assert.ok(read('app/api/business/claims/route.ts').includes('isOwner: !!actor && actor.id === page.owner'))
+})
+
 console.log(`\n  نتیجه: ${count} موفق — بی‌شبکه و بی‌نوشتن در دیتابیس`)

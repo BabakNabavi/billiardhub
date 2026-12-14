@@ -7,7 +7,7 @@ import { bustProfileCaches } from '@/lib/profiles/cache-bust';
 import { revalidateHomeFeatured } from '@/lib/home-featured';
 import { clubCompleteness, sellerCompleteness, coachBizCompleteness, refereeCompleteness, playerCompleteness, INCOMPLETE_BELOW, type BusinessKind } from '@/lib/business/completeness';
 import { displayNameOf } from '@/lib/business/normalize';
-import { createClaimablePage, findDuplicates, missingSchema, NOT_READY, PUBLIC_PATH } from '@/lib/business/claim';
+import { createClaimablePage, findDuplicates, missingSchema, NOT_READY, PUBLIC_PATH, STATUS_FA } from '@/lib/business/claim';
 
 /* ─────────────────────────────────────────────────────────────
    گزارشِ کسب‌وکارها برای مدیر (آذرِ ۱۴۰۵) — کلیدِ «businesses».
@@ -170,10 +170,16 @@ export async function GET(req: NextRequest) {
     for (const u of (data ?? []) as Row[]) people.set(str(u.id), { name: `${str(u.firstName)} ${str(u.lastName)}`.trim() || 'بی‌نام', phone: str(u.phone) });
   }
   const byId = new Map(rows.map(r => [r.id, r]));
+  /* درخواست‌دهنده‌ای که خودش پروفایلِ همان نوع را دارد — تأییدش ممکن نیست؛ پیشاپیش نشان داده می‌شود */
+  const ownKey = new Map(profs.filter(p => p.claimable !== true).map(p => [`${str(p.kind)}|${str(p.owner_id)}`, p]));
   const claims = claimRows.map(c => ({
     id: str(c.id), kind: str(c.kind), entityId: str(c.entity_id), note: str(c.note), createdAt: str(c.created_at),
     page: byId.get(str(c.entity_id)) ? { name: byId.get(str(c.entity_id))!.name, href: byId.get(str(c.entity_id))!.href, city: byId.get(str(c.entity_id))!.city } : null,
     person: people.get(str(c.user_id)) ?? null,
+    conflict: (() => {
+      const p = ownKey.get(`${str(c.kind)}|${str(c.user_id)}`);
+      return p ? { href: `${PUBLIC_PATH[str(c.kind) as BusinessKind]}/${encodeURIComponent(str(p.slug))}`, status: STATUS_FA[str(p.status)] ?? str(p.status) } : null;
+    })(),
   }));
 
   return NextResponse.json({

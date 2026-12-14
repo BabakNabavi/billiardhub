@@ -2,7 +2,7 @@ export const dynamic = 'force-dynamic';
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { sb, actorFromRequest, audit, clientIp } from '@/lib/finance/db';
-import { missingSchema, NOT_READY } from '@/lib/business/claim';
+import { missingSchema, NOT_READY, ownProfileOf, KIND_LABEL, PUBLIC_PATH, STATUS_FA } from '@/lib/business/claim';
 
 /* ─────────────────────────────────────────────────────────────
    «این صفحه مالِ من است» (آذرِ ۱۴۰۵) — درخواستِ مالکیتِ صفحه‌ی ساخته‌ی مدیر.
@@ -34,7 +34,7 @@ export async function GET(req: NextRequest) {
   if (!kind.success || !UUID.test(id)) return NextResponse.json({ message: 'درخواست نامعتبر است' }, { status: 400 });
   const actor = actorFromRequest(req);
   const page = await pageOf(kind.data, id);
-  if (page === 'not_ready' || !page) return NextResponse.json({ claimable: false, signedIn: !!actor, mine: null });
+  if (page === 'not_ready' || !page) return NextResponse.json({ claimable: false, signedIn: !!actor, isOwner: false, mine: null });
   let mine: string | null = null;
   if (actor) {
     const { data } = await sb().from('business_claims').select('status')
@@ -42,7 +42,8 @@ export async function GET(req: NextRequest) {
       .order('created_at', { ascending: false }).limit(1);
     mine = ((data ?? []) as { status: string }[])[0]?.status ?? null;
   }
-  return NextResponse.json({ claimable: page.claimable, signedIn: !!actor, mine }, { headers: { 'Cache-Control': 'no-store' } });
+  /* صاحبِ فعلیِ صفحه‌ی بی‌صاحب همان مدیرِ سازنده است — دکمه‌ی درخواست برایش بی‌معناست (آزمونِ چرخه، آذرِ ۱۴۰۵) */
+  return NextResponse.json({ claimable: page.claimable, signedIn: !!actor, isOwner: !!actor && actor.id === page.owner, mine }, { headers: { 'Cache-Control': 'no-store' } });
 }
 
 const Body = z.object({ kind: Kind, id: z.string().regex(UUID), note: z.string().trim().max(1000).optional() });
@@ -59,6 +60,15 @@ export async function POST(req: NextRequest) {
   if (!page) return NextResponse.json({ message: 'صفحه پیدا نشد' }, { status: 404 });
   if (!page.claimable) return NextResponse.json({ message: 'این صفحه صاحب دارد و درخواست مالکیت نمی‌پذیرد' }, { status: 409 });
   if (page.owner === actor.id) return NextResponse.json({ message: 'این صفحه همین حالا در اختیار شماست' }, { status: 409 });
+
+  /* هر حساب فقط یک پروفایل از هر نوع — پیش از ثبت گفته می‌شود، نه هنگامِ تأیید */
+  const own = await ownProfileOf(kind, actor.id);
+  if (own) {
+    return NextResponse.json({
+      message: `شما از قبل یک صفحه‌ی ${KIND_LABEL[kind]} در سایت دارید (${STATUS_FA[own.status] ?? own.status}). هر حساب فقط یک صفحه‌ی ${KIND_LABEL[kind]} می‌تواند داشته باشد؛ اگر این صفحه هم مال شماست، با پشتیبانی تماس بگیرید تا یکی شوند`,
+      code: 'has_own_profile', href: `${PUBLIC_PATH[kind]}/${encodeURIComponent(own.slug)}`,
+    }, { status: 409 });
+  }
 
   const { count } = await sb().from('business_claims').select('id', { count: 'exact', head: true })
     .eq('user_id', actor.id).eq('status', 'pending');

@@ -21,7 +21,7 @@ const BTN = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-full
 
 export function ClaimBanner({ kind, id }: { kind: keyof typeof SUBJECT; id: string }) {
   const pathname = usePathname()
-  const [st, setSt] = useState<{ signedIn: boolean; mine: string | null } | null>(null)
+  const [st, setSt] = useState<{ signedIn: boolean; isOwner: boolean; mine: string | null } | null>(null)
   const [open, setOpen] = useState(false)
   const [note, setNote] = useState('')
   const [busy, setBusy] = useState(false)
@@ -32,8 +32,8 @@ export function ClaimBanner({ kind, id }: { kind: keyof typeof SUBJECT; id: stri
       try {
         const r = await apiFetch(`/api/business/claims?kind=${kind}&id=${encodeURIComponent(id)}`, { cache: 'no-store' })
         if (!r.ok) return
-        const j = await r.json() as { claimable: boolean; signedIn: boolean; mine: string | null }
-        if (j.claimable) setSt({ signedIn: j.signedIn, mine: j.mine })
+        const j = await r.json() as { claimable: boolean; signedIn: boolean; isOwner?: boolean; mine: string | null }
+        if (j.claimable) setSt({ signedIn: j.signedIn, isOwner: j.isOwner === true, mine: j.mine })
       } catch { /* بنر راهنماست؛ خطایش صفحه را آزار نمی‌دهد */ }
     })()
   }, [kind, id])
@@ -57,13 +57,16 @@ export function ClaimBanner({ kind, id }: { kind: keyof typeof SUBJECT; id: stri
     <section id="claim" aria-label="درخواست مالکیت صفحه" className="mx-auto my-6 w-[min(100%-32px,900px)] scroll-mt-24 rounded-2xl border border-[#0A66C2]/25 bg-[#F3F8FD] p-4 sm:p-5">
       <div className="flex flex-wrap items-center gap-3">
         <BadgeCheck size={22} aria-hidden className="shrink-0 text-[#0A66C2]" />
-        <div className="min-w-0 flex-1">
+        {/* پایه‌ی ۱۶rem: روی گوشی متن تمام‌عرض می‌ماند و دکمه به سطرِ بعد می‌رود (پیش‌تر متن در ستونی باریک فشرده می‌شد) */}
+        <div className="min-w-0 flex-[1_1_16rem]">
           <h2 className="text-base font-bold text-ink">{OWNER[kind]} هستید؟</h2>
           <p className="mt-1 text-sm leading-7 text-ink-2">
             این صفحه را بیلیارد هاب ساخته است. با درخواست مالکیت، پس از تأیید مدیر سایت، اطلاعات، عکس‌ها و راه‌های ارتباطی صفحه‌ی این {SUBJECT[kind]} را خودتان مدیریت می‌کنید
           </p>
         </div>
-        {st.mine === 'pending' ? (
+        {st.isOwner ? (
+          <p className="text-sm font-bold text-ink-2" role="status">این صفحه را شما ساخته‌اید؛ صاحبِ واقعی از همین‌جا درخواست می‌دهد و در «گزارش کسب‌وکارها» تأییدش می‌کنید</p>
+        ) : st.mine === 'pending' ? (
           <p className="text-sm font-bold text-[#0A66C2]" role="status">درخواست شما ثبت شده و در حال بررسی است</p>
         ) : !st.signedIn ? (
           <Link href={`/login?next=${encodeURIComponent(`${pathname ?? '/'}#claim`)}`} className={BTN}>ورود و درخواست مالکیت</Link>

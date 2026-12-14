@@ -49,8 +49,13 @@ export function ClaimsPanel({ claims, onDone }: { claims: ClaimRow[]; onDone: ()
             {c.page?.city ? ` (${c.page.city})` : ''} را خواسته است · {dateFa(c.createdAt)}
           </p>
           {c.note && <p className="rounded-field bg-black/[.03] p-2 text-sm leading-7 text-ink-2">{c.note}</p>}
+          {c.conflict && (
+            <p role="note" className="rounded-field border border-danger/30 bg-danger/5 p-2 text-sm leading-7 text-danger-ink">
+              این کاربر از قبل <Link href={c.conflict.href} target="_blank" className="font-bold underline">پروفایل {KIND_FA[c.kind]} خودش</Link> را دارد ({c.conflict.status}). هر حساب فقط یک پروفایل از هر نوع می‌تواند داشته باشد، پس تأیید ممکن نیست؛ درخواست را رد کنید یا اول پروفایل قبلی را تعیین تکلیف کنید
+            </p>
+          )}
           <div className="adm-actions">
-            <Button size="sm" icon={<Check size={15} aria-hidden />} loading={busy === c.id + 'approve'} disabled={!!busy || !c.page} onClick={() => void act(c, 'approve')}>تأیید و انتقال مالکیت</Button>
+            <Button size="sm" icon={<Check size={15} aria-hidden />} loading={busy === c.id + 'approve'} disabled={!!busy || !c.page || !!c.conflict} onClick={() => void act(c, 'approve')}>تأیید و انتقال مالکیت</Button>
             <Button size="sm" variant="secondary" icon={<X size={15} aria-hidden />} loading={busy === c.id + 'reject'} disabled={!!busy} onClick={() => void act(c, 'reject')}>رد</Button>
           </div>
         </div>
