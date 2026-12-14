@@ -137,7 +137,7 @@ t('فیلدهای شماره‌ی کارتِ مسابقه هم رفتند',
   !/tForm\.cardNumber/.test(stripped),
   'حسابِ تسویه از پروفایلِ باشگاه می‌آید نه فرمِ هر مسابقه');
 t('فیلدِ ساعت هم‌ترازِ تقویم است',
-  /<TimeField/.test(dashForm) && /fontSize: 12\.5, fontWeight: 700/.test(read('components/dashboard/club/fields.tsx')),
+  /<TimeField/.test(dashForm) && /fontSize: 12\.5, fontWeight: 600/.test(read('components/dashboard/club/fields.tsx')),
   'برچسبِ ۱۲/۵۰۰ در برابر ۱۲٫۵/۷۰۰ کنترل را چند پیکسل بالاتر می‌برد');
 /* اول با سقفِ عرض کوچکش کردم و نتیجه بدتر شد: در گریدِ دوستونی
    یک سلولِ نصفه‌پُر می‌ماند. کنترل باید تمامِ سلولِ خودش را بگیرد. */
@@ -732,7 +732,7 @@ t('ستون‌های تک‌برکِ قبلی حذف شدند — نه دو من
 t('شماره‌ی بازی از کادرها برداشته شد',
   !/#\{faDigits\(m\.match_index \+ 1\)\}/.test(read('components/tournaments/BracketTree.tsx')));
 t('شماره‌ی میز درشت و مشخص است',
-  /fontSize: stage \? 13 : 10\.5, fontWeight: 900, color: GOLD_D/.test(read('components/tournaments/BracketTree.tsx')));
+  /fontSize: stage \? 13 : 10\.5, fontWeight: 700, color: GOLD_D/.test(read('components/tournaments/BracketTree.tsx')));
 t('نشانِ تکراریِ Bye در سرِ کادر برداشته شد',
   !read('components/tournaments/BracketTree.tsx').includes('}}>Bye</span>'),
   'خودِ خطِ بازیکن همان Bye را می‌گفت — دو بار نوشته می‌شد');
@@ -1527,7 +1527,7 @@ t('خطِ اولِ کارت بولد است', /\.mk-h \{[^}]*font-weight: 800/.t
 t('ردیفِ موبایل هم همین دو خط را دارد',
   /\.mk-row \.ttl \.mk-t \{[^}]*font-weight: 400/.test(shopPage));
 t('پیش‌نمایشِ فرم هم دو خط است',
-  /previewParts\.tail && \(/.test(newAd) && /fontWeight: 800/.test(newAd));
+  /previewParts\.tail && \(/.test(newAd) && /fontWeight: 600/.test(newAd));
 
 t('صفحه‌ی محصول گالری دارد، نه یک عکس',
   /gallery\.length > 1/.test(detail2) && /setImgIdx/.test(detail2),
