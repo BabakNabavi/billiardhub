@@ -556,7 +556,8 @@ export function CoachProfileClient({ initial, clubs = [], stories = [] }: { init
               {!edit.isOwner && !isDemo && (
                 <section className="ch-book ch-rv" aria-labelledby="ch-sess-h">
                   <div className="ch-book-t">
-                    <h2 id="ch-sess-h">کلاس خصوصی یا مشاوره با {coach.name}</h2>
+                    {/* نامِ مربی نمی‌شکند (خواستِ مالک، آذرِ ۱۴۰۵): اگر در همان خط جا نشود، کاملش به خطِ بعد می‌رود */}
+                    <h2 id="ch-sess-h">کلاس خصوصی یا مشاوره با <span className="ch-book-name">{coach.name}</span></h2>
                     <p>
                       درخواستتان را بفرستید، مربی برای هماهنگی با شما تماس می‌گیرد
                       {sessionPrice > 0 ? `، هر جلسه ${priceShort(sessionPrice)}` : '، هزینه توافقی'}

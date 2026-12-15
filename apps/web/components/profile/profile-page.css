@@ -228,14 +228,16 @@ main.ch-col > section { max-width: 760px; }
 @media (min-width: 941px) { .ch-rail { position: sticky; top: 84px; } }
 
 .ch-sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
-.ch-sec-head h2 { font-size: 19px; font-weight: 600; color: var(--text-primary, #111); margin: 0; letter-spacing: -0.01em; }
+.ch-sec-head h2 { font-size: 19px; font-weight: 700; color: var(--text-primary, #111); margin: 0; letter-spacing: -0.01em; }
+/* ⚠️ #999 روی زمینه‌ی روشن تضاد ۲.۶۶ می‌داد — زیر کف ۴.۵. با
+   #6E6E6E می‌شود ۵.۱ و همان حس «کم‌رنگ» را می‌دهد. */
 /* ⚠️ `90deg` فیزیکی است و در RTL خط از سر اشتباه محو می‌شد: طلایی
    ته صفحه می‌ماند و کنار عنوان — جایی که باید به آن وصل شود —
    شفاف بود. `to left` منطقی است و در هر دو جهت درست می‌نشیند. */
 /* خطِ کنارِ عنوان برداشته شد (خواستِ مالک، ۱۰ آبانِ ۱۴۰۵) — فقط فاصله‌پرکن می‌ماند */
 .ch-sec-head .rule { flex: 1; }
 
-.ch-card { background: var(--bg-surface, #fff); border: 1px solid #E4E7EC; border-radius: 16px; padding: clamp(18px, 2.6vw, 26px); }
+.ch-card { background: var(--bg-surface, #fff); border: 1px solid #E7E2D6; border-radius: 18px; padding: clamp(18px, 2.6vw, 26px); }
 .ch-empty { font-size: 13px; color: var(--text-tertiary, #6E6E6E); line-height: 2; margin: 0; }
 
 /* معرفی — متن خوانا، نه متن فشرده */
@@ -641,33 +643,35 @@ main.ch-col > section { max-width: 760px; }
 .ch-ch .ch-book {
   display: grid; gap: 16px;
   padding: 20px;
-  border-radius: 16px;
-  /* کارتِ سفید با دکمه‌ی توپرِ برند (بازطراحی، آذرِ ۱۴۰۵) — گرادیانِ سبزِ تیره و هاورِ کرم
-     از پالتِ قدیم مانده بودند و با بقیه‌ی صفحه نمی‌خواندند */
-  background: #fff;
-  border: 1px solid #E4E7EC;
-  box-shadow: 0 1px 2px rgba(16,24,40,0.04);
+  border-radius: 20px;
+  background: linear-gradient(135deg, #14331F 0%, #0E2418 58%, #0B0D0F 100%);
+  border: 1px solid rgb(255 255 255 / .10);
+  box-shadow: 0 18px 44px -26px rgb(0 0 0 / .6);
 }
 /* ⚠️ دوستونه نباشد: یک عبارتِ دوخطی نصفِ عرضِ صفحه را می‌گرفت و فرم
    نصفِ دیگر را. متن بالای فرم می‌نشیند و هر دو تمام‌عرض‌اند. */
 .ch-ch .ch-book-t h2 {
   margin: 0 0 4px; font-size: 19px; font-weight: 600; letter-spacing: -0.02em;
-  color: #101828;
+  color: #fff;
 }
-.ch-ch .ch-book-t p { margin: 0; font-size: 13px; line-height: 1.9; color: #475467; }
+.ch-ch .ch-book-t p { margin: 0; font-size: 13px; color: rgb(255 255 255 / .74); }
+/* متنِ کارتِ درخواست وسط‌چین، و نامِ مربی یک تکه — یا کنارِ «با» یا کاملش در خطِ بعد */
+.ch-ch .ch-book-t { text-align: center; }
+.ch-ch .ch-book-name { display: inline-block; white-space: nowrap; }
 /* دکمه‌ی «درخواست کلاس یا مشاوره» روی نوارِ *تیره* — پرِ توپر، نه تینتِ ۱۲٪ِ طرحِ LQ:
    تینت با متنِ #0A66C2 روی این زمینه ۲٫۹:۱ می‌داد. کنشِ اصلیِ صفحه است. */
 .ch-ch .ch-book-cta {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   inline-size: 100%; min-block-size: 44px; border-radius: 11px;
   font-size: 14px; font-weight: 600; text-decoration: none;
-  color: #fff; background: #0A66C2; border: 1px solid #0A66C2;
-  transition: background-color .2s;
+  color: #00325E; background: #CFE5FF; border: 1px solid rgb(255 255 255 / .22);
+  transition: background .2s, transform .2s;
 }
-.ch-ch .ch-book-cta:hover { background: #004182; border-color: #004182; }
-.ch-ch .ch-book-cta:focus-visible { outline: 2px solid #0A66C2; outline-offset: 3px; }
+.ch-ch .ch-book-cta:hover { background: #F8ECCF; transform: translateY(-1px); }
+.ch-ch .ch-book-cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   .ch-ch .ch-book-cta { transition: none; }
+  .ch-ch .ch-book-cta:hover { transform: none; }
 }
 
 /* ── ردیفِ راه‌های ارتباطی داخلِ «درباره» ── */

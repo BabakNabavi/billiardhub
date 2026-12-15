@@ -39,6 +39,8 @@ import '../../../components/market/product-media.css'
 import { useHorizontalScroll } from '../../../lib/useHorizontalScroll'
 import { adPath } from '@/lib/market/ad-url'
 import { DirectionsMenu } from '@/components/DirectionsMenu'
+import { DeferredMapFrame } from '@/components/club/DeferredMapFrame'
+import { hasCoords } from '@/lib/clubs/distance'
 import { OwnerEditLink } from '@/components/profile/OwnerEditLink'
 import { BusinessCardButton } from '@/components/business-card/BusinessCardButton'
 import { SITE_URL } from '@/lib/site-url'
@@ -348,6 +350,10 @@ export default function FlatShop({ initial = null, initialProducts = null }: {
       phones:       phones.length ? phones : STORE.phones,
     }
   }, [profile, sellerId])
+  /* مکانِ دقیق (آذرِ ۱۴۰۵) — از استعلامِ کد پستی یا «موقعیت فعلی»ِ پنل. فقط با مختصاتِ
+     معتبر نقشه‌ی واقعی نشان داده می‌شود؛ با متنِ نشانی، گوگل نقطه‌ی اشتباه را قاب می‌گیرد. */
+  const shopLat = Number(profile?.latitude), shopLng = Number(profile?.longitude)
+  const shopHasCoords = hasCoords(profile?.latitude, profile?.longitude)
 
   /* پیامک: اولین شماره‌ی موبایلِ فروشگاه (تلفن‌ها، تماس، بعد شماره‌ی واتساپِ قدیمی) */
   const smsHref = [...store.phones, store.contactPhone, store.whatsapp].map(p => smsLink(p)).find(Boolean) ?? ''
@@ -443,7 +449,7 @@ export default function FlatShop({ initial = null, initialProducts = null }: {
   if (!profile && loadErr) {
     return (
       <div dir="rtl" className="shop-shell flex min-h-screen items-center justify-center px-4 text-[#1C1B17]">
-        <div className="w-full max-w-[420px] rounded-2xl border border-[#E4E7EC] bg-white px-6 py-12 text-center">
+        <div className="w-full max-w-[420px] rounded-2xl border border-[#E7E2D6] bg-white px-6 py-12 text-center">
           <h1 className="text-[17px] font-semibold">فروشگاه بارگذاری نشد</h1>
           <p className="mt-2 text-[13px] leading-[2] text-[#6F6A5C]">اتصال اینترنت را بررسی کنید و دوباره امتحان کنید</p>
           <button type="button" onClick={() => setReloadKey(k => k + 1)}
@@ -478,7 +484,7 @@ export default function FlatShop({ initial = null, initialProducts = null }: {
   if (missing) {
     return (
       <div dir="rtl" className="shop-shell flex min-h-screen items-center justify-center px-4 font-[Vazirmatn,Tahoma,sans-serif] text-[#1C1B17]">
-        <div className="w-full max-w-[420px] rounded-2xl border border-[#E4E7EC] bg-white px-6 py-12 text-center">
+        <div className="w-full max-w-[420px] rounded-2xl border border-[#E7E2D6] bg-white px-6 py-12 text-center">
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[rgba(10,102,194,0.12)] text-[#0A66C2]">
             {Icon.storefront}
           </div>
@@ -537,21 +543,39 @@ export default function FlatShop({ initial = null, initialProducts = null }: {
           .pc-name-sec1 { line-height: 1.35; color: #666; }
         }
         /* ══ پوسته‌ی صفحه ══
-           زمینه‌ی تختِ خنثی، کارت‌های سفید با مرزِ ظریف (بازطراحی، آذرِ ۱۴۰۵).
-           پیش‌تر سه لکه‌ی تارِ آبی/سبز پشتِ صفحه و یک هاله‌ی آبیِ متحرک پشتِ
-           کارتِ پایینی بود؛ معلوم نبود عکس است یا انیمیشن و صفحه «ساخته‌ی
-           هوش مصنوعی» دیده می‌شد. حالا مثلِ فروشگاه‌های بین‌المللی: محتوا جلوه دارد، نه زمینه. */
-        .shop-shell { position: relative; background: #F6F7F9; }
-        .shop-card {
-          background: #fff; border: 1px solid #E4E7EC; border-radius: 16px;
-          box-shadow: 0 1px 2px rgba(16,24,40,0.04);
+           فقط کرمِ گرمِ پایه. هاله‌های آبی و سبزِ پراکنده (آذرِ ۱۴۰۵، خواستِ مالک)
+           برداشته شدند: معلوم نبود گرافیک‌اند یا انیمیشن و صفحه را شلوغ می‌کردند. */
+        .shop-shell {
+          position: relative;
+          background: linear-gradient(180deg, #FBFAF7 0%, #F5F2EB 100%);
         }
+
+        /* ══ هدر گلس ══
+           کارت سفید بوردردار جای خودش را به یک سطح شیشه‌ای می‌دهد:
+           بلور اشباع‌شده، لبه‌ی روشن داخلی، و یک هالهٔ طلایی نرم که
+           از گوشه رد می‌شود (حالت «liquid»)، زیر بنر می‌نشیند و
+           عکس بنر از پشتش کمی پیدا می‌شود. */
+        .shop-head {
+          position: relative;
+          background: linear-gradient(150deg, rgba(255,255,255,0.80) 0%, rgba(252,250,245,0.62) 48%, rgba(247,243,234,0.72) 100%);
+          border: 1px solid rgba(255,255,255,0.85);
+          box-shadow:
+            inset 0 1.5px 0 rgba(255,255,255,0.96),
+            inset 0 -1px 0 rgba(10,102,194,0.16),
+            0 18px 48px rgba(28,27,23,0.10);
+          backdrop-filter: blur(34px) saturate(2.1);
+          -webkit-backdrop-filter: blur(34px) saturate(2.1);
+        }
+        /* هاله‌ی متحرکِ آبیِ پشتِ هدر برداشته شد (آذرِ ۱۴۰۵، خواستِ مالک) */
 
         /* ── نوار دسته‌بندی افقی (هم‌شکل بیلیارد بازار) ── */
         .scat-wrap {
           border-radius: 16px; padding: 9px 10px;
-          background: #fff; border: 1px solid #E4E7EC;
-          box-shadow: 0 1px 2px rgba(16,24,40,0.04);
+          background: linear-gradient(135deg, rgba(255,255,255,0.86) 0%, rgba(247,245,240,0.72) 100%);
+          border: 1px solid rgba(10,102,194,0.26);
+          box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 6px 22px rgba(28,27,23,0.06);
+          backdrop-filter: blur(18px) saturate(1.6);
+          -webkit-backdrop-filter: blur(18px) saturate(1.6);
         }
         .scat-strip {
           display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
@@ -561,40 +585,61 @@ export default function FlatShop({ initial = null, initialProducts = null }: {
         .scat {
           flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 4px;
           width: 74px; padding: 8px 4px 7px; border-radius: 13px; cursor: pointer;
-          background: #fff; border: 1px solid #E4E7EC;
-          transition: border-color .2s, box-shadow .2s, background-color .2s;
+          background: #fff; border: 1px solid rgba(28,27,23,0.09);
+          transition: transform .2s cubic-bezier(.22,1,.36,1), border-color .2s, box-shadow .2s, background .2s;
         }
-        .scat:hover { border-color: rgba(10,102,194,0.55); }
+        .scat:hover { transform: translateY(-2px); border-color: rgba(10,102,194,0.55); box-shadow: 0 8px 20px rgba(28,27,23,0.10); }
         .scat.on {
-          background: rgba(10,102,194,0.06);
-          border-color: #0A66C2;
-          box-shadow: inset 0 0 0 1px #0A66C2;
+          background: linear-gradient(160deg, rgba(10,102,194,0.20), rgba(10,102,194,0.07));
+          border-color: rgba(10,102,194,0.70);
+          box-shadow: 0 6px 18px rgba(10,102,194,0.24);
         }
         .scat-ic {
           width: 38px; height: 38px; border-radius: 11px; display: flex;
           align-items: center; justify-content: center; overflow: hidden;
-          background: #F6F7F9;
-          border: 1px solid #EEF0F3;
+          background: radial-gradient(circle at 34% 28%, #FFFDF8, #F1EDE3);
+          border: 1px solid rgba(28,27,23,0.07);
         }
         .scat-ic img { width: 30px; height: 30px; object-fit: contain; }
-        .scat-all { color: #0A66C2; background: rgba(10,102,194,0.08); }
-        .scat-lb { font-size: 11px; font-weight: 600; color: #344054; white-space: nowrap; }
-        .scat.on .scat-lb { color: #0A66C2; }
-        .scat-ct { font-size: 10px; font-weight: 600; color: #98A2B3; font-variant-numeric: tabular-nums; font-feature-settings: 'ss03'; }
+        .scat-all { color: #0A66C2; background: radial-gradient(circle at 34% 28%, #FFF6E4, #F3E6CB); }
+        .scat-lb { font-size: 11px; font-weight: 600; color: #3E3A32; white-space: nowrap; }
+        .scat.on .scat-lb { color: #7A5626; }
+        .scat-ct { font-size: 10px; font-weight: 600; color: #A69F8E; font-variant-numeric: tabular-nums; font-feature-settings: 'ss03'; }
         .scat.on .scat-ct { color: #0A66C2; }
         @media (prefers-reduced-motion: reduce) { .scat { transition: none } .scat:hover { transform: none } }
 
         /* ── کادرِ معرفیِ فروشگاه ──
-           کارتِ سفیدِ ساده با تیتر و متن (آذرِ ۱۴۰۵). لبه‌ی گرادیانی، میله‌ی رنگیِ کنار
-           و گیومه‌ی بزرگِ گوشه برداشته شد — تزئین بود و معنایی نداشت. */
-        .shop-intro { padding: 18px 20px; }
-        .shop-intro-k { display: block; margin: 0 0 6px; font-size: 15px; font-weight: 600; color: #101828; }
+           لبه‌ی گرادیانیِ طلایی ⟵ سبز با ترفندِ دو پس‌زمینه (padding-box و
+           border-box)، میله‌ی تأکید در لبه‌ی آغاز، و گیومه‌ی کم‌رنگ در گوشه */
+        .shop-intro {
+          position: relative; overflow: hidden;
+          display: flex; align-items: flex-start; gap: 12px;
+          padding-block: 16px; padding-inline: 24px 16px; border-radius: 18px;
+          border: 1px solid transparent;
+          background:
+            linear-gradient(150deg, rgba(255,255,255,0.94), rgba(252,249,242,0.82)) padding-box,
+            linear-gradient(135deg, rgba(10,102,194,0.70), rgba(10,102,194,0.14) 48%, rgba(20,83,45,0.30)) border-box;
+          box-shadow: 0 14px 36px rgba(28,27,23,0.08), inset 0 1px 0 #fff;
+        }
+        .shop-intro::before {
+          content: ''; position: absolute; inset-inline-start: 0; top: 16px; bottom: 16px; width: 3px;
+          border-radius: 3px; background: linear-gradient(180deg, #D9BC85, #004182);
+        }
+        /* گیومه‌ی بزرگِ گوشه برداشته شد (آذرِ ۱۴۰۵، خواستِ مالک) */
+        .shop-intro-ic {
+          flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px;
+          display: flex; align-items: center; justify-content: center;
+          color: #0A66C2; background: linear-gradient(160deg, rgba(10,102,194,0.22), rgba(10,102,194,0.08));
+          border: 1px solid rgba(10,102,194,0.36);
+        }
+        .shop-intro-k { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 600; color: #0A66C2; }
         .shop-intro-t {
-          margin: 0; max-width: 72ch;
-          font-size: 14px; line-height: 2; font-weight: 400; color: #344054; white-space: pre-line;
+          position: relative; z-index: 1; margin: 0;
+          font-size: 14px; line-height: 2; font-weight: 500; color: #2E2A22; white-space: pre-line;
         }
         @media (max-width: 640px) {
-          .shop-intro { padding: 14px 16px; }
+          .shop-intro { padding-block: 12px; padding-inline: 16px 12px; gap: 12px; border-radius: 16px; }
+          .shop-intro-ic { width: 36px; height: 36px; border-radius: 11px; }
           .shop-intro-t { font-size: 13.5px; line-height: 1.95; }
         }
 
@@ -671,9 +716,12 @@ export default function FlatShop({ initial = null, initialProducts = null }: {
             «مثلِ متنِ خبر» دیده می‌شد (خواستِ مالک، آذرِ ۱۴۰۵). خط‌شکنیِ خودِ
             فروشنده حفظ می‌شود (pre-line). */}
         {store.desc && (
-          <section className="shop-card shop-intro" aria-labelledby="shop-intro-h">
-            <h2 id="shop-intro-h" className="shop-intro-k">درباره فروشگاه</h2>
-            <p className="shop-intro-t">{store.desc}</p>
+          <section className="shop-intro" aria-label="معرفی فروشگاه">
+            <span className="shop-intro-ic" aria-hidden>{Icon.storefront}</span>
+            <div className="min-w-0">
+              <span className="shop-intro-k">معرفی فروشگاه</span>
+              <p className="shop-intro-t">{store.desc}</p>
+            </div>
           </section>
         )}
 
@@ -714,8 +762,11 @@ export default function FlatShop({ initial = null, initialProducts = null }: {
           <div>
             {/* همان نشان طلایی «درباره ما» — دو تیتر اصلی صفحه باید
                 یک‌شکل باشند؛ این یکی بی‌رنگ و بی‌نشان مانده بود. */}
-            <h1 className="text-xl font-semibold text-[#101828] sm:text-2xl">محصولات فروشگاه</h1>
-            <span className="mt-1 block text-[12.5px] text-[#667085]">
+            <div className="flex items-center gap-2">
+              <span className="h-5 w-[3px] rounded bg-gradient-to-b from-[#0A66C2] to-[#004182]" />
+              <h1 className="text-xl font-semibold text-[#1C1B17] sm:text-2xl">محصولات فروشگاه</h1>
+            </div>
+            <span className="mr-[11px] text-[12.5px] text-[#6F6A5C]">
               {faNum(visible.length)} محصول{cat !== 'all' ? ` در «${CAT_LABEL[cat]}»` : ''}
             </span>
           </div>
@@ -770,7 +821,7 @@ export default function FlatShop({ initial = null, initialProducts = null }: {
 
         {visible.length === 0 && (PRODUCTS.length === 0 && edit.isOwner ? (
           /* فروشگاهِ تازه — به خودِ فروشنده راهِ بعدی را نشان بده، نه «پیدا نشد» */
-          <div className="shop-card px-6 py-12 text-center">
+          <div className="shop-head rounded-[22px] px-6 py-12 text-center">
             <p className="text-[13.5px] text-[#6F6A5C]">هنوز آگهی‌ای در فروشگاهتان نیست. اولین محصول را ثبت کنید تا این‌جا دیده شود.</p>
             <Link href="/shop/new"
               className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#2563EB] px-6 text-sm font-semibold text-white transition hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2">
@@ -778,7 +829,7 @@ export default function FlatShop({ initial = null, initialProducts = null }: {
             </Link>
           </div>
         ) : (
-          <div className="shop-card px-6 py-14 text-center text-[13.5px] text-[#6F6A5C]">
+          <div className="shop-head rounded-[22px] px-6 py-14 text-center text-[13.5px] text-[#6F6A5C]">
             محصولی در این دسته‌بندی پیدا نشد
             {cat !== 'all' && <button onClick={() => setCat('all')} className="mr-2 font-semibold text-[#0A66C2] transition hover:opacity-70">نمایش همه محصولات</button>}
           </div>
@@ -794,7 +845,7 @@ export default function FlatShop({ initial = null, initialProducts = null }: {
                 onClick={() => goToPage(i + 1)}
                 aria-current={safePage === i + 1 ? 'page' : undefined}
                 className={`${LQ} flex h-9 w-9 items-center justify-center rounded-xl text-[13px] ${
-                  safePage === i + 1 ? `${LQ_FELT_ON} font-semibold` : `${LQ_NEUTRAL} text-[#475467]`
+                  safePage === i + 1 ? `${LQ_FELT_ON} font-semibold` : `${LQ_NEUTRAL} text-[#5B564B]`
                 } ${MONO}`}
               >
                 {toFa(i + 1)}
@@ -804,7 +855,7 @@ export default function FlatShop({ initial = null, initialProducts = null }: {
               onClick={() => goToPage(Math.min(pageCount, safePage + 1))}
               disabled={safePage === pageCount}
               aria-label="صفحه‌ی بعد"
-              className={`${LQ} ${LQ_NEUTRAL} flex h-9 w-9 items-center justify-center rounded-xl text-[13px] text-[#475467] disabled:cursor-not-allowed disabled:opacity-40`}
+              className={`${LQ} ${LQ_NEUTRAL} flex h-9 w-9 items-center justify-center rounded-xl text-[13px] text-[#5B564B] disabled:cursor-not-allowed disabled:opacity-40`}
             >
               ‹
             </button>
@@ -842,17 +893,16 @@ export default function FlatShop({ initial = null, initialProducts = null }: {
 
       {/* ═══ FOOTER — کارت اختصاصی فروشگاه (سبک sellers/2) ═══ */}
       <footer className="px-4 pb-8 pt-2 sm:px-6">
-        <div className="shop-card mx-auto max-w-[1192px] overflow-hidden">
+        <div className="mx-auto max-w-[1240px] overflow-hidden shop-head rounded-[22px]">
           {/* موبایل: فاصله‌ی بلوک‌ها ۳۶ ⇒ ۱۸ و پدینگ ۲۴ ⇒ ۱۸، تا فوتر جمع‌تر شود. دسکتاپ دست‌نخورده. */}
           <div className="grid grid-cols-1 gap-x-8 gap-y-[18px] p-[18px] sm:grid-cols-2 sm:gap-y-9 sm:p-8 lg:grid-cols-4">
 
             {/* برند */}
             <div>
               <div className="flex items-center gap-2.5 text-[16px] font-semibold">
-                {store.logo && (
-                  <img src={store.logo} alt="" width={32} height={32} loading="lazy" decoding="async"
-                    className="h-8 w-8 rounded-full border border-[#E4E7EC] object-cover" />
-                )}
+                <span className="flex h-[26px] w-[26px] items-center justify-center rounded-full bg-[radial-gradient(circle_at_32%_30%,#2b2b2b,#0a0a0a_70%)]">
+                  <span className="flex h-[13px] w-[13px] items-center justify-center rounded-full bg-white text-[8px] font-semibold text-[#111]">۸</span>
+                </span>
                 {store.title}
               </div>
               {/* توضیحات این‌جا تکرار می‌شد؛ جای اصلی‌اش هدر است. */}
@@ -860,13 +910,13 @@ export default function FlatShop({ initial = null, initialProducts = null }: {
 
             {/* دسته‌بندی‌ها — روی موبایل حذف */}
             <div className="hidden sm:block">
-              <h4 className="mb-2 text-[13px] font-semibold text-[#101828] sm:mb-4">دسته‌بندی‌ها</h4>
-              <ul className="grid grid-cols-2 gap-x-4 gap-y-3 text-[13px] text-[#475467]">
+              <h4 className="mb-2 text-[10.5px] font-semibold tracking-[0.08em] text-[#0A66C2] sm:mb-4">دسته‌بندی‌ها</h4>
+              <ul className="grid grid-cols-2 gap-x-4 gap-y-3 text-[13px] text-[#5B564B]">
                 {BAZAAR_CATS.slice(0, 8).map(c => (
                   <li key={c.id}>
                     <button
                       onClick={() => { setCat(c.id); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
-                      className="py-0.5 transition-colors hover:text-[#0A66C2]"
+                      className="py-0.5 transition-colors hover:text-[#14532D]"
                     >
                       {c.label}
                     </button>
@@ -878,20 +928,20 @@ export default function FlatShop({ initial = null, initialProducts = null }: {
             {/* راه‌های ارتباطی — بی‌هیچ راهی، بی‌ستون (سرتیترِ خالی نماند) */}
             {(store.phones.length > 0 || !!store.hours || !!smsHref || !!store.instagram) && (
             <div>
-              <h4 className="mb-2 text-[13px] font-semibold text-[#101828] sm:mb-4">راه‌های ارتباطی</h4>
-              <ul className="space-y-1.5 text-[13px] text-[#475467] sm:space-y-3">
+              <h4 className="mb-2 text-[10.5px] font-semibold tracking-[0.08em] text-[#0A66C2] sm:mb-4">راه‌های ارتباطی</h4>
+              <ul className="space-y-1.5 text-[13px] text-[#5B564B] sm:space-y-3">
                 {store.phones.length > 0 && (
                 <li className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
                   {store.phones.map(ph => (
-                    <a key={ph} href={`tel:${ph.replace(/-/g, '')}`} className={`flex items-center gap-2 py-0.5 transition-colors hover:text-[#0A66C2] ${MONO}`}>
-                      <span className="text-[#667085]">{Icon.phone}</span>{toFa(ph)}
+                    <a key={ph} href={`tel:${ph.replace(/-/g, '')}`} className={`flex items-center gap-2 py-0.5 transition-colors hover:text-[#14532D] ${MONO}`}>
+                      <span className="text-[#14532D]">{Icon.phone}</span>{toFa(ph)}
                     </a>
                   ))}
                 </li>
                 )}
                 {store.hours && (
                 <li className="flex items-center gap-2.5 py-0.5">
-                  <span className="text-[#667085]">{Icon.clock}</span>{store.hours}
+                  <span className="text-[#14532D]">{Icon.clock}</span>{store.hours}
                 </li>
                 )}
                 {/* آیکون‌های شبکه اجتماعی — مثل فوتر اصلی سایت (مربع گرد خنثی، هاور طلایی) */}
@@ -900,13 +950,13 @@ export default function FlatShop({ initial = null, initialProducts = null }: {
                 <li className="flex items-center gap-2.5 pt-1.5 sm:pt-3">
                   {smsHref && (
                   <a href={smsHref} aria-label="پیامک به فروشگاه"
-                    className="flex h-10 w-10 items-center justify-center rounded-[11px] border border-[#E4E7EC] bg-white text-[#475467] transition-colors duration-200 hover:border-[#0A66C2]/45 hover:bg-[#0A66C2]/[0.06] hover:text-[#0A66C2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A66C2]">
+                    className="flex h-10 w-10 items-center justify-center rounded-[11px] border border-[#E7E2D6] bg-[rgba(26,25,23,0.05)] text-[#6F6A5C] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0A66C2]/45 hover:bg-[#0A66C2]/[0.12] hover:text-[#0A66C2]">
                     {Icon.sms}
                   </a>
                   )}
                   {store.instagram && (
                   <a href={`https://instagram.com/${store.instagram}`} target="_blank" rel="noopener noreferrer" aria-label="اینستاگرام"
-                    className="flex h-10 w-10 items-center justify-center rounded-[11px] border border-[#E4E7EC] bg-white text-[#475467] transition-colors duration-200 hover:border-[#0A66C2]/45 hover:bg-[#0A66C2]/[0.06] hover:text-[#0A66C2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A66C2]">
+                    className="flex h-10 w-10 items-center justify-center rounded-[11px] border border-[#E7E2D6] bg-[rgba(26,25,23,0.05)] text-[#6F6A5C] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0A66C2]/45 hover:bg-[#0A66C2]/[0.12] hover:text-[#0A66C2]">
                     {Icon.insta}
                   </a>
                   )}
@@ -916,28 +966,42 @@ export default function FlatShop({ initial = null, initialProducts = null }: {
             </div>
             )}
 
-            {/* موقعیت فروشگاه — فقط وقتی نشانی ثبت شده */}
-            {store.address && (
+            {/* موقعیت فروشگاه — فقط وقتی نشانی یا مختصات ثبت شده */}
+            {(store.address || shopHasCoords) && (
             <div>
-              <h4 className="mb-2 text-[13px] font-semibold text-[#101828] sm:mb-4">موقعیت فروشگاه</h4>
-              <p className="mb-1.5 flex items-start gap-2 text-[13px] leading-relaxed text-[#475467] sm:mb-3">
-                <span className="mt-0.5 shrink-0 text-[#667085]">{Icon.pin}</span>
+              <h4 className="mb-2 text-[10.5px] font-semibold tracking-[0.08em] text-[#0A66C2] sm:mb-4">موقعیت فروشگاه</h4>
+              {store.address && (
+              <p className="mb-1.5 flex items-start gap-2 text-[13px] leading-relaxed text-[#5B564B] sm:mb-3">
+                <span className="mt-0.5 shrink-0 text-[#14532D]">{Icon.pin}</span>
                 {store.address}
               </p>
-              {/* انتخابِ اپ: گوگل، نشان، ویز — فروشگاه فقط نشانیِ متنی دارد (آذرِ ۱۴۰۵) */}
-              <DirectionsMenu target={{ address: store.address }} wrapClassName="relative inline-block"
-                className="inline-flex min-h-10 items-center gap-2 rounded-[10px] border border-[#E4E7EC] bg-white px-4 text-[13px] font-semibold text-[#0A66C2] transition-colors hover:border-[#0A66C2]/45 hover:bg-[#0A66C2]/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A66C2]"
+              )}
+              {/* نقشه‌ی واقعی فقط وقتی مکانِ دقیق ثبت شده (کد پستی یا «موقعیت فعلی» در پنل).
+                  تا رسیدنِ کاربر به فوتر بار نمی‌شود؛ اگر گوگل بالا نیاید قاب خالی می‌ماند،
+                  ولی نشانی و دکمه‌ی مسیریابی سرِ جایشان هستند. */}
+              {shopHasCoords && (
+                <div className="mb-3 h-36 w-full overflow-hidden rounded-xl border border-[#E8E3D6] bg-[#F4F1EA]">
+                  <DeferredMapFrame title="موقعیت فروشگاه روی نقشه"
+                    src={`https://maps.google.com/maps?q=${shopLat},${shopLng}&z=16&output=embed`}
+                    style={{ border: 0, width: '100%', height: '100%', display: 'block' }} />
+                </div>
+              )}
+              {/* انتخابِ اپ: گوگل، نشان، ویز — با مختصات دقیق، بی‌آن با متنِ نشانی (آذرِ ۱۴۰۵) */}
+              <DirectionsMenu
+                target={shopHasCoords ? { lat: shopLat, lng: shopLng, address: store.address } : { address: store.address }}
+                wrapClassName="relative inline-block"
+                className="inline-flex min-h-10 items-center gap-2 rounded-[10px] border border-[rgba(10,102,194,0.34)] bg-[rgba(10,102,194,0.12)] px-4 text-[13px] font-semibold text-[#0A66C2] transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A66C2]"
                 ariaLabel="مسیریابی تا فروشگاه"
               >
-                {Icon.pin} مسیریابی
+                <span aria-hidden>{Icon.pin}</span> مسیریابی
               </DirectionsMenu>
             </div>
             )}
           </div>
 
           {/* نوار پایین */}
-          <div className="border-t border-[#EEF0F3] px-6 py-4 sm:px-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[#667085]">
+          <div className="border-t border-[#E8E3D6] px-6 py-4 sm:px-8">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[#6F6A5C]">
               <span>© {toFa(1405)} {store.title} — تمام حقوق محفوظ است</span>
               {/* نشان پلتفرم — فروشگاه فوتر خودش را دارد، ولی
                   بازدیدکننده باید بداند این صفحه کجا میزبانی می‌شود. */}

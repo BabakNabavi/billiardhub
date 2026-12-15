@@ -8,6 +8,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useAuthStore } from '../../../store/auth.store'
+import { apiFetch } from '../../../lib/http'
 import StoryManager from '../../../components/seller/StoryManager'
 import {
   type SellerProfile,
@@ -26,6 +27,9 @@ import { sellerCompleteness } from '../../../lib/business/completeness'
 import { docTooBig, DOC_TOO_BIG } from '../../../lib/profiles/doc-limit'
 
 const toFa = (v: string | number) => String(v).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[+d] ?? d)
+const faToEn = (v: string) =>
+  v.replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+   .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
 
 /* برای جواز کسب PDF (تصویر با canvas فشرده می‌شود، PDF مستقیم base64) */
 const readAsDataUrl = (file: File): Promise<string> =>
@@ -77,6 +81,11 @@ export default function SellerDashboard() {
   const [brandInput, setBrandInput] = useState('')
   /* نشانی تکراری نباید ذخیره شود — دکمه‌ی ذخیره منتظر همین می‌ماند */
   const [slugStatus, setSlugStatus] = useState<SlugStatus>('idle')
+  /* کد پستی و موقعیت — همان جریانِ پنلِ تولیدکننده */
+  const [postalBusy, setPostalBusy] = useState(false)
+  const [postalMsg, setPostalMsg] = useState<{ ok: boolean; text: string } | null>(null)
+  const [geoBusy, setGeoBusy] = useState(false)
+  const [geoErr, setGeoErr] = useState('')
 
   const logoRef   = useRef<HTMLInputElement>(null)
   const certRef   = useRef<HTMLInputElement>(null)
@@ -151,6 +160,59 @@ export default function SellerDashboard() {
 
   const set = <K extends keyof SellerProfile>(k: K, v: SellerProfile[K]) => {
     setForm(f => ({ ...f, [k]: v })); setSaved(false); setErr('')
+  }
+
+  /* ── استعلامِ کد پستی ⟵ نشانی، استان، شهر و مختصات ──
+     سرور فقط برمی‌گرداند و روی پروفایل نمی‌نویسد (دو نویسنده روی data نشوند)؛
+     فرم پر می‌شود و با «ذخیره»ی همیشگی ثبت می‌شود. فیلدی که کاربر در این فاصله
+     دستی عوض کرده دست‌نخورده می‌ماند. مختصاتِ «موقعیت فعلی» هم بر تخمینِ مرکزِ
+     پلاکِ پستی مقدم است. */
+  const lookupPostal = async () => {
+    const code = faToEn(form.postalCode ?? '').replace(/\D/g, '')
+    if (!/^\d{10}$/.test(code) || !savedSlug) return
+    const snap = { address: form.address, province: form.province, city: form.city }
+    setPostalBusy(true); setPostalMsg(null)
+    try {
+      const r = await apiFetch('/api/address/postal-code', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ postalCode: code, profileKind: 'seller', profileSlug: savedSlug }),
+      })
+      const j = await r.json().catch(() => ({}))
+      if (j?.found === false) { setPostalMsg({ ok: false, text: 'برای این کد پستی نشانی پیدا نشد، عددش را دوباره چک کنید' }); return }
+      if (!r.ok) { setPostalMsg({ ok: false, text: String(j?.message ?? 'استعلام انجام نشد') }); return }
+      setForm(f => {
+        const keep = (k: 'address' | 'province' | 'city', next: unknown) =>
+          f[k] !== snap[k] || !next ? f[k] : String(next)
+        const hasCoords = !!Number(f.latitude) && !!Number(f.longitude)
+        return {
+          ...f,
+          postalCode: code,
+          address: keep('address', j?.address),
+          province: keep('province', j?.geo?.province),
+          city: keep('city', j?.geo?.city),
+          latitude: hasCoords || !j?.latitude ? f.latitude : String(j.latitude),
+          longitude: hasCoords || !j?.longitude ? f.longitude : String(j.longitude),
+        }
+      })
+      setSaved(false)
+      setPostalMsg({ ok: true, text: 'نشانی از روی کد پستی پر شد — برای ثبت، «ذخیره» را بزنید' })
+    } catch {
+      setPostalMsg({ ok: false, text: 'ارتباط با سرور برقرار نشد، اینترنت را چک کنید و دوباره بزنید' })
+    } finally { setPostalBusy(false) }
+  }
+
+  /* موقعیتِ دقیق از داخلِ خودِ فروشگاه */
+  const getLocation = () => {
+    if (typeof navigator === 'undefined' || !navigator.geolocation) { setGeoErr('مرورگر شما موقعیت مکانی را پشتیبانی نمی‌کند'); return }
+    setGeoBusy(true); setGeoErr('')
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        setForm(f => ({ ...f, latitude: String(pos.coords.latitude), longitude: String(pos.coords.longitude) }))
+        setSaved(false); setGeoBusy(false)
+      },
+      () => { setGeoErr('دسترسی به موقعیت مکانی رد شد — در تنظیمات مرورگر اجازه‌اش را روشن کنید'); setGeoBusy(false) },
+      { enableHighAccuracy: true, timeout: 15000 },
+    )
   }
 
   const pickImage = async (
@@ -520,6 +582,37 @@ export default function SellerDashboard() {
                 <input id="f-addr" className={INPUT} value={form.address}
                   onChange={e => set('address', e.target.value)} placeholder="تهران، خیابان ولیعصر، پلاک ۴۵"/>
                 <p className={HINT}>لینک نقشه‌ی فوتر هم از همین ساخته می‌شود</p>
+              </div>
+              {/* ── کد پستی و موقعیتِ دقیق ── با مختصات، صفحه‌ی فروشگاه نقشه‌ی واقعی نشان می‌دهد */}
+              <div>
+                <label className={LABEL} htmlFor="f-postal">کد پستی</label>
+                <div className="flex flex-wrap items-center gap-2">
+                  <input id="f-postal" className={`${INPUT} sm:w-44 text-end`} dir="ltr" inputMode="numeric" maxLength={10}
+                    autoComplete="postal-code" value={form.postalCode ?? ''}
+                    onChange={e => { set('postalCode', faToEn(e.target.value).replace(/\D/g, '').slice(0, 10)); setPostalMsg(null) }}
+                    placeholder="۱۰ رقم"/>
+                  <button type="button" onClick={lookupPostal} className={LQ_BTN}
+                    disabled={postalBusy || !savedSlug || !/^\d{10}$/.test(form.postalCode ?? '')}>
+                    {postalBusy ? 'در حال استعلام…' : 'استعلام آدرس'}
+                  </button>
+                </div>
+                <p role="status" aria-live="polite"
+                  className={`mt-2 text-[12px] font-semibold ${!postalMsg ? 'sr-only' : postalMsg.ok ? 'text-[#0E7A38]' : 'text-[#B23B2E]'}`}>
+                  {postalMsg?.text ?? ''}
+                </p>
+              </div>
+              <div>
+                <span className={LABEL}>موقعیت فروشگاه روی نقشه</span>
+                <button type="button" onClick={getLocation} disabled={geoBusy} className={LQ_BTN}>
+                  {geoBusy ? 'در حال دریافت…' : 'دریافت موقعیت فعلی'}
+                </button>
+                {form.latitude && form.longitude && Number(form.latitude) !== 0 && (
+                  <p className="mt-2 text-[12px] font-semibold text-[#0E7A38]">
+                    ثبت شد: {Number(form.latitude).toFixed(4)}، {Number(form.longitude).toFixed(4)}
+                  </p>
+                )}
+                {geoErr && <p role="alert" className="mt-2 text-[12px] font-semibold text-[#B23B2E]">{geoErr}</p>}
+                <p className={HINT}>داخلِ فروشگاه بزنید تا نقشه در صفحه‌ی فروشگاه دقیق نشان داده شود</p>
               </div>
             </div>
           </section>
