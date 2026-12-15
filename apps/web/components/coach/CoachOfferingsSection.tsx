@@ -56,7 +56,6 @@ export function CoachOfferingsSection({ offerings, packages, singlePrice, single
     <section className="ch-sec ch-rv" aria-labelledby="ch-offer-h">
       <div className="ch-sec-head">
         <h2 id="ch-offer-h">کلاس‌ها و هزینه‌ها</h2>
-        <span className="en">CLASSES</span>
         <span className="rule" aria-hidden />
       </div>
       <ul className="m-0 flex list-none flex-col overflow-hidden rounded-panel border border-line/10 bg-surface p-0">

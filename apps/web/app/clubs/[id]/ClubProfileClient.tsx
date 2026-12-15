@@ -738,7 +738,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
      «۲۰ سال سابقه» یعنی بیست سال است باشگاه دارد، نه بیست سال است در
      بیلیارد هاب ثبت شده؛ و ظرفیت هم عددی است که خودش می‌داند. به
      عددی که وارد می‌کند اعتماد می‌شود و جای دیگری ساخته نمی‌شود. */
-  const statsRows = [
+  const statsRowsAll = [
     { label: 'اعضای فعال',  v: liveStats ? liveStats.members.toLocaleString('fa-IR') : null,     color: '#0A66C2' },
     { label: 'مسابقات',      v: liveStats ? liveStats.tournaments.toLocaleString('fa-IR') : null, color: '#f59e0b' },
     /* رزروِ پرداخت‌شده یا بازی‌شده — شمرده از bookings، نه اظهارِ باشگاه‌دار */
@@ -746,6 +746,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
     { label: 'سال‌ها سابقه', v: clubStats.yearsActive   || null, color: '#a78bfa' },
     { label: 'ظرفیت روزانه', v: clubStats.dailyCapacity || null, color: '#06b6d4' },
   ];
+  const statsRows = statsRowsAll.filter(x => x.v !== null && x.v !== '' && String(x.v) !== '۰' && String(x.v) !== '0');
 
   if (loading) return (
     <div style={{ minHeight: '100vh', background: '#0A0806', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 20, paddingTop: 72 }}>
@@ -916,7 +917,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
 
       {/* همان لایه‌ی لیکویید صفحه‌ی مربی. رنگ پایه داخل `.lq-stage` است؛
           پس‌زمینه‌ی مات خود عنصر لکه‌ها را می‌پوشاند. */}
-      <div className="lq-stage" style={{ minHeight: '100vh', direction: 'rtl', fontFamily: 'Vazirmatn, sans-serif', paddingBottom: 'calc(72px + env(safe-area-inset-bottom))' }}>
+      <div className="lq-stage lq-stage--plain" style={{ minHeight: '100vh', direction: 'rtl', fontFamily: 'Vazirmatn, sans-serif', paddingBottom: 'calc(72px + env(safe-area-inset-bottom))' }}>
 
         {/* ══ HERO ══ */}
         <div className="lq-enter-sheen" style={{ position: 'relative', height: 'min(clamp(320px,44vw,510px),65vh)', overflow: 'hidden', background: '#0A0806' }}>
@@ -1085,19 +1086,21 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
               {/* Main column */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
 
-                {/* About */}
+                {/* About — بی‌متن و بی‌امکاناتِ ویژه، کارتِ خالی نمی‌ماند */}
+                {(club.description || club.specialFeatures) && (
                 <div className="lqg lqg-hover" style={{ padding: 'clamp(16px,3vw,24px)' }}>
                   <h2 style={{ fontSize: 17, fontWeight: 600, color: '#111111', margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: 10 }}>
                     درباره باشگاه
                   </h2>
-                  <p style={{ fontSize: 15, color: 'rgba(0,0,0,0.50)', lineHeight: 1.9, margin: 0 }}>{club.description}</p>
+                  {club.description && <p style={{ fontSize: 15, color: '#344054', lineHeight: 2, margin: 0, maxWidth: '72ch', whiteSpace: 'pre-line' }}>{club.description}</p>}
                   {club.specialFeatures && (
-                    <div style={{ marginTop: 14, padding: '12px 14px', background: 'rgba(10,102,194,0.06)', border: '1px solid rgba(10,102,194,0.18)', borderRadius: 12 }}>
-                      <div style={{ fontSize: 13, color: '#0A66C2', fontWeight: 600, marginBottom: 5 }}>⭐ امکانات ویژه</div>
-                      <p style={{ fontSize: 14, color: 'rgba(0,0,0,0.45)', margin: 0, lineHeight: 1.7 }}>{club.specialFeatures}</p>
+                    <div style={{ marginTop: 14, padding: '12px 14px', background: '#F6F7F9', border: '1px solid #EEF0F3', borderRadius: 12 }}>
+                      <div style={{ fontSize: 13, color: '#0A66C2', fontWeight: 600, marginBottom: 5 }}>امکانات ویژه</div>
+                      <p style={{ fontSize: 14, color: '#475467', margin: 0, lineHeight: 1.8 }}>{club.specialFeatures}</p>
                     </div>
                   )}
                 </div>
+                )}
 
 
 
@@ -1113,9 +1116,9 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                       { cond: club.hasWifi,              label: 'اینترنت رایگان',   color: '#a78bfa' },
                       { cond: club.hasProfessionalCoach, label: 'مربی',     color: '#0A66C2' },
                     ].filter(a => a.cond).map((a, i) => (
-                      <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '11px 13px', background: `${a.color}08`, border: `1px solid ${a.color}18`, borderRadius: 12 }}>
-                        <Check size={13} style={{ color: a.color, flexShrink: 0 }} />
-                        <span style={{ fontSize: 14, color: 'rgba(0,0,0,0.45)', fontWeight: 500 }}>{a.label}</span>
+                      <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '11px 13px', background: '#F6F7F9', border: '1px solid #EEF0F3', borderRadius: 12 }}>
+                        <Check size={14} style={{ color: '#0A66C2', flexShrink: 0 }} />
+                        <span style={{ fontSize: 14, color: '#344054', fontWeight: 500 }}>{a.label}</span>
                       </div>
                     ))}
                   </div>
@@ -1244,16 +1247,16 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                            دوخطی می‌نشاند، نه کنار عنوان. `flex-start`
                            با کمی فاصله‌ی بالا، هم‌ترازش می‌کند. */
                         <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontSize: 13 }}>
-                          <Globe size={14} style={{ color: '#8b5cf6', flexShrink: 0, marginTop: 3 }} />
+                          <Globe size={14} style={{ color: '#0A66C2', flexShrink: 0, marginTop: 3 }} />
                           <div style={{ minWidth: 0 }}>
                             <div style={{ fontSize: 11, color: 'rgba(0,0,0,0.35)', marginBottom: 1 }}>آدرس اختصاصی باشگاه</div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
-                              <a href={`/clubs/${club.slug}`} style={{ color: '#8b5cf6', textDecoration: 'none', direction: 'ltr', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>
+                              <a href={`/clubs/${club.slug}`} style={{ color: '#0A66C2', textDecoration: 'none', direction: 'ltr', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>
                                 billiardhub.net/clubs/{club.slug}
                               </a>
                               <button type="button" onClick={copySlugUrl}
                                 aria-label={slugCopied ? 'نشانی کپی شد' : 'کپی نشانی باشگاه'}
-                                style={{ flexShrink: 0, width: 28, height: 28, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', borderRadius: 8, cursor: 'pointer', border: '1px solid rgba(139,92,246,0.28)', background: 'rgba(139,92,246,0.08)', color: '#8b5cf6', padding: 0 }}>
+                                style={{ flexShrink: 0, width: 28, height: 28, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', borderRadius: 8, cursor: 'pointer', border: '1px solid #D0D5DD', background: '#fff', color: '#0A66C2', padding: 0 }}>
                                 {slugCopied ? <Check size={13} /> : <Copy size={13} />}
                               </button>
                             </div>
@@ -1262,6 +1265,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                       )}
                     </div>
                   </div>
+                  {statsRows.length > 0 && (
                   <div className="lqg lqg-hover" style={{ padding: 18 }}>
                     <div style={{ fontSize: 15, fontWeight: 600, color: '#111111', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 8 }}>
                       آمار باشگاه
@@ -1270,11 +1274,12 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                       {statsRows.map((x, i) => (
                         <div key={i} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 10px', borderRadius: 10, background: 'rgba(0,0,0,0.02)' }}>
                           <span style={{ fontSize: 14, color: 'rgba(0,0,0,0.45)' }}>{x.label}</span>
-                          <span style={{ fontSize: 16, fontWeight: 600, color: x.v ? x.color : 'rgba(0,0,0,0.25)' }}>{x.v ?? "—"}</span>
+                          <span style={{ fontSize: 16, fontWeight: 600, color: '#101828', fontVariantNumeric: 'tabular-nums' }}>{x.v}</span>
                         </div>
                       ))}
                     </div>
                   </div>
+                  )}
                 </div>
 
                 {/* Location map — last */}
@@ -1284,10 +1289,14 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                       موقعیت مکانی
                     </h2>
                   </div>
+                  {/* باشگاهِ بی‌مختصات (۰،۰) نقشه نمی‌گیرد — پیش‌تر وسطِ اقیانوسِ اطلس را نشان می‌داد
+                      و فیلترِ تیره‌ی قدیم پنهانش کرده بود. مسیریابی با نشانیِ متنی کار می‌کند. */}
+                  {hasCoords(Number(club.latitude), Number(club.longitude)) && (
                   <div style={{ height: 180 }}>
                     {/* فقط با رسیدن به کادرِ دید ساخته می‌شود — components/club/DeferredMapFrame */}
-                    <DeferredMapFrame src={`https://maps.google.com/maps?q=${club.latitude},${club.longitude}&z=15&output=embed`} title="نقشه‌ی موقعیت باشگاه" style={{ width: '100%', height: '100%', border: 'none', filter: 'invert(0.9) hue-rotate(180deg) brightness(0.85) contrast(0.9)' }} />
+                    <DeferredMapFrame src={`https://maps.google.com/maps?q=${club.latitude},${club.longitude}&z=15&output=embed`} title="نقشه‌ی موقعیت باشگاه" style={{ width: '100%', height: '100%', border: 'none', background: '#EEF0F3' }} />
                   </div>
+                  )}
                   <div style={{ padding: '12px 18px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
                     <div style={{ fontSize: 14, color: 'rgba(0,0,0,0.42)', display: 'flex', alignItems: 'center', gap: 6, flex: 1, minWidth: 0 }}>
                       <MapPin size={12} style={{ color: '#0A66C2', flexShrink: 0 }} />
@@ -1300,9 +1309,11 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                       <span style={{ display: 'block', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{club.address}، {club.city}</span>
                     </div>
                     {/* انتخابِ اپ: گوگل، نشان، بلد، ویز (آذرِ ۱۴۰۵) */}
-                    <DirectionsMenu target={{ lat: Number(club.latitude), lng: Number(club.longitude), address: [club.address, club.city].filter(Boolean).join('، ') }}
+                    <DirectionsMenu target={hasCoords(Number(club.latitude), Number(club.longitude))
+                      ? { lat: Number(club.latitude), lng: Number(club.longitude), address: [club.address, club.city].filter(Boolean).join('، ') }
+                      : { address: [club.address, club.city].filter(Boolean).join('، ') }}
                       wrapClassName="relative shrink-0"
-                      style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 14px', background: 'rgba(6,182,212,0.08)', border: '1px solid rgba(6,182,212,0.20)', borderRadius: 20, color: '#06b6d4', fontSize: 14, fontWeight: 600, cursor: 'pointer' }}>
+                      style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 14px', background: '#fff', border: '1px solid #D0D5DD', borderRadius: 10, color: '#0A66C2', fontSize: 14, fontWeight: 600, cursor: 'pointer' }}>
                       <Navigation size={12} /> مسیریابی
                     </DirectionsMenu>
                   </div>
@@ -1394,10 +1405,10 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                     )}
                     {club.slug && (
                       <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13 }}>
-                        <Globe size={14} style={{ color: '#8b5cf6', flexShrink: 0 }} />
+                        <Globe size={14} style={{ color: '#0A66C2', flexShrink: 0 }} />
                         <div>
                           <div style={{ fontSize: 11, color: 'rgba(0,0,0,0.35)', marginBottom: 1 }}>آدرس اختصاصی باشگاه</div>
-                          <a href={`/clubs/${club.slug}`} style={{ color: '#8b5cf6', textDecoration: 'none', direction: 'ltr', display: 'inline-block', fontWeight: 600 }}>
+                          <a href={`/clubs/${club.slug}`} style={{ color: '#0A66C2', textDecoration: 'none', direction: 'ltr', display: 'inline-block', fontWeight: 600 }}>
                             billiardhub.net/clubs/{club.slug}
                           </a>
                         </div>
@@ -1406,6 +1417,7 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                   </div>
                 </div>
 
+                {statsRows.length > 0 && (
                 <div className="lqg lqg-hover" style={{ padding: 18 }}>
                   <div style={{ fontSize: 15, fontWeight: 600, color: '#111111', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 8 }}>
                     آمار باشگاه
@@ -1414,11 +1426,12 @@ export function ClubProfileClient({ initialClub }: { initialClub?: Club | null }
                     {statsRows.map((x, i) => (
                       <div key={i} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 10px', borderRadius: 10, background: 'rgba(0,0,0,0.02)' }}>
                         <span style={{ fontSize: 14, color: 'rgba(0,0,0,0.45)' }}>{x.label}</span>
-                        <span style={{ fontSize: 16, fontWeight: 600, color: x.v ? x.color : 'rgba(0,0,0,0.25)' }}>{x.v ?? "—"}</span>
+                        <span style={{ fontSize: 16, fontWeight: 600, color: '#101828', fontVariantNumeric: 'tabular-nums' }}>{x.v}</span>
                       </div>
                     ))}
                   </div>
                 </div>
+                )}
               </div>
             </div>
           )}

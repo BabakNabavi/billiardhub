@@ -516,7 +516,6 @@ export function CoachProfileClient({ initial, clubs = [], stories = [] }: { init
               <section id="about" tabIndex={-1} className="ch-sec ch-rv" aria-labelledby="ch-about-h">
                 <div className="ch-sec-head">
                   <h2 id="ch-about-h">معرفی</h2>
-                  <span className="en">ABOUT</span>
                   <span className="rule" aria-hidden />
                 </div>
                 {paragraphs.length === 0
@@ -575,7 +574,6 @@ export function CoachProfileClient({ initial, clubs = [], stories = [] }: { init
               <section id="career" tabIndex={-1} className="ch-sec ch-rv" aria-labelledby="ch-path-h">
                 <div className="ch-sec-head">
                   <h2 id="ch-path-h">مسیر مربیگری</h2>
-                  <span className="en">CAREER</span>
                   <span className="rule" aria-hidden />
                 </div>
                 {/* «مربی آزاد» یک انتخابِ صریح در پنل است، نه پروفایلِ
@@ -636,9 +634,9 @@ export function CoachProfileClient({ initial, clubs = [], stories = [] }: { init
               خودِ بخش هم نامِ دسترس‌پذیر نداشت — برخلافِ همه‌ی
               خواهرهایش که `aria-labelledby` دارند. */}
           <section id="reviews" tabIndex={-1} className="ch-sec ch-rv" aria-labelledby="ch-rv-h">
-            <div className="ch-sec-head">
+            {/* تیترِ دیدنیِ بخش همان «امتیاز و نظرها»ی خودِ Reviews است؛ این h2 فقط برای ساختارِ صفحه‌خوان */}
+            <div className="sr-only">
               <h2 id="ch-rv-h">نظرها</h2>
-              <span className="en">REVIEWS</span>
               <span className="rule" aria-hidden />
             </div>
             <Reviews endpoint={`/api/profiles/coach/${encodeURIComponent(id)}/reviews`} subject="این مربی" />

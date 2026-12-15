@@ -421,7 +421,6 @@ export function RefereeProfileClient({ initial }: { initial: PublicProfile<Refer
           <section id="credentials" tabIndex={-1} className="ch-sec ch-rv" aria-labelledby="rf-cred-h">
             <div className="ch-sec-head">
               <h2 id="rf-cred-h">اعتبارنامه‌ی داوری</h2>
-              <span className="en">CREDENTIALS</span>
               <span className="rule" aria-hidden />
             </div>
             <div className="ch-card ch-ladder">
@@ -434,7 +433,6 @@ export function RefereeProfileClient({ initial }: { initial: PublicProfile<Refer
             <section id="about" tabIndex={-1} className="ch-sec ch-rv" aria-labelledby="ch-about-h">
               <div className="ch-sec-head">
                 <h2 id="ch-about-h">معرفی</h2>
-                <span className="en">ABOUT</span>
                 <span className="rule" aria-hidden />
               </div>
               {paragraphs.length === 0
@@ -450,7 +448,6 @@ export function RefereeProfileClient({ initial }: { initial: PublicProfile<Refer
             <section id="contact" tabIndex={-1} className="ch-sec ch-rv" aria-labelledby="rf-contact-h">
               <div className="ch-sec-head">
                 <h2 id="rf-contact-h">هماهنگی داوری</h2>
-                <span className="en">CONTACT</span>
                 <span className="rule" aria-hidden />
               </div>
               <div className="ch-card rf-contact">

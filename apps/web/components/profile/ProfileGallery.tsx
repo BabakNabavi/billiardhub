@@ -351,7 +351,6 @@ export default function ProfileGallery({
     <section aria-labelledby="ch-gallery-h">
       <div className="ch-sec-head">
         <h2 id="ch-gallery-h">{headIcon}گالری</h2>
-        <span className="en">GALLERY</span>
         <span className="rule" aria-hidden />
       </div>
 

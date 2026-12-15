@@ -2028,3 +2028,17 @@ html { -webkit-tap-highlight-color: rgb(10 102 194 / .12); }
 /* آیکونِ بلوکیِ حالتِ خالی در ظرفِ وسط‌چین: text-align روی svgِ بلوکی (preflight) اثر ندارد
    و آیکون گوشه‌ی راست می‌ماند و متن وسط. حاشیه‌ی خودکار وسطش می‌نشاند. */
 :where([style*="text-align:center"], [style*="text-align: center"], .text-center) > svg { margin-inline: auto; }
+
+/* ── زمینه‌ی تختِ صفحه‌های پروفایل (بازطراحی، آذرِ ۱۴۰۵) ──
+   لکه‌های تارِ lq-stage پشتِ پروفایل‌ها معلوم نبود عکس است یا افکت و صفحه را «قالبی» نشان
+   می‌داد. این گونه زمینه را تخت و کارت‌های شیشه‌ای را سفید با مرزِ ظریف می‌کند؛ بقیه‌ی صفحه‌ها
+   همان lq-stage را دارند. */
+.lq-stage--plain { --lq-stage-base: #F6F7F9; }
+.lq-stage--plain::before { background: #F6F7F9; }
+.lq-stage--plain .lqg {
+  background: #fff; border-color: #E4E7EC;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  box-shadow: 0 1px 2px rgba(16,24,40,0.04);
+}
+.lq-stage--plain .lqg::before { display: none; }
+.lq-stage--plain .lqg-hover:hover { transform: none; box-shadow: 0 1px 2px rgba(16,24,40,0.04), 0 8px 24px -12px rgba(16,24,40,0.14); }

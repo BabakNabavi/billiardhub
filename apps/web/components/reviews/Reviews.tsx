@@ -21,7 +21,7 @@ import { Star, Loader2, Trash2, Pencil } from 'lucide-react'
 import { apiFetch } from '../../lib/http'
 
 const GOLD = '#0A66C2', GOLD_D = '#0A66C2', INK = '#1C1B17'
-const MUT = '#6F6A5C', LINE = '#EAE5DA', RED = '#B23B2E'
+const MUT = '#667085', LINE = '#E4E7EC', RED = '#B23B2E'  // خنثی (آذرِ ۱۴۰۵) — کرمِ قدیم با کارت‌های سفیدِ پروفایل نمی‌خواند
 
 const fa = (v: string | number) => String(v ?? '').replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[+d]!)
 

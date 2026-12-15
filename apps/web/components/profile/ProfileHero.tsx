@@ -54,6 +54,7 @@ const POSTER_SIZES: Record<PosterBase, { wide: readonly number[]; tall: readonly
 export interface ProfileHeroProps {
   name: string
   /** نام لاتین برای متن توخالی پس‌زمینه — نبودنش یعنی کشیده نشود */
+  /** دیگر رندر نمی‌شود (آذرِ ۱۴۰۵): نامِ لاتینِ توخالیِ پشتِ هیرو تزئینِ قالبی بود */
   nameLatin?: string
   city: string
   sinceYear?: string
@@ -159,7 +160,7 @@ function cssUrl(u: string): string {
 }
 
 export default function ProfileHero({
-  name, nameLatin, city, sinceYear, photo, cover, coverSlides, story, verified,
+  name, city, sinceYear, photo, cover, coverSlides, story, verified,
   grade, disciplines, certs, onOpenPhoto,
   role, backHref, backLabel, publicUrl, actions, cornerAction, stats, posterBase, posterNode,
   managerName, onPickPhoto, onPickCover, onRemovePhoto, onRemoveCover, mediaBusy,
@@ -305,7 +306,6 @@ export default function ProfileHero({
           ))}
         </div>
       )}
-      {nameLatin && <div className="ch-hero-ghost" aria-hidden>{nameLatin}</div>}
       {cornerAction && <div className="ch-hero-corner">{cornerAction}</div>}
 
       {onPickCover && (

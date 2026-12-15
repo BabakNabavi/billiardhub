@@ -17,7 +17,6 @@ export function CoachClubsSection({ clubs }: { clubs: readonly CoachClub[] }) {
     <section id="clubs" tabIndex={-1} className="ch-sec ch-rv" aria-labelledby="ch-clubs-h">
       <div className="ch-sec-head">
         <h2 id="ch-clubs-h">باشگاه‌های محل تدریس</h2>
-        <span className="en">CLUBS</span>
         <span className="rule" aria-hidden />
       </div>
       <ul className="m-0 flex list-none flex-col gap-2 p-0">
