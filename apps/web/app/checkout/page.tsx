@@ -219,7 +219,7 @@ export default function CheckoutPage() {
                         <textarea
                           value={form.address}
                           onChange={e => set('address', e.target.value)}
-                          placeholder="خیابان، پلاک، طبقه، واحد..."
+                          placeholder="خیابان، پلاک، طبقه، واحد…"
                           rows={3}
                           style={{ ...inputStyle(errors.address), resize: 'vertical', lineHeight: 1.7 }}
                         />

@@ -202,7 +202,7 @@ export function SaveBtn({ onClick, loading, label = 'ذخیره تغییرات' 
       fontFamily: 'var(--font-base)', transition: 'all 0.15s',
     }}>
       {loading ? <Loader2 size={14} style={{ animation: 'spin 1s linear infinite' }} /> : <Check size={14} />}
-      {loading ? 'در حال ذخیره...' : label}
+      {loading ? 'در حال ذخیره…' : label}
     </button>
   );
 }

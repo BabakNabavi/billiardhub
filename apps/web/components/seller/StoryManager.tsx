@@ -206,7 +206,7 @@ export default function StoryManager({ ownerId }: { ownerId: string }) {
                 <button type="button" onClick={uploadStory} disabled={uploadingStory}
                   className={`${LQ} flex items-center gap-1.5 disabled:opacity-60 text-sm font-semibold px-4 py-2`}>
                   {uploadingStory ? <Loader2 size={15} className="animate-spin" /> : <Share2 size={15} />}
-                  {uploadingStory ? 'در حال آپلود...' : 'اشتراک‌گذاری'}
+                  {uploadingStory ? 'در حال آپلود…' : 'اشتراک‌گذاری'}
                 </button>
                 <button type="button" onClick={() => { URL.revokeObjectURL(storyDraft.previewUrl); setStoryDraft(null); }}
                   className={`${LQ_NEUTRAL} flex items-center gap-1.5 text-sm font-semibold px-4 py-2`}>

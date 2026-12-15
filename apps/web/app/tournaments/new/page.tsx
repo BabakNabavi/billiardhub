@@ -549,7 +549,7 @@ export default function NewTournamentPage() {
 
               <FormField label="توضیحات مسابقه">
                 <textarea value={description} onChange={e => setDesc(e.target.value)}
-                  placeholder="معرفی کوتاه مسابقه، سطح بازیکنان، شرایط شرکت..."
+                  placeholder="معرفی کوتاه مسابقه، سطح بازیکنان، شرایط شرکت…"
                   style={textareaStyle} />
               </FormField>
 
@@ -727,7 +727,7 @@ export default function NewTournamentPage() {
               <FormField label="اطلاعات جوایز" required
                 hint="مثال: 🏆 اول: ۵٬۰۰۰٬۰۰۰ ت | 🥈 دوم: ۲٬۵۰۰٬۰۰۰ ت | 🥉 سوم: ۱٬۰۰۰٬۰۰۰ ت">
                 <textarea value={prizeInfo} onChange={e => setPrize(e.target.value)}
-                  placeholder="جوایز نقدی، تندیس و سایر جوایز..."
+                  placeholder="جوایز نقدی، تندیس و سایر جوایز…"
                   style={{ ...textareaStyle, minHeight: 80 }} />
               </FormField>
               <FormField label="قوانین مسابقه" hint="هر قانون را در یک خط وارد کنید">

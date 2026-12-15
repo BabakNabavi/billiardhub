@@ -325,7 +325,7 @@ function Sheet({
           }} />
           <input
             ref={searchRef} value={q} onChange={e => setQ(e.target.value)}
-            placeholder="نام باشگاه یا شهر..."
+            placeholder="نام باشگاه یا شهر…"
             style={{
               width: '100%', boxSizing: 'border-box', border: `1px solid ${LINE}`,
               borderRadius: 12, padding: '11px 38px 11px 13px', fontSize: 14,

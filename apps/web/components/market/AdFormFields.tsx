@@ -438,7 +438,7 @@ export function SpecField({ field, value, otherValue, onChange, onOtherChange, d
 
         {showOther && (
           <div style={{ marginTop: 8, animation: 'fadeIn 0.25s ease both' }}>
-            <input className="nf" type="text" placeholder="لطفا توضیح دهید..." value={otherValue}
+            <input className="nf" type="text" placeholder="لطفا توضیح دهید…" value={otherValue}
               onChange={e => onOtherChange(e.target.value)}
               style={{ ...inp(), background: 'rgba(10,102,194,0.05)', borderColor: 'rgba(10,102,194,0.30)' }} />
           </div>

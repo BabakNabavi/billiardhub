@@ -767,7 +767,7 @@ export default function EditProductPage() {
                         </span>
                       ),
                     }))}
-                    placeholder="انتخاب دسته‌بندی..." error={!!errors.category} />
+                    placeholder="انتخاب دسته‌بندی…" error={!!errors.category} />
                   <ErrMsg msg={errors.category} />
                 </div>
 
@@ -817,9 +817,9 @@ export default function EditProductPage() {
                     <>
                       <FancySelect value={form.brand} onChange={setBrand}
                         options={withOther(brandOptions).map(o => ({ value: o, label: o }))}
-                        placeholder="انتخاب برند..." error={!!errors.brand} />
+                        placeholder="انتخاب برند…" error={!!errors.brand} />
                       {form.brand === 'سایر' && (
-                        <input className="nf" type="text" placeholder="نام برند را وارد کنید..." value={form.brandOther}
+                        <input className="nf" type="text" placeholder="نام برند را وارد کنید…" value={form.brandOther}
                           onChange={e => set('brandOther', e.target.value)}
                           style={{ ...inp(errors.brand), marginTop: 8, background: 'rgba(10,102,194,0.05)', borderColor: 'rgba(10,102,194,0.30)' }} />
                       )}
@@ -837,9 +837,9 @@ export default function EditProductPage() {
                     <>
                       <FancySelect value={form.model} onChange={v => set('model', v)}
                         options={withOther(modelOptions).map(o => ({ value: o, label: o }))}
-                        placeholder="انتخاب مدل..." />
+                        placeholder="انتخاب مدل…" />
                       {form.model === 'سایر' && (
-                        <input className="nf" type="text" placeholder="مدل را وارد کنید..." value={form.modelOther}
+                        <input className="nf" type="text" placeholder="مدل را وارد کنید…" value={form.modelOther}
                           onChange={e => set('modelOther', e.target.value)}
                           style={{ ...inp(), marginTop: 8, background: 'rgba(10,102,194,0.05)', borderColor: 'rgba(10,102,194,0.30)' }} />
                       )}
@@ -966,7 +966,7 @@ export default function EditProductPage() {
 
                 <div>
                   <Label>توضیحات محصول</Label>
-                  <textarea className="nf" rows={4} placeholder="ویژگی‌ها، شرایط استفاده و سایر توضیحات..."
+                  <textarea className="nf" rows={4} placeholder="ویژگی‌ها، شرایط استفاده و سایر توضیحات…"
                     value={form.description} onChange={e => set('description', e.target.value)}
                     style={{ ...inp(), resize: 'vertical', minHeight: 100, lineHeight: 1.7 }} />
                 </div>
@@ -1034,7 +1034,7 @@ export default function EditProductPage() {
                 {!isLocal && (
                   <div style={{ marginTop: 16 }}>
                     <Label htmlFor="ad-address">آدرس</Label>
-                    <textarea id="ad-address" className="nf" rows={2} placeholder="خیابان، کوچه، پلاک..." value={form.address}
+                    <textarea id="ad-address" className="nf" rows={2} placeholder="خیابان، کوچه، پلاک…" value={form.address}
                       readOnly={storeLocked} onChange={e => !storeLocked && set('address', e.target.value)}
                       style={{ ...inp(undefined, storeLocked), resize: 'vertical', minHeight: 72, lineHeight: 1.7 }} />
                     <p style={{ fontSize: 11, color: TEXT_SEC, marginTop: 4 }}>
@@ -1136,7 +1136,7 @@ export default function EditProductPage() {
                   color: GOLD_D, fontSize: 14, fontWeight: 600, fontFamily: 'Vazirmatn,Tahoma,sans-serif',
                   opacity: submitting ? 0.65 : 1, boxShadow: '0 5px 18px rgba(10,102,194,0.20), inset 0 1px 0 rgba(255,255,255,0.55)',
                 }}>
-                {submitting ? 'در حال ذخیره...' : 'ذخیره تغییرات'}
+                {submitting ? 'در حال ذخیره…' : 'ذخیره تغییرات'}
               </button>
               <Link href="/dashboard/shop" style={{
                 flex: 1, minWidth: 0, padding: '12px 10px', borderRadius: 13, textDecoration: 'none',

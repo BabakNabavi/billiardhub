@@ -268,7 +268,7 @@ body {
   box-shadow: var(--shadow-sm);
   position: relative;
   overflow: hidden;
-  transition: all 0.28s cubic-bezier(0.22,1,0.36,1);
+  transition: transform 0.28s cubic-bezier(0.22,1,0.36,1), box-shadow 0.28s cubic-bezier(0.22,1,0.36,1), border-color 0.28s cubic-bezier(0.22,1,0.36,1), background-color 0.28s cubic-bezier(0.22,1,0.36,1), color 0.28s cubic-bezier(0.22,1,0.36,1), opacity 0.28s cubic-bezier(0.22,1,0.36,1);
 }
 .card:hover {
   transform: translateY(-3px);
@@ -356,7 +356,7 @@ body {
 }
 
 /* ── Float interaction ── */
-.float-1 { transition: all 0.30s cubic-bezier(0.22,1,0.36,1); }
+.float-1 { transition: transform 0.30s cubic-bezier(0.22,1,0.36,1), box-shadow 0.30s cubic-bezier(0.22,1,0.36,1), border-color 0.30s cubic-bezier(0.22,1,0.36,1), background-color 0.30s cubic-bezier(0.22,1,0.36,1), color 0.30s cubic-bezier(0.22,1,0.36,1), opacity 0.30s cubic-bezier(0.22,1,0.36,1); }
 .float-1:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-lg);
@@ -375,7 +375,7 @@ body {
   border-radius: var(--r4);
   padding: 28px 32px;
   box-shadow: var(--shadow-sm);
-  transition: all 0.28s cubic-bezier(0.22,1,0.36,1);
+  transition: transform 0.28s cubic-bezier(0.22,1,0.36,1), box-shadow 0.28s cubic-bezier(0.22,1,0.36,1), border-color 0.28s cubic-bezier(0.22,1,0.36,1), background-color 0.28s cubic-bezier(0.22,1,0.36,1), color 0.28s cubic-bezier(0.22,1,0.36,1), opacity 0.28s cubic-bezier(0.22,1,0.36,1);
 }
 .stats-card:hover {
   box-shadow: var(--shadow-md);
@@ -492,7 +492,7 @@ body {
   font-size: 15px; font-weight: 600;
   color: var(--text-secondary);
   text-decoration: none;
-  transition: all 0.18s cubic-bezier(0.4,0,0.2,1);
+  transition: transform 0.18s cubic-bezier(0.4,0,0.2,1), box-shadow 0.18s cubic-bezier(0.4,0,0.2,1), border-color 0.18s cubic-bezier(0.4,0,0.2,1), background-color 0.18s cubic-bezier(0.4,0,0.2,1), color 0.18s cubic-bezier(0.4,0,0.2,1), opacity 0.18s cubic-bezier(0.4,0,0.2,1);
   white-space: nowrap;
   background: transparent;
   border: 1px solid transparent;
@@ -515,7 +515,7 @@ body {
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
   gap: 8px; font-family: inherit; font-weight: 600;
-  cursor: pointer; transition: all 0.20s cubic-bezier(0.4,0,0.2,1);
+  cursor: pointer; transition: transform 0.20s cubic-bezier(0.4,0,0.2,1), box-shadow 0.20s cubic-bezier(0.4,0,0.2,1), border-color 0.20s cubic-bezier(0.4,0,0.2,1), background-color 0.20s cubic-bezier(0.4,0,0.2,1), color 0.20s cubic-bezier(0.4,0,0.2,1), opacity 0.20s cubic-bezier(0.4,0,0.2,1);
   white-space: nowrap; text-decoration: none;
   border-radius: var(--r2); padding: 11px 22px;
   font-size: 15px; position: relative; overflow: hidden;
@@ -650,7 +650,7 @@ body {
   color: var(--text-primary);
   outline: none;
   width: 100%;
-  transition: all 0.20s cubic-bezier(0.4,0,0.2,1);
+  transition: transform 0.20s cubic-bezier(0.4,0,0.2,1), box-shadow 0.20s cubic-bezier(0.4,0,0.2,1), border-color 0.20s cubic-bezier(0.4,0,0.2,1), background-color 0.20s cubic-bezier(0.4,0,0.2,1), color 0.20s cubic-bezier(0.4,0,0.2,1), opacity 0.20s cubic-bezier(0.4,0,0.2,1);
   box-shadow: 0 1px 2px rgba(0,0,0,0.03);
 }
 /* متن راهنما هم متن است و باید خوانده شود، پس `--text-secondary`
@@ -980,7 +980,7 @@ h1                               { font-weight: 600; }
   border: 1px solid var(--border);
   border-radius: var(--r4);
   box-shadow: var(--shadow-sm);
-  transition: all 0.28s cubic-bezier(0.22,1,0.36,1);
+  transition: transform 0.28s cubic-bezier(0.22,1,0.36,1), box-shadow 0.28s cubic-bezier(0.22,1,0.36,1), border-color 0.28s cubic-bezier(0.22,1,0.36,1), background-color 0.28s cubic-bezier(0.22,1,0.36,1), color 0.28s cubic-bezier(0.22,1,0.36,1), opacity 0.28s cubic-bezier(0.22,1,0.36,1);
   overflow: hidden;
 }
 .profile-card:hover {
@@ -1014,7 +1014,7 @@ h1                               { font-weight: 600; }
   border-radius: var(--r4);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
-  transition: all 0.28s cubic-bezier(0.22,1,0.36,1);
+  transition: transform 0.28s cubic-bezier(0.22,1,0.36,1), box-shadow 0.28s cubic-bezier(0.22,1,0.36,1), border-color 0.28s cubic-bezier(0.22,1,0.36,1), background-color 0.28s cubic-bezier(0.22,1,0.36,1), color 0.28s cubic-bezier(0.22,1,0.36,1), opacity 0.28s cubic-bezier(0.22,1,0.36,1);
   position: relative;
 }
 .tournament-card::before {
@@ -1046,7 +1046,7 @@ h1                               { font-weight: 600; }
   border-radius: var(--r4);
   box-shadow: var(--shadow-xs);
   overflow: hidden;
-  transition: all 0.28s cubic-bezier(0.22,1,0.36,1);
+  transition: transform 0.28s cubic-bezier(0.22,1,0.36,1), box-shadow 0.28s cubic-bezier(0.22,1,0.36,1), border-color 0.28s cubic-bezier(0.22,1,0.36,1), background-color 0.28s cubic-bezier(0.22,1,0.36,1), color 0.28s cubic-bezier(0.22,1,0.36,1), opacity 0.28s cubic-bezier(0.22,1,0.36,1);
 }
 .product-card:hover {
   transform: translateY(-4px);
@@ -1927,13 +1927,14 @@ select:disabled { opacity: 0.55; cursor: not-allowed; }
   position: absolute; top: 8px; inset-inline-end: 8px; z-index: 3;
   display: inline-flex; align-items: center; justify-content: center; gap: 4px;
   height: 24px; padding-inline: 8px; border-radius: 20px;
-  font-size: 10px; font-weight: 600; color: #ef4444;
-  background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.32);
+  font-size: 10px; font-weight: 600; color: #FCA5A5;
+  /* زمینه‌ی شیشه‌ی تیره: روی عکسِ روشنِ ماهوت، متنِ رنگی روی ۸٪ رنگ خوانا نبود */
+  background: rgba(10,14,12,0.58); border: 1px solid rgba(239,68,68,0.42);
   box-shadow: inset 0 1px 0 rgba(239,68,68,0.28), 0 3px 10px rgba(0,0,0,0.22);
   -webkit-backdrop-filter: blur(16px) saturate(200%); backdrop-filter: blur(16px) saturate(200%);
 }
 .open-badge[data-open] {
-  color: #30C55A; background: rgba(48,197,90,0.08); border-color: rgba(48,197,90,0.32);
+  color: #86EFAC; background: rgba(10,14,12,0.58); border-color: rgba(48,197,90,0.42);
   box-shadow: inset 0 1px 0 rgba(48,197,90,0.28), 0 3px 10px rgba(0,0,0,0.22);
 }
 .open-badge-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: #ef4444; box-shadow: 0 0 5px rgba(239,68,68,0.8); }
@@ -2000,3 +2001,30 @@ html.lite *::after {
 html.lite .tm .tm-search { background: rgb(8 10 12 / .55); }
 html.lite .club-open-btn { background: rgba(10, 9, 7, .62) !important; }
 html.lite .hh-card { background: rgb(18 16 22 / .82); }
+
+/* ── کفِ کیفیتِ سراسری (بازبینی طراحی، آذرِ ۱۴۰۵) ──
+   • حلقه‌ی فوکوسِ پیش‌فرض برای هر المانِ تعاملی که خودش حلقه ندارد. :where وزن صفر دارد،
+     پس هر قاعده‌ی فوکوسِ اختصاصی (یا outline:none عمدی) همچنان برنده است.
+   • تیترِ صفحه و بخش متوازن می‌شکنند و پاراگراف‌ها کلمه‌ی تنها در خط آخر نمی‌گذارند.
+   • لمس: بی تأخیرِ دابل‌تپ و با هایلایتِ کم‌رنگِ برند به‌جای خاکستریِ پیش‌فرضِ iOS. */
+:where(a, button, summary, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid rgb(10 102 194); outline-offset: 2px;
+}
+:where(h1, .sec-title) { text-wrap: balance; } /* فقط تیترِ صفحه و بخش؛ در نامِ کارت‌ها (با تیکِ تأیید) شکستِ متوازن خط را با «-» شروع می‌کرد */
+:where(p) { text-wrap: pretty; }
+html { -webkit-tap-highlight-color: rgb(10 102 194 / .12); }
+:where(a, button, input, select, textarea, label, summary) { touch-action: manipulation; }
+
+/* پرش به محتوای اصلی — فقط با Tab دیده می‌شود */
+.skip-link {
+  position: fixed; top: calc(env(safe-area-inset-top, 0px) + 8px); inset-inline-start: 8px; z-index: 10000;
+  padding: 10px 16px; border-radius: 10px;
+  background: #0A66C2; color: #fff; font-size: 14px; font-weight: 600; text-decoration: none;
+  transform: translateY(-160%); transition: transform .2s ease;
+}
+.skip-link:focus-visible { transform: none; outline: 2px solid #fff; outline-offset: -4px; }
+@media (prefers-reduced-motion: reduce) { .skip-link { transition: none; } }
+
+/* آیکونِ بلوکیِ حالتِ خالی در ظرفِ وسط‌چین: text-align روی svgِ بلوکی (preflight) اثر ندارد
+   و آیکون گوشه‌ی راست می‌ماند و متن وسط. حاشیه‌ی خودکار وسطش می‌نشاند. */
+:where([style*="text-align:center"], [style*="text-align: center"], .text-center) > svg { margin-inline: auto; }

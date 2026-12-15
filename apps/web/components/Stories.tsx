@@ -406,7 +406,7 @@ function StoryViewer({ groups, activeGroup, activeStory, liked, showEmojis, comm
           )}
           {canReply ? (
             <div style={{ display:'flex',gap:'6px',alignItems:'center' }}>
-              <input className="story-msg-input" value={comment} onChange={e => onComment(e.target.value)} onFocus={onReplyFocus} onBlur={onReplyBlur} onKeyDown={e => e.key==='Enter' && onSendComment()} placeholder="پاسخ به استوری..." />
+              <input className="story-msg-input" value={comment} onChange={e => onComment(e.target.value)} onFocus={onReplyFocus} onBlur={onReplyBlur} onKeyDown={e => e.key==='Enter' && onSendComment()} placeholder="پاسخ به استوری…" />
               <button className={`story-ic${liked ? ' on' : ''}`} onClick={onLike} aria-label="لایک">
                 <Heart size={25} fill={liked?'#ef4444':'none'} />
               </button>

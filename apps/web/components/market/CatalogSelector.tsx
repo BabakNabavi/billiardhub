@@ -369,7 +369,7 @@ export default function CatalogSelector({
           searchPlaceholder="جستجوی برند یا کشور..."
           placeholder={
             !type ? 'ابتدا نوع را انتخاب کنید'
-              : loading ? 'در حال بارگذاری برندها...'
+              : loading ? 'در حال بارگذاری برندها…'
                 : failed ? 'فهرست برندها نیامد — دوباره تلاش کنید'
                   : 'انتخاب برند...'
           }

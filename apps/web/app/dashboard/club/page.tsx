@@ -2351,7 +2351,7 @@ export default function ClubDashboardPage() {
                     opacity: deleteLoading ? 0.65 : 1, fontFamily: 'var(--font-base)',
                   }}>
                     {deleteLoading ? <Loader2 size={13} /> : <Trash2 size={13} />}
-                    {deleteLoading ? 'در حال حذف...' : 'بله، حذف کن'}
+                    {deleteLoading ? 'در حال حذف…' : 'بله، حذف کن'}
                   </button>
                   <button onClick={() => setDeleteConfirm(false)} style={{
                     background: 'rgba(0,0,0,0.04)', color: '#6B7280',
@@ -2566,7 +2566,7 @@ export default function ClubDashboardPage() {
                 hint={telPrefix(clubInfo.province)
                   ? `کد شهر ${telPrefix(clubInfo.province)} خودکار اضافه می‌شود — فقط شماره‌ی محلی را وارد کنید`
                   : 'استان را انتخاب کنید تا کد شهر تعیین شود'} />
-              <InputField label="وبسایت"       value={clubInfo.website}     onChange={v => setClubInfo(p => ({...p, website: v}))} placeholder="https://..." />
+              <InputField label="وبسایت"       value={clubInfo.website}     onChange={v => setClubInfo(p => ({...p, website: v}))} placeholder="https://…" />
               <div style={{ gridColumn: '1 / -1' }}>
                 {/* ── جواز کسب ──
                     ورودی «کد پیگیری» و دکمه‌ی استعلام از این‌جا برداشته
@@ -2684,7 +2684,7 @@ export default function ClubDashboardPage() {
             <div style={{ marginBottom: 24 }}>
               <label style={{ fontSize: 12, color: '#6B7280', fontWeight: 500 }}>ویژگی‌های خاص</label>
               <textarea value={clubInfo.specialFeatures} rows={3}
-                placeholder="هر ویژگی خاص باشگاه را بنویسید..."
+                placeholder="هر ویژگی خاص باشگاه را بنویسید…"
                 onChange={e => setClubInfo(p => ({...p, specialFeatures: e.target.value}))}
                 style={inputStyle} />
             </div>
@@ -4079,7 +4079,7 @@ export default function ClubDashboardPage() {
                 autoFocus
                 type="text" value={coachSearch}
                 onChange={e => setCoachSearch(e.target.value)}
-                placeholder="نام مربی را تایپ کنید..."
+                placeholder="نام مربی را تایپ کنید…"
                 style={{
                   ...inputStyle, width: '100%', boxSizing: 'border-box',
                   border: `1.5px solid ${GOLD}66`, borderRadius: 10,

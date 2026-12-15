@@ -748,7 +748,7 @@ function safeRemote(raw: unknown): Partial<FormState> {
             </div>
             <div>
               <label style={lbl}>معرفی کامل (اختیاری؛ بعداً هم می‌توانید بنویسید)</label>
-              <textarea data-field="fullBio" style={{ ...(errors.fullBio ? inpErr : inp), minHeight: 120, resize: 'vertical', lineHeight: 1.9 }} value={form.fullBio} onChange={e => set('fullBio', e.target.value)} placeholder="درباره‌ی سوابق، روش تدریس و تخصص خود بنویسید..." />
+              <textarea data-field="fullBio" style={{ ...(errors.fullBio ? inpErr : inp), minHeight: 120, resize: 'vertical', lineHeight: 1.9 }} value={form.fullBio} onChange={e => set('fullBio', e.target.value)} placeholder="درباره‌ی سوابق، روش تدریس و تخصص خود بنویسید…" />
               {err('fullBio')}
             </div>
           </div>

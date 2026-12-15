@@ -107,7 +107,7 @@ export default function TableSizeField({
         error={!!error}
         placeholder={
           !type ? 'ابتدا نوع میز را انتخاب کنید'
-            : loading ? 'در حال بارگذاری سایزها...'
+            : loading ? 'در حال بارگذاری سایزها…'
               : failed ? 'فهرست سایزها نیامد — دوباره تلاش کنید'
                 : 'انتخاب سایز...'
         }

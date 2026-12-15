@@ -150,7 +150,7 @@ export function CoachCard({ coach, view, idx }: { coach: CoachCardData; view: 'g
           <p className="m-0 text-xs font-semibold text-ink"><PriceText c={coach} /></p>
         </div>
         <div style={{ flex:1 }}/>
-        <Link href={href} className="btnConnect" style={{ alignSelf:'stretch', textDecoration:'none', display:'flex', alignItems:'center', justifyContent:'center', gap:7, padding:'9px 12px', border:'1px solid rgba(10,102,194,0.34)', borderRadius:10, fontSize:13, fontWeight:600, color:'#0A66C2', background:'rgba(10,102,194,0.12)' }}>
+        <Link href={href} className="btnConnect" style={{ alignSelf:'stretch', textDecoration:'none', display:'flex', alignItems:'center', justifyContent:'center', gap:5, padding:'9px 8px', whiteSpace:'nowrap', border:'1px solid rgba(10,102,194,0.34)', borderRadius:10, fontSize:13, fontWeight:600, color:'#0A66C2', background:'rgba(10,102,194,0.12)' }}>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
           مشاهده پروفایل
         </Link>

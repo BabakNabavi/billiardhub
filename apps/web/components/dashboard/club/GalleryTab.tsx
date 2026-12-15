@@ -306,7 +306,7 @@ export default function GalleryTab({ club, onLogoChange }: {
               <div style={{ flex: 1, minWidth: 200, direction: 'rtl' }}>
                 <div style={{ padding: '12px', borderRadius: 12, border: `1px solid ${GOLD}33`, background: `${GOLD}04`, marginBottom: 10 }}>
                   <textarea value={storyDraft.text} onChange={e => setStoryDraft(prev => prev ? { ...prev, text: e.target.value } : null)}
-                    placeholder="متن روی استوری (اختیاری)..." rows={2}
+                    placeholder="متن روی استوری (اختیاری)…" rows={2}
                     style={{ width: '100%', boxSizing: 'border-box', marginBottom: 10, borderRadius: 8, border: `1px solid ${GOLD}44`, background: `${GOLD}06`, padding: '8px 10px', fontSize: 12, color: DARK, fontFamily: 'var(--font-base)', resize: 'none', direction: 'rtl', outline: 'none' }} />
                   <div style={{ fontSize: 11, color: '#6B7280', marginBottom: 5 }}>رنگ متن</div>
                   <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', marginBottom: 8 }}>

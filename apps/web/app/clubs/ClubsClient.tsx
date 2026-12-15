@@ -272,9 +272,10 @@ function ClubCard({ club, view, idx = 0, tournaments = [] }: { club: Club; view:
           <div className="lc-hide-sm" style={{
             position: 'absolute', bottom: 10, insetInlineEnd: 10,
             fontSize: 12, fontWeight: 600,
+            /* آبیِ ۱۰٪ روی گرادیانِ تیره‌ی عکس خوانا نبود ⟵ قرصِ سفیدِ شیشه‌ای با متنِ آبی */
             color: '#0A66C2',
-            background: 'rgba(10,102,194,0.10)',
-            border: '1px solid rgba(10,102,194,0.22)',
+            background: 'rgba(255,255,255,0.92)',
+            border: '1px solid rgba(255,255,255,0.6)',
             borderRadius: 20, padding: '2px 8px',
           }}>
             رزرو آنلاین
@@ -518,7 +519,10 @@ export function ClubsClient({ initialClubs }: { initialClubs: Club[] | null }) {
         /* نشانِ باز/بسته: کلاسِ مشترکِ open-badge در globals.css (همان کارتِ صفحه‌ی اصلی) */
         @media(max-width:560px)  {
           .toolbar-row { flex-wrap:wrap; gap:6px }
-          .toolbar-search { min-width:100%!important; order:-1 }
+          /* ردیفِ اول: جست‌وجو + دکمه‌های نما؛ ردیفِ دوم: فیلتر، مرتب‌سازی، نزدیک من.
+             پیش‌تر دکمه‌های نما تنها در ردیفِ سوم می‌افتادند. */
+          .toolbar-search { flex:1 1 calc(100% - 90px)!important; min-width:0!important; order:-2 }
+          .tb-view { order:-1!important }
           .tb-count { display:none!important }
           .tb-ctl { height:40px!important; padding:0 11px!important; font-size:13px!important }
         }
@@ -629,7 +633,7 @@ export function ClubsClient({ initialClubs }: { initialClubs: Club[] | null }) {
               </div>
 
               {/* View toggle — order 4, beside نزدیک من */}
-              <div style={{ display: 'flex', gap: 4, order: 4, flexShrink: 0 }}>
+              <div className="tb-view" style={{ display: 'flex', gap: 4, order: 4, flexShrink: 0, alignSelf: 'center' }}>
                 {([['grid', <Grid3X3 size={14} />], ['list', <AlignJustify size={14} />]] as const).map(([v, icon]) => (
                   <button key={v} type="button" aria-label={v === 'grid' ? 'نمایش شبکه‌ای' : 'نمایش فهرستی'} aria-pressed={view === v} onClick={() => setView(v)} style={{ width: 36, height: 36, borderRadius: 9, border: `1px solid ${view === v ? 'rgba(10,102,194,0.35)' : 'rgba(0,0,0,0.09)'}`, background: view === v ? 'rgba(10,102,194,0.10)' : '#FFFFFF', color: view === v ? '#0A66C2' : 'rgba(0,0,0,0.40)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s' }}>
                     {icon}

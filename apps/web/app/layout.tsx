@@ -247,8 +247,9 @@ export default function RootLayout({
           {/* VPN روشن ⟵ یک پیامِ کوتاه در هر نشست (components/net/VpnNotice) */}
           <VpnNotice />
           <ErrorBeacon />
+          <a href="#main" className="skip-link">پرش به محتوای اصلی</a>
           <Navbar />
-          <main>{children}</main>
+          <main id="main" tabIndex={-1} style={{ outline: 'none' }}>{children}</main>
         </FeatureFlagsProvider>
         {/* جایگاه «بنر پایین صفحه‌ی اصلی» عمدا این‌جا نیست: در layout
             روی همه‌ی مسیرها می‌نشست، در حالی که کلیدش و مشخصات فاز ۵

@@ -736,7 +736,7 @@ export default function NewProductPage() {
                             </span>
                           ),
                         }))}
-                        placeholder="انتخاب دسته‌بندی..." error={!!errors.category} />
+                        placeholder="انتخاب دسته‌بندی…" error={!!errors.category} />
                       <ErrMsg msg={errors.category} />
                     </div>
 
@@ -810,9 +810,9 @@ export default function NewProductPage() {
                         <>
                           <FancySelect value={form.brand} onChange={setBrand}
                             options={withOther(brandOptions).map(o => ({ value: o, label: o }))}
-                            placeholder="انتخاب برند..." error={!!errors.brand} />
+                            placeholder="انتخاب برند…" error={!!errors.brand} />
                           {form.brand === 'سایر' && (
-                            <input className="nf" type="text" placeholder="نام برند را وارد کنید..." value={form.brandOther}
+                            <input className="nf" type="text" placeholder="نام برند را وارد کنید…" value={form.brandOther}
                               onChange={e => set('brandOther', e.target.value)}
                               style={{ ...inp(errors.brand), marginTop: 8, background: 'rgba(10,102,194,0.05)', borderColor: 'rgba(10,102,194,0.30)' }} />
                           )}
@@ -830,9 +830,9 @@ export default function NewProductPage() {
                         <>
                           <FancySelect value={form.model} onChange={v => set('model', v)}
                             options={withOther(modelOptions).map(o => ({ value: o, label: o }))}
-                            placeholder="انتخاب مدل..." error={!!errors.model} />
+                            placeholder="انتخاب مدل…" error={!!errors.model} />
                           {form.model === 'سایر' && (
-                            <input className="nf" type="text" placeholder="مدل را وارد کنید..." value={form.modelOther}
+                            <input className="nf" type="text" placeholder="مدل را وارد کنید…" value={form.modelOther}
                               onChange={e => set('modelOther', e.target.value)}
                               style={{ ...inp(errors.model), marginTop: 8, background: 'rgba(10,102,194,0.05)', borderColor: 'rgba(10,102,194,0.30)' }} />
                           )}
@@ -964,7 +964,7 @@ export default function NewProductPage() {
                         {/* description */}
                         <div>
                           <Label optional>توضیحات محصول</Label>
-                          <textarea className="nf" rows={4} placeholder="ویژگی‌ها، مشخصات فنی، شرایط استفاده و سایر توضیحات..." value={form.description} onChange={e => set('description', e.target.value)} style={{ ...inp(), resize: 'vertical', minHeight: 100, lineHeight: 1.7 }} />
+                          <textarea className="nf" rows={4} placeholder="ویژگی‌ها، مشخصات فنی، شرایط استفاده و سایر توضیحات…" value={form.description} onChange={e => set('description', e.target.value)} style={{ ...inp(), resize: 'vertical', minHeight: 100, lineHeight: 1.7 }} />
                         </div>
 
                       </div>
@@ -1158,7 +1158,7 @@ export default function NewProductPage() {
 
                     <div>
                       <Label>آدرس</Label>
-                      <textarea className="nf" rows={2} placeholder="خیابان، کوچه، پلاک..." value={form.address} readOnly={geoLocked} onChange={e => !geoLocked && set('address', e.target.value)} style={{ ...inp(undefined, geoLocked), resize: 'vertical', minHeight: 72, lineHeight: 1.7 }} />
+                      <textarea className="nf" rows={2} placeholder="خیابان، کوچه، پلاک…" value={form.address} readOnly={geoLocked} onChange={e => !geoLocked && set('address', e.target.value)} style={{ ...inp(undefined, geoLocked), resize: 'vertical', minHeight: 72, lineHeight: 1.7 }} />
                       {/* صفحه‌ی آگهی آدرس را فقط برای فروشگاه نشان می‌دهد */}
                       {!geoLocked && <p style={{ fontSize: 11, color: TEXT_SEC, marginTop: 4 }}>روی صفحه‌ی آگهی نمایش داده نمی‌شود؛ خریدار فقط شهر را می‌بیند</p>}
                     </div>

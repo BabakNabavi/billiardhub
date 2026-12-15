@@ -672,7 +672,7 @@ export default function Navbar() {
           <div data-suggest-box className="srch-wrap desk" style={{ position: 'relative', flex: 1, maxWidth: '240px', marginInlineStart: 'auto' }}>
             <form role="search" method="get" action="/search" onSubmit={submitSearch} className="nav-srch" style={{ display: 'flex', alignItems: 'center', gap: '8px', background: SURF, border: `1px solid ${BORDER_C}`, borderRadius: '10px', padding: '8px 12px', transition: 'all 0.3s' }}>
               <Search size={13} color={TEXT_MUT} />
-              <input type="text" name="q" enterKeyHint="search" aria-label="جست‌وجو در سایت" aria-controls="nav-suggest-d" aria-autocomplete="list" value={search} onChange={e => setSearch(e.target.value)} placeholder="جستجو..."
+              <input type="text" name="q" enterKeyHint="search" aria-label="جست‌وجو در سایت" aria-controls="nav-suggest-d" aria-autocomplete="list" value={search} onChange={e => setSearch(e.target.value)} placeholder="جستجو…"
                 style={{ background: 'none', border: 'none', outline: 'none', color: TEXT, fontSize: '16px', width: '100%', fontFamily: 'inherit' }} />
               {search && <button type="button" className="kbd-ring" aria-label="پاک‌کردن جست‌وجو" onClick={() => setSearch('')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: TEXT_MUT, padding: 0, display: 'flex' }}><X size={11} /></button>}
             </form>
@@ -826,7 +826,7 @@ export default function Navbar() {
           }}>
             <Search size={18} color="rgba(28,28,26,0.38)" style={{ flexShrink: 0 }} />
             <input autoFocus type="text" name="q" enterKeyHint="search" aria-label="جست‌وجو در سایت" aria-controls="nav-suggest-m" aria-autocomplete="list" value={search} onChange={e => setSearch(e.target.value)}
-              placeholder="جستجو باشگاه، بازیکن، مربی..."
+              placeholder="جستجو باشگاه، بازیکن، مربی…"
               style={{ flex: 1, background: 'none', border: 'none', outline: 'none', color: '#1C1B17', fontSize: '16px', fontFamily: 'inherit' }} />
             {search && (
               <button type="button" className="kbd-ring" aria-label="پاک‌کردن جست‌وجو" onClick={() => setSearch('')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(28,28,26,0.36)', padding: 0, display: 'flex', flexShrink: 0 }}>

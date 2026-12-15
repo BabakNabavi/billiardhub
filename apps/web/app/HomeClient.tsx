@@ -1243,6 +1243,9 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
           padding:2px 2px 10px; overscroll-behavior-x:contain; cursor:grab; }
         .clubs-strip:active { cursor:grabbing; }
         .clubs-strip::-webkit-scrollbar { display:none; }
+        /* وقتی باشگاه‌ها ردیف را پر نمی‌کنند وسط بنشینند؛ وقتی سرریز شوند اسکرول عادی می‌ماند */
+        .clubs-strip > :first-child { margin-inline-start:auto; }
+        .clubs-strip > :last-child { margin-inline-end:auto; }
         .club-desk-card { flex:0 0 274px; } /* ۲۶۱ ⟵ ۲۷۴: ۵٪ بزرگ‌تر (آذرِ ۱۴۰۵) */
         .clubs-nav { position:absolute; top:44%; transform:translateY(-50%); z-index:3;
           width:36px; height:36px; border-radius:50%; cursor:pointer;
@@ -1332,7 +1335,8 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
         @media(max-width:600px){
           .sellers-desk { display:none !important; }
           .sellers-mob  { display:grid !important; }
-          .services-grid { grid-template-columns:repeat(3,1fr) !important; gap:10px !important; }
+          /* دوستونه: در سه‌ستونه‌ی ۳۹۰px توضیحِ هر خدمت با «…» بریده می‌شد */
+          .services-grid { gap:10px !important; }
           .sellers-section { padding-left:0 !important; padding-right:0 !important; }
           .sellers-hd { padding-left:14px !important; padding-right:14px !important; margin-bottom:22px !important; }
           .svc-section { padding-left:14px !important; padding-right:14px !important; }
@@ -1341,10 +1345,16 @@ export default function HomeClient({ initialPlacements, initialFeatured, service
           .svc-hd > .see-all-lq { position:static; }
           .banner-slider { height:200px !important; margin-top:0 !important; margin-bottom:0 !important; }
           .banner-cta-btn { font-size:11px !important; padding:7px 16px !important; gap:4px !important; }
-          .stats-grid { grid-template-columns:repeat(3,1fr) !important; gap:8px !important; }
         }
         @media(max-width:900px){
           .stats-grid { grid-template-columns:repeat(4,1fr) !important; gap:10px !important; }
+        }
+        /* گوشی: چهارستونه (دو ردیفِ کامل برای هشت بخش) و بی توضیحِ ریز — در ستونِ ۸۵پیکسلی
+           توضیح با «…» بریده می‌شد؛ عنوان و آیکون خودشان مقصد را می‌گویند */
+        @media(max-width:640px){
+          .stats-grid { gap:8px !important; }
+          .stats-grid .xp-d { display:none; }
+          .stats-grid .xp-card { padding:14px 6px; gap:8px; }
         }
       `}</style>
 

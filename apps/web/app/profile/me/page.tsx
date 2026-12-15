@@ -554,7 +554,7 @@ export default function ProfileMePage() {
             {/* ── اطلاعات پایه ── */}
             <Section title="اطلاعات شخصی" icon={<User size={18} />}>
               <Field label="بیوگرافی">
-                <textarea value={bio} onChange={e => setBio(e.target.value)} rows={3} placeholder="چند جمله درباره خودت..." style={{ ...inputStyle, resize: 'vertical', minHeight: 70 }} />
+                <textarea value={bio} onChange={e => setBio(e.target.value)} rows={3} placeholder="چند جمله درباره خودت…" style={{ ...inputStyle, resize: 'vertical', minHeight: 70 }} />
               </Field>
               <Field label="جنسیت">
                 {/* استایل حرفه‌ای select از globals.css می‌آید — اینلاین override نکن */}
@@ -565,7 +565,7 @@ export default function ProfileMePage() {
                 </select>
               </Field>
               <Field label="اینستاگرام">
-                <input value={instagram} onChange={e => setInstagram(e.target.value)} placeholder="https://instagram.com/..." style={inputStyle} />
+                <input value={instagram} onChange={e => setInstagram(e.target.value)} placeholder="https://instagram.com/…" style={inputStyle} />
               </Field>
             </Section>
 
