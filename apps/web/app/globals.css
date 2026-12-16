@@ -2042,3 +2042,9 @@ html { -webkit-tap-highlight-color: rgb(10 102 194 / .12); }
   font-weight: 400;
   opacity: 1; /* فایرفاکس خودش ۰٫۵۴ کم‌رنگ می‌کند */
 }
+
+/* برگه‌ی «انتخاب مسیریاب» — components/DirectionsMenu (دی ۱۴۰۵) */
+@keyframes bhDirUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.bh-dir-sheet { animation: bhDirUp .3s cubic-bezier(.22,.9,.3,1); }
+.bh-dir-backdrop { animation: fadeIn .2s ease-out; }
+@media (prefers-reduced-motion: reduce) { .bh-dir-sheet, .bh-dir-backdrop { animation: none; } }
