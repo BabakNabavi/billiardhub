@@ -22,6 +22,7 @@ import { BusinessRows } from '../../../components/admin/business/BusinessRows'
 import { ClaimsPanel } from '../../../components/admin/business/ClaimsPanel'
 import { FunnelCards } from '../../../components/admin/business/FunnelCards'
 import { NewBusinessDialog } from '../../../components/admin/business/NewBusinessDialog'
+import { EditBusinessDialog } from '../../../components/admin/business/EditBusinessDialog'
 import { BIZ_KINDS, KIND_FA, dateFa, fa, type BizKind, type Report } from '../../../components/admin/business/types'
 
 type Filter = 'all' | 'active' | 'inactive' | 'incomplete' | 'claimable'
@@ -34,6 +35,8 @@ export default function AdminBusinesses() {
   const [kind, setKind] = useState<BizKind | 'all'>('all')
   const [q, setQ] = useState('')
   const [creating, setCreating] = useState(false)
+  /* صفحه‌ی بی‌صاحبی که مدیر دارد کاملش می‌کند — بعد از «ساخت صفحه» هم مستقیم باز می‌شود */
+  const [editing, setEditing] = useState<{ kind: BizKind; id: string } | null>(null)
 
   const load = useCallback(async () => {
     setState('loading'); setErr('')
@@ -116,7 +119,7 @@ export default function AdminBusinesses() {
               { key: 'incomplete', label: `ناقص (زیر ${fa(data.incompleteBelow)}٪)`, count: count('incomplete') },
               { key: 'claimable', label: 'بی‌صاحب', count: count('claimable') },
             ]} />
-            <BusinessRows rows={rows} incompleteBelow={data.incompleteBelow} />
+            <BusinessRows rows={rows} incompleteBelow={data.incompleteBelow} onEdit={r => setEditing({ kind: r.kind, id: r.id })} />
           </section>
 
           {data.noPage.length > 0 && (
@@ -140,7 +143,14 @@ export default function AdminBusinesses() {
 
       {creating && (
         <NewBusinessDialog onClose={() => setCreating(false)}
-          onCreated={href => { setCreating(false); notify('صفحه ساخته شد', 'ok'); void load(); if (href) window.open(href, '_blank') }} />
+          onCreated={(href, id, k) => {
+            setCreating(false); notify('صفحه ساخته شد — حالا عکس و توضیحاتش را بگذارید', 'ok'); void load()
+            if (id) setEditing({ kind: k, id }); else if (href) window.open(href, '_blank')
+          }} />
+      )}
+      {editing && (
+        <EditBusinessDialog kind={editing.kind} id={editing.id} onClose={() => setEditing(null)}
+          onSaved={() => { setEditing(null); notify('صفحه ذخیره شد', 'ok'); void load() }} />
       )}
     </main>
   )

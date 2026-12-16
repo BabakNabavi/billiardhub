@@ -4,7 +4,7 @@
    موارد ناقص، صاحب (برای پیگیری) و آمارِ ۳۰ روز. */
 
 import Link from 'next/link'
-import { ExternalLink, Phone, Settings2 } from 'lucide-react'
+import { ExternalLink, PencilLine, Phone, Settings2 } from 'lucide-react'
 import ScrollList from '../../ui/ScrollList'
 import { ADMIN_PAGE, KIND_FA, dateFa, fa, statFa, type BizRow } from './types'
 
@@ -15,7 +15,7 @@ const STATUS: Record<BizRow['status'], { fa: string; cls: string }> = {
   rejected: { fa: 'ردشده', cls: 'bg-danger/10 text-danger-ink' },
 }
 
-export function BusinessRows({ rows, incompleteBelow }: { rows: BizRow[]; incompleteBelow: number }) {
+export function BusinessRows({ rows, incompleteBelow, onEdit }: { rows: BizRow[]; incompleteBelow: number; onEdit?: (r: BizRow) => void }) {
   if (!rows.length) return <p className="adm-card text-sm text-ink-2">موردی با این فیلتر نیست</p>
   return (
     <ScrollList count={rows.length} maxHeight="min(70vh, 760px)">
@@ -56,6 +56,13 @@ export function BusinessRows({ rows, incompleteBelow }: { rows: BizRow[]; incomp
                 </span>
               )}
               <span className="flex-1" />
+              {/* صفحه‌ی بی‌صاحب را مدیر کامل می‌کند (عکس، توضیح، تلفن، نقشه) — صفحه‌ی صاحب‌دار مالِ صاحبش است */}
+              {r.claimable && onEdit && (
+                <button type="button" onClick={() => onEdit(r)}
+                  className="inline-flex min-h-11 items-center gap-1 rounded-field bg-gold/15 px-3 font-semibold text-gold-text hover:bg-gold/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep">
+                  <PencilLine size={14} aria-hidden />ویرایش صفحه
+                </button>
+              )}
               <Link href={r.href} target="_blank" className="inline-flex min-h-11 items-center gap-1 rounded-field px-3 font-semibold text-ink-2 hover:bg-black/5"><ExternalLink size={14} aria-hidden />صفحه</Link>
               <Link href={ADMIN_PAGE[r.kind]} className="inline-flex min-h-11 items-center gap-1 rounded-field px-3 font-semibold text-ink-2 hover:bg-black/5"><Settings2 size={14} aria-hidden />وضعیت و تأیید</Link>
             </div>
