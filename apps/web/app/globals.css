@@ -2028,3 +2028,9 @@ html { -webkit-tap-highlight-color: rgb(10 102 194 / .12); }
 /* آیکونِ بلوکیِ حالتِ خالی در ظرفِ وسط‌چین: text-align روی svgِ بلوکی (preflight) اثر ندارد
    و آیکون گوشه‌ی راست می‌ماند و متن وسط. حاشیه‌ی خودکار وسطش می‌نشاند. */
 :where([style*="text-align:center"], [style*="text-align: center"], .text-center) > svg { margin-inline: auto; }
+
+/* برگه‌ی «انتخاب مسیریاب» — components/DirectionsMenu (دی ۱۴۰۵) */
+@keyframes bhDirUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.bh-dir-sheet { animation: bhDirUp .3s cubic-bezier(.22,.9,.3,1); }
+.bh-dir-backdrop { animation: fadeIn .2s ease-out; }
+@media (prefers-reduced-motion: reduce) { .bh-dir-sheet, .bh-dir-backdrop { animation: none; } }
