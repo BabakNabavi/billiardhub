@@ -197,12 +197,15 @@
 .cr-slot:focus-visible { outline: 2px solid rgb(var(--c-gold-deep)); outline-offset: 3px; }
 .cr-slot:disabled { opacity: .55; cursor: not-allowed; transform: none; }
 
-.cr-range { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 13px; color: rgb(var(--c-ink-2)); }
-.cr-range-k { font-weight: 500; }
-.cr-range-f { display: inline-flex; align-items: center; gap: 6px; }
+.cr-range { display: grid; gap: 6px; font-size: 13px; color: rgb(var(--c-ink-2)); }
+/* سطرِ عنوان: «یا ساعت دلخواه» و «پاک کردن» دو سرِ یک خط — در ۳۷۵ پیکسل هم نمی‌شکند */
+.cr-range-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-block-size: 32px; font-weight: 500; }
+.cr-range-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.cr-range-f { display: flex; align-items: center; gap: 8px; min-inline-size: 0; }
+.cr-range-f > span { flex-shrink: 0; }
 .cr-select {
   appearance: none; -webkit-appearance: none;
-  min-block-size: 44px; min-inline-size: 88px; padding-block: 0; padding-inline: 14px 32px;
+  flex: 1; min-inline-size: 0; min-block-size: 44px; padding-block: 0; padding-inline: 14px 32px;
   border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; color: rgb(var(--c-ink));
   font-variant-numeric: tabular-nums; cursor: pointer;
   background: rgb(255 255 255 / .85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23676C69' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat left 12px center / 12px;
@@ -214,7 +217,7 @@
 .cr-select:focus-visible { outline: 2px solid rgb(var(--c-gold-deep)); outline-offset: 2px; border-color: rgb(var(--cr-gold) / .85); }
 .cr-select:disabled { opacity: .55; cursor: not-allowed; }
 .cr-range-clear {
-  display: inline-flex; align-items: center; gap: 4px; min-block-size: 44px; padding-inline: 10px;
+  display: inline-flex; align-items: center; gap: 4px; min-block-size: 36px; padding-inline: 10px;
   border: 0; border-radius: 10px; background: none; cursor: pointer;
   font: inherit; font-size: 12px; font-weight: 600; color: rgb(var(--c-ink-2));
 }
