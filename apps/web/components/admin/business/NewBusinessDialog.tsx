@@ -13,7 +13,7 @@ import { BIZ_KINDS, KIND_FA, type BizKind } from './types'
 
 const INPUT = 'w-full min-h-11 rounded-field border border-line/20 bg-white px-3 text-base text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep'
 
-export function NewBusinessDialog({ onClose, onCreated }: { onClose: () => void; onCreated: (href: string) => void }) {
+export function NewBusinessDialog({ onClose, onCreated }: { onClose: () => void; onCreated: (href: string, id: string, kind: BizKind) => void }) {
   const [kind, setKind] = useState<BizKind>('club')
   const [name, setName] = useState('')
   const [lastName, setLastName] = useState('')
@@ -33,10 +33,10 @@ export function NewBusinessDialog({ onClose, onCreated }: { onClose: () => void;
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ kind, name, lastName: person ? lastName : undefined, ...geo, address: address || undefined, phone: phone || undefined, force }),
       })
-      const j = await r.json().catch(() => ({})) as { message?: string; href?: string; duplicates?: { name: string; href: string; claimable: boolean }[] }
+      const j = await r.json().catch(() => ({})) as { message?: string; href?: string; id?: string; duplicates?: { name: string; href: string; claimable: boolean }[] }
       if (r.status === 409 && j.duplicates) { setDups(j.duplicates); setErr(j.message ?? ''); return }
       if (!r.ok) { setErr(j.message ?? 'ساخت صفحه انجام نشد'); return }
-      onCreated(j.href ?? '')
+      onCreated(j.href ?? '', j.id ?? '', kind)
     } catch { setErr('خطا در ارتباط با سرور') } finally { setBusy(false) }
   }
 
@@ -44,7 +44,7 @@ export function NewBusinessDialog({ onClose, onCreated }: { onClose: () => void;
     <div className="adm-modal-backdrop" role="presentation" onClick={e => { if (e.target === e.currentTarget) onClose() }}>
       <div className="adm-modal" role="dialog" aria-modal="true" aria-labelledby="nb-h">
         <h2 id="nb-h" className="mb-1 text-lg font-semibold text-ink">ساخت صفحه</h2>
-        <p className="mb-4 text-sm leading-7 text-ink-2">برای باشگاه، مربی، فروشگاه، داور یا بازیکنی که هنوز در سایت نیست. صفحه بی‌صاحب ساخته می‌شود و صاحبش از روی همان صفحه درخواست مالکیت می‌دهد</p>
+        <p className="mb-4 text-sm leading-7 text-ink-2">برای باشگاه، مربی، فروشگاه، داور یا بازیکنی که هنوز در سایت نیست. صفحه بی‌صاحب ساخته می‌شود و صاحبش از روی همان صفحه درخواست مالکیت می‌دهد. بعد از ساخت، عکس، توضیح و موقعیت روی نقشه را هم می‌توانید بگذارید</p>
         <form className="grid gap-4" onSubmit={e => { e.preventDefault(); void submit(false) }}>
           <fieldset className="flex flex-wrap gap-2">
             <legend className="mb-2 text-sm font-semibold text-ink">نوع</legend>
