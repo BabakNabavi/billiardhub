@@ -58,7 +58,7 @@ export default async function SearchPage({ searchParams }: { searchParams: SP })
                 تازه از نوارِ بالا نتیجه‌ی «بار» را نشان می‌داد و کادر هنوز «فو». */}
             <input key={q} id="sq" name="q" type="search" defaultValue={q} maxLength={MAX_QUERY} enterKeyHint="search"
               placeholder="باشگاه، مربی، بازیکن، فروشگاه، مسابقه، آگهی…"
-              className="h-full min-w-0 flex-1 border-0 bg-transparent text-base text-ink outline-none placeholder:text-ink-2" />
+              className="h-full min-w-0 flex-1 border-0 bg-transparent text-base text-ink outline-none placeholder:text-ink-2/55" />
           </div>
           <button type="submit" className={buttonClasses({ size: 'lg', className: 'h-12 shrink-0' })}>جست‌وجو</button>
         </Form>

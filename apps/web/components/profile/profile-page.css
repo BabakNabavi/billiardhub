@@ -151,6 +151,10 @@ button.ch-avatar:focus-visible { outline: 2px solid var(--gold, #0A66C2); outlin
   border-radius: 999px; padding: 4px 12px;
 }
 .ch-chip-grade { --c: var(--gold, #0A66C2); font-weight: 600; }
+/* رنگِ رشته (دی ۱۴۰۵، خواستِ مالک): اسنوکر سبزِ نمد، پاکت آبی؛ هی‌بال و بقیه سفید.
+   رنگ‌ها روشن انتخاب شده‌اند چون متن روی هیروی تیره می‌نشیند. */
+.ch-chip[data-d="snooker"] { --c: #4ADE80; }
+.ch-chip[data-d="pocket"]  { --c: #60A5FA; }
 /* جداسازی دوجهته: برچسب درجه می‌تواند حرف لاتین داشته باشد
    («آسیایی B») و در بند راست‌به‌چپ جابه‌جا می‌شود. */
 .ch-iso { unicode-bidi: isolate; }
@@ -1034,6 +1038,8 @@ button.ch-hero-cta { cursor: pointer; font-family: inherit; }
   background: rgb(14 16 18 / .86);
   border-color: rgb(255 255 255 / .26);
 }
+.ch-hero--photo .ch-chip[data-d="snooker"],
+.ch-hero--photo .ch-chip[data-d="pocket"] { border-color: color-mix(in srgb, var(--c) 48%, transparent); }
 .ch-hero--photo .ch-chip-grade {
   background: rgb(24 18 6 / .88);
   border-color: rgb(var(--gold-ch) / .46);

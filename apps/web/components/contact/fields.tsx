@@ -8,7 +8,7 @@ import { CONTACT_SUBJECTS } from '@/lib/contact-subjects'
 /* فهرستِ موضوع‌ها در lib/contact-subjects است — همان که سرور می‌پذیرد */
 
 const INPUT =
-  'w-full rounded-field border bg-surface px-4 text-body text-ink placeholder:text-ink-2/60 ' +
+  'w-full rounded-field border bg-surface px-4 text-body text-ink placeholder:text-ink-2/55 ' +
   'transition-[border-color,box-shadow] duration-base ease-smooth ' +
   'focus:outline-none focus:border-gold-deep focus:ring-4 focus:ring-gold/20'
 

@@ -165,12 +165,61 @@
   box-shadow: 0 1px 0 #fff inset, 0 2px 8px -4px rgb(0 0 0 / .12);
   transition: border-color .25s, box-shadow .3s, background .25s;
 }
-.cr-field::placeholder { color: rgb(var(--c-ink-3)); }
+.cr-field::placeholder { color: rgb(var(--c-ink-3) / .55); font-size: 13px; font-weight: 400; }
 .cr-field:focus-visible {
   outline: 2px solid rgb(var(--c-gold-deep)); outline-offset: 2px; background: #fff; border-color: rgb(var(--cr-gold) / .85);
   box-shadow: 0 1px 0 #fff inset, 0 0 0 4px rgb(var(--cr-gold) / .2), 0 14px 28px -14px rgb(var(--cr-gold-deep) / .5);
 }
 .cr-field:disabled { opacity: .55; }
+
+/* ── بازه‌ی ساعت (دی ۱۴۰۵) — components/coach/HourRangePicker ──
+   چهار کاشیِ هم‌اندازه (صبح، ظهر، عصر، شب) با همان زبانِ شیشه‌ی تراشه‌ها، و ردیفِ
+   جمع‌وجورِ «ساعت دلخواه». در ۳۷۵ پیکسل چهار ستون جا می‌شود. */
+.cr-slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.cr-slot {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-block-size: 56px; padding: 8px 4px; border-radius: 14px; cursor: pointer;
+  font: inherit; font-size: 14px; font-weight: 600; color: rgb(var(--c-ink));
+  background: linear-gradient(180deg, rgb(255 255 255 / .92), rgb(255 255 255 / .6));
+  border: 1px solid rgb(0 0 0 / .09);
+  box-shadow: 0 1px 0 #fff inset, 0 4px 10px -6px rgb(0 0 0 / .18);
+  transition: transform .3s var(--cr-ease), border-color .25s, box-shadow .3s, color .25s, background .25s;
+}
+.cr-slot small { font-size: 11px; font-weight: 500; color: rgb(var(--c-ink-2) / .8); font-variant-numeric: tabular-nums; }
+.cr-slot:hover:not(:disabled) { transform: translateY(-1px); border-color: rgb(var(--cr-gold) / .6); }
+.cr-slot[aria-pressed="true"] {
+  color: rgb(var(--c-gold-text)); border-color: rgb(var(--cr-gold) / .8);
+  background: linear-gradient(135deg, rgb(var(--cr-gold-light) / .62), rgb(var(--cr-gold) / .24));
+  box-shadow: 0 1px 0 rgb(255 255 255 / .9) inset, 0 10px 20px -10px rgb(var(--cr-gold-deep) / .55), 0 0 0 3px rgb(var(--cr-gold) / .16);
+  animation: crPop .42s var(--cr-ease);
+}
+.cr-slot[aria-pressed="true"] small { color: rgb(var(--c-gold-text)); }
+.cr-slot:focus-visible { outline: 2px solid rgb(var(--c-gold-deep)); outline-offset: 3px; }
+.cr-slot:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+
+.cr-range { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 13px; color: rgb(var(--c-ink-2)); }
+.cr-range-k { font-weight: 500; }
+.cr-range-f { display: inline-flex; align-items: center; gap: 6px; }
+.cr-select {
+  appearance: none; -webkit-appearance: none;
+  min-block-size: 44px; min-inline-size: 88px; padding-block: 0; padding-inline: 14px 32px;
+  border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; color: rgb(var(--c-ink));
+  font-variant-numeric: tabular-nums; cursor: pointer;
+  background: rgb(255 255 255 / .85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23676C69' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat left 12px center / 12px;
+  border: 1px solid rgb(0 0 0 / .1);
+  box-shadow: 0 1px 0 #fff inset, 0 2px 6px -4px rgb(0 0 0 / .12);
+  transition: border-color .25s, box-shadow .3s;
+}
+.cr-select:hover:not(:disabled) { border-color: rgb(var(--cr-gold) / .6); }
+.cr-select:focus-visible { outline: 2px solid rgb(var(--c-gold-deep)); outline-offset: 2px; border-color: rgb(var(--cr-gold) / .85); }
+.cr-select:disabled { opacity: .55; cursor: not-allowed; }
+.cr-range-clear {
+  display: inline-flex; align-items: center; gap: 4px; min-block-size: 44px; padding-inline: 10px;
+  border: 0; border-radius: 10px; background: none; cursor: pointer;
+  font: inherit; font-size: 12px; font-weight: 600; color: rgb(var(--c-ink-2));
+}
+.cr-range-clear:hover { color: rgb(var(--c-ink)); background: rgb(0 0 0 / .04); }
+.cr-range-clear:focus-visible { outline: 2px solid rgb(var(--c-gold-deep)); outline-offset: 2px; }
 
 /* ── خلاصه‌ی درخواست ── */
 .cr-sum {
@@ -293,6 +342,7 @@
   .cr-done-core, .cr-done-core path, .cr-done-ring, .cr-spark, .cr-chip-input:checked + .cr-chip, .cr-sum .cr-pill { animation: none !important; }
   .cr-done-ring, .cr-spark { display: none; }
   .cr-chip, .cr-cta, .cr-ghost, .cr-field, .cr-progress > i, .cr-chip svg { transition: none; }
+  .cr-slot, .cr-select { transition: none; animation: none; }
   .cr-chip-input:not(:disabled) + .cr-chip:hover, .cr-ghost:hover, .cr-cta:not(:disabled):hover { transform: none; }
 }
 

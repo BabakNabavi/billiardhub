@@ -222,7 +222,7 @@ export default function OwnerAdsSection({
           value={query}
           onChange={e => setQuery(e.target.value)}
           placeholder={searchPlaceholder}
-          className="w-full rounded-[10px] border border-[#E7E2D6] bg-white px-4 py-2.5 text-[13.5px] text-[#1C1B17] placeholder:text-[#6F6A5C] focus:border-[#14532D] focus:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(20,83,45,0.35)]"
+          className="w-full rounded-[10px] border border-[#E7E2D6] bg-white px-4 py-2.5 text-[13.5px] text-[#1C1B17] placeholder:text-[#A69F8E] focus:border-[#14532D] focus:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(20,83,45,0.35)]"
         />
       </div>
 

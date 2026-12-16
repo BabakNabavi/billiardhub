@@ -75,8 +75,9 @@ export interface ProfileHeroProps {
   verified: boolean
   /** برچسب درجه و تعداد نقطه‌ها — از `badgeFromGrades` */
   grade?: { label: string; dots: number }
-  /** چیپ رشته‌ها. خنثی است: تنها تأکید رنگی هیرو، طلایی درجه است. */
-  disciplines: { label: string }[]
+  /** چیپ رشته‌ها. با `key` رنگِ رشته می‌گیرد (دی ۱۴۰۵، خواستِ مالک — فقط مربی می‌فرستد):
+   *  اسنوکر سبز، پاکت آبی، بقیه (هی‌بال، کارامبول) همان سفید. بی `key` خنثی. */
+  disciplines: { label: string; key?: string }[]
   /* گواهینامه‌ها — چیپِ جدا با نشانِ تأیید. خودِ عنوان کافی است؛
      تصویرشان جای دیگری (کارتِ گواهینامه) دیده می‌شود. */
   certs?: string[]
@@ -403,7 +404,7 @@ export default function ProfileHero({
                 </li>
               )}
               {disciplines.map(d => (
-                <li key={d.label} className="ch-chip">{d.label}</li>
+                <li key={d.label} className="ch-chip" data-d={d.key}>{d.label}</li>
               ))}
               {/* ⚠️ کلید با اندیس: دو گواهینامه‌ی هم‌عنوان از دو مرجع
                   («ISO 9001») معمول است و کلیدِ تکراری می‌ساخت. */}

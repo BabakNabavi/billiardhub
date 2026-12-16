@@ -31,7 +31,7 @@ export function ListSearch({
         enterKeyHint="search"
         maxLength={60}
         /* ۱۶px روی موبایل: زیرِ آن سافاریِ آیفون با فوکوس زوم می‌کند */
-        className="h-11 w-full min-w-0 rounded-xl border border-line/10 bg-white/90 pe-10 ps-10 text-base text-ink outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-sm placeholder:text-ink-2/70 hover:border-line/20 focus:border-gold/75 focus:ring-4 focus:ring-gold/15 sm:text-sm [&::-webkit-search-cancel-button]:hidden"
+        className="h-11 w-full min-w-0 rounded-xl border border-line/10 bg-white/90 pe-10 ps-10 text-base text-ink outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-ink-2/55 hover:border-line/20 focus:border-gold/75 focus:ring-4 focus:ring-gold/15 sm:text-sm [&::-webkit-search-cancel-button]:hidden"
       />
       {value && (
         <button

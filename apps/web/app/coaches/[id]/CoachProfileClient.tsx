@@ -297,7 +297,7 @@ export function CoachProfileClient({ initial, clubs = [], stories = [] }: { init
      کارتِ منقضی چیزی نشان نمی‌دهد، نه برچسبِ منفی */
   const cardValid = credentialState(cardDate)
   const cardLabel = cardValid && cardValid !== 'expired' ? validUntilLabel(cardDate) : ''
-  const disciplines = coach.disciplines.map(k => ({ label: disciplineLabel(k) }))
+  const disciplines = coach.disciplines.map(k => ({ key: k, label: disciplineLabel(k) }))
 
   /* ── چرا بر اساس رتبه مرتب می‌شود، نه سال ──
      نسخه‌ی اول با `Number(year)` مرتب می‌کرد و دو جور می‌شکست:

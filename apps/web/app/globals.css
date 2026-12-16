@@ -655,7 +655,7 @@ body {
 }
 /* متن راهنما هم متن است و باید خوانده شود، پس `--text-secondary`
    می‌گیرد نه `--text-tertiary`. (هر دو حالا بالای ۴.۵‌اند.) */
-.input::placeholder { color: var(--text-secondary); }
+.input::placeholder { color: rgb(var(--c-ink-2) / .55); }
 .input:hover { border-color: var(--border-strong); }
 .input:focus {
   border-color: var(--gold);
@@ -2028,3 +2028,17 @@ html { -webkit-tap-highlight-color: rgb(10 102 194 / .12); }
 /* آیکونِ بلوکیِ حالتِ خالی در ظرفِ وسط‌چین: text-align روی svgِ بلوکی (preflight) اثر ندارد
    و آیکون گوشه‌ی راست می‌ماند و متن وسط. حاشیه‌ی خودکار وسطش می‌نشاند. */
 :where([style*="text-align:center"], [style*="text-align: center"], .text-center) > svg { margin-inline: auto; }
+
+/* ── placeholder در کلِ سایت (دی ۱۴۰۵، خواستِ مالک) ──
+   متنِ راهنمای فیلدها هم‌قد و هم‌وزنِ خودِ فیلد بود (۱۶ پیکسل و گاهی پررنگ) و با
+   مقدارِ واقعی اشتباه گرفته می‌شد. حالا مثلِ جاهایی که درست بودند (ورود، استان و شهر،
+   فرمِ آگهی): حداکثر ۱۳ پیکسل و هرگز بزرگ‌تر از متنِ فیلد، وزنِ معمولی، و رنگی که از
+   رنگِ متنِ خودِ فیلد ساخته می‌شود — پس روی زمینه‌ی تیره هم کم‌رنگ دیده می‌شود.
+   ویژگیِ (0,0,1): هر قاعده‌ی کلاس‌دارِ یک کامپوننت (placeholder:… در Tailwind) برنده است. */
+::placeholder {
+  color: rgb(28 27 23 / .38);
+  color: color-mix(in srgb, currentColor 38%, transparent);
+  font-size: min(0.8125rem, 1em);
+  font-weight: 400;
+  opacity: 1; /* فایرفاکس خودش ۰٫۵۴ کم‌رنگ می‌کند */
+}

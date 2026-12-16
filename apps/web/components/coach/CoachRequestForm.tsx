@@ -17,10 +17,11 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Loader2, Send } from 'lucide-react'
 import { ChoiceChips } from '../ui/ChoiceChips'
+import { HourRangePicker } from './HourRangePicker'
 import { apiFetch } from '../../lib/http'
 import { toFaDigits } from '../../lib/jalali'
 import {
-  REQUEST_KINDS, REQUEST_LEVELS, REQUEST_DAYS, REQUEST_HOUR_MIN, REQUEST_HOUR_MAX, REQUEST_MESSAGE_MAX, scheduleText,
+  REQUEST_KINDS, REQUEST_LEVELS, REQUEST_DAYS, REQUEST_MESSAGE_MAX, scheduleText,
 } from '../../lib/coach/request-options'
 import { offerPrefill } from '../../lib/coach/offerings'
 import { RequestSkeleton, GuestState, SelfState, ErrorState, UnavailableState, OpenState, SentState } from './CoachRequestStates'
@@ -152,11 +153,6 @@ export function CoachRequestForm({ coachSlug, coachName, disciplines }: {
   const sched = scheduleText({ days, hourFrom: hourFrom && hourTo ? Number(hourFrom) : null, hourTo: hourFrom && hourTo ? Number(hourTo) : null })
   if (sched) summary.push({ k: 'sched', l: sched })
 
-  const faH = (h: number) => toFaDigits(h)
-  const fromOpts = Array.from({ length: REQUEST_HOUR_MAX - REQUEST_HOUR_MIN }, (_, i) => REQUEST_HOUR_MIN + i)
-  const toOpts = Array.from({ length: REQUEST_HOUR_MAX - REQUEST_HOUR_MIN }, (_, i) => REQUEST_HOUR_MIN + 1 + i)
-    .filter(h => !hourFrom || h > Number(hourFrom))
-
   return (
     <form className="cr-glass p-6 sm:p-8" onSubmit={e => { e.preventDefault(); if (ready && !busy) void submit() }}>
       <div className="cr-progress mb-8" role="progressbar" aria-label="پیشرفت تکمیل فرم"
@@ -175,29 +171,14 @@ export function CoachRequestForm({ coachSlug, coachName, disciplines }: {
       <ChoiceChips step={needDiscipline ? 4 : 3} legend="روزهایی که آزادید" hint="اختیاری، پیشنهاد شما به مربی" name="days" multiple
         options={REQUEST_DAYS} value={days} onChange={setDays} disabled={busy} />
 
-      {/* بازه‌ی ساعت — پیشنهاد است؛ زمانِ نهایی را مربی در تماس تعیین می‌کند */}
-      <fieldset className="m-0 mt-6 border-0 p-0" aria-describedby="cr-hours-hint">
+      {/* بازه‌ی ساعت — پیشنهاد است؛ زمانِ نهایی را مربی در تماس تعیین می‌کند (components/coach/HourRangePicker) */}
+      <fieldset className="m-0 mt-8 min-w-0 border-0 p-0">
         <legend className="p-0 text-sm font-semibold text-ink">
           <span className="cr-legend-row"><span>ساعت‌هایی که آزادید</span><span className="cr-hint">اختیاری</span></span>
         </legend>
-        <div className="mt-3 grid grid-cols-2 gap-3">
-          <label className="flex flex-col gap-1 text-xs text-ink-2">
-            از ساعت
-            <select className="cr-field" value={hourFrom} disabled={busy}
-              onChange={e => { const v = e.target.value; setHourFrom(v); if (v && hourTo && Number(hourTo) <= Number(v)) setHourTo('') }}>
-              <option value="">انتخاب</option>
-              {fromOpts.map(h => <option key={h} value={h}>{faH(h)}</option>)}
-            </select>
-          </label>
-          <label className="flex flex-col gap-1 text-xs text-ink-2">
-            تا ساعت
-            <select className="cr-field" value={hourTo} disabled={busy} onChange={e => setHourTo(e.target.value)}>
-              <option value="">انتخاب</option>
-              {toOpts.map(h => <option key={h} value={h}>{h === 24 ? `${faH(24)} (نیمه‌شب)` : faH(h)}</option>)}
-            </select>
-          </label>
-        </div>
-        <p id="cr-hours-hint" className="mt-2 text-xs text-ink-3">مثلا شنبه و دوشنبه از ساعت ۱۷ تا ۲۰؛ مربی در تماس، زمان کلاس را با شما هماهنگ می‌کند</p>
+        <HourRangePicker from={hourFrom} to={hourTo} disabled={busy} describedBy="cr-hours-hint"
+          onChange={(f, t) => { setHourFrom(f); setHourTo(t) }} />
+        <p id="cr-hours-hint" className="mt-2 text-xs text-ink-3">پیشنهاد شماست؛ مربی در تماس، زمان دقیق کلاس را با شما هماهنگ می‌کند</p>
       </fieldset>
 
       <div className="mt-8">
