@@ -53,28 +53,32 @@ export function HourRangePicker({ from, to, onChange, disabled, describedBy }: {
       </div>
 
       <div className="cr-range">
-        <span className="cr-range-k">یا ساعت دلخواه</span>
-        <label className="cr-range-f">
-          <span>از</span>
-          <select className="cr-select" value={from} disabled={disabled} aria-label="از ساعت"
-            onChange={e => { const v = e.target.value; onChange(v, v && to && Number(to) <= Number(v) ? '' : to) }}>
-            <option value="">—</option>
-            {fromOpts.map(h => <option key={h} value={h}>{faH(h)}</option>)}
-          </select>
-        </label>
-        <label className="cr-range-f">
-          <span>تا</span>
-          <select className="cr-select" value={to} disabled={disabled} aria-label="تا ساعت"
-            onChange={e => onChange(from, e.target.value)}>
-            <option value="">—</option>
-            {toOpts.map(h => <option key={h} value={h}>{h === 24 ? `${faH(24)} (نیمه‌شب)` : faH(h)}</option>)}
-          </select>
-        </label>
-        {any && (
-          <button type="button" className="cr-range-clear" disabled={disabled} onClick={() => onChange('', '')}>
-            <X size={13} aria-hidden />پاک کردن
-          </button>
-        )}
+        <div className="cr-range-head">
+          <span>یا ساعت دلخواه</span>
+          {any && (
+            <button type="button" className="cr-range-clear" disabled={disabled} onClick={() => onChange('', '')}>
+              <X size={13} aria-hidden />پاک کردن
+            </button>
+          )}
+        </div>
+        <div className="cr-range-row">
+          <label className="cr-range-f">
+            <span>از</span>
+            <select className="cr-select" value={from} disabled={disabled} aria-label="از ساعت"
+              onChange={e => { const v = e.target.value; onChange(v, v && to && Number(to) <= Number(v) ? '' : to) }}>
+              <option value="">—</option>
+              {fromOpts.map(h => <option key={h} value={h}>{faH(h)}</option>)}
+            </select>
+          </label>
+          <label className="cr-range-f">
+            <span>تا</span>
+            <select className="cr-select" value={to} disabled={disabled} aria-label="تا ساعت"
+              onChange={e => onChange(from, e.target.value)}>
+              <option value="">—</option>
+              {toOpts.map(h => <option key={h} value={h}>{h === 24 ? `${faH(24)} (نیمه‌شب)` : faH(h)}</option>)}
+            </select>
+          </label>
+        </div>
       </div>
     </div>
   )
